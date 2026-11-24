@@ -1,0 +1,20 @@
+{
+  "provenance": "SIMULATED (model level; RTL not exercised at this K)",
+  "config": {
+    "K": 32768,
+    "B": 5,
+    "M": 8,
+    "scale_q12": 32767,
+    "act": -128,
+    "level": 127
+  },
+  "exact_acc": -532676608,
+  "acc_times_scale": -17454214414336,
+  "shifted": -4261282816,
+  "saturated": -2147483648,
+  "model_output": -2147483648,
+  "model_flag": true,
+  "overflow_expected": true,
+  "pass": true,
+  "implication": "saturation unreachable at K=32; shipped vectors cannot detect a broken saturator; RTL saturation unverified"
+}

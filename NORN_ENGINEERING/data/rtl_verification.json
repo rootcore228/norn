@@ -1,0 +1,103 @@
+{
+  "provenance": "REPRODUCED (model-level); not silicon, not FPGA",
+  "tile": {
+    "B": 5,
+    "K": 32,
+    "M": 64,
+    "levels": [
+      -128,
+      -120,
+      -112,
+      -104,
+      -96,
+      -88,
+      -80,
+      -72,
+      -64,
+      -56,
+      -48,
+      -40,
+      -32,
+      -24,
+      -16,
+      -8,
+      0,
+      8,
+      16,
+      24,
+      32,
+      40,
+      48,
+      56,
+      64,
+      72,
+      80,
+      88,
+      96,
+      104,
+      112,
+      120
+    ]
+  },
+  "checks": [
+    {
+      "check": "int8 signed boundaries",
+      "result": "PASS",
+      "detail": "21 (act x level) extreme combos, exact dot product",
+      "level": "REPRODUCED"
+    },
+    {
+      "check": "accumulator overflow reachability",
+      "result": "PASS",
+      "detail": "max|acc|=524288 (2^19); max scaled=4194176 vs int32 max=2147483647; overflow UNREACHABLE -> saturation path NEVER EXERCISED by design",
+      "level": "REPRODUCED"
+    },
+    {
+      "check": "overflow K threshold",
+      "result": "PASS",
+      "detail": "overflow becomes reachable at K > 16384 for ACT_W=LVL_W=8, scale=32767; MAX_SAFE_K in msa_pkg.sv is 131071 (no-scale case)",
+      "level": "REPRODUCED"
+    },
+    {
+      "check": "rounding exhaustive -5000..5000",
+      "result": "PASS",
+      "detail": "0 mismatches over 10001 values",
+      "level": "REPRODUCED"
+    },
+    {
+      "check": "saturation boundary",
+      "result": "PASS",
+      "detail": "clamps both directions, flags both directions",
+      "level": "REPRODUCED"
+    },
+    {
+      "check": "reset contract wired to msa_tile",
+      "result": "BLOCKED",
+      "detail": "reset.py (51 tests) defines the contract in 05_CODE/norn/digital, but msa_tile.sv only implements rst_ni on its own registers. Mid-transaction reset behaviour is UNVERIFIED for this RTL.",
+      "level": "REPRODUCED"
+    },
+    {
+      "check": "latency and throughput (model)",
+      "result": "PASS",
+      "detail": "1 cycle from valid to result (registered output), 1 vector/clock. NOT an FPGA measurement -- no board exists (see FPGA_ARCHITECTURE.md).",
+      "level": "SIMULATED"
+    },
+    {
+      "check": "multiplier count matches formula",
+      "result": "PASS",
+      "detail": "2^B*K + M = 16*8+16 = 144; yosys reported 144",
+      "level": "REPRODUCED"
+    },
+    {
+      "check": "grouped tile: per-group scale has effect",
+      "result": "PASS",
+      "detail": "all-groups -4096 vs one-group -1024 -> scaling is live, not ignored",
+      "level": "REPRODUCED"
+    }
+  ],
+  "summary": {
+    "pass": 8,
+    "fail": 0,
+    "blocked": 1
+  }
+}
