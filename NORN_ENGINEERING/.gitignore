@@ -4,3 +4,6 @@ NORN_NEXT_COPY/build/
 **/verification/formal/*/
 *.vcd
 *.log
+build/
+*.o
+*.d
