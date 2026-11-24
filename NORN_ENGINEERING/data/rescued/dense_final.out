@@ -1,0 +1,14 @@
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (299078 > 131072). Running this sequence through the model will result in indexing errors
+tokens 1024
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<03:29,  1.38it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 375.44it/s]
+fp32 baseline                   12.3111  1.0000
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<02:51,  1.69it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 477.00it/s]
+INT5 g32 (Norn PASS)            12.6357  1.0264  PASS
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<02:50,  1.69it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 478.41it/s]
+INT4 g128 (Norn FAIL)           16.5304  1.3427  FAIL
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<03:41,  1.31it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 366.25it/s]
+INT8 g32 (control)              12.3475  1.0030  PASS
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<02:46,  1.73it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 483.49it/s]
+TERNARY absmean/tensor        130234.3796  10578.6311  FAIL
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<02:23,  2.02it/s]Loading weights:  88%|████████▊ | 255/290 [00:00<00:00, 567.61it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 443.75it/s]
+TERNARY absmean/g128          79188.3828  6432.2853  FAIL

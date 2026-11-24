@@ -1,0 +1,37 @@
+# SPDX-License-Identifier: Apache-2.0
+#
+# SymbiYosys configuration for the MSA datapath properties.
+#
+# Depth 20: the harness burns 4 cycles on reset and NL=8 on the codebook
+# relation over registers whose reset value is known, so the reachable state
+# space at depth 6 covers all combinations of one input transaction.  If a
+# proof fails at depth 6 the failure is real; if it "passes" it is a bounded
+# proof, which is stated as such in VERIFICATION_PLAN.md rather than called a
+# theorem.
+#
+# Run:  sby -f verification/formal/msa_props.sby
+# Or:   scripts/run_verif.sh formal
+
+[options]
+mode bmc
+depth 14
+multiclock off
+
+[engines]
+smtbmc
+
+[script]
+# sby copies files into src/ and runs there, so paths here are relative to src/
+read -formal msa_pkg.sv
+read -formal msa_tile.sv
+read -formal msa_props.sv
+# chparam must precede prep: prep -top erases everything not reachable from the
+# chosen top, and chparam afterwards re-elaborates the module into existence
+# with no top selected ("Design has no top module").
+chparam -set B 2 -set K 2 -set M 4 msa_props
+prep -top msa_props -flatten
+
+[files]
+rtl/msa_pkg.sv
+rtl/msa_tile.sv
+verification/formal/msa_props.sv

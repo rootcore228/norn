@@ -1,0 +1,7 @@
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 12865.96it/s]
+/tmp/opencode/ankh2/emit2.py:7: UserWarning: lm_head: weights unavailable (stored non-ternary (torch.float16); pass quantize='absmean' if this checkpoint holds QAT master weights); keeping 1x1 placeholder with scale=1.0 - dims are real, weight DATA is not
+  ir, arch, scales = load_weights('SpectraSuite/TriLM_190M_Unpacked', progress=False)
+b0_q: (768, 768) -> 288 macros, 608256 B, 0.17s
+   bit-exact vs checkpoint: True  (288 macros)
+b0_gate: (768, 2048) -> 768 macros, 1622016 B, 0.46s
+   bit-exact vs checkpoint: True  (768 macros)

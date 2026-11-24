@@ -1,0 +1,17 @@
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files:  17%|█▋        | 1/6 [00:00<00:04,  1.12it/s]Fetching 6 files:  50%|█████     | 3/6 [00:22<00:24,  8.06s/it]Fetching 6 files: 100%|██████████| 6/6 [00:22<00:00,  3.67s/it]
+/tmp/opencode/ankh2/probe2.py:3: UserWarning: lm_head: weights unavailable (stored non-ternary (torch.float16); pass quantize='absmean' if this checkpoint holds QAT master weights); keeping 1x1 placeholder with scale=1.0 - dims are real, weight DATA is not
+  ir, arch, scales = load_weights('SpectraSuite/TriLM_190M_Unpacked', progress=False)
+model: TriLM_190M_Unpacked
+layers: 113
+total real weights: 113246208 (113.2 M)
+zero fraction: 0.4067
+distinct values: [-1  0  1]
+
+  b0_q       (768, 768)     scale=0.175537
+  b0_k       (768, 768)     scale=0.175537
+  b0_v       (768, 768)     scale=0.175537
+  b0_o       (768, 768)     scale=0.04599
+  b0_gate    (768, 2048)    scale=0.214478
+  b0_up      (768, 2048)    scale=0.246948
+  b0_down    (2048, 768)    scale=0.328369
+  b1_q       (768, 768)     scale=0.213623

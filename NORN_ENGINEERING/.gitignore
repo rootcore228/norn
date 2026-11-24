@@ -1,0 +1,6 @@
+# build artifacts (verilator/yosys output)
+NORN_NEXT_COPY/build/
+**/__pycache__/
+**/verification/formal/*/
+*.vcd
+*.log
