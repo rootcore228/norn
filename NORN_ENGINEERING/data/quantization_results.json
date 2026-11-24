@@ -1,0 +1,66 @@
+{
+  "provenance": "REPRODUCED",
+  "model": "Qwen2.5-0.5B (dense, fp32)",
+  "corpus": "WikiText-2 test (phase-4 copy)",
+  "tokens": 2048,
+  "window": 512,
+  "baseline_ppl": 17.261841028482138,
+  "ram_mb_available": 8703,
+  "note": "independent reimplementation; ternary is PTQ of a DENSE model, which is NOT the regime BitNet is trained in",
+  "rows": [
+    {
+      "format": "fp32 baseline",
+      "ppl": 17.261841028482138,
+      "ratio": 1.0,
+      "verdict": "--"
+    },
+    {
+      "format": "INT8 g32 (control)",
+      "ppl": 17.330915591770385,
+      "ratio": 1.004001575682123,
+      "verdict": "PASS"
+    },
+    {
+      "format": "INT6 g64",
+      "ppl": 17.49303386665576,
+      "ratio": 1.0133932897303453,
+      "verdict": "PASS"
+    },
+    {
+      "format": "INT5 g128",
+      "ppl": 18.823653139498102,
+      "ratio": 1.0904777253155655,
+      "verdict": "MARGINAL"
+    },
+    {
+      "format": "INT5 g64",
+      "ppl": 18.142404900444703,
+      "ratio": 1.0510121643751458,
+      "verdict": "MARGINAL"
+    },
+    {
+      "format": "INT5 g32",
+      "ppl": 17.99663936010411,
+      "ratio": 1.0425677846534185,
+      "verdict": "PASS"
+    },
+    {
+      "format": "INT4 g128",
+      "ppl": 23.236167098223696,
+      "ratio": 1.3461001674087882,
+      "verdict": "FAIL"
+    },
+    {
+      "format": "INT4 g32",
+      "ppl": 20.12468806847182,
+      "ratio": 1.1658483029281737,
+      "verdict": "FAIL"
+    },
+    {
+      "format": "TERNARY absmean",
+      "ppl": 234820.98523880428,
+      "ratio": 13603.47281911288,
+      "verdict": "FAIL"
+    }
+  ]
+}
