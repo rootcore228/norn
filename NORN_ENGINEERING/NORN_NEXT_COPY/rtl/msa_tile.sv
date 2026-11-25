@@ -90,9 +90,12 @@ module msa_tile #(
   // synthesis/elaboration instead of producing a silently truncated design.
   // ------------------------------------------------------------------ //
   localparam int NL = 1 << B;
-  // Taken from the package, not recomputed: two copies of a safety bound is
-  // how one of them ends up stale.
-  localparam int MAX_SAFE_K = msa_pkg::MAX_SAFE_K;
+  // BUG FIX (2026-11-26): this used msa_pkg::MAX_SAFE_K, which is computed from
+  // the PACKAGE's ACC_W=32. A tile instantiated with a narrower accumulator
+  // (e.g. -GACC_W=20, whose real limit is K=31) therefore accepted K=40000 and
+  // would have overflowed silently. The bound must be computed from THIS
+  // instance's parameters.
+  localparam int MAX_SAFE_K = ((1 << (ACC_W - 1)) - 1) >> ((ACT_W + LVL_W) - 2);
 
   if (K > MAX_SAFE_K) begin : g_bad_k
     $error("msa_tile: K=%0d exceeds accumulator bound %0d at ACC_W=%0d",

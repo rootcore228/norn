@@ -269,7 +269,6 @@ class GroupedTile:
             raise ValueError(f"idx must be {self.M} x {self.K}")
 
         cand = [[i8(a) * self.levels[i] for i in range(self.NL)] for a in act]
-        sum_w = self.ACC_W + (self.NG - 1).bit_length() + 1
         out, ovf_any = [], False
         for m in range(self.M):
             total = 0
@@ -278,9 +277,16 @@ class GroupedTile:
                 for k in range(g * self.KG, min((g + 1) * self.KG, self.K)):
                     gacc += cand[k][idx[m][k]]
                 if self.scale_fmt == 0:
-                    gscaled = gacc
+                    gscaled, govf = gacc, False
                 else:
-                    gscaled = round_shift(gacc * self.scales[g])
+                    # BUG FIX (2026-11-26): the RTL saturates each group's
+                    # scaled value AND must raise overflow for it. This model
+                    # previously neither saturated nor flagged group overflow,
+                    # so it disagreed with the fixed RTL. Both now match:
+                    # saturate per group, OR the group flag into ovf_any.
+                    gscaled, govf = saturate(round_shift(gacc * self.scales[g]),
+                                             self.ACC_W)
+                    ovf_any |= govf
                 total += gscaled
             if self.scale_fmt == 0:
                 v, o = total, False

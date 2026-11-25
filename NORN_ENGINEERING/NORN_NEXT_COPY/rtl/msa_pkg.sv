@@ -29,7 +29,7 @@ package msa_pkg;
   // An 8x8 signed product is 16-bit (max |prod| = 128*128 = 16384).
   localparam int ACT_W  = 8;
   localparam int LVL_W  = 8;
-  localparam int PROD_W = ACT_W + LVL_W;      // 16
+  // PROD_W is no longer needed here: each module derives its own widths.
   localparam int ACC_W  = 32;
 
   // ---- first-prototype shape --------------------------------------------
@@ -42,16 +42,21 @@ package msa_pkg;
   localparam int DEF_K = 32;
   localparam int DEF_M = 64;
 
-  // ---- accumulator bound -------------------------------------------------
-  // For |act| <= 2**(ACT_W-1) and |lvl| <= 2**(LVL_W-1) every product obeys
-  // |p| <= 2**(PROD_W-2), so a K-term sum obeys  |acc| <= K * 2**(PROD_W-2).
-  // A signed ACC_W register holds at most 2**(ACC_W-1)-1, hence
-  //     K_max = ((2**(ACC_W-1)) - 1) >> (PROD_W-2)
-  // For the defaults that is 131071, and the derivation matters: at K=131072
-  // the bound is exactly 2**31 and overflows.  An earlier draft of this file
-  // used the other side of that comparison; the reference-model self-check
-  // caught it, which is the reason the check exists in two places.
-  localparam int MAX_SAFE_K = ((1 << (ACC_W - 1)) - 1) >> (PROD_W - 2);
+  // ---- accumulator bound -----------------------------------------------
+  // The bound is NOT defined here. It depends on the instance's ACC_W, ACT_W
+  // and LVL_W, so each module computes it locally:
+  //
+  //     localparam int MAX_SAFE_K =
+  //         ((1 << (ACC_W - 1)) - 1) >> ((ACT_W + LVL_W) - 2);
+  //
+  // BUG C3 (2026-11-26): a shared msa_pkg::MAX_SAFE_K was computed from the
+  // package's ACC_W=32, so a tile instantiated with ACC_W=20 accepted an
+  // illegal K and would have overflowed silently. Deriving it per instance
+  // fixed that. msa_param_check.sv holds the elaboration-time check, kept in
+  // a loop-free module so a front end can actually reach the $error (inside
+  // the tile, generate-loop unrolling happens first and hides it).
+  //
+  // For the default widths (8/8/32) the bound is 131071.
 
 endpackage : msa_pkg
 

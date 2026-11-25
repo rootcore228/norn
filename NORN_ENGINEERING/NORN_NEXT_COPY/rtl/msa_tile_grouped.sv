@@ -80,7 +80,10 @@ module msa_tile_grouped #(
 );
 
   localparam int NL = 1 << B;
-  localparam int MAX_SAFE_K = msa_pkg::MAX_SAFE_K;
+  // BUG FIX (2026-11-26): was msa_pkg::MAX_SAFE_K (computed from the package's
+  // ACC_W=32), so a narrower-accumulator instance accepted illegal K. Now
+  // derived from this instance's own parameters.
+  localparam int MAX_SAFE_K = ((1 << (ACC_W - 1)) - 1) >> ((ACT_W + LVL_W) - 2);
   localparam int KG = (K + NG - 1) / NG;            // ceil, groups padded
   localparam int SUM_W = ACC_W + $clog2(NG) + 1;    // room for NG adds
   localparam int PROD_S = ACT_W + LVL_W;            // selected-product width
@@ -122,10 +125,14 @@ module msa_tile_grouped #(
   endgenerate
 
   // ---- per-group accumulate + scale ----------------------------------
+  // BUG FIX (2026-11-26): per-group saturation must reach ovf_o. Previously
+  // the group `ovf` only saturated the value; ovf_sum checked the final sum
+  // alone, so a group that saturated while the sum fit produced a wrong value
+  // with ovf_o=0. Proven by tests/tb_grouped_overflow.cpp vector v1.
   wire signed [ACC_W-1:0] gscaled_all [0:M-1][0:NG-1];
-  wire signed [SUM_W-1:0] sum_all     [0:M-1];
+  wire                    govf_all    [0:M-1][0:NG-1];
   wire [M-1:0]            ovf_sum;
-
+  wire signed [SUM_W-1:0] sum_all     [0:M-1];
   generate
     for (gi = 0; gi < M; gi++) begin : g_chan
       for (genvar gg = 0; gg < NG; gg++) begin : g_group
@@ -160,6 +167,7 @@ module msa_tile_grouped #(
 
         // ---- scale this group ----
         if (SCALE_FMT == 0) begin : g_noscale
+          assign govf_all[gi][gg]    = 1'b0;
           assign gscaled_all[gi][gg] = gacc;
         end else begin : g_q12
           wire signed [15:0]        s     = scale_i[gg*16 +: 16];
@@ -170,6 +178,7 @@ module msa_tile_grouped #(
                                                         : (wide + RND_NEG);
           wire signed [ACC_W+15:0]  shift = rnd >>> 12;
           wire ovf = (shift[ACC_W+15:ACC_W] != {16{shift[ACC_W-1]}});
+          assign govf_all[gi][gg] = ovf;
           assign gscaled_all[gi][gg] = ovf
                  ? (shift[ACC_W+15] ? {1'b1, {(ACC_W-1){1'b0}}}
                                     : {1'b0, {(ACC_W-1){1'b1}}})
@@ -212,7 +221,19 @@ module msa_tile_grouped #(
 
   // ---- register outputs ----------------------------------------------
   reg [M*ACC_W-1:0] result_q;
-  wire ovf_any = |ovf_sum;
+  // any channel saturated, either inside a group or on the final sum
+  wire [M-1:0] ovf_grp_ch;
+  generate
+    for (gi = 0; gi < M; gi++) begin : g_grpor
+      wire [NG-1:0] t;
+      for (genvar gg = 0; gg < NG; gg++) begin : g_t
+        assign t[gg] = govf_all[gi][gg];
+      end
+      assign ovf_grp_ch[gi] = |t;
+    end
+  endgenerate
+
+  wire ovf_any = |ovf_sum | |ovf_grp_ch;
 
   always @(posedge clk_i or negedge rst_ni) begin
     if (!rst_ni) begin
