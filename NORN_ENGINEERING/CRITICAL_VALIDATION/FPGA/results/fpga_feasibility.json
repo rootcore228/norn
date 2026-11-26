@@ -1,0 +1,85 @@
+{
+  "provenance": "ESTIMATED (structural count + LUT packing model); no device synthesis was possible",
+  "device_table": {
+    "XC7A200T (Artix-7)": {
+      "lut": 215360,
+      "dsp": 740,
+      "ff": 269200,
+      "bram36": 365
+    },
+    "XC7K325T (Kintex-7)": {
+      "lut": 326080,
+      "dsp": 840,
+      "ff": 407600,
+      "bram36": 445
+    },
+    "XCKU060 (UltraScale+)": {
+      "lut": 725550,
+      "dsp": 2760,
+      "ff": 663360,
+      "bram36": 1080
+    }
+  },
+  "shapes": [
+    {
+      "label": "tiny    B=5 K=8  M=32",
+      "B": 5,
+      "K": 8,
+      "M": 32,
+      "multipliers": 288,
+      "dsp": 288,
+      "mux_count": 256,
+      "mux_lut": 126976,
+      "adder_lut": 1344,
+      "codebook_lut": 58143,
+      "total_lut_est": 186463,
+      "idx_bits": 1280,
+      "bram36_for_indices": 1
+    },
+    {
+      "label": "small   B=5 K=16 M=64",
+      "B": 5,
+      "K": 16,
+      "M": 64,
+      "multipliers": 576,
+      "dsp": 576,
+      "mux_count": 1024,
+      "mux_lut": 507904,
+      "adder_lut": 5760,
+      "codebook_lut": 58143,
+      "total_lut_est": 571807,
+      "idx_bits": 5120,
+      "bram36_for_indices": 1
+    },
+    {
+      "label": "medium  B=5 K=32 M=128",
+      "B": 5,
+      "K": 32,
+      "M": 128,
+      "multipliers": 1152,
+      "dsp": 1152,
+      "mux_count": 4096,
+      "mux_lut": 2031616,
+      "adder_lut": 23808,
+      "codebook_lut": 58143,
+      "total_lut_est": 2113567,
+      "idx_bits": 20480,
+      "bram36_for_indices": 1
+    },
+    {
+      "label": "large   B=5 K=64 M=256",
+      "B": 5,
+      "K": 64,
+      "M": 256,
+      "multipliers": 2304,
+      "dsp": 2304,
+      "mux_count": 16384,
+      "mux_lut": 8126464,
+      "adder_lut": 96768,
+      "codebook_lut": 58143,
+      "total_lut_est": 8281375,
+      "idx_bits": 81920,
+      "bram36_for_indices": 3
+    }
+  ]
+}
