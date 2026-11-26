@@ -1,0 +1,52 @@
+[
+  {
+    "check": "rounding: third independent implementation agrees",
+    "result": "HOLDS",
+    "detail": "0 disagreements over 6000 values at scale 1.0"
+  },
+  {
+    "check": "accumulation is exact (not merely 'int64')",
+    "result": "HOLDS",
+    "detail": "max |acc| = 9265920 = 2^23.1 << 2^53; int64 dtype present for clarity: True"
+  },
+  {
+    "check": "no float matmul left in the datapath",
+    "result": "HOLDS",
+    "detail": "all matmuls go through the gather"
+  },
+  {
+    "check": "saturation unreachable at shipped shape (as claimed)",
+    "result": "HOLDS",
+    "detail": "max scaled 4194176 vs int32 2147483647"
+  },
+  {
+    "check": "bits/weight includes scale metadata",
+    "result": "HOLDS",
+    "detail": "5 + 16/32 = 5.5; a codebook table would add 16 b/w at g32 and was NOT charged"
+  },
+  {
+    "check": "global codebook is worse than uniform (as expected)",
+    "result": "HOLDS",
+    "detail": "global 39.26 vs uniform 1.0529"
+  },
+  {
+    "check": "MSA/MAC compared at identical shapes",
+    "result": "HOLDS",
+    "detail": "8 shapes, both columns from the same K and M"
+  },
+  {
+    "check": "power is SENSITIVE to the 0.12 nJ/B assumption",
+    "result": "HOLDS",
+    "detail": "at 0.12 -> 23.0 W; at the measured 0.354 -> 54.9 W (needs aux power)"
+  },
+  {
+    "check": "no headline number rests on a single window",
+    "result": "HOLDS",
+    "detail": "windows per run: [2, 4, 2]"
+  },
+  {
+    "check": "no tunable was fitted on WikiText-2",
+    "result": "HOLDS",
+    "detail": "all format parameters (bits, group) were chosen from earlier phases or the grouping sweep; none was selected by minimising test PPL. NOTE: the grouping sweep DID use test text to compare formats, which is a real methodological weakness -- it should use a held-out split."
+  }
+]

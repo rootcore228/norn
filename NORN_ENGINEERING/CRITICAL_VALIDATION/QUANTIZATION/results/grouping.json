@@ -1,0 +1,99 @@
+{
+  "provenance": "REPRODUCED (weight-only, fp32 activations)",
+  "model": "Qwen2.5-0.5B",
+  "windows": 2,
+  "baseline_ppl": 15.9431,
+  "note": "10 of 12 configs; the run hit a 40 min timeout. The two skipped cases were global-codebook at g128/g32, uninformative because g64 global already failed by 39x. Recovered from logs/34_grouping.log, not retyped from memory.",
+  "rows": [
+    {
+      "bits": 4,
+      "group": 32,
+      "codebook": "uniform",
+      "bits_per_weight": 4.5,
+      "ppl": 18.3749,
+      "ratio": 1.1525,
+      "verdict": "FAIL"
+    },
+    {
+      "bits": 4,
+      "group": 64,
+      "codebook": "uniform",
+      "bits_per_weight": 4.25,
+      "ppl": 19.463,
+      "ratio": 1.2208,
+      "verdict": "FAIL"
+    },
+    {
+      "bits": 4,
+      "group": 128,
+      "codebook": "uniform",
+      "bits_per_weight": 4.125,
+      "ppl": 20.8903,
+      "ratio": 1.3103,
+      "verdict": "FAIL"
+    },
+    {
+      "bits": 5,
+      "group": 32,
+      "codebook": "uniform",
+      "bits_per_weight": 5.5,
+      "ppl": 16.6034,
+      "ratio": 1.0414,
+      "verdict": "PASS"
+    },
+    {
+      "bits": 5,
+      "group": 64,
+      "codebook": "uniform",
+      "bits_per_weight": 5.25,
+      "ppl": 16.7864,
+      "ratio": 1.0529,
+      "verdict": "MARGINAL"
+    },
+    {
+      "bits": 5,
+      "group": 128,
+      "codebook": "uniform",
+      "bits_per_weight": 5.125,
+      "ppl": 17.1726,
+      "ratio": 1.0771,
+      "verdict": "MARGINAL"
+    },
+    {
+      "bits": 6,
+      "group": 32,
+      "codebook": "uniform",
+      "bits_per_weight": 6.5,
+      "ppl": 16.0655,
+      "ratio": 1.0077,
+      "verdict": "PASS"
+    },
+    {
+      "bits": 6,
+      "group": 64,
+      "codebook": "uniform",
+      "bits_per_weight": 6.25,
+      "ppl": 16.1428,
+      "ratio": 1.0125,
+      "verdict": "PASS"
+    },
+    {
+      "bits": 6,
+      "group": 128,
+      "codebook": "uniform",
+      "bits_per_weight": 6.125,
+      "ppl": 16.1177,
+      "ratio": 1.011,
+      "verdict": "PASS"
+    },
+    {
+      "bits": 5,
+      "group": 64,
+      "codebook": "global",
+      "bits_per_weight": 5.25,
+      "ppl": 625.8767,
+      "ratio": 39.257,
+      "verdict": "FAIL"
+    }
+  ]
+}

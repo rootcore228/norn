@@ -98,7 +98,10 @@ def exact_integer_linear(act_fp, idx, levels, wscales, inn):
         part = np.empty((batch, out_dim), dtype=np.float64)
         for bi in range(batch):
             table = (xg[bi][:, None] * lvl_i[None, :]).ravel()   # (len*nlev,)
-            part[bi] = table[flat].reshape(out_dim, len_g).sum(axis=1)
+            # dtype=int64 makes the exactness explicit: the product magnitude is
+            # at most 2^28 for any legal shape, well inside int64 AND float64
+            # (2^53), so this sum is exact either way.
+            part[bi] = table[flat].reshape(out_dim, len_g).sum(axis=1, dtype=np.int64)
         total += part * wscales[:, g][None, :]
 
     return (total * ascale[:, None]).astype(np.float32)
