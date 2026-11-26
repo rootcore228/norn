@@ -1,0 +1,38 @@
+[
+  {
+    "source": "int4_g128_corrected.json",
+    "format": "int4_g128",
+    "activation": "int8 per-token",
+    "scaling": "exact int32 accumulation + one fp32 scale per output",
+    "windows": 2,
+    "ppl_fp32": 15.9431,
+    "ppl_q": 21.4007,
+    "ratio": 1.3423,
+    "verdict": "FAIL",
+    "bits_per_weight": 4.125
+  },
+  {
+    "source": "int5_g32_corrected.json",
+    "format": "int5_g32",
+    "activation": "int8 per-token",
+    "scaling": "exact int32 accumulation + one fp32 scale per output",
+    "windows": 4,
+    "ppl_fp32": 17.3816,
+    "ppl_q": 18.5164,
+    "ratio": 1.0653,
+    "verdict": "MARGINAL",
+    "bits_per_weight": 5.5
+  },
+  {
+    "source": "int5_g64_corrected.json",
+    "format": "int5_g64",
+    "activation": "int8 per-token",
+    "scaling": "exact int32 accumulation + one fp32 scale per output",
+    "windows": 2,
+    "ppl_fp32": 15.9431,
+    "ppl_q": 17.0954,
+    "ratio": 1.0723,
+    "verdict": "MARGINAL",
+    "bits_per_weight": 5.25
+  }
+]

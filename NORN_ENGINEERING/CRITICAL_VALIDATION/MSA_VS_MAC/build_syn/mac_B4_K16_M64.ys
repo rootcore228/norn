@@ -1,0 +1,7 @@
+read_verilog -sv -defer rtl/mac_tile.sv
+hierarchy -check -top mac_tile -chparam K 16 -chparam M 64
+proc
+opt -fast
+memory
+opt -fast
+stat

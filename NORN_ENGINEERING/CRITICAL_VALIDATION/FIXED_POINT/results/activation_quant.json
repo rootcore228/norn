@@ -1,0 +1,46 @@
+{
+  "provenance": "REPRODUCED (fp32 weights, int8 activations, software model)",
+  "model": "Qwen2.5-0.5B",
+  "outlier_summary": {
+    "worst_layer": "model.layers.2.mlp.down_proj",
+    "worst_amax": 1630.949462890625,
+    "worst_amean": 0.07377485185861588,
+    "worst_ratio": 22107.119456047443
+  },
+  "reconstruction_relL2": {
+    "per-tensor": {
+      "mean": 0.07389476478454612,
+      "max": 0.49091053009033203
+    },
+    "per-token": {
+      "mean": 0.029747200137492092,
+      "max": 0.0745854303240776
+    },
+    "per-channel": {
+      "mean": 0.006564091221662238,
+      "max": 0.0158347487449646
+    }
+  },
+  "ppl": {
+    "none": {
+      "ppl": 15.943070013301147,
+      "ratio": 1.0,
+      "verdict": "PASS"
+    },
+    "per-tensor": {
+      "ppl": 65.6418310695268,
+      "ratio": 4.117264179029664,
+      "verdict": "FAIL"
+    },
+    "per-token": {
+      "ppl": 16.06707682622632,
+      "ratio": 1.0077781012578955,
+      "verdict": "PASS"
+    },
+    "per-channel": {
+      "ppl": 16.01824476916411,
+      "ratio": 1.0047151995067602,
+      "verdict": "PASS"
+    }
+  }
+}

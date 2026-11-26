@@ -1,0 +1,4 @@
+source,format,activation,scaling,windows,ppl_fp32,ppl_q,ratio,verdict,bits_per_weight
+int4_g128_corrected.json,int4_g128,int8 per-token,exact int32 accumulation + one fp32 scale per output,2,15.9431,21.4007,1.3423,FAIL,4.125
+int5_g32_corrected.json,int5_g32,int8 per-token,exact int32 accumulation + one fp32 scale per output,4,17.3816,18.5164,1.0653,MARGINAL,5.5
+int5_g64_corrected.json,int5_g64,int8 per-token,exact int32 accumulation + one fp32 scale per output,2,15.9431,17.0954,1.0723,MARGINAL,5.25

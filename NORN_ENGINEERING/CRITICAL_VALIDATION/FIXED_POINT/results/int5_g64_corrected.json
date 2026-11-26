@@ -1,0 +1,14 @@
+{
+  "provenance": "SIMULATED integer datapath, corrected scaling",
+  "format": "int5_g64",
+  "bits": 5,
+  "group": 64,
+  "windows": 2,
+  "activation_format": "int8 per-token",
+  "scaling": "exact int32 accumulation + one fp32 scale per output",
+  "ppl_fp32": 15.94307191386331,
+  "ppl_integer": 17.095364492285004,
+  "ratio": 1.0722754425651004,
+  "verdict": "MARGINAL",
+  "bits_per_weight": 5.25
+}
