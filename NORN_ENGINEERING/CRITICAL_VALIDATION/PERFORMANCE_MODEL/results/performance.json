@@ -1,0 +1,79 @@
+{
+  "provenance": "COMPUTED from config; inputs tagged [A]/[M] in source",
+  "config": {
+    "model": {
+      "name": "1.5B-5bit",
+      "params": 1500000000.0,
+      "layers": 28,
+      "hidden": 1536,
+      "ffn": 8960,
+      "kv_heads": 2,
+      "head_dim": 128,
+      "vocab": 151936
+    },
+    "format": {
+      "index_bits": 5,
+      "group": 32,
+      "scale_bits": 16,
+      "bits_per_weight": null
+    },
+    "memory": {
+      "tech": "LPDDR5X-128",
+      "peak_gbps": 153.6,
+      "efficiency": 0.8,
+      "package_gb": 2.0,
+      "cost_per_gb": 11.5,
+      "energy_nj_per_byte": 0.12
+    },
+    "context": {
+      "max_ctx": 32768,
+      "kv_bits": 8
+    },
+    "compute": {
+      "clock_mhz": 200,
+      "m_tile": 256,
+      "k_tile": 64,
+      "b": 5,
+      "tiles_parallel": 256
+    },
+    "product": {
+      "bandwidth_bound_tok_s": null,
+      "markup_low": 2.5,
+      "markup_high": 3.5
+    },
+    "bom": {
+      "asic_28nm_60mm2": 45,
+      "pcb_10layer": 26,
+      "vrm": 9,
+      "cooling": 11,
+      "connector": 5,
+      "assembly_test": 8,
+      "yield_divisor": 0.93
+    }
+  },
+  "derived": {
+    "bits_per_weight": 5.5,
+    "weight_gb": 0.7734375,
+    "kv4k_gb": 0.058720256,
+    "kv32k_gb": 0.469762048,
+    "total_32k_gb": 1.243199548,
+    "fits_package": true,
+    "effective_bw_gbps": 122.88,
+    "tok_s_4k": 147.66430897749152,
+    "tok_s_32k": 98.8417347783656,
+    "compute_ceiling": 743494.4237918216,
+    "ttft_1k_ms": 1.373291015625,
+    "ttft_4k_ms": 5.4931640625,
+    "power_memory_w": 14.7456,
+    "power_compute_w": 3.0,
+    "power_phy_w": 3.0,
+    "power_vrm_w": 2.282016,
+    "power_total_w": 23.027616,
+    "power_j_per_token": 0.14918394576,
+    "bom_subtotal": 104,
+    "bom_dram": 23.0,
+    "bom_bom": 136.55913978494624,
+    "bom_retail_low": 341.39784946236557,
+    "bom_retail_high": 477.95698924731187
+  }
+}
