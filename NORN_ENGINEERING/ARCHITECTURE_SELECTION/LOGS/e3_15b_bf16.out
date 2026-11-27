@@ -1,0 +1,7 @@
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (299078 > 131072). Running this sequence through the model will result in indexing errors
+model 8faed761d45a263340a0528343f099c05c9a4323
+segment A: tokens 0..10752   segment B: 149539..160291
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  58%|█████▊    | 197/338 [00:00<00:00, 1947.57it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 2116.08it/s]
+
+format              b/w    PPL_A    PPL_B   ratio   CI_lo   CI_hi   gate
+--------------------------------------------------------------------------

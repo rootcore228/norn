@@ -95,7 +95,7 @@ def evaluate(model, ids, targets, quant_spec, segments):
     """Return per-window NLL for each segment, with weights quantized in place."""
     orig = {}
     for n, m in targets:
-        W = m.weight.data.numpy().astype(np.float64)
+        W = m.weight.data.float().numpy().astype(np.float64)
         rec, bpw = quant_weights(W, *quant_spec)
         orig[n] = m.weight.data
         m.weight.data = torch.from_numpy(rec.astype(np.float32))
@@ -155,7 +155,7 @@ def main() -> int:
     print(f"segment A: tokens 0..{need}   segment B: {half}..{half+need}")
 
     model = AutoModelForCausalLM.from_pretrained(
-        args.model, dtype=torch.float32, low_cpu_mem_usage=True).eval()
+        args.model, dtype=torch.bfloat16, low_cpu_mem_usage=True).eval()
     targets = [(n, m) for n, m in model.named_modules()
                if isinstance(m, nn.Linear) and "lm_head" not in n]
 
