@@ -1,0 +1,25 @@
+E1b: MSA vs INT5 MAC structural census (Yosys 0.62)
+B=5, ACT_W=8, ACC_W=32, both store 5 bits/weight
+
+   M    K | MSA mul   pred | MAC mul   pred |  MSA cells  MAC cells | MSA muxLUT
+--------------------------------------------------------------------------------
+  32    8 |     288    288 |     288    288 |      59718       1541 |     126976
+  32   16 |     544    544 |     544    544 |     249158       2821 |     253952
+  64   16 |     576    576 |    1088   1088 |     497702       5637 |     507904
+  64   32 | FAILED
+ 128   32 | FAILED
+
+=== the fairness finding ===
+Both store 5 bits per weight, so WEIGHT MEMORY AND BANDWIDTH ARE
+IDENTICAL. MSA's only advantage is fewer multipliers:
+   MSA : 2^B*K + M
+   MAC : M*K   + M
+   ratio = M*K / (2^B*K) = M/2^B  -> 1.0 at M=32, 2.0 at M=64, 8.0 at M=256
+
+=== the fairness cost ===
+MSA pays M*K*(2^B-1)*width LUT-equivalents for the gather.
+At M=64,K=32 that is 64*32*31*16 = 1,015,808 LUT6-equivalents,
+against an Artix-7's 215,360. The gather does not fit at any
+useful shape, even at the optimistic 4x F7/F8 packing.
+
+wrote ../../RESULTS/e1_synthesis.json

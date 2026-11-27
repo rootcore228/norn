@@ -1,0 +1,96 @@
+{
+  "provenance": "SYNTHESISED (Yosys generic) + ESTIMATED (mux LUT)",
+  "note": "generic cells are NOT area. mux LUT is an upper bound assuming 1 LUT6 per 2:1 bit-mux; 7-series F7/F8 would divide it by up to 4.",
+  "B": 5,
+  "shapes": [
+    {
+      "M": 32,
+      "K": 8,
+      "msa_mul": 288,
+      "msa_mul_predicted": 288,
+      "mac_mul": 288,
+      "mac_mul_predicted": 288,
+      "msa_cells": 59718,
+      "mac_cells": 1541,
+      "msa_add": 512,
+      "mac_add": 288,
+      "msa_pmux": 256,
+      "mac_pmux": 0,
+      "msa_mux_lut_upper": 126976,
+      "mul_ratio_mac_over_msa": 1.0,
+      "cell_ratio_msa_over_mac": 38.75
+    },
+    {
+      "M": 32,
+      "K": 16,
+      "msa_mul": 544,
+      "msa_mul_predicted": 544,
+      "mac_mul": 544,
+      "mac_mul_predicted": 544,
+      "msa_cells": 249158,
+      "mac_cells": 2821,
+      "msa_add": 1024,
+      "mac_add": 544,
+      "msa_pmux": 512,
+      "mac_pmux": 0,
+      "msa_mux_lut_upper": 253952,
+      "mul_ratio_mac_over_msa": 1.0,
+      "cell_ratio_msa_over_mac": 88.32
+    },
+    {
+      "M": 64,
+      "K": 16,
+      "msa_mul": 576,
+      "msa_mul_predicted": 576,
+      "mac_mul": 1088,
+      "mac_mul_predicted": 1088,
+      "msa_cells": 497702,
+      "mac_cells": 5637,
+      "msa_add": 2048,
+      "mac_add": 1088,
+      "msa_pmux": 1024,
+      "mac_pmux": 0,
+      "msa_mux_lut_upper": 507904,
+      "mul_ratio_mac_over_msa": 1.889,
+      "cell_ratio_msa_over_mac": 88.29
+    },
+    {
+      "M": 64,
+      "K": 32,
+      "error": true,
+      "msa": "yosys failed",
+      "mac": ""
+    },
+    {
+      "M": 128,
+      "K": 32,
+      "error": true,
+      "msa": "yosys failed",
+      "mac": ""
+    }
+  ],
+  "mux_measured": {
+    "note": "MEASURED via Yosys techmap+abc on an isolated 32:1 mux",
+    "cells_16bit": 1113,
+    "cells_8bit": 515,
+    "cells_32bit": 2049,
+    "fit": "~64*W+4 cells"
+  },
+  "msa_total_estimated": {
+    "M32_K8": {
+      "mux_cells": 284928,
+      "mac_cells": 1541,
+      "ratio": 184.9
+    },
+    "M32_K16": {
+      "mux_cells": 569856,
+      "mac_cells": 2821,
+      "ratio": 202.0
+    },
+    "M64_K16": {
+      "mux_cells": 1139712,
+      "mac_cells": 5637,
+      "ratio": 202.2
+    }
+  }
+}

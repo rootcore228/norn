@@ -1,0 +1,7 @@
+read_verilog -sv -defer /home/meth/NORN/NORN_ENGINEERING/ARCHITECTURE_SELECTION/EXPERIMENTS/RTL/INT5_MAC/int5_mac_tile.sv
+hierarchy -check -top int5_mac_tile -chparam K 16 -chparam M 64
+proc
+opt -fast
+memory
+opt -fast
+stat

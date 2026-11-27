@@ -1,0 +1,7 @@
+read_verilog -sv -defer /home/meth/NORN/NORN_ENGINEERING/ARCHITECTURE_SELECTION/NORN_NEXT_COPY/rtl/msa_pkg.sv /home/meth/NORN/NORN_ENGINEERING/ARCHITECTURE_SELECTION/NORN_NEXT_COPY/rtl/msa_tile.sv
+hierarchy -check -top msa_tile -chparam B 5 -chparam K 16 -chparam M 64
+proc
+opt -fast
+memory
+opt -fast
+stat

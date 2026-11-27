@@ -1,0 +1,57 @@
+{
+  "provenance": "REPRODUCED (software equivalence, 3 implementations)",
+  "shapes": [
+    {
+      "M": 16,
+      "K": 8,
+      "vectors": 2000,
+      "msa_mac_mismatch": 0,
+      "msa_ref_mismatch": 0,
+      "mac_ref_mismatch": 0,
+      "max_abs_diff": 0,
+      "pass": true
+    },
+    {
+      "M": 32,
+      "K": 8,
+      "vectors": 2000,
+      "msa_mac_mismatch": 0,
+      "msa_ref_mismatch": 0,
+      "mac_ref_mismatch": 0,
+      "max_abs_diff": 0,
+      "pass": true
+    },
+    {
+      "M": 32,
+      "K": 16,
+      "vectors": 2000,
+      "msa_mac_mismatch": 0,
+      "msa_ref_mismatch": 0,
+      "mac_ref_mismatch": 0,
+      "max_abs_diff": 0,
+      "pass": true
+    },
+    {
+      "M": 64,
+      "K": 16,
+      "vectors": 2000,
+      "msa_mac_mismatch": 0,
+      "msa_ref_mismatch": 0,
+      "mac_ref_mismatch": 0,
+      "max_abs_diff": 0,
+      "pass": true
+    },
+    {
+      "M": 64,
+      "K": 32,
+      "vectors": 2000,
+      "msa_mac_mismatch": 0,
+      "msa_ref_mismatch": 0,
+      "mac_ref_mismatch": 0,
+      "max_abs_diff": 0,
+      "pass": true
+    }
+  ],
+  "corner_failures": 0,
+  "total_failures": 0
+}
