@@ -1,0 +1,50 @@
+{
+  "provenance": "REPRODUCED (arithmetic analysis, synthetic layer)",
+  "measured_weight_scale_range": [
+    0.0019,
+    0.0054
+  ],
+  "scale_formats": [
+    {
+      "format": "Q4.12",
+      "frac_bits": 12,
+      "step": 0.000244140625,
+      "rel_err_pct": [
+        2.796052631578948,
+        0.8178710937500047,
+        0.5353009259259311
+      ]
+    },
+    {
+      "format": "Q1.15",
+      "frac_bits": 15,
+      "step": 3.0517578125e-05,
+      "rel_err_pct": [
+        0.4163240131578945,
+        0.1358032226562452,
+        0.02983940972221693
+      ]
+    },
+    {
+      "format": "Q8.8",
+      "frac_bits": 8,
+      "step": 0.00390625,
+      "rel_err_pct": [
+        100.0,
+        22.070312499999993,
+        27.66203703703704
+      ]
+    },
+    {
+      "format": "Q12.4",
+      "frac_bits": 4,
+      "step": 0.0625,
+      "rel_err_pct": [
+        100.0,
+        100.0,
+        100.0
+      ]
+    }
+  ],
+  "conclusion": "Q4.12 lacks fractional bits for sub-unity scales; Q1.15 is the correct format. Q8.8/Q12.4 unusable."
+}

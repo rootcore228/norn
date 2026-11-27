@@ -1,0 +1,24 @@
+{
+  "provenance": "REPRODUCED (integer pipeline, corrected scaling)",
+  "model": "/home/meth/norn_chip/phase4/models/Qwen2.5-0.5B",
+  "windows_per_segment": 20,
+  "bootstrap": 1000,
+  "baseline_ppl": [
+    19.287495764861593,
+    17.798070611371532
+  ],
+  "gate_rule": "point<=1.05 AND ci_hi<=1.05",
+  "rows": [
+    {
+      "format": "INT5_g32",
+      "bits_per_weight": 5.5,
+      "ppl_segA": 20.577967064881985,
+      "ppl_segB": 19.065166435045374,
+      "ratio": 1.0669071462543833,
+      "ci_lo": 1.0574857583844433,
+      "ci_hi": 1.0764438029519205,
+      "gate": "marg",
+      "windows": 20
+    }
+  ]
+}

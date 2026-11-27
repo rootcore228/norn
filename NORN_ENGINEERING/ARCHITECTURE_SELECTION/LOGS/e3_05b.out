@@ -1,0 +1,11 @@
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (299078 > 131072). Running this sequence through the model will result in indexing errors
+model Qwen2.5-0.5B
+segment A: tokens 0..10752   segment B: 149539..160291
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<01:22,  3.49it/s]Loading weights:  37%|███▋      | 108/290 [00:00<00:00, 358.42it/s]Loading weights:  59%|█████▉    | 172/290 [00:00<00:00, 347.66it/s]Loading weights:  77%|███████▋  | 222/290 [00:00<00:00, 349.19it/s]Loading weights:  92%|█████████▏| 266/290 [00:00<00:00, 340.08it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 321.50it/s]
+
+format              b/w    PPL_A    PPL_B   ratio   CI_lo   CI_hi   gate
+--------------------------------------------------------------------------
+fp32 baseline        --   19.287   17.798
+INT4_g32          4.500   23.141    21.25  1.1998  1.1834  1.2167   FAIL
+INT4_g64          4.250   24.180    22.39  1.2537  1.2354  1.2713   FAIL
+INT4_g128         4.125   27.016    24.99  1.4007  1.3646  1.4398   FAIL
