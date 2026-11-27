@@ -1,0 +1,145 @@
+{
+  "provenance": "COMPUTED (formula); bottleneck reported, not assumed",
+  "config": {
+    "bits": 5.5,
+    "M": 32,
+    "K": 8,
+    "clock_mhz": 200.0,
+    "tiles": 4,
+    "bw_gbs": 261.1
+  },
+  "models": {
+    "Qwen2.5-0.5B": [
+      {
+        "prompt": 128,
+        "compute_ms": 251.16672,
+        "bw_ms": 1.05815163538874,
+        "ttft_ms": 251.16672,
+        "bound_by": "compute"
+      },
+      {
+        "prompt": 512,
+        "compute_ms": 1004.66688,
+        "bw_ms": 1.05815163538874,
+        "ttft_ms": 1004.66688,
+        "bound_by": "compute"
+      },
+      {
+        "prompt": 1024,
+        "compute_ms": 2009.33376,
+        "bw_ms": 1.05815163538874,
+        "ttft_ms": 2009.33376,
+        "bound_by": "compute"
+      },
+      {
+        "prompt": 2048,
+        "compute_ms": 4018.66752,
+        "bw_ms": 1.05815163538874,
+        "ttft_ms": 4018.66752,
+        "bound_by": "compute"
+      },
+      {
+        "prompt": 4096,
+        "compute_ms": 8037.33504,
+        "bw_ms": 1.05815163538874,
+        "ttft_ms": 8037.33504,
+        "bound_by": "compute"
+      },
+      {
+        "prompt": 8192,
+        "compute_ms": 16074.67008,
+        "bw_ms": 1.05815163538874,
+        "ttft_ms": 16074.67008,
+        "bound_by": "compute"
+      }
+    ],
+    "Qwen2.5-1.5B": [
+      {
+        "prompt": 128,
+        "compute_ms": 818.87232,
+        "bw_ms": 3.4498642359249327,
+        "ttft_ms": 818.87232,
+        "bound_by": "compute"
+      },
+      {
+        "prompt": 512,
+        "compute_ms": 3275.48928,
+        "bw_ms": 3.4498642359249327,
+        "ttft_ms": 3275.48928,
+        "bound_by": "compute"
+      },
+      {
+        "prompt": 1024,
+        "compute_ms": 6550.97856,
+        "bw_ms": 3.4498642359249327,
+        "ttft_ms": 6550.97856,
+        "bound_by": "compute"
+      },
+      {
+        "prompt": 2048,
+        "compute_ms": 13101.95712,
+        "bw_ms": 3.4498642359249327,
+        "ttft_ms": 13101.95712,
+        "bound_by": "compute"
+      },
+      {
+        "prompt": 4096,
+        "compute_ms": 26203.91424,
+        "bw_ms": 3.4498642359249327,
+        "ttft_ms": 26203.91424,
+        "bound_by": "compute"
+      },
+      {
+        "prompt": 8192,
+        "compute_ms": 52407.82848,
+        "bw_ms": 3.4498642359249327,
+        "ttft_ms": 52407.82848,
+        "bound_by": "compute"
+      }
+    ],
+    "Qwen2.5-3B": [
+      {
+        "prompt": 128,
+        "compute_ms": 1734.08256,
+        "bw_ms": 7.305594852546916,
+        "ttft_ms": 1734.08256,
+        "bound_by": "compute"
+      },
+      {
+        "prompt": 512,
+        "compute_ms": 6936.33024,
+        "bw_ms": 7.305594852546916,
+        "ttft_ms": 6936.33024,
+        "bound_by": "compute"
+      },
+      {
+        "prompt": 1024,
+        "compute_ms": 13872.66048,
+        "bw_ms": 7.305594852546916,
+        "ttft_ms": 13872.66048,
+        "bound_by": "compute"
+      },
+      {
+        "prompt": 2048,
+        "compute_ms": 27745.32096,
+        "bw_ms": 7.305594852546916,
+        "ttft_ms": 27745.32096,
+        "bound_by": "compute"
+      },
+      {
+        "prompt": 4096,
+        "compute_ms": 55490.64192,
+        "bw_ms": 7.305594852546916,
+        "ttft_ms": 55490.64192,
+        "bound_by": "compute"
+      },
+      {
+        "prompt": 8192,
+        "compute_ms": 110981.28384,
+        "bw_ms": 7.305594852546916,
+        "ttft_ms": 110981.28384,
+        "bound_by": "compute"
+      }
+    ]
+  }
+}
