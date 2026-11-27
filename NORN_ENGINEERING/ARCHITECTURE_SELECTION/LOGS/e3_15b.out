@@ -1,0 +1,8 @@
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (299078 > 131072). Running this sequence through the model will result in indexing errors
+model 8faed761d45a263340a0528343f099c05c9a4323
+segment A: tokens 0..10752   segment B: 149539..160291
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:00<01:44,  3.23it/s]Loading weights:  26%|██▌       | 87/338 [00:00<00:01, 246.66it/s]Loading weights:  37%|███▋      | 125/338 [00:00<00:00, 229.19it/s]Loading weights:  46%|████▌     | 155/338 [00:00<00:00, 226.65it/s]Loading weights:  54%|█████▍    | 182/338 [00:00<00:00, 222.74it/s]Loading weights:  61%|██████    | 207/338 [00:01<00:00, 142.79it/s]Loading weights:  68%|██████▊   | 231/338 [00:01<00:00, 149.71it/s]Loading weights:  75%|███████▌  | 255/338 [00:01<00:00, 143.19it/s]Loading weights:  80%|████████  | 272/338 [00:01<00:00, 146.42it/s]Loading weights:  86%|████████▌ | 291/338 [00:01<00:00, 153.39it/s]Loading weights:  91%|█████████ | 308/338 [00:01<00:00, 133.48it/s]Loading weights:  97%|█████████▋| 327/338 [00:02<00:00, 135.07it/s]Loading weights: 100%|██████████| 338/338 [00:02<00:00, 161.40it/s]
+
+format              b/w    PPL_A    PPL_B   ratio   CI_lo   CI_hi   gate
+--------------------------------------------------------------------------
+fp32 baseline        --   13.729   12.499
