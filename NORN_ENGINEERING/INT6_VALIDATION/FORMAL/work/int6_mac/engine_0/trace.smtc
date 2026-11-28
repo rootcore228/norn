@@ -1,0 +1,97 @@
+initial
+assume (= [$auto$async2sync.cc:107:execute$358] false)
+assume (= [$auto$async2sync.cc:107:execute$364] false)
+assume (= [$auto$async2sync.cc:107:execute$370] false)
+assume (= [$auto$async2sync.cc:107:execute$376] false)
+assume (= [$auto$async2sync.cc:116:execute$362] true)
+assume (= [$auto$async2sync.cc:116:execute$368] true)
+assume (= [$auto$async2sync.cc:116:execute$374] true)
+assume (= [$auto$async2sync.cc:116:execute$380] true)
+assume (= [$auto$async2sync.cc:234:execute$336] #b000000)
+assume (= [$auto$async2sync.cc:234:execute$338] #b000000)
+assume (= [$auto$async2sync.cc:234:execute$340] #b000000)
+assume (= [$auto$async2sync.cc:234:execute$342] #b000000)
+assume (= [$auto$async2sync.cc:234:execute$344] #b000000)
+assume (= [$auto$async2sync.cc:234:execute$346] #b000000)
+assume (= [$auto$async2sync.cc:234:execute$348] #b000000)
+assume (= [$auto$async2sync.cc:234:execute$350] #b000000)
+assume (= [$auto$async2sync.cc:234:execute$352] false)
+assume (= [$auto$async2sync.cc:234:execute$354] false)
+assume (= [$auto$async2sync.cc:234:execute$356] #b00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000)
+assume (= [act_d] #b0000000000000000)
+assume (= [act_q] #b0000000000000000)
+assume (= [en_q] false)
+assume (= [load_cnt] #b00000000)
+assume (= [rst_cnt] #b000)
+assume (= [valid_d] false)
+assume (= [valid_q] false)
+
+state 0
+assume (= [act_i] #b0000000000000000)
+assume (= [act_valid_i] false)
+assume (= [clk_i] false)
+
+state 1
+assume (= [act_i] #b0000000000000000)
+assume (= [act_valid_i] false)
+assume (= [clk_i] false)
+
+state 2
+assume (= [act_i] #b0000000000000000)
+assume (= [act_valid_i] false)
+assume (= [clk_i] false)
+
+state 3
+assume (= [act_i] #b0000000000000000)
+assume (= [act_valid_i] false)
+assume (= [clk_i] false)
+
+state 4
+assume (= [act_i] #b0000000000000000)
+assume (= [act_valid_i] false)
+assume (= [clk_i] false)
+
+state 5
+assume (= [act_i] #b0000000000000000)
+assume (= [act_valid_i] false)
+assume (= [clk_i] false)
+
+state 6
+assume (= [act_i] #b0000000000000000)
+assume (= [act_valid_i] false)
+assume (= [clk_i] false)
+
+state 7
+assume (= [act_i] #b0000000000000000)
+assume (= [act_valid_i] false)
+assume (= [clk_i] false)
+
+state 8
+assume (= [act_i] #b0000000000000000)
+assume (= [act_valid_i] false)
+assume (= [clk_i] false)
+
+state 9
+assume (= [act_i] #b0000000000000000)
+assume (= [act_valid_i] false)
+assume (= [clk_i] false)
+
+state 10
+assume (= [act_i] #b0000000000000000)
+assume (= [act_valid_i] false)
+assume (= [clk_i] false)
+
+state 11
+assume (= [act_i] #b1000000000000000)
+assume (= [act_valid_i] true)
+assume (= [clk_i] false)
+
+state 12
+assume (= [act_i] #b0000000000000000)
+assume (= [act_valid_i] false)
+assume (= [clk_i] false)
+
+state 13
+assume (= [act_i] #b0000000000000000)
+assume (= [act_valid_i] false)
+assume (= [clk_i] false)

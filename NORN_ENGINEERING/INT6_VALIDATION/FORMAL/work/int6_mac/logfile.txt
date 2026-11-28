@@ -1,0 +1,56 @@
+SBY  2:47:02 [int6_mac] Removing directory '/home/meth/NORN/NORN_ENGINEERING/INT6_VALIDATION/FORMAL/work/int6_mac'.
+SBY  2:47:02 [int6_mac] Copy '/home/meth/NORN/NORN_ENGINEERING/INT6_VALIDATION/FORMAL/work/int6_mac_tile.sv' to '/home/meth/NORN/NORN_ENGINEERING/INT6_VALIDATION/FORMAL/work/int6_mac/src/int6_mac_tile.sv'.
+SBY  2:47:02 [int6_mac] Copy '/home/meth/NORN/NORN_ENGINEERING/INT6_VALIDATION/FORMAL/work/int6_mac_props.sv' to '/home/meth/NORN/NORN_ENGINEERING/INT6_VALIDATION/FORMAL/work/int6_mac/src/int6_mac_props.sv'.
+SBY  2:47:02 [int6_mac] engine_0: smtbmc
+SBY  2:47:02 [int6_mac] base: starting process "cd int6_mac/src; /nix/store/divv0i4hwljmqhn5v5k8arknij53f2vk-yosys-0.62/bin/yosys -ql ../model/design.log ../model/design.ys"
+SBY  2:47:02 [int6_mac] base: Warning: Resizing cell port int6_mac_props.dut.w_addr_i from 8 bits to 3 bits.
+SBY  2:47:02 [int6_mac] base: finished (returncode=0)
+SBY  2:47:02 [int6_mac] prep: starting process "cd int6_mac/model; /nix/store/divv0i4hwljmqhn5v5k8arknij53f2vk-yosys-0.62/bin/yosys -ql design_prep.log design_prep.ys"
+SBY  2:47:02 [int6_mac] prep: finished (returncode=0)
+SBY  2:47:02 [int6_mac] smt2: starting process "cd int6_mac/model; /nix/store/divv0i4hwljmqhn5v5k8arknij53f2vk-yosys-0.62/bin/yosys -ql design_smt2.log design_smt2.ys"
+SBY  2:47:02 [int6_mac] smt2: finished (returncode=0)
+SBY  2:47:02 [int6_mac] engine_0: starting process "cd int6_mac; /nix/store/divv0i4hwljmqhn5v5k8arknij53f2vk-yosys-0.62/bin/yosys-smtbmc --presat --unroll --noprogress -t 20  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY  2:47:02 [int6_mac] engine_0: ##   0:00:00  Solver: yices
+SBY  2:47:02 [int6_mac] engine_0: ##   0:00:00  Checking assumptions in step 0..
+SBY  2:47:02 [int6_mac] engine_0: ##   0:00:00  Checking assertions in step 0..
+SBY  2:47:02 [int6_mac] engine_0: ##   0:00:00  Checking assumptions in step 1..
+SBY  2:47:02 [int6_mac] engine_0: ##   0:00:00  Checking assertions in step 1..
+SBY  2:47:03 [int6_mac] engine_0: ##   0:00:00  Checking assumptions in step 2..
+SBY  2:47:03 [int6_mac] engine_0: ##   0:00:00  Checking assertions in step 2..
+SBY  2:47:03 [int6_mac] engine_0: ##   0:00:00  Checking assumptions in step 3..
+SBY  2:47:03 [int6_mac] engine_0: ##   0:00:00  Checking assertions in step 3..
+SBY  2:47:03 [int6_mac] engine_0: ##   0:00:00  Checking assumptions in step 4..
+SBY  2:47:03 [int6_mac] engine_0: ##   0:00:00  Checking assertions in step 4..
+SBY  2:47:03 [int6_mac] engine_0: ##   0:00:00  Checking assumptions in step 5..
+SBY  2:47:03 [int6_mac] engine_0: ##   0:00:00  Checking assertions in step 5..
+SBY  2:47:03 [int6_mac] engine_0: ##   0:00:00  Checking assumptions in step 6..
+SBY  2:47:03 [int6_mac] engine_0: ##   0:00:00  Checking assertions in step 6..
+SBY  2:47:03 [int6_mac] engine_0: ##   0:00:00  Checking assumptions in step 7..
+SBY  2:47:03 [int6_mac] engine_0: ##   0:00:00  Checking assertions in step 7..
+SBY  2:47:03 [int6_mac] engine_0: ##   0:00:00  Checking assumptions in step 8..
+SBY  2:47:03 [int6_mac] engine_0: ##   0:00:00  Checking assertions in step 8..
+SBY  2:47:03 [int6_mac] engine_0: ##   0:00:00  Checking assumptions in step 9..
+SBY  2:47:03 [int6_mac] engine_0: ##   0:00:00  Checking assertions in step 9..
+SBY  2:47:03 [int6_mac] engine_0: ##   0:00:00  Checking assumptions in step 10..
+SBY  2:47:03 [int6_mac] engine_0: ##   0:00:00  Checking assertions in step 10..
+SBY  2:47:03 [int6_mac] engine_0: ##   0:00:00  Checking assumptions in step 11..
+SBY  2:47:03 [int6_mac] engine_0: ##   0:00:00  Checking assertions in step 11..
+SBY  2:47:03 [int6_mac] engine_0: ##   0:00:00  Checking assumptions in step 12..
+SBY  2:47:03 [int6_mac] engine_0: ##   0:00:00  Checking assertions in step 12..
+SBY  2:47:03 [int6_mac] engine_0: ##   0:00:00  Checking assumptions in step 13..
+SBY  2:47:03 [int6_mac] engine_0: ##   0:00:00  Checking assertions in step 13..
+SBY  2:47:03 [int6_mac] engine_0: ##   0:00:00  BMC failed!
+SBY  2:47:03 [int6_mac] engine_0: ##   0:00:00  Assert failed in int6_mac_props: p4_lane0_product
+SBY  2:47:03 [int6_mac] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace.vcd
+SBY  2:47:03 [int6_mac] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace_tb.v
+SBY  2:47:03 [int6_mac] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace.smtc
+SBY  2:47:03 [int6_mac] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace.yw
+SBY  2:47:03 [int6_mac] engine_0: ##   0:00:00  Status: failed
+SBY  2:47:03 [int6_mac] engine_0: finished (returncode=1)
+SBY  2:47:03 [int6_mac] engine_0: Status returned by engine: FAIL
+SBY  2:47:03 [int6_mac] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:01 (1)
+SBY  2:47:03 [int6_mac] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:01 (1)
+SBY  2:47:03 [int6_mac] summary: engine_0 (smtbmc) returned FAIL
+SBY  2:47:03 [int6_mac] summary: counterexample trace: int6_mac/engine_0/trace.vcd
+SBY  2:47:03 [int6_mac] summary:   failed assertion int6_mac_props.p4_lane0_product at int6_mac_props.sv:145.7-145.72 step 13
+SBY  2:47:03 [int6_mac] DONE (FAIL, rc=2)

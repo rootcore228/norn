@@ -1,0 +1,54 @@
+{
+  "provenance": "SIMULATED (dequantised integer path; see E0 audit)",
+  "model": "/home/meth/.cache/huggingface/hub/models--Qwen--Qwen2.5-1.5B/snapshots/8faed761d45a263340a0528343f099c05c9a4323",
+  "stage": "screen",
+  "windows": 2,
+  "segments": [
+    "A"
+  ],
+  "chunk": 1024,
+  "bootstrap": 500,
+  "dtype": "bfloat16",
+  "baseline_ppl": {
+    "A": 6.698271501655163
+  },
+  "gate_rule": "point<=1.05 AND ci_hi<=1.05",
+  "rows": [
+    {
+      "format": "INT8",
+      "bits": 8,
+      "group": 64,
+      "bits_per_weight": 8.25,
+      "ppl_A": 6.847024494324938,
+      "ratio_A": 1.0222076684459591,
+      "ci_lo": 1.0192055165274236,
+      "ci_hi": 1.0252186634447134,
+      "ratio": 1.0222076684459591,
+      "gate": "PASS"
+    },
+    {
+      "format": "INT6",
+      "bits": 6,
+      "group": 64,
+      "bits_per_weight": 6.25,
+      "ppl_A": 6.881143518783272,
+      "ratio_A": 1.0273013742549733,
+      "ci_lo": 1.0182623937434616,
+      "ci_hi": 1.0364205926002588,
+      "ratio": 1.0273013742549733,
+      "gate": "PASS"
+    },
+    {
+      "format": "INT5",
+      "bits": 5,
+      "group": 64,
+      "bits_per_weight": 5.25,
+      "ppl_A": 6.848098735851896,
+      "ratio_A": 1.0223680443767784,
+      "ci_lo": 1.0004526208650601,
+      "ci_hi": 1.0447635363871757,
+      "ratio": 1.0223680443767784,
+      "gate": "PASS"
+    }
+  ]
+}

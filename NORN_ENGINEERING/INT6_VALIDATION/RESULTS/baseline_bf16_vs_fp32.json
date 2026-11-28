@@ -1,0 +1,9 @@
+{
+  "provenance": "REPRODUCED",
+  "model": "/home/meth/norn_chip/phase4/models/Qwen2.5-0.5B",
+  "windows": 20,
+  "fp32_ppl": 16.335893846363575,
+  "bf16_ppl": 16.334402213498834,
+  "ratio": 0.9999086898532293,
+  "bf16_reference_valid": true
+}

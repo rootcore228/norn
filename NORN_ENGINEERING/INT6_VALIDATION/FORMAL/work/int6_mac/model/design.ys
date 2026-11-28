@@ -1,0 +1,10 @@
+# running in int6_mac/src/
+read -formal int6_mac_tile.sv
+read -formal int6_mac_props.sv
+chparam -set M 4 -set K 2 -set ACT_W 8 -set W_W 6 -set ACC_W 32 int6_mac_props
+prep -top int6_mac_props -flatten
+
+hierarchy -smtcheck
+rename -witness
+write_jny -no-connections ../model/design.json
+write_rtlil ../model/design.il

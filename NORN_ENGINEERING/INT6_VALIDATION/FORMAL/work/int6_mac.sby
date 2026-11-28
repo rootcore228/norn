@@ -1,0 +1,17 @@
+[options]
+mode bmc
+depth 20
+multiclock off
+
+[engines]
+smtbmc
+
+[script]
+read -formal int6_mac_tile.sv
+read -formal int6_mac_props.sv
+chparam -set M 4 -set K 2 -set ACT_W 8 -set W_W 6 -set ACC_W 32 int6_mac_props
+prep -top int6_mac_props -flatten
+
+[files]
+int6_mac_tile.sv
+int6_mac_props.sv

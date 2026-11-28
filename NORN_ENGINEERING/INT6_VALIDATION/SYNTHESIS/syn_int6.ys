@@ -1,0 +1,7 @@
+read_verilog -sv -defer /home/meth/NORN/NORN_ENGINEERING/INT6_VALIDATION/RTL/int6_mac_tile.sv
+hierarchy -check -top int6_mac_tile -chparam M 32 -chparam K 8 -chparam ACT_W 8 -chparam W_W 6 -chparam ACC_W 32
+proc
+opt -fast
+memory
+opt -fast
+stat
