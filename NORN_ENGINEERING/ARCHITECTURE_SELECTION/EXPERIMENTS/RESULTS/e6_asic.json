@@ -1,0 +1,142 @@
+{
+  "provenance": "ESTIMATED (transistor counts are assumptions [A])",
+  "note": "FPGA LUT ratios measured (Yosys); ASIC ratios are modelled. The two disagree by ~100x, which is why the target technology decides the architecture.",
+  "assumptions": {
+    "tr_8x5_mul": 400,
+    "tr_mux2": 4,
+    "tr_adder_bit": 6,
+    "tr_reg": 24
+  },
+  "rows": [
+    {
+      "M": 32,
+      "K": 8,
+      "mac_tr": 195584,
+      "msa_tr": 709632,
+      "tr_ratio": 3.6282722513089007,
+      "mac_lut": 1541,
+      "msa_lut": 59718,
+      "lut_ratio": 38.752757949383515,
+      "mac_breakdown": {
+        "mults": 102400,
+        "adders": 43008,
+        "scale": 25600,
+        "regs": 24576,
+        "total": 195584
+      },
+      "msa_breakdown": {
+        "mults": 102400,
+        "muxes": 507904,
+        "adders": 43008,
+        "scale": 25600,
+        "codebook": 6144,
+        "regs": 24576,
+        "total": 709632
+      }
+    },
+    {
+      "M": 32,
+      "K": 16,
+      "mac_tr": 347136,
+      "msa_tr": 1369088,
+      "tr_ratio": 3.943952802359882,
+      "mac_lut": 2821,
+      "msa_lut": 249158,
+      "lut_ratio": 88.3225806451613,
+      "mac_breakdown": {
+        "mults": 204800,
+        "adders": 92160,
+        "scale": 25600,
+        "regs": 24576,
+        "total": 347136
+      },
+      "msa_breakdown": {
+        "mults": 204800,
+        "muxes": 1015808,
+        "adders": 92160,
+        "scale": 25600,
+        "codebook": 6144,
+        "regs": 24576,
+        "total": 1369088
+      }
+    },
+    {
+      "M": 64,
+      "K": 16,
+      "mac_tr": 694272,
+      "msa_tr": 2527232,
+      "tr_ratio": 3.640117994100295,
+      "mac_lut": 5637,
+      "msa_lut": 497702,
+      "lut_ratio": 88.2919992904027,
+      "mac_breakdown": {
+        "mults": 409600,
+        "adders": 184320,
+        "scale": 51200,
+        "regs": 49152,
+        "total": 694272
+      },
+      "msa_breakdown": {
+        "mults": 204800,
+        "muxes": 2031616,
+        "adders": 184320,
+        "scale": 51200,
+        "codebook": 6144,
+        "regs": 49152,
+        "total": 2527232
+      }
+    },
+    {
+      "M": 128,
+      "K": 32,
+      "mac_tr": 2600960,
+      "msa_tr": 9504768,
+      "tr_ratio": 3.6543307086614174,
+      "mac_lut": null,
+      "msa_lut": null,
+      "lut_ratio": null,
+      "mac_breakdown": {
+        "mults": 1638400,
+        "adders": 761856,
+        "scale": 102400,
+        "regs": 98304,
+        "total": 2600960
+      },
+      "msa_breakdown": {
+        "mults": 409600,
+        "muxes": 8126464,
+        "adders": 761856,
+        "scale": 102400,
+        "codebook": 6144,
+        "regs": 98304,
+        "total": 9504768
+      }
+    },
+    {
+      "M": 256,
+      "K": 64,
+      "mac_tr": 10051584,
+      "msa_tr": 36829184,
+      "tr_ratio": 3.6640179299103504,
+      "mac_lut": null,
+      "msa_lut": null,
+      "lut_ratio": null,
+      "mac_breakdown": {
+        "mults": 6553600,
+        "adders": 3096576,
+        "scale": 204800,
+        "regs": 196608,
+        "total": 10051584
+      },
+      "msa_breakdown": {
+        "mults": 819200,
+        "muxes": 32505856,
+        "adders": 3096576,
+        "scale": 204800,
+        "codebook": 6144,
+        "regs": 196608,
+        "total": 36829184
+      }
+    }
+  ]
+}

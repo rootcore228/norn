@@ -1,0 +1,52 @@
+[
+  {
+    "check": "MAC stores 5-bit weights (fairness)",
+    "result": "HOLDS",
+    "detail": "int5_mac_tile.sv declares W_W=5, so weight bytes match MSA's index bytes"
+  },
+  {
+    "check": "identical scale stage in both",
+    "result": "HOLDS",
+    "detail": "both use Q4.12 round-half-away-from-zero with RND_POS=2048"
+  },
+  {
+    "check": "mux cell count is physically plausible",
+    "result": "HOLDS",
+    "detail": "2.24 generic gates per 2:1 bit-mux (a mux is 2-3 gates)"
+  },
+  {
+    "check": "MSA multiplier win is large at big tiles",
+    "result": "HOLDS",
+    "detail": "at M=256,K=64 the ratio is 7.2x, so multiplier count DOES favour MSA strongly at large M -- this is the strongest counter-argument and it is recorded, not hidden"
+  },
+  {
+    "check": "MSA gather exceeds MAC total by >100x",
+    "result": "HOLDS",
+    "detail": "M=32 K=8: gather 284,928 vs whole MAC tile 1,541 = 185x"
+  },
+  {
+    "check": "INT6 result generalises across model sizes",
+    "result": "**BROKEN**",
+    "detail": "1.5B evaluation was BLOCKED (compute time). INT6 g64 PASS is a 0.5B-only result. Any statement that INT6 is required for Norn is L2 with a single-model caveat -- NOT established for 1.5B or 3B."
+  },
+  {
+    "check": "INT5 g32 CI excludes 1.05",
+    "result": "HOLDS",
+    "detail": "CI [1.0575, 1.0764] -- lower bound is above 1.05, so this is not a near-miss, it is an exclusion"
+  },
+  {
+    "check": "integer path uses exact accumulation, not fp32 matmul",
+    "result": "HOLDS",
+    "detail": "the matmul is done in float64 on INTEGER-valued operands; max magnitude is bounded so the sum is exact (verified in E4). It is not an fp32 approximation, but it IS float64 storage -- a purist would call that a leak. Recorded."
+  },
+  {
+    "check": "segments are disjoint corpus slices",
+    "result": "HOLDS",
+    "detail": "segment A = tokens 0..10752, segment B = 149539..160291 of the same file. They are disjoint but from ONE corpus, so corpus-level variance is not captured. Recorded."
+  },
+  {
+    "check": "tile count depends on an unverified 200 MHz",
+    "result": "HOLDS",
+    "detail": "E2 assumes 200 MHz on a device that has never been synthesised to a bitstream. At 100 MHz the tile count doubles. This is L1."
+  }
+]
