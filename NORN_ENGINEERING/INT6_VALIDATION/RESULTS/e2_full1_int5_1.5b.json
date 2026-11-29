@@ -1,0 +1,30 @@
+{
+  "provenance": "SIMULATED (dequantised integer path; see E0 audit)",
+  "model": "/home/meth/.cache/huggingface/hub/models--Qwen--Qwen2.5-1.5B/snapshots/8faed761d45a263340a0528343f099c05c9a4323",
+  "stage": "full1",
+  "windows": 20,
+  "segments": [
+    "A"
+  ],
+  "chunk": 1024,
+  "bootstrap": 2000,
+  "dtype": "bfloat16",
+  "baseline_ppl": {
+    "A": 11.436500246420012
+  },
+  "gate_rule": "point<=1.05 AND ci_hi<=1.05",
+  "rows": [
+    {
+      "format": "INT5",
+      "bits": 5,
+      "group": 64,
+      "bits_per_weight": 5.25,
+      "ppl_A": 12.032921375044436,
+      "ratio_A": 1.0521506681041801,
+      "ci_lo": 1.0409132931612657,
+      "ci_hi": 1.0635758946651073,
+      "ratio": 1.0521506681041801,
+      "gate": "marg"
+    }
+  ]
+}
