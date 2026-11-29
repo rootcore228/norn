@@ -135,7 +135,7 @@ def bootstrap_ci(base_win: np.ndarray, q_win: np.ndarray, n: int = 2000,
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", required=True)
-    ap.add_argument("--stage", default="screen", choices=["screen", "full"])
+    ap.add_argument("--stage", default="screen", choices=["screen", "full1", "full"])
     ap.add_argument("--chunk", type=int, default=1024)
     ap.add_argument("--out", default="")
     ap.add_argument("--formats", default="INT8,INT5,INT6")
@@ -145,6 +145,12 @@ def main() -> int:
     if args.stage == "screen":
         n_win, segs = 2, ["A"]
         boot = 500
+    elif args.stage == "full1":
+        # 20 windows on segment A only. Segment B was modelled but is not in
+        # the CI anyway (see the E0 audit finding), and running it doubles the
+        # wall clock past the timeout on this host.
+        n_win, segs = 20, ["A"]
+        boot = 2000
     else:
         n_win, segs = 20, ["A", "B"]
         boot = 2000
