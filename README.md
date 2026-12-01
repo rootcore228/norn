@@ -1,3 +1,4 @@
+
 # Norn
 
 **A hardware accelerator for running large language models locally — and a
@@ -333,7 +334,4 @@ arXiv 2402.17764 (BitNet b1.58), arXiv 2509.08542 (BitROM) и открытую
 *Ценность этого репозитория — не в том, что он доказал, а в том,
 что он честно показал, что не работает.*
 
-</div>
-tg: @owaspx
-tg: @nuraapelsin
-tg: @rootcorex 
+</div> 
