@@ -1,0 +1,86 @@
+{
+ "provenance": "ESTIMATED. Drives agent_c_energy.compare() one parameter at a time. No power meter, no silicon.",
+ "question": "Agent C's realistic point gives 1.1885 where Phase 4 gives 1.3828. Which of the three changed inputs carries the difference?",
+ "endpoints": {
+  "phase4_point": {
+   "ratio": 1.382784780024185,
+   "ratio_gated": 1.0706115898781907,
+   "ratio_ungated": 0.7964980322310288,
+   "control_j": 0.045502958023229845,
+   "hybrid_j": 0.03290675358925631
+  },
+  "realistic": {
+   "ratio": 1.1885488736748662,
+   "ratio_gated": 1.040348540412397,
+   "ratio_ungated": 0.8741835385168141,
+   "control_j": 0.08005628409094184,
+   "hybrid_j": 0.06735632489677632
+  },
+  "total_change": -0.19423590634931887
+ },
+ "single_changes_from_baseline": {
+  "clock_tree_0_to_0.15": {
+   "ratio": 1.3850828570208136,
+   "ratio_gated": 1.0729274191339568,
+   "ratio_ungated": 0.7985717725149585,
+   "control_j": 0.045679768506941845,
+   "hybrid_j": 0.03297980931277631
+  },
+  "dram_refresh_0_to_0.05": {
+   "ratio": 1.3766369790563853,
+   "ratio_gated": 1.0697303462041867,
+   "ratio_ungated": 0.7983935652208524,
+   "control_j": 0.046040091079229836,
+   "hybrid_j": 0.03344388664525631
+  },
+  "dram_bit_5pJ_to_20pJ": {
+   "ratio": 1.1933868934449936,
+   "ratio_gated": 1.040159634173012,
+   "ratio_ungated": 0.8698943599985514,
+   "control_j": 0.07773094138322983,
+   "hybrid_j": 0.06513473694925631
+  }
+ },
+ "single_changes_from_target": {
+  "clock_tree_0.15_to_0": {
+   "ratio": 1.187211539937781,
+   "ratio_gated": 1.039037286118643,
+   "ratio_ungated": 0.8729492233170003,
+   "control_j": 0.07987947360722984,
+   "hybrid_j": 0.0672832691732563
+  },
+  "dram_refresh_0.05_to_0": {
+   "ratio": 1.194761372431299,
+   "ratio_gated": 1.041507454951119,
+   "ratio_ungated": 0.8711608248926738,
+   "control_j": 0.07790775186694184,
+   "hybrid_j": 0.06520779267277631
+  },
+  "dram_bit_20pJ_to_5pJ": {
+   "ratio": 1.3789116278696276,
+   "ratio_gated": 1.0720188158413313,
+   "ratio_ungated": 0.8004456155769285,
+   "control_j": 0.04621690156294184,
+   "hybrid_j": 0.03351694236877631
+  }
+ },
+ "contributions": {
+  "clock_tree": 0.0022980769966285397,
+  "dram_refresh": -0.006147800967799766,
+  "dram_bit": -0.18939788657919143,
+  "sum_of_singles": -0.19324761055036266,
+  "actual_total": -0.19423590634931887,
+  "interaction_residual": -0.000988295798956207
+ },
+ "notes": [
+  "total change -0.1942; clock +0.0023, refresh -0.0061, dram -0.1894",
+  "interaction residual -0.00099 (0.5% of the total)",
+  "dominant term: dram_bit (98% of the movement)"
+ ],
+ "dominant_term": "dram_bit",
+ "dominant_share_of_total": 0.9750920421406194,
+ "gated_endpoints": {
+  "phase4_point": 1.0706115898781907,
+  "realistic": 1.040348540412397
+ }
+}

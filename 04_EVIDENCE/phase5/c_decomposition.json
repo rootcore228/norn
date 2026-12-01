@@ -1,0 +1,1541 @@
+{
+  "shape": "llama-7b",
+  "ctx": 2048,
+  "batch": 1,
+  "realistic": {
+    "nvm_digital": [
+      {
+        "component": "DAC",
+        "formula": "rows_per_tile * planes * n_matvecs * e_dac_conv",
+        "value_j_per_token": 0.0,
+        "unit": "J/token",
+        "params": [
+          "dac_bits",
+          "fom_dac",
+          "tile_rows",
+          "act_bits"
+        ],
+        "status": "estimated",
+        "note": "0 conversions/matvec, 320.000 pJ each = FoM*2^6. Zero in the bit-serial arm, whose rows are driven by a 1-bit pulse.",
+        "share_of_total": 0.0
+      },
+      {
+        "component": "ADC",
+        "formula": "cols_per_tile * conv_per_col * n_matvecs * e_adc_conv",
+        "value_j_per_token": 0.0,
+        "unit": "J/token",
+        "params": [
+          "adc_bits",
+          "fom_adc",
+          "tile_cols",
+          "plane_adc_bits",
+          "charge_reuse"
+        ],
+        "status": "estimated",
+        "note": "0 conversions/matvec. This is per COLUMN, not per MAC -- charging per MAC would overstate by 512x.",
+        "share_of_total": 0.0
+      },
+      {
+        "component": "analog array conduction",
+        "formula": "V_read^2 * rows*cols*(g_on+g_off) * planes * t_settle",
+        "value_j_per_token": 0.0,
+        "unit": "J/token",
+        "params": [
+          "v_read",
+          "g_on",
+          "g_off",
+          "tile_rows",
+          "tile_cols",
+          "devices_per_weight"
+        ],
+        "status": "simulated",
+        "note": "TileGeometry.energy_breakdown_j crossbar term. Dominated by the settling window, not by the conversion window.",
+        "share_of_total": 0.0
+      },
+      {
+        "component": "wordline drivers",
+        "formula": "rows * n_matvecs * planes * c_row_per_col*tile_cols*V_dd^2",
+        "value_j_per_token": 0.0,
+        "unit": "J/token",
+        "params": [
+          "v_dd_row",
+          "c_row_per_column",
+          "tile_rows",
+          "tile_cols"
+        ],
+        "status": "assumed",
+        "note": "Phase-4 a1_driver_energy E_SWITCH = C*V^2 at 0.8 V. This is 40x LARGER than the DAC FoM term, which is why the DAC FoM is inert.",
+        "share_of_total": 0.0
+      },
+      {
+        "component": "bitline drivers / column buffers",
+        "formula": "cols * n_matvecs * p_bitline * t_window",
+        "value_j_per_token": 0.0,
+        "unit": "J/token",
+        "params": [
+          "tile_cols",
+          "tia_power"
+        ],
+        "status": "assumed",
+        "note": "One TIA-class buffer per column, held on for the full window. Phase 4 charged this identically.",
+        "share_of_total": 0.0
+      },
+      {
+        "component": "digital buffers (row/column registers)",
+        "formula": "(rows+cols) * planes * act_bits * e_flop_bit * n_matvecs",
+        "value_j_per_token": 0.0,
+        "unit": "J/token",
+        "params": [
+          "tile_rows",
+          "tile_cols",
+          "act_bits",
+          "e_flop_bit"
+        ],
+        "status": "estimated",
+        "note": "Register flops driving the row and column periphery, charged per plane. Small, but listed so the table sums to the model exactly.",
+        "share_of_total": 0.0
+      },
+      {
+        "component": "digital accumulation",
+        "formula": "(n_digital_macs + n_adc_conversions) * e_add_int32",
+        "value_j_per_token": 0.0007143948288,
+        "unit": "J/token",
+        "params": [
+          "e_add_int32",
+          "peak_macs"
+        ],
+        "status": "estimated",
+        "note": "One int32 add per ADC result plus one per digital MAC. Phase 4's formula, kept identical so it is not a free parameter.",
+        "share_of_total": 0.008923657110895458
+      },
+      {
+        "component": "digital multiply",
+        "formula": "n_digital_macs * e_mac_int4",
+        "value_j_per_token": 0.00042863689727999996,
+        "unit": "J/token",
+        "params": [
+          "e_mac_int4"
+        ],
+        "status": "estimated",
+        "note": "Residual GEMMs only in the hybrid.",
+        "share_of_total": 0.005354194266537274
+      },
+      {
+        "component": "NVM read",
+        "formula": "residual_weight_bits * nvm_read_multiple * e_sram_bit",
+        "value_j_per_token": 0.008258846719999999,
+        "unit": "J/token",
+        "params": [
+          "nvm_read_multiple",
+          "e_sram_bit",
+          "weight_bits"
+        ],
+        "status": "assumed",
+        "note": "NVM read priced as a multiple of an SRAM read. The hybrid reads only attention + LM-head weights; the control reads all of them.",
+        "share_of_total": 0.10316300355157836
+      },
+      {
+        "component": "SRAM read/write",
+        "formula": "act_bytes*8*(e_sram_bit+e_sram_bit_write)",
+        "value_j_per_token": 3.93216e-06,
+        "unit": "J/token",
+        "params": [
+          "e_sram_bit",
+          "e_sram_bit_write",
+          "sram_budget"
+        ],
+        "status": "estimated",
+        "note": "Zero for KV when the cache spills to DRAM.",
+        "share_of_total": 4.911744336688385e-05
+      },
+      {
+        "component": "DRAM data movement",
+        "formula": "kv_bytes*8*dram_bit + kv_append*8*dram_bit",
+        "value_j_per_token": 0.04297064448,
+        "unit": "J/token",
+        "params": [
+          "kv_bits",
+          "dram_bit",
+          "sram_budget",
+          "head_dim",
+          "n_kv_heads"
+        ],
+        "status": "estimated",
+        "note": "IDENTICAL in every arm -- the dominant shared term. Charged from the project table's 20 pJ/bit, not Phase 4's 5 pJ/bit.",
+        "share_of_total": 0.5367554211133067
+      },
+      {
+        "component": "DRAM refresh",
+        "formula": "data_movement * dram_refresh_fraction",
+        "value_j_per_token": 0.0021485322240000003,
+        "unit": "J/token",
+        "params": [
+          "dram_refresh_fraction"
+        ],
+        "status": "assumed",
+        "note": "Not charged by Phase 4 at all.",
+        "share_of_total": 0.026837771055665337
+      },
+      {
+        "component": "interconnect",
+        "formula": "act_bytes*2*8*e_noc_bit_mm*4 + inter_die*8*e_serdes_bit*(dies-1)",
+        "value_j_per_token": 1.57689053184e-05,
+        "unit": "J/token",
+        "params": [
+          "e_noc_bit_mm",
+          "e_serdes_bit",
+          "inter_die_bytes_per_token_per_layer"
+        ],
+        "status": "estimated",
+        "note": "On-die NoC plus inter-die serdes when the model spans dies.",
+        "share_of_total": 0.0001969727360876123
+      },
+      {
+        "component": "controller / non-linear FP32",
+        "formula": "n_fp32_ops * (0.5*e_add_fp32 + 0.5*e_mul_fp32)",
+        "value_j_per_token": 3.5704832e-05,
+        "unit": "J/token",
+        "params": [
+          "e_add_fp32",
+          "e_mul_fp32"
+        ],
+        "status": "estimated",
+        "note": "LayerNorm, softmax, RoPE, residuals. Phase 4's op count, unchanged.",
+        "share_of_total": 0.0004459966185720067
+      },
+      {
+        "component": "clock tree",
+        "formula": "clock_tree_fraction * (digital_mul + accumulate + controller)",
+        "value_j_per_token": 0.00017681048371200002,
+        "unit": "J/token",
+        "params": [
+          "clock_tree_fraction"
+        ],
+        "status": "assumed",
+        "note": "Phase 4 charged zero. Applied to every arm identically.",
+        "share_of_total": 0.002208577199400711
+      },
+      {
+        "component": "NVM programming",
+        "formula": "0 (weights written once per deployment)",
+        "value_j_per_token": 0.0,
+        "unit": "J/token",
+        "params": [],
+        "status": "estimated",
+        "note": "Reported as an explicit zero rather than omitted, so its absence is a stated choice and not an oversight.",
+        "share_of_total": 0.0
+      },
+      {
+        "component": "static: die leakage",
+        "formula": "leakage_density * logic_area * powered_fraction * duration",
+        "value_j_per_token": 0.02530301255983144,
+        "unit": "J/token",
+        "params": [
+          "leakage_density",
+          "powered_fraction",
+          "area"
+        ],
+        "status": "estimated",
+        "note": "13.18 W over 1.920 ms. Applies to the non-converter area only, so it cannot double count converter bias.",
+        "share_of_total": 0.3160652889045897
+      },
+      {
+        "component": "static: converter bias",
+        "formula": "n_converters * converter_static_w_each * powered_fraction * duration",
+        "value_j_per_token": 0.0,
+        "unit": "J/token",
+        "params": [
+          "converter_static_w",
+          "adc_share",
+          "tile_cols",
+          "adc_bits"
+        ],
+        "status": "assumed",
+        "note": "0.00 W over 1.920 ms across 0 converters. The single largest assumption in the model.",
+        "share_of_total": 0.0
+      }
+    ],
+    "analog_multibit": [
+      {
+        "component": "DAC",
+        "formula": "rows_per_tile * planes * n_matvecs * e_dac_conv",
+        "value_j_per_token": 2.76824064e-06,
+        "unit": "J/token",
+        "params": [
+          "dac_bits",
+          "fom_dac",
+          "tile_rows",
+          "act_bits"
+        ],
+        "status": "estimated",
+        "note": "512 conversions/matvec, 320.000 pJ each = FoM*2^6. Zero in the bit-serial arm, whose rows are driven by a 1-bit pulse.",
+        "share_of_total": 4.109845132201517e-05
+      },
+      {
+        "component": "ADC",
+        "formula": "cols_per_tile * conv_per_col * n_matvecs * e_adc_conv",
+        "value_j_per_token": 2.76824064e-05,
+        "unit": "J/token",
+        "params": [
+          "adc_bits",
+          "fom_adc",
+          "tile_cols",
+          "plane_adc_bits",
+          "charge_reuse"
+        ],
+        "status": "estimated",
+        "note": "512 conversions/matvec. This is per COLUMN, not per MAC -- charging per MAC would overstate by 512x.",
+        "share_of_total": 0.00041098451322015174
+      },
+      {
+        "component": "analog array conduction",
+        "formula": "V_read^2 * rows*cols*(g_on+g_off) * planes * t_settle",
+        "value_j_per_token": 1.0319717071142784e-05,
+        "unit": "J/token",
+        "params": [
+          "v_read",
+          "g_on",
+          "g_off",
+          "tile_rows",
+          "tile_cols",
+          "devices_per_weight"
+        ],
+        "status": "simulated",
+        "note": "TileGeometry.energy_breakdown_j crossbar term. Dominated by the settling window, not by the conversion window.",
+        "share_of_total": 0.0001532108096300944
+      },
+      {
+        "component": "wordline drivers",
+        "formula": "rows * n_matvecs * planes * c_row_per_col*tile_cols*V_dd^2",
+        "value_j_per_token": 4.429185024000001e-07,
+        "unit": "J/token",
+        "params": [
+          "v_dd_row",
+          "c_row_per_column",
+          "tile_rows",
+          "tile_cols"
+        ],
+        "status": "assumed",
+        "note": "Phase-4 a1_driver_energy E_SWITCH = C*V^2 at 0.8 V. This is 40x LARGER than the DAC FoM term, which is why the DAC FoM is inert.",
+        "share_of_total": 6.575752211522429e-06
+      },
+      {
+        "component": "bitline drivers / column buffers",
+        "formula": "cols * n_matvecs * p_bitline * t_window",
+        "value_j_per_token": 5.542682139033601e-06,
+        "unit": "J/token",
+        "params": [
+          "tile_cols",
+          "tia_power"
+        ],
+        "status": "assumed",
+        "note": "One TIA-class buffer per column, held on for the full window. Phase 4 charged this identically.",
+        "share_of_total": 8.228896317499168e-05
+      },
+      {
+        "component": "digital buffers (row/column registers)",
+        "formula": "(rows+cols) * planes * act_bits * e_flop_bit * n_matvecs",
+        "value_j_per_token": 3.2440320000000002e-06,
+        "unit": "J/token",
+        "params": [
+          "tile_rows",
+          "tile_cols",
+          "act_bits",
+          "e_flop_bit"
+        ],
+        "status": "estimated",
+        "note": "Register flops driving the row and column periphery, charged per plane. Small, but listed so the table sums to the model exactly.",
+        "share_of_total": 4.816224764298653e-05
+      },
+      {
+        "component": "digital accumulation",
+        "formula": "(n_digital_macs + n_adc_conversions) * e_add_int32",
+        "value_j_per_token": 0.0002824077312,
+        "unit": "J/token",
+        "params": [
+          "e_add_int32",
+          "peak_macs"
+        ],
+        "status": "estimated",
+        "note": "One int32 add per ADC result plus one per digital MAC. Phase 4's formula, kept identical so it is not a free parameter.",
+        "share_of_total": 0.004192742576629446
+      },
+      {
+        "component": "digital multiply",
+        "formula": "n_digital_macs * e_mac_int4",
+        "value_j_per_token": 0.0001689255936,
+        "unit": "J/token",
+        "params": [
+          "e_mac_int4"
+        ],
+        "status": "estimated",
+        "note": "Residual GEMMs only in the hybrid.",
+        "share_of_total": 0.002507939586354789
+      },
+      {
+        "component": "NVM read",
+        "formula": "residual_weight_bits * nvm_read_multiple * e_sram_bit",
+        "value_j_per_token": 0.00284819456,
+        "unit": "J/token",
+        "params": [
+          "nvm_read_multiple",
+          "e_sram_bit",
+          "weight_bits"
+        ],
+        "status": "assumed",
+        "note": "NVM read priced as a multiple of an SRAM read. The hybrid reads only attention + LM-head weights; the control reads all of them.",
+        "share_of_total": 0.042285480455842316
+      },
+      {
+        "component": "SRAM read/write",
+        "formula": "act_bytes*8*(e_sram_bit+e_sram_bit_write)",
+        "value_j_per_token": 3.93216e-06,
+        "unit": "J/token",
+        "params": [
+          "e_sram_bit",
+          "e_sram_bit_write",
+          "sram_budget"
+        ],
+        "status": "estimated",
+        "note": "Zero for KV when the cache spills to DRAM.",
+        "share_of_total": 5.8378481991498826e-05
+      },
+      {
+        "component": "DRAM data movement",
+        "formula": "kv_bytes*8*dram_bit + kv_append*8*dram_bit",
+        "value_j_per_token": 0.04297064448,
+        "unit": "J/token",
+        "params": [
+          "kv_bits",
+          "dram_bit",
+          "sram_budget",
+          "head_dim",
+          "n_kv_heads"
+        ],
+        "status": "estimated",
+        "note": "IDENTICAL in every arm -- the dominant shared term. Charged from the project table's 20 pJ/bit, not Phase 4's 5 pJ/bit.",
+        "share_of_total": 0.6379600512030992
+      },
+      {
+        "component": "DRAM refresh",
+        "formula": "data_movement * dram_refresh_fraction",
+        "value_j_per_token": 0.0021485322240000003,
+        "unit": "J/token",
+        "params": [
+          "dram_refresh_fraction"
+        ],
+        "status": "assumed",
+        "note": "Not charged by Phase 4 at all.",
+        "share_of_total": 0.03189800256015496
+      },
+      {
+        "component": "interconnect",
+        "formula": "act_bytes*2*8*e_noc_bit_mm*4 + inter_die*8*e_serdes_bit*(dies-1)",
+        "value_j_per_token": 1.57689053184e-05,
+        "unit": "J/token",
+        "params": [
+          "e_noc_bit_mm",
+          "e_serdes_bit",
+          "inter_die_bytes_per_token_per_layer"
+        ],
+        "status": "estimated",
+        "note": "On-die NoC plus inter-die serdes when the model spans dies.",
+        "share_of_total": 0.00023411172362158825
+      },
+      {
+        "component": "controller / non-linear FP32",
+        "formula": "n_fp32_ops * (0.5*e_add_fp32 + 0.5*e_mul_fp32)",
+        "value_j_per_token": 3.5704832e-05,
+        "unit": "J/token",
+        "params": [
+          "e_add_fp32",
+          "e_mul_fp32"
+        ],
+        "status": "estimated",
+        "note": "LayerNorm, softmax, RoPE, residuals. Phase 4's op count, unchanged.",
+        "share_of_total": 0.0005300887786665575
+      },
+      {
+        "component": "clock tree",
+        "formula": "clock_tree_fraction * (digital_mul + accumulate + controller)",
+        "value_j_per_token": 7.305572352e-05,
+        "unit": "J/token",
+        "params": [
+          "clock_tree_fraction"
+        ],
+        "status": "assumed",
+        "note": "Phase 4 charged zero. Applied to every arm identically.",
+        "share_of_total": 0.001084615641247619
+      },
+      {
+        "component": "NVM programming",
+        "formula": "0 (weights written once per deployment)",
+        "value_j_per_token": 0.0,
+        "unit": "J/token",
+        "params": [],
+        "status": "estimated",
+        "note": "Reported as an explicit zero rather than omitted, so its absence is a stated choice and not an oversight.",
+        "share_of_total": 0.0
+      },
+      {
+        "component": "static: die leakage",
+        "formula": "leakage_density * logic_area * powered_fraction * duration",
+        "value_j_per_token": 0.0074310750730029376,
+        "unit": "J/token",
+        "params": [
+          "leakage_density",
+          "powered_fraction",
+          "area"
+        ],
+        "status": "estimated",
+        "note": "8.87 W over 0.838 ms. Applies to the non-converter area only, so it cannot double count converter bias.",
+        "share_of_total": 0.1103248296932927
+      },
+      {
+        "component": "static: converter bias",
+        "formula": "n_converters * converter_static_w_each * powered_fraction * duration",
+        "value_j_per_token": 0.011328083617382398,
+        "unit": "J/token",
+        "params": [
+          "converter_static_w",
+          "adc_share",
+          "tile_cols",
+          "adc_bits"
+        ],
+        "status": "assumed",
+        "note": "13.52 W over 0.838 ms across 270336 converters. The single largest assumption in the model.",
+        "share_of_total": 0.16818143856189757
+      }
+    ],
+    "analog_bitserial": [
+      {
+        "component": "DAC",
+        "formula": "rows_per_tile * planes * n_matvecs * e_dac_conv",
+        "value_j_per_token": 0.0,
+        "unit": "J/token",
+        "params": [
+          "dac_bits",
+          "fom_dac",
+          "tile_rows",
+          "act_bits"
+        ],
+        "status": "estimated",
+        "note": "3072 conversions/matvec, 320.000 pJ each = FoM*2^6. Zero in the bit-serial arm, whose rows are driven by a 1-bit pulse.",
+        "share_of_total": 0.0
+      },
+      {
+        "component": "ADC",
+        "formula": "cols_per_tile * conv_per_col * n_matvecs * e_adc_conv",
+        "value_j_per_token": 0.00016609443840000002,
+        "unit": "J/token",
+        "params": [
+          "adc_bits",
+          "fom_adc",
+          "tile_cols",
+          "plane_adc_bits",
+          "charge_reuse"
+        ],
+        "status": "estimated",
+        "note": "3072 conversions/matvec. This is per COLUMN, not per MAC -- charging per MAC would overstate by 512x.",
+        "share_of_total": 0.002457211348050473
+      },
+      {
+        "component": "analog array conduction",
+        "formula": "V_read^2 * rows*cols*(g_on+g_off) * planes * t_settle",
+        "value_j_per_token": 6.191830242685671e-05,
+        "unit": "J/token",
+        "params": [
+          "v_read",
+          "g_on",
+          "g_off",
+          "tile_rows",
+          "tile_cols",
+          "devices_per_weight"
+        ],
+        "status": "simulated",
+        "note": "TileGeometry.energy_breakdown_j crossbar term. Dominated by the settling window, not by the conversion window.",
+        "share_of_total": 0.0009160231783853241
+      },
+      {
+        "component": "wordline drivers",
+        "formula": "rows * n_matvecs * planes * c_row_per_col*tile_cols*V_dd^2",
+        "value_j_per_token": 2.6575110144e-06,
+        "unit": "J/token",
+        "params": [
+          "v_dd_row",
+          "c_row_per_column",
+          "tile_rows",
+          "tile_cols"
+        ],
+        "status": "assumed",
+        "note": "Phase-4 a1_driver_energy E_SWITCH = C*V^2 at 0.8 V. This is 40x LARGER than the DAC FoM term, which is why the DAC FoM is inert.",
+        "share_of_total": 3.931538156880756e-05
+      },
+      {
+        "component": "bitline drivers / column buffers",
+        "formula": "cols * n_matvecs * p_bitline * t_window",
+        "value_j_per_token": 3.3256092834201604e-05,
+        "unit": "J/token",
+        "params": [
+          "tile_cols",
+          "tia_power"
+        ],
+        "status": "assumed",
+        "note": "One TIA-class buffer per column, held on for the full window. Phase 4 charged this identically.",
+        "share_of_total": 0.0004919926849520579
+      },
+      {
+        "component": "digital buffers (row/column registers)",
+        "formula": "(rows+cols) * planes * act_bits * e_flop_bit * n_matvecs",
+        "value_j_per_token": 1.9464192000000004e-05,
+        "unit": "J/token",
+        "params": [
+          "tile_rows",
+          "tile_cols",
+          "act_bits",
+          "e_flop_bit"
+        ],
+        "status": "estimated",
+        "note": "Register flops driving the row and column periphery, charged per plane. Small, but listed so the table sums to the model exactly.",
+        "share_of_total": 0.0002879544548496648
+      },
+      {
+        "component": "digital accumulation",
+        "formula": "(n_digital_macs + n_adc_conversions) * e_add_int32",
+        "value_j_per_token": 0.0002867331072,
+        "unit": "J/token",
+        "params": [
+          "e_add_int32",
+          "peak_macs"
+        ],
+        "status": "estimated",
+        "note": "One int32 add per ADC result plus one per digital MAC. Phase 4's formula, kept identical so it is not a free parameter.",
+        "share_of_total": 0.004241947241946981
+      },
+      {
+        "component": "digital multiply",
+        "formula": "n_digital_macs * e_mac_int4",
+        "value_j_per_token": 0.0001689255936,
+        "unit": "J/token",
+        "params": [
+          "e_mac_int4"
+        ],
+        "status": "estimated",
+        "note": "Residual GEMMs only in the hybrid.",
+        "share_of_total": 0.0024990956323922417
+      },
+      {
+        "component": "NVM read",
+        "formula": "residual_weight_bits * nvm_read_multiple * e_sram_bit",
+        "value_j_per_token": 0.00284819456,
+        "unit": "J/token",
+        "params": [
+          "nvm_read_multiple",
+          "e_sram_bit",
+          "weight_bits"
+        ],
+        "status": "assumed",
+        "note": "NVM read priced as a multiple of an SRAM read. The hybrid reads only attention + LM-head weights; the control reads all of them.",
+        "share_of_total": 0.042136365682715254
+      },
+      {
+        "component": "SRAM read/write",
+        "formula": "act_bytes*8*(e_sram_bit+e_sram_bit_write)",
+        "value_j_per_token": 3.93216e-06,
+        "unit": "J/token",
+        "params": [
+          "e_sram_bit",
+          "e_sram_bit_write",
+          "sram_budget"
+        ],
+        "status": "estimated",
+        "note": "Zero for KV when the cache spills to DRAM.",
+        "share_of_total": 5.817261714134641e-05
+      },
+      {
+        "component": "DRAM data movement",
+        "formula": "kv_bytes*8*dram_bit + kv_append*8*dram_bit",
+        "value_j_per_token": 0.04297064448,
+        "unit": "J/token",
+        "params": [
+          "kv_bits",
+          "dram_bit",
+          "sram_budget",
+          "head_dim",
+          "n_kv_heads"
+        ],
+        "status": "estimated",
+        "note": "IDENTICAL in every arm -- the dominant shared term. Charged from the project table's 20 pJ/bit, not Phase 4's 5 pJ/bit.",
+        "share_of_total": 0.6357103601206336
+      },
+      {
+        "component": "DRAM refresh",
+        "formula": "data_movement * dram_refresh_fraction",
+        "value_j_per_token": 0.0021485322240000003,
+        "unit": "J/token",
+        "params": [
+          "dram_refresh_fraction"
+        ],
+        "status": "assumed",
+        "note": "Not charged by Phase 4 at all.",
+        "share_of_total": 0.03178551800603169
+      },
+      {
+        "component": "interconnect",
+        "formula": "act_bytes*2*8*e_noc_bit_mm*4 + inter_die*8*e_serdes_bit*(dies-1)",
+        "value_j_per_token": 1.57689053184e-05,
+        "unit": "J/token",
+        "params": [
+          "e_noc_bit_mm",
+          "e_serdes_bit",
+          "inter_die_bytes_per_token_per_layer"
+        ],
+        "status": "estimated",
+        "note": "On-die NoC plus inter-die serdes when the model spans dies.",
+        "share_of_total": 0.00023328615616491306
+      },
+      {
+        "component": "controller / non-linear FP32",
+        "formula": "n_fp32_ops * (0.5*e_add_fp32 + 0.5*e_mul_fp32)",
+        "value_j_per_token": 3.5704832e-05,
+        "unit": "J/token",
+        "params": [
+          "e_add_fp32",
+          "e_mul_fp32"
+        ],
+        "status": "estimated",
+        "note": "LayerNorm, softmax, RoPE, residuals. Phase 4's op count, unchanged.",
+        "share_of_total": 0.0005282194829386633
+      },
+      {
+        "component": "clock tree",
+        "formula": "clock_tree_fraction * (digital_mul + accumulate + controller)",
+        "value_j_per_token": 7.370452992000001e-05,
+        "unit": "J/token",
+        "params": [
+          "clock_tree_fraction"
+        ],
+        "status": "assumed",
+        "note": "Phase 4 charged zero. Applied to every arm identically.",
+        "share_of_total": 0.001090389353591683
+      },
+      {
+        "component": "NVM programming",
+        "formula": "0 (weights written once per deployment)",
+        "value_j_per_token": 0.0,
+        "unit": "J/token",
+        "params": [],
+        "status": "estimated",
+        "note": "Reported as an explicit zero rather than omitted, so its absence is a stated choice and not an oversight.",
+        "share_of_total": 0.0
+      },
+      {
+        "component": "static: die leakage",
+        "formula": "leakage_density * logic_area * powered_fraction * duration",
+        "value_j_per_token": 0.0074310750730029376,
+        "unit": "J/token",
+        "params": [
+          "leakage_density",
+          "powered_fraction",
+          "area"
+        ],
+        "status": "estimated",
+        "note": "8.87 W over 0.838 ms. Applies to the non-converter area only, so it cannot double count converter bias.",
+        "share_of_total": 0.10993578215800037
+      },
+      {
+        "component": "static: converter bias",
+        "formula": "n_converters * converter_static_w_each * powered_fraction * duration",
+        "value_j_per_token": 0.011328083617382398,
+        "unit": "J/token",
+        "params": [
+          "converter_static_w",
+          "adc_share",
+          "tile_cols",
+          "adc_bits"
+        ],
+        "status": "assumed",
+        "note": "13.52 W over 0.838 ms across 270336 converters. The single largest assumption in the model.",
+        "share_of_total": 0.167588366500637
+      }
+    ]
+  },
+  "phase4_point": {
+    "nvm_digital": [
+      {
+        "component": "DAC",
+        "formula": "rows_per_tile * planes * n_matvecs * e_dac_conv",
+        "value_j_per_token": 0.0,
+        "unit": "J/token",
+        "params": [
+          "dac_bits",
+          "fom_dac",
+          "tile_rows",
+          "act_bits"
+        ],
+        "status": "estimated",
+        "note": "0 conversions/matvec, 320.000 pJ each = FoM*2^6. Zero in the bit-serial arm, whose rows are driven by a 1-bit pulse.",
+        "share_of_total": 0.0
+      },
+      {
+        "component": "ADC",
+        "formula": "cols_per_tile * conv_per_col * n_matvecs * e_adc_conv",
+        "value_j_per_token": 0.0,
+        "unit": "J/token",
+        "params": [
+          "adc_bits",
+          "fom_adc",
+          "tile_cols",
+          "plane_adc_bits",
+          "charge_reuse"
+        ],
+        "status": "estimated",
+        "note": "0 conversions/matvec. This is per COLUMN, not per MAC -- charging per MAC would overstate by 512x.",
+        "share_of_total": 0.0
+      },
+      {
+        "component": "analog array conduction",
+        "formula": "V_read^2 * rows*cols*(g_on+g_off) * planes * t_settle",
+        "value_j_per_token": 0.0,
+        "unit": "J/token",
+        "params": [
+          "v_read",
+          "g_on",
+          "g_off",
+          "tile_rows",
+          "tile_cols",
+          "devices_per_weight"
+        ],
+        "status": "simulated",
+        "note": "TileGeometry.energy_breakdown_j crossbar term. Dominated by the settling window, not by the conversion window.",
+        "share_of_total": 0.0
+      },
+      {
+        "component": "wordline drivers",
+        "formula": "rows * n_matvecs * planes * c_row_per_col*tile_cols*V_dd^2",
+        "value_j_per_token": 0.0,
+        "unit": "J/token",
+        "params": [
+          "v_dd_row",
+          "c_row_per_column",
+          "tile_rows",
+          "tile_cols"
+        ],
+        "status": "assumed",
+        "note": "Phase-4 a1_driver_energy E_SWITCH = C*V^2 at 0.8 V. This is 40x LARGER than the DAC FoM term, which is why the DAC FoM is inert.",
+        "share_of_total": 0.0
+      },
+      {
+        "component": "bitline drivers / column buffers",
+        "formula": "cols * n_matvecs * p_bitline * t_window",
+        "value_j_per_token": 0.0,
+        "unit": "J/token",
+        "params": [
+          "tile_cols",
+          "tia_power"
+        ],
+        "status": "assumed",
+        "note": "One TIA-class buffer per column, held on for the full window. Phase 4 charged this identically.",
+        "share_of_total": 0.0
+      },
+      {
+        "component": "digital buffers (row/column registers)",
+        "formula": "(rows+cols) * planes * act_bits * e_flop_bit * n_matvecs",
+        "value_j_per_token": 0.0,
+        "unit": "J/token",
+        "params": [
+          "tile_rows",
+          "tile_cols",
+          "act_bits",
+          "e_flop_bit"
+        ],
+        "status": "estimated",
+        "note": "Register flops driving the row and column periphery, charged per plane. Small, but listed so the table sums to the model exactly.",
+        "share_of_total": 0.0
+      },
+      {
+        "component": "digital accumulation",
+        "formula": "(n_digital_macs + n_adc_conversions) * e_add_int32",
+        "value_j_per_token": 0.0007143948288,
+        "unit": "J/token",
+        "params": [
+          "e_add_int32",
+          "peak_macs"
+        ],
+        "status": "estimated",
+        "note": "One int32 add per ADC result plus one per digital MAC. Phase 4's formula, kept identical so it is not a free parameter.",
+        "share_of_total": 0.015699964570111954
+      },
+      {
+        "component": "digital multiply",
+        "formula": "n_digital_macs * e_mac_int4",
+        "value_j_per_token": 0.00042863689727999996,
+        "unit": "J/token",
+        "params": [
+          "e_mac_int4"
+        ],
+        "status": "estimated",
+        "note": "Residual GEMMs only in the hybrid.",
+        "share_of_total": 0.00941997874206717
+      },
+      {
+        "component": "NVM read",
+        "formula": "residual_weight_bits * nvm_read_multiple * e_sram_bit",
+        "value_j_per_token": 0.008258846719999999,
+        "unit": "J/token",
+        "params": [
+          "nvm_read_multiple",
+          "e_sram_bit",
+          "weight_bits"
+        ],
+        "status": "assumed",
+        "note": "NVM read priced as a multiple of an SRAM read. The hybrid reads only attention + LM-head weights; the control reads all of them.",
+        "share_of_total": 0.18150131505261155
+      },
+      {
+        "component": "SRAM read/write",
+        "formula": "act_bytes*8*(e_sram_bit+e_sram_bit_write)",
+        "value_j_per_token": 3.93216e-06,
+        "unit": "J/token",
+        "params": [
+          "e_sram_bit",
+          "e_sram_bit_write",
+          "sram_budget"
+        ],
+        "status": "estimated",
+        "note": "Zero for KV when the cache spills to DRAM.",
+        "share_of_total": 8.641548090110058e-05
+      },
+      {
+        "component": "DRAM data movement",
+        "formula": "kv_bytes*8*dram_bit + kv_append*8*dram_bit",
+        "value_j_per_token": 0.01074266112,
+        "unit": "J/token",
+        "params": [
+          "kv_bits",
+          "dram_bit",
+          "sram_budget",
+          "head_dim",
+          "n_kv_heads"
+        ],
+        "status": "estimated",
+        "note": "IDENTICAL in every arm -- the dominant shared term. Charged from the project table's 20 pJ/bit, not Phase 4's 5 pJ/bit.",
+        "share_of_total": 0.2360870938218068
+      },
+      {
+        "component": "DRAM refresh",
+        "formula": "data_movement * dram_refresh_fraction",
+        "value_j_per_token": 0.0,
+        "unit": "J/token",
+        "params": [
+          "dram_refresh_fraction"
+        ],
+        "status": "assumed",
+        "note": "Not charged by Phase 4 at all.",
+        "share_of_total": 0.0
+      },
+      {
+        "component": "interconnect",
+        "formula": "act_bytes*2*8*e_noc_bit_mm*4 + inter_die*8*e_serdes_bit*(dies-1)",
+        "value_j_per_token": 1.57689053184e-05,
+        "unit": "J/token",
+        "params": [
+          "e_noc_bit_mm",
+          "e_serdes_bit",
+          "inter_die_bytes_per_token_per_layer"
+        ],
+        "status": "estimated",
+        "note": "On-die NoC plus inter-die serdes when the model spans dies.",
+        "share_of_total": 0.0003465468181288296
+      },
+      {
+        "component": "controller / non-linear FP32",
+        "formula": "n_fp32_ops * (0.5*e_add_fp32 + 0.5*e_mul_fp32)",
+        "value_j_per_token": 3.5704832e-05,
+        "unit": "J/token",
+        "params": [
+          "e_add_fp32",
+          "e_mul_fp32"
+        ],
+        "status": "estimated",
+        "note": "LayerNorm, softmax, RoPE, residuals. Phase 4's op count, unchanged.",
+        "share_of_total": 0.0007846705698071809
+      },
+      {
+        "component": "clock tree",
+        "formula": "clock_tree_fraction * (digital_mul + accumulate + controller)",
+        "value_j_per_token": 0.0,
+        "unit": "J/token",
+        "params": [
+          "clock_tree_fraction"
+        ],
+        "status": "assumed",
+        "note": "Phase 4 charged zero. Applied to every arm identically.",
+        "share_of_total": 0.0
+      },
+      {
+        "component": "NVM programming",
+        "formula": "0 (weights written once per deployment)",
+        "value_j_per_token": 0.0,
+        "unit": "J/token",
+        "params": [],
+        "status": "estimated",
+        "note": "Reported as an explicit zero rather than omitted, so its absence is a stated choice and not an oversight.",
+        "share_of_total": 0.0
+      },
+      {
+        "component": "static: die leakage",
+        "formula": "leakage_density * logic_area * powered_fraction * duration",
+        "value_j_per_token": 0.02530301255983144,
+        "unit": "J/token",
+        "params": [
+          "leakage_density",
+          "powered_fraction",
+          "area"
+        ],
+        "status": "estimated",
+        "note": "13.18 W over 1.920 ms. Applies to the non-converter area only, so it cannot double count converter bias.",
+        "share_of_total": 0.5560740149445653
+      },
+      {
+        "component": "static: converter bias",
+        "formula": "n_converters * converter_static_w_each * powered_fraction * duration",
+        "value_j_per_token": 0.0,
+        "unit": "J/token",
+        "params": [
+          "converter_static_w",
+          "adc_share",
+          "tile_cols",
+          "adc_bits"
+        ],
+        "status": "assumed",
+        "note": "0.00 W over 1.920 ms across 0 converters. The single largest assumption in the model.",
+        "share_of_total": 0.0
+      }
+    ],
+    "analog_multibit": [
+      {
+        "component": "DAC",
+        "formula": "rows_per_tile * planes * n_matvecs * e_dac_conv",
+        "value_j_per_token": 2.76824064e-06,
+        "unit": "J/token",
+        "params": [
+          "dac_bits",
+          "fom_dac",
+          "tile_rows",
+          "act_bits"
+        ],
+        "status": "estimated",
+        "note": "512 conversions/matvec, 320.000 pJ each = FoM*2^6. Zero in the bit-serial arm, whose rows are driven by a 1-bit pulse.",
+        "share_of_total": 8.412378427095282e-05
+      },
+      {
+        "component": "ADC",
+        "formula": "cols_per_tile * conv_per_col * n_matvecs * e_adc_conv",
+        "value_j_per_token": 2.76824064e-05,
+        "unit": "J/token",
+        "params": [
+          "adc_bits",
+          "fom_adc",
+          "tile_cols",
+          "plane_adc_bits",
+          "charge_reuse"
+        ],
+        "status": "estimated",
+        "note": "512 conversions/matvec. This is per COLUMN, not per MAC -- charging per MAC would overstate by 512x.",
+        "share_of_total": 0.0008412378427095282
+      },
+      {
+        "component": "analog array conduction",
+        "formula": "V_read^2 * rows*cols*(g_on+g_off) * planes * t_settle",
+        "value_j_per_token": 1.0319717071142784e-05,
+        "unit": "J/token",
+        "params": [
+          "v_read",
+          "g_on",
+          "g_off",
+          "tile_rows",
+          "tile_cols",
+          "devices_per_weight"
+        ],
+        "status": "simulated",
+        "note": "TileGeometry.energy_breakdown_j crossbar term. Dominated by the settling window, not by the conversion window.",
+        "share_of_total": 0.00031360483625805183
+      },
+      {
+        "component": "wordline drivers",
+        "formula": "rows * n_matvecs * planes * c_row_per_col*tile_cols*V_dd^2",
+        "value_j_per_token": 4.429185024000001e-07,
+        "unit": "J/token",
+        "params": [
+          "v_dd_row",
+          "c_row_per_column",
+          "tile_rows",
+          "tile_cols"
+        ],
+        "status": "assumed",
+        "note": "Phase-4 a1_driver_energy E_SWITCH = C*V^2 at 0.8 V. This is 40x LARGER than the DAC FoM term, which is why the DAC FoM is inert.",
+        "share_of_total": 1.3459805483352455e-05
+      },
+      {
+        "component": "bitline drivers / column buffers",
+        "formula": "cols * n_matvecs * p_bitline * t_window",
+        "value_j_per_token": 5.542682139033601e-06,
+        "unit": "J/token",
+        "params": [
+          "tile_cols",
+          "tia_power"
+        ],
+        "status": "assumed",
+        "note": "One TIA-class buffer per column, held on for the full window. Phase 4 charged this identically.",
+        "share_of_total": 0.0001684360058186726
+      },
+      {
+        "component": "digital buffers (row/column registers)",
+        "formula": "(rows+cols) * planes * act_bits * e_flop_bit * n_matvecs",
+        "value_j_per_token": 3.2440320000000002e-06,
+        "unit": "J/token",
+        "params": [
+          "tile_rows",
+          "tile_cols",
+          "act_bits",
+          "e_flop_bit"
+        ],
+        "status": "estimated",
+        "note": "Register flops driving the row and column periphery, charged per plane. Small, but listed so the table sums to the model exactly.",
+        "share_of_total": 9.858255969252284e-05
+      },
+      {
+        "component": "digital accumulation",
+        "formula": "(n_digital_macs + n_adc_conversions) * e_add_int32",
+        "value_j_per_token": 0.0002824077312,
+        "unit": "J/token",
+        "params": [
+          "e_add_int32",
+          "peak_macs"
+        ],
+        "status": "estimated",
+        "note": "One int32 add per ADC result plus one per digital MAC. Phase 4's formula, kept identical so it is not a free parameter.",
+        "share_of_total": 0.00858205992377817
+      },
+      {
+        "component": "digital multiply",
+        "formula": "n_digital_macs * e_mac_int4",
+        "value_j_per_token": 0.0001689255936,
+        "unit": "J/token",
+        "params": [
+          "e_mac_int4"
+        ],
+        "status": "estimated",
+        "note": "Residual GEMMs only in the hybrid.",
+        "share_of_total": 0.005133462744716098
+      },
+      {
+        "component": "NVM read",
+        "formula": "residual_weight_bits * nvm_read_multiple * e_sram_bit",
+        "value_j_per_token": 0.00284819456,
+        "unit": "J/token",
+        "params": [
+          "nvm_read_multiple",
+          "e_sram_bit",
+          "weight_bits"
+        ],
+        "status": "assumed",
+        "note": "NVM read priced as a multiple of an SRAM read. The hybrid reads only attention + LM-head weights; the control reads all of them.",
+        "share_of_total": 0.08655349584317258
+      },
+      {
+        "component": "SRAM read/write",
+        "formula": "act_bytes*8*(e_sram_bit+e_sram_bit_write)",
+        "value_j_per_token": 3.93216e-06,
+        "unit": "J/token",
+        "params": [
+          "e_sram_bit",
+          "e_sram_bit_write",
+          "sram_budget"
+        ],
+        "status": "estimated",
+        "note": "Zero for KV when the cache spills to DRAM.",
+        "share_of_total": 0.00011949401174851253
+      },
+      {
+        "component": "DRAM data movement",
+        "formula": "kv_bytes*8*dram_bit + kv_append*8*dram_bit",
+        "value_j_per_token": 0.01074266112,
+        "unit": "J/token",
+        "params": [
+          "kv_bits",
+          "dram_bit",
+          "sram_budget",
+          "head_dim",
+          "n_kv_heads"
+        ],
+        "status": "estimated",
+        "note": "IDENTICAL in every arm -- the dominant shared term. Charged from the project table's 20 pJ/bit, not Phase 4's 5 pJ/bit.",
+        "share_of_total": 0.32645764009693623
+      },
+      {
+        "component": "DRAM refresh",
+        "formula": "data_movement * dram_refresh_fraction",
+        "value_j_per_token": 0.0,
+        "unit": "J/token",
+        "params": [
+          "dram_refresh_fraction"
+        ],
+        "status": "assumed",
+        "note": "Not charged by Phase 4 at all.",
+        "share_of_total": 0.0
+      },
+      {
+        "component": "interconnect",
+        "formula": "act_bytes*2*8*e_noc_bit_mm*4 + inter_die*8*e_serdes_bit*(dies-1)",
+        "value_j_per_token": 1.57689053184e-05,
+        "unit": "J/token",
+        "params": [
+          "e_noc_bit_mm",
+          "e_serdes_bit",
+          "inter_die_bytes_per_token_per_layer"
+        ],
+        "status": "estimated",
+        "note": "On-die NoC plus inter-die serdes when the model spans dies.",
+        "share_of_total": 0.0004791996656743549
+      },
+      {
+        "component": "controller / non-linear FP32",
+        "formula": "n_fp32_ops * (0.5*e_add_fp32 + 0.5*e_mul_fp32)",
+        "value_j_per_token": 3.5704832e-05,
+        "unit": "J/token",
+        "params": [
+          "e_add_fp32",
+          "e_mul_fp32"
+        ],
+        "status": "estimated",
+        "note": "LayerNorm, softmax, RoPE, residuals. Phase 4's op count, unchanged.",
+        "share_of_total": 0.0010850305212622747
+      },
+      {
+        "component": "clock tree",
+        "formula": "clock_tree_fraction * (digital_mul + accumulate + controller)",
+        "value_j_per_token": 0.0,
+        "unit": "J/token",
+        "params": [
+          "clock_tree_fraction"
+        ],
+        "status": "assumed",
+        "note": "Phase 4 charged zero. Applied to every arm identically.",
+        "share_of_total": 0.0
+      },
+      {
+        "component": "NVM programming",
+        "formula": "0 (weights written once per deployment)",
+        "value_j_per_token": 0.0,
+        "unit": "J/token",
+        "params": [],
+        "status": "estimated",
+        "note": "Reported as an explicit zero rather than omitted, so its absence is a stated choice and not an oversight.",
+        "share_of_total": 0.0
+      },
+      {
+        "component": "static: die leakage",
+        "formula": "leakage_density * logic_area * powered_fraction * duration",
+        "value_j_per_token": 0.0074310750730029376,
+        "unit": "J/token",
+        "params": [
+          "leakage_density",
+          "powered_fraction",
+          "area"
+        ],
+        "status": "estimated",
+        "note": "8.87 W over 0.838 ms. Applies to the non-converter area only, so it cannot double count converter bias.",
+        "share_of_total": 0.2258221873162566
+      },
+      {
+        "component": "static: converter bias",
+        "formula": "n_converters * converter_static_w_each * powered_fraction * duration",
+        "value_j_per_token": 0.011328083617382398,
+        "unit": "J/token",
+        "params": [
+          "converter_static_w",
+          "adc_share",
+          "tile_cols",
+          "adc_bits"
+        ],
+        "status": "assumed",
+        "note": "13.52 W over 0.838 ms across 270336 converters. The single largest assumption in the model.",
+        "share_of_total": 0.3442479850422222
+      }
+    ],
+    "analog_bitserial": [
+      {
+        "component": "DAC",
+        "formula": "rows_per_tile * planes * n_matvecs * e_dac_conv",
+        "value_j_per_token": 0.0,
+        "unit": "J/token",
+        "params": [
+          "dac_bits",
+          "fom_dac",
+          "tile_rows",
+          "act_bits"
+        ],
+        "status": "estimated",
+        "note": "3072 conversions/matvec, 320.000 pJ each = FoM*2^6. Zero in the bit-serial arm, whose rows are driven by a 1-bit pulse.",
+        "share_of_total": 0.0
+      },
+      {
+        "component": "ADC",
+        "formula": "cols_per_tile * conv_per_col * n_matvecs * e_adc_conv",
+        "value_j_per_token": 0.00016609443840000002,
+        "unit": "J/token",
+        "params": [
+          "adc_bits",
+          "fom_adc",
+          "tile_cols",
+          "plane_adc_bits",
+          "charge_reuse"
+        ],
+        "status": "estimated",
+        "note": "3072 conversions/matvec. This is per COLUMN, not per MAC -- charging per MAC would overstate by 512x.",
+        "share_of_total": 0.005011226333673734
+      },
+      {
+        "component": "analog array conduction",
+        "formula": "V_read^2 * rows*cols*(g_on+g_off) * planes * t_settle",
+        "value_j_per_token": 6.191830242685671e-05,
+        "unit": "J/token",
+        "params": [
+          "v_read",
+          "g_on",
+          "g_off",
+          "tile_rows",
+          "tile_cols",
+          "devices_per_weight"
+        ],
+        "status": "simulated",
+        "note": "TileGeometry.energy_breakdown_j crossbar term. Dominated by the settling window, not by the conversion window.",
+        "share_of_total": 0.0018681337596059965
+      },
+      {
+        "component": "wordline drivers",
+        "formula": "rows * n_matvecs * planes * c_row_per_col*tile_cols*V_dd^2",
+        "value_j_per_token": 2.6575110144e-06,
+        "unit": "J/token",
+        "params": [
+          "v_dd_row",
+          "c_row_per_column",
+          "tile_rows",
+          "tile_cols"
+        ],
+        "status": "assumed",
+        "note": "Phase-4 a1_driver_energy E_SWITCH = C*V^2 at 0.8 V. This is 40x LARGER than the DAC FoM term, which is why the DAC FoM is inert.",
+        "share_of_total": 8.017962133877975e-05
+      },
+      {
+        "component": "bitline drivers / column buffers",
+        "formula": "cols * n_matvecs * p_bitline * t_window",
+        "value_j_per_token": 3.3256092834201604e-05,
+        "unit": "J/token",
+        "params": [
+          "tile_cols",
+          "tia_power"
+        ],
+        "status": "assumed",
+        "note": "One TIA-class buffer per column, held on for the full window. Phase 4 charged this identically.",
+        "share_of_total": 0.0010033677814334898
+      },
+      {
+        "component": "digital buffers (row/column registers)",
+        "formula": "(rows+cols) * planes * act_bits * e_flop_bit * n_matvecs",
+        "value_j_per_token": 1.9464192000000004e-05,
+        "unit": "J/token",
+        "params": [
+          "tile_rows",
+          "tile_cols",
+          "act_bits",
+          "e_flop_bit"
+        ],
+        "status": "estimated",
+        "note": "Register flops driving the row and column periphery, charged per plane. Small, but listed so the table sums to the model exactly.",
+        "share_of_total": 0.0005872530859773908
+      },
+      {
+        "component": "digital accumulation",
+        "formula": "(n_digital_macs + n_adc_conversions) * e_add_int32",
+        "value_j_per_token": 0.0002867331072,
+        "unit": "J/token",
+        "params": [
+          "e_add_int32",
+          "peak_macs"
+        ],
+        "status": "estimated",
+        "note": "One int32 add per ADC result plus one per digital MAC. Phase 4's formula, kept identical so it is not a free parameter.",
+        "share_of_total": 0.008651009096862896
+      },
+      {
+        "component": "digital multiply",
+        "formula": "n_digital_macs * e_mac_int4",
+        "value_j_per_token": 0.0001689255936,
+        "unit": "J/token",
+        "params": [
+          "e_mac_int4"
+        ],
+        "status": "estimated",
+        "note": "Residual GEMMs only in the hybrid.",
+        "share_of_total": 0.005096644964361354
+      },
+      {
+        "component": "NVM read",
+        "formula": "residual_weight_bits * nvm_read_multiple * e_sram_bit",
+        "value_j_per_token": 0.00284819456,
+        "unit": "J/token",
+        "params": [
+          "nvm_read_multiple",
+          "e_sram_bit",
+          "weight_bits"
+        ],
+        "status": "assumed",
+        "note": "NVM read priced as a multiple of an SRAM read. The hybrid reads only attention + LM-head weights; the control reads all of them.",
+        "share_of_total": 0.0859327242982404
+      },
+      {
+        "component": "SRAM read/write",
+        "formula": "act_bytes*8*(e_sram_bit+e_sram_bit_write)",
+        "value_j_per_token": 3.93216e-06,
+        "unit": "J/token",
+        "params": [
+          "e_sram_bit",
+          "e_sram_bit_write",
+          "sram_budget"
+        ],
+        "status": "estimated",
+        "note": "Zero for KV when the cache spills to DRAM.",
+        "share_of_total": 0.00011863698706613952
+      },
+      {
+        "component": "DRAM data movement",
+        "formula": "kv_bytes*8*dram_bit + kv_append*8*dram_bit",
+        "value_j_per_token": 0.01074266112,
+        "unit": "J/token",
+        "params": [
+          "kv_bits",
+          "dram_bit",
+          "sram_budget",
+          "head_dim",
+          "n_kv_heads"
+        ],
+        "status": "estimated",
+        "note": "IDENTICAL in every arm -- the dominant shared term. Charged from the project table's 20 pJ/bit, not Phase 4's 5 pJ/bit.",
+        "share_of_total": 0.3241162486646932
+      },
+      {
+        "component": "DRAM refresh",
+        "formula": "data_movement * dram_refresh_fraction",
+        "value_j_per_token": 0.0,
+        "unit": "J/token",
+        "params": [
+          "dram_refresh_fraction"
+        ],
+        "status": "assumed",
+        "note": "Not charged by Phase 4 at all.",
+        "share_of_total": 0.0
+      },
+      {
+        "component": "interconnect",
+        "formula": "act_bytes*2*8*e_noc_bit_mm*4 + inter_die*8*e_serdes_bit*(dies-1)",
+        "value_j_per_token": 1.57689053184e-05,
+        "unit": "J/token",
+        "params": [
+          "e_noc_bit_mm",
+          "e_serdes_bit",
+          "inter_die_bytes_per_token_per_layer"
+        ],
+        "status": "estimated",
+        "note": "On-die NoC plus inter-die serdes when the model spans dies.",
+        "share_of_total": 0.0004757627910121154
+      },
+      {
+        "component": "controller / non-linear FP32",
+        "formula": "n_fp32_ops * (0.5*e_add_fp32 + 0.5*e_mul_fp32)",
+        "value_j_per_token": 3.5704832e-05,
+        "unit": "J/token",
+        "params": [
+          "e_add_fp32",
+          "e_mul_fp32"
+        ],
+        "status": "estimated",
+        "note": "LayerNorm, softmax, RoPE, residuals. Phase 4's op count, unchanged.",
+        "share_of_total": 0.001077248558599519
+      },
+      {
+        "component": "clock tree",
+        "formula": "clock_tree_fraction * (digital_mul + accumulate + controller)",
+        "value_j_per_token": 0.0,
+        "unit": "J/token",
+        "params": [
+          "clock_tree_fraction"
+        ],
+        "status": "assumed",
+        "note": "Phase 4 charged zero. Applied to every arm identically.",
+        "share_of_total": 0.0
+      },
+      {
+        "component": "NVM programming",
+        "formula": "0 (weights written once per deployment)",
+        "value_j_per_token": 0.0,
+        "unit": "J/token",
+        "params": [],
+        "status": "estimated",
+        "note": "Reported as an explicit zero rather than omitted, so its absence is a stated choice and not an oversight.",
+        "share_of_total": 0.0
+      },
+      {
+        "component": "static: die leakage",
+        "formula": "leakage_density * logic_area * powered_fraction * duration",
+        "value_j_per_token": 0.0074310750730029376,
+        "unit": "J/token",
+        "params": [
+          "leakage_density",
+          "powered_fraction",
+          "area"
+        ],
+        "status": "estimated",
+        "note": "8.87 W over 0.838 ms. Applies to the non-converter area only, so it cannot double count converter bias.",
+        "share_of_total": 0.2242025648303633
+      },
+      {
+        "component": "static: converter bias",
+        "formula": "n_converters * converter_static_w_each * powered_fraction * duration",
+        "value_j_per_token": 0.011328083617382398,
+        "unit": "J/token",
+        "params": [
+          "converter_static_w",
+          "adc_share",
+          "tile_cols",
+          "adc_bits"
+        ],
+        "status": "assumed",
+        "note": "13.52 W over 0.838 ms across 270336 converters. The single largest assumption in the model.",
+        "share_of_total": 0.3417789992267717
+      }
+    ]
+  },
+  "boundary_inside": [
+    "NVM weight storage and its read energy",
+    "analog array conduction, wordline and bitline drive",
+    "DAC and ADC conversion (dynamic) and converter static bias",
+    "digital accumulation, int4 multiply, FP32 elementwise/softmax control",
+    "SRAM read/write for on-chip activations and any on-chip KV cache",
+    "DRAM read energy for KV traffic when the cache does not fit on chip",
+    "clock tree (fraction of clocked logic energy)",
+    "die leakage on the whole die area, converters included as area",
+    "NoC and inter-die serdes movement"
+  ],
+  "boundary_outside": [
+    "host CPU/GPU, PCIe, and any off-package link",
+    "DRAM refresh beyond the assumed fraction",
+    "voltage regulation and power delivery loss",
+    "cooling and thermal management",
+    "weight programming (one-time, not per token)",
+    "yield, test, and packaging cost",
+    "the energy of producing the model or the training run"
+  ]
+}

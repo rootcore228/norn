@@ -1,0 +1,220 @@
+{
+  "shape": "llama-7b",
+  "free_share": 256,
+  "free_tile": 1024,
+  "kv_spilling": [
+    {
+      "ctx": 512,
+      "kv_on_chip": false,
+      "share": 256,
+      "tile": 1024,
+      "ceiling_own": 3.4856268307535156,
+      "required_bias_own": {
+        "1.0": 0.002737040205888129,
+        "1.25": 0.001969402790612671,
+        "1.5": 0.0014576445137623657,
+        "2.0": 0.0008179466676994833
+      },
+      "ceiling_gated": 1.555625373937738,
+      "required_bias_gated": {
+        "1.0": 0.001370891838924505,
+        "1.25": 0.0006032544236490465,
+        "1.5": 9.149614679874091e-05,
+        "2.0": null
+      },
+      "ratio_at_nominal_bias_own": 3.3342288241172144,
+      "ratio_at_nominal_bias_gated": 1.5247266269256106,
+      "area_mm2": 261.34175334400004,
+      "static_power_w": 13.067087667200001,
+      "kv_bytes": 67108864.0,
+      "kv_fits_on_chip": true
+    },
+    {
+      "ctx": 1024,
+      "kv_on_chip": false,
+      "share": 256,
+      "tile": 1024,
+      "ceiling_own": 3.3335737648032877,
+      "required_bias_own": {
+        "1.0": 0.0030954624398083497,
+        "1.25": 0.0022110719367167166,
+        "1.5": 0.00162147826798896,
+        "2.0": 0.0008844861820792647
+      },
+      "ceiling_gated": 1.4462373324694329,
+      "required_bias_gated": {
+        "1.0": 0.0013643959055013948,
+        "1.25": 0.0004800054024097604,
+        "1.5": null,
+        "2.0": null
+      },
+      "ratio_at_nominal_bias_own": 3.2124841244283084,
+      "ratio_at_nominal_bias_gated": 1.4229676464428678,
+      "area_mm2": 328.4506173440001,
+      "static_power_w": 16.422530867200003,
+      "kv_bytes": 134217728.0,
+      "kv_fits_on_chip": true
+    },
+    {
+      "ctx": 1526,
+      "kv_on_chip": false,
+      "share": 256,
+      "tile": 1024,
+      "ceiling_own": 1.5400211323837378,
+      "required_bias_own": {
+        "1.0": 0.0018236420483229202,
+        "1.25": 0.0007835170887962675,
+        "1.5": 9.010044911183189e-05,
+        "2.0": null
+      },
+      "ceiling_gated": 1.2638723160022298,
+      "required_bias_gated": {
+        "1.0": 0.001085790781738823,
+        "1.25": 4.5665822212170206e-05,
+        "1.5": null,
+        "2.0": null
+      },
+      "ratio_at_nominal_bias_own": 1.5175520795019621,
+      "ratio_at_nominal_bias_gated": 1.2486991745135312,
+      "area_mm2": 194.23288934400006,
+      "static_power_w": 9.711644467200001,
+      "kv_bytes": 200015872.0,
+      "kv_fits_on_chip": false
+    },
+    {
+      "ctx": 2048,
+      "kv_on_chip": false,
+      "share": 256,
+      "tile": 1024,
+      "ceiling_own": 1.4283886973838795,
+      "required_bias_own": {
+        "1.0": 0.0016955889111768718,
+        "1.25": 0.0005648587817756469,
+        "1.5": null,
+        "2.0": null
+      },
+      "ceiling_gated": 1.2195958503295228,
+      "required_bias_gated": {
+        "1.0": 0.001017975111148436,
+        "1.25": null,
+        "1.5": null,
+        "2.0": null
+      },
+      "ratio_at_nominal_bias_own": 1.4105697515750477,
+      "ratio_at_nominal_bias_gated": 1.2065817625955726,
+      "area_mm2": 194.23288934400006,
+      "static_power_w": 9.711644467200001,
+      "kv_bytes": 268435456.0,
+      "kv_fits_on_chip": false
+    }
+  ],
+  "kv_on_chip": [
+    {
+      "ctx": 512,
+      "kv_on_chip": true,
+      "share": 256,
+      "tile": 1024,
+      "ceiling_own": 3.4856268307535156,
+      "required_bias_own": {
+        "1.0": 0.002737040205888129,
+        "1.25": 0.001969402790612671,
+        "1.5": 0.0014576445137623657,
+        "2.0": 0.0008179466676994833
+      },
+      "ceiling_gated": 1.555625373937738,
+      "required_bias_gated": {
+        "1.0": 0.001370891838924505,
+        "1.25": 0.0006032544236490465,
+        "1.5": 9.149614679874091e-05,
+        "2.0": null
+      },
+      "ratio_at_nominal_bias_own": 3.3342288241172144,
+      "ratio_at_nominal_bias_gated": 1.5247266269256106,
+      "area_mm2": 261.34175334400004,
+      "static_power_w": 13.067087667200001,
+      "kv_bytes": 67108864.0,
+      "kv_fits_on_chip": true
+    },
+    {
+      "ctx": 1024,
+      "kv_on_chip": true,
+      "share": 256,
+      "tile": 1024,
+      "ceiling_own": 3.3335737648032877,
+      "required_bias_own": {
+        "1.0": 0.0030954624398083497,
+        "1.25": 0.0022110719367167166,
+        "1.5": 0.00162147826798896,
+        "2.0": 0.0008844861820792647
+      },
+      "ceiling_gated": 1.4462373324694329,
+      "required_bias_gated": {
+        "1.0": 0.0013643959055013948,
+        "1.25": 0.0004800054024097604,
+        "1.5": null,
+        "2.0": null
+      },
+      "ratio_at_nominal_bias_own": 3.2124841244283084,
+      "ratio_at_nominal_bias_gated": 1.4229676464428678,
+      "area_mm2": 328.4506173440001,
+      "static_power_w": 16.422530867200003,
+      "kv_bytes": 134217728.0,
+      "kv_fits_on_chip": true
+    },
+    {
+      "ctx": 1526,
+      "kv_on_chip": true,
+      "share": 256,
+      "tile": 1024,
+      "ceiling_own": 3.2253154434170987,
+      "required_bias_own": {
+        "1.0": 0.0034428553212073948,
+        "1.25": 0.0024448579838151126,
+        "1.5": 0.0017795264255535924,
+        "2.0": 0.0009478619777266901
+      },
+      "ceiling_gated": 1.3739378265582616,
+      "required_bias_gated": {
+        "1.0": 0.0013580998646432452,
+        "1.25": 0.00036010252725096343,
+        "1.5": null,
+        "2.0": null
+      },
+      "ratio_at_nominal_bias_own": 3.1243433032232826,
+      "ratio_at_nominal_bias_gated": 1.35527975947388,
+      "area_mm2": 394.24876134400006,
+      "static_power_w": 19.7124380672,
+      "kv_bytes": 200015872.0,
+      "kv_fits_on_chip": true
+    },
+    {
+      "ctx": 2048,
+      "kv_on_chip": true,
+      "share": 256,
+      "tile": 1024,
+      "ceiling_own": 3.1392961270725968,
+      "required_bias_own": {
+        "1.0": 0.0037999308499358725,
+        "1.25": 0.0026846941092728473,
+        "1.5": 0.0019412029488308324,
+        "2.0": 0.0010118389982783126
+      },
+      "ceiling_gated": 1.3199457035740736,
+      "required_bias_gated": {
+        "1.0": 0.0013516283384874244,
+        "1.25": 0.0002363915978244004,
+        "1.5": null,
+        "2.0": null
+      },
+      "ratio_at_nominal_bias_own": 3.053347017636197,
+      "ratio_at_nominal_bias_gated": 1.3045061362867367,
+      "area_mm2": 462.66834534400004,
+      "static_power_w": 23.133417267200002,
+      "kv_bytes": 268435456.0,
+      "kv_fits_on_chip": true
+    }
+  ],
+  "breakeven_bias_at_shipped_knobs_own_w": 0.00010605519707975172,
+  "breakeven_bias_at_shipped_knobs_gated_w": 6.370433457797447e-05,
+  "note": "required_bias_* is the converter bias at which the hybrid reaches the target with sharing 1:256 and a 1024-row tile. 'null' means the target is above the ceiling, i.e. no bias reduction can reach it. The ceiling itself is at zero bias."
+}

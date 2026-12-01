@@ -1,0 +1,554 @@
+{
+ "experiment": "run_memory_footprint",
+ "tech_note": "NVM programming/read parameters are literature-typical values in ROMCIMConfig, not measurements made in this project",
+ "models": {
+  "tiny_1m": {
+   "model": {
+    "vocab_size": 2048,
+    "d_model": 128,
+    "n_layers": 4,
+    "d_ff": 384,
+    "n_heads": 4,
+    "n_kv_heads": 2,
+    "params": 1049600
+   },
+   "formats": {
+    "int4": {
+     "logical_weights": 1048576,
+     "padded_weights": 1114112,
+     "tiles": 68,
+     "packed_bytes": 1048576,
+     "packed_MB": 1.048576,
+     "padded_differential_bytes": 1114112,
+     "padded_differential_MB": 1.114112,
+     "program_energy_j_full": 2.228224e-06,
+     "program_time_s_full": 0.044564480000000004,
+     "read_energy_j_per_token_upper_bound": 4.456448e-10
+    },
+    "int8": {
+     "logical_weights": 1048576,
+     "padded_weights": 1114112,
+     "tiles": 68,
+     "packed_bytes": 2097152,
+     "packed_MB": 2.097152,
+     "padded_differential_bytes": 2228224,
+     "padded_differential_MB": 2.228224,
+     "program_energy_j_full": 2.228224e-06,
+     "program_time_s_full": 0.044564480000000004,
+     "read_energy_j_per_token_upper_bound": 4.456448e-10
+    }
+   },
+   "kv_cache": {
+    "bytes_per_token_fp16": 1024,
+    "bytes_per_token_int8": 512,
+    "MB_at_2048_tokens_fp16": 2.097152,
+    "MB_at_8192_tokens_fp16": 8.388608
+   },
+   "adapters": {
+    "rank4": {
+     "bytes_all_layers_bf16": 95232,
+     "bytes_attention_only_bf16": 28672,
+     "bytes_ffn_only_bf16": 49152,
+     "fraction_of_base_int4": 0.0908203125
+    },
+    "rank8": {
+     "bytes_all_layers_bf16": 190464,
+     "bytes_attention_only_bf16": 57344,
+     "bytes_ffn_only_bf16": 98304,
+     "fraction_of_base_int4": 0.181640625
+    },
+    "rank16": {
+     "bytes_all_layers_bf16": 380928,
+     "bytes_attention_only_bf16": 114688,
+     "bytes_ffn_only_bf16": 196608,
+     "fraction_of_base_int4": 0.36328125
+    },
+    "rank32": {
+     "bytes_all_layers_bf16": 761856,
+     "bytes_attention_only_bf16": 229376,
+     "bytes_ffn_only_bf16": 393216,
+     "fraction_of_base_int4": 0.7265625
+    },
+    "rank64": {
+     "bytes_all_layers_bf16": 1523712,
+     "bytes_attention_only_bf16": 458752,
+     "bytes_ffn_only_bf16": 786432,
+     "fraction_of_base_int4": 1.453125
+    }
+   },
+   "program_cost_int4": {
+    "cells": 2228224.0,
+    "energy_j": 2.228224e-06,
+    "time_s": 0.044564480000000004,
+    "per_1pct": {
+     "cells": 22282.24,
+     "energy_j": 2.228224e-08,
+     "time_s": 0.00044564480000000003
+    },
+    "endurance_1e6_cycles_full_rewrites": 1000000
+   },
+   "brief_300MB_answer": {
+    "int4_MB": 1.048576,
+    "int4_padded_MB": 1.114112,
+    "base_fits_in_300MB": true,
+    "adapter_rank8_fraction_of_budget": 0.00063488
+   }
+  },
+  "small_5_8m": {
+   "model": {
+    "vocab_size": 4096,
+    "d_model": 256,
+    "n_layers": 6,
+    "d_ff": 768,
+    "n_heads": 8,
+    "n_kv_heads": 4,
+    "params": 5770240
+   },
+   "formats": {
+    "int4": {
+     "logical_weights": 5767168,
+     "padded_weights": 5767168,
+     "tiles": 352,
+     "packed_bytes": 5767168,
+     "packed_MB": 5.767168,
+     "padded_differential_bytes": 5767168,
+     "padded_differential_MB": 5.767168,
+     "program_energy_j_full": 1.1534335999999999e-05,
+     "program_time_s_full": 0.23068672,
+     "read_energy_j_per_token_upper_bound": 2.3068672e-09
+    },
+    "int8": {
+     "logical_weights": 5767168,
+     "padded_weights": 5767168,
+     "tiles": 352,
+     "packed_bytes": 11534336,
+     "packed_MB": 11.534336,
+     "padded_differential_bytes": 11534336,
+     "padded_differential_MB": 11.534336,
+     "program_energy_j_full": 1.1534335999999999e-05,
+     "program_time_s_full": 0.23068672,
+     "read_energy_j_per_token_upper_bound": 2.3068672e-09
+    }
+   },
+   "kv_cache": {
+    "bytes_per_token_fp16": 3072,
+    "bytes_per_token_int8": 1536,
+    "MB_at_2048_tokens_fp16": 6.291456,
+    "MB_at_8192_tokens_fp16": 25.165824
+   },
+   "adapters": {
+    "rank4": {
+     "bytes_all_layers_bf16": 268288,
+     "bytes_attention_only_bf16": 86016,
+     "bytes_ffn_only_bf16": 147456,
+     "fraction_of_base_int4": 0.04651988636363636
+    },
+    "rank8": {
+     "bytes_all_layers_bf16": 536576,
+     "bytes_attention_only_bf16": 172032,
+     "bytes_ffn_only_bf16": 294912,
+     "fraction_of_base_int4": 0.09303977272727272
+    },
+    "rank16": {
+     "bytes_all_layers_bf16": 1073152,
+     "bytes_attention_only_bf16": 344064,
+     "bytes_ffn_only_bf16": 589824,
+     "fraction_of_base_int4": 0.18607954545454544
+    },
+    "rank32": {
+     "bytes_all_layers_bf16": 2146304,
+     "bytes_attention_only_bf16": 688128,
+     "bytes_ffn_only_bf16": 1179648,
+     "fraction_of_base_int4": 0.3721590909090909
+    },
+    "rank64": {
+     "bytes_all_layers_bf16": 4292608,
+     "bytes_attention_only_bf16": 1376256,
+     "bytes_ffn_only_bf16": 2359296,
+     "fraction_of_base_int4": 0.7443181818181818
+    }
+   },
+   "program_cost_int4": {
+    "cells": 11534336.0,
+    "energy_j": 1.1534335999999999e-05,
+    "time_s": 0.23068672,
+    "per_1pct": {
+     "cells": 115343.36,
+     "energy_j": 1.1534336e-07,
+     "time_s": 0.0023068672000000003
+    },
+    "endurance_1e6_cycles_full_rewrites": 1000000
+   },
+   "brief_300MB_answer": {
+    "int4_MB": 5.767168,
+    "int4_padded_MB": 5.767168,
+    "base_fits_in_300MB": true,
+    "adapter_rank8_fraction_of_budget": 0.0017885866666666667
+   }
+  },
+  "medium_30m": {
+   "model": {
+    "vocab_size": 8192,
+    "d_model": 512,
+    "n_layers": 8,
+    "d_ff": 1408,
+    "n_heads": 8,
+    "n_kv_heads": 2,
+    "params": 26746880
+   },
+   "formats": {
+    "int4": {
+     "logical_weights": 26738688,
+     "padded_weights": 26738688,
+     "tiles": 1632,
+     "packed_bytes": 26738688,
+     "packed_MB": 26.738688,
+     "padded_differential_bytes": 26738688,
+     "padded_differential_MB": 26.738688,
+     "program_energy_j_full": 5.3477376e-05,
+     "program_time_s_full": 1.06954752,
+     "read_energy_j_per_token_upper_bound": 1.06954752e-08
+    },
+    "int8": {
+     "logical_weights": 26738688,
+     "padded_weights": 26738688,
+     "tiles": 1632,
+     "packed_bytes": 53477376,
+     "packed_MB": 53.477376,
+     "padded_differential_bytes": 53477376,
+     "padded_differential_MB": 53.477376,
+     "program_energy_j_full": 5.3477376e-05,
+     "program_time_s_full": 1.06954752,
+     "read_energy_j_per_token_upper_bound": 1.06954752e-08
+    }
+   },
+   "kv_cache": {
+    "bytes_per_token_fp16": 4096,
+    "bytes_per_token_int8": 2048,
+    "MB_at_2048_tokens_fp16": 8.388608,
+    "MB_at_8192_tokens_fp16": 33.554432
+   },
+   "adapters": {
+    "rank4": {
+     "bytes_all_layers_bf16": 651264,
+     "bytes_attention_only_bf16": 212992,
+     "bytes_ffn_only_bf16": 368640,
+     "fraction_of_base_int4": 0.024356617647058824
+    },
+    "rank8": {
+     "bytes_all_layers_bf16": 1302528,
+     "bytes_attention_only_bf16": 425984,
+     "bytes_ffn_only_bf16": 737280,
+     "fraction_of_base_int4": 0.04871323529411765
+    },
+    "rank16": {
+     "bytes_all_layers_bf16": 2605056,
+     "bytes_attention_only_bf16": 851968,
+     "bytes_ffn_only_bf16": 1474560,
+     "fraction_of_base_int4": 0.0974264705882353
+    },
+    "rank32": {
+     "bytes_all_layers_bf16": 5210112,
+     "bytes_attention_only_bf16": 1703936,
+     "bytes_ffn_only_bf16": 2949120,
+     "fraction_of_base_int4": 0.1948529411764706
+    },
+    "rank64": {
+     "bytes_all_layers_bf16": 10420224,
+     "bytes_attention_only_bf16": 3407872,
+     "bytes_ffn_only_bf16": 5898240,
+     "fraction_of_base_int4": 0.3897058823529412
+    }
+   },
+   "program_cost_int4": {
+    "cells": 53477376.0,
+    "energy_j": 5.3477376e-05,
+    "time_s": 1.06954752,
+    "per_1pct": {
+     "cells": 534773.76,
+     "energy_j": 5.3477376e-07,
+     "time_s": 0.0106954752
+    },
+    "endurance_1e6_cycles_full_rewrites": 1000000
+   },
+   "brief_300MB_answer": {
+    "int4_MB": 26.738688,
+    "int4_padded_MB": 26.738688,
+    "base_fits_in_300MB": true,
+    "adapter_rank8_fraction_of_budget": 0.00434176
+   }
+  },
+  "large_110m": {
+   "model": {
+    "vocab_size": 32000,
+    "d_model": 768,
+    "n_layers": 12,
+    "d_ff": 2048,
+    "n_heads": 12,
+    "n_kv_heads": 4,
+    "params": 100091904
+   },
+   "formats": {
+    "int4": {
+     "logical_weights": 100073472,
+     "padded_weights": 100073472,
+     "tiles": 6108,
+     "packed_bytes": 100073472,
+     "packed_MB": 100.073472,
+     "padded_differential_bytes": 100073472,
+     "padded_differential_MB": 100.073472,
+     "program_energy_j_full": 0.000200146944,
+     "program_time_s_full": 4.00293888,
+     "read_energy_j_per_token_upper_bound": 4.00293888e-08
+    },
+    "int8": {
+     "logical_weights": 100073472,
+     "padded_weights": 100073472,
+     "tiles": 6108,
+     "packed_bytes": 200146944,
+     "packed_MB": 200.146944,
+     "padded_differential_bytes": 200146944,
+     "padded_differential_MB": 200.146944,
+     "program_energy_j_full": 0.000200146944,
+     "program_time_s_full": 4.00293888,
+     "read_energy_j_per_token_upper_bound": 4.00293888e-08
+    }
+   },
+   "kv_cache": {
+    "bytes_per_token_fp16": 12288,
+    "bytes_per_token_int8": 6144,
+    "MB_at_2048_tokens_fp16": 25.165824,
+    "MB_at_8192_tokens_fp16": 100.663296
+   },
+   "adapters": {
+    "rank4": {
+     "bytes_all_layers_bf16": 1564672,
+     "bytes_attention_only_bf16": 491520,
+     "bytes_ffn_only_bf16": 811008,
+     "fraction_of_base_int4": 0.01563523248199083
+    },
+    "rank8": {
+     "bytes_all_layers_bf16": 3129344,
+     "bytes_attention_only_bf16": 983040,
+     "bytes_ffn_only_bf16": 1622016,
+     "fraction_of_base_int4": 0.03127046496398166
+    },
+    "rank16": {
+     "bytes_all_layers_bf16": 6258688,
+     "bytes_attention_only_bf16": 1966080,
+     "bytes_ffn_only_bf16": 3244032,
+     "fraction_of_base_int4": 0.06254092992796333
+    },
+    "rank32": {
+     "bytes_all_layers_bf16": 12517376,
+     "bytes_attention_only_bf16": 3932160,
+     "bytes_ffn_only_bf16": 6488064,
+     "fraction_of_base_int4": 0.12508185985592665
+    },
+    "rank64": {
+     "bytes_all_layers_bf16": 25034752,
+     "bytes_attention_only_bf16": 7864320,
+     "bytes_ffn_only_bf16": 12976128,
+     "fraction_of_base_int4": 0.2501637197118533
+    }
+   },
+   "program_cost_int4": {
+    "cells": 200146944.0,
+    "energy_j": 0.000200146944,
+    "time_s": 4.00293888,
+    "per_1pct": {
+     "cells": 2001469.44,
+     "energy_j": 2.00146944e-06,
+     "time_s": 0.0400293888
+    },
+    "endurance_1e6_cycles_full_rewrites": 1000000
+   },
+   "brief_300MB_answer": {
+    "int4_MB": 100.073472,
+    "int4_padded_MB": 100.073472,
+    "base_fits_in_300MB": true,
+    "adapter_rank8_fraction_of_budget": 0.010431146666666667
+   }
+  }
+ },
+ "adapter_budget": {
+  "budget_bytes": 300000000,
+  "budget_MB": 300.0,
+  "by_rank": {
+   "rank4": {
+    "tiny_1m": {
+     "bytes_per_adapter": 95232,
+     "resident_adapters": 3150
+    },
+    "small_5_8m": {
+     "bytes_per_adapter": 268288,
+     "resident_adapters": 1118
+    },
+    "medium_30m": {
+     "bytes_per_adapter": 651264,
+     "resident_adapters": 460
+    },
+    "large_110m": {
+     "bytes_per_adapter": 1564672,
+     "resident_adapters": 191
+    }
+   },
+   "rank8": {
+    "tiny_1m": {
+     "bytes_per_adapter": 190464,
+     "resident_adapters": 1575
+    },
+    "small_5_8m": {
+     "bytes_per_adapter": 536576,
+     "resident_adapters": 559
+    },
+    "medium_30m": {
+     "bytes_per_adapter": 1302528,
+     "resident_adapters": 230
+    },
+    "large_110m": {
+     "bytes_per_adapter": 3129344,
+     "resident_adapters": 95
+    }
+   },
+   "rank16": {
+    "tiny_1m": {
+     "bytes_per_adapter": 380928,
+     "resident_adapters": 787
+    },
+    "small_5_8m": {
+     "bytes_per_adapter": 1073152,
+     "resident_adapters": 279
+    },
+    "medium_30m": {
+     "bytes_per_adapter": 2605056,
+     "resident_adapters": 115
+    },
+    "large_110m": {
+     "bytes_per_adapter": 6258688,
+     "resident_adapters": 47
+    }
+   },
+   "rank32": {
+    "tiny_1m": {
+     "bytes_per_adapter": 761856,
+     "resident_adapters": 393
+    },
+    "small_5_8m": {
+     "bytes_per_adapter": 2146304,
+     "resident_adapters": 139
+    },
+    "medium_30m": {
+     "bytes_per_adapter": 5210112,
+     "resident_adapters": 57
+    },
+    "large_110m": {
+     "bytes_per_adapter": 12517376,
+     "resident_adapters": 23
+    }
+   },
+   "rank64": {
+    "tiny_1m": {
+     "bytes_per_adapter": 1523712,
+     "resident_adapters": 196
+    },
+    "small_5_8m": {
+     "bytes_per_adapter": 4292608,
+     "resident_adapters": 69
+    },
+    "medium_30m": {
+     "bytes_per_adapter": 10420224,
+     "resident_adapters": 28
+    },
+    "large_110m": {
+     "bytes_per_adapter": 25034752,
+     "resident_adapters": 11
+    }
+   }
+  },
+  "verdict": {
+   "115M_param_model_rank8_adapter_MB": 3.129344,
+   "115M_param_model_rank16_adapter_MB": 6.258688,
+   "rank8_adapters_resident_in_300MB": 95,
+   "rank16_adapters_resident_in_300MB": 47,
+   "base_model_int4_MB": 100.073472,
+   "statement": "300 MB is NOT a base-weight budget for a useful model: a 115M parameter model needs 100 MB at INT4.  300 MB is a sensible ADAPTER budget: it holds 95 rank-8 adapters (or 47 rank-16) for that model, i.e. dozens of simultaneous task/persona adapters, which is what the NAUU needs."
+  }
+ },
+ "kv_cache": {
+  "tiny_1m": {
+   "512_tokens_8b": 262144,
+   "512_tokens_16b": 524288,
+   "2048_tokens_8b": 1048576,
+   "2048_tokens_16b": 2097152,
+   "8192_tokens_8b": 4194304,
+   "8192_tokens_16b": 8388608,
+   "32768_tokens_8b": 16777216,
+   "32768_tokens_16b": 33554432
+  },
+  "small_5_8m": {
+   "512_tokens_8b": 786432,
+   "512_tokens_16b": 1572864,
+   "2048_tokens_8b": 3145728,
+   "2048_tokens_16b": 6291456,
+   "8192_tokens_8b": 12582912,
+   "8192_tokens_16b": 25165824,
+   "32768_tokens_8b": 50331648,
+   "32768_tokens_16b": 100663296
+  },
+  "medium_30m": {
+   "512_tokens_8b": 1048576,
+   "512_tokens_16b": 2097152,
+   "2048_tokens_8b": 4194304,
+   "2048_tokens_16b": 8388608,
+   "8192_tokens_8b": 16777216,
+   "8192_tokens_16b": 33554432,
+   "32768_tokens_8b": 67108864,
+   "32768_tokens_16b": 134217728
+  },
+  "large_110m": {
+   "512_tokens_8b": 3145728,
+   "512_tokens_16b": 6291456,
+   "2048_tokens_8b": 12582912,
+   "2048_tokens_16b": 25165824,
+   "8192_tokens_8b": 50331648,
+   "8192_tokens_16b": 100663296,
+   "32768_tokens_8b": 201326592,
+   "32768_tokens_16b": 402653184
+  }
+ },
+ "table": [
+  {
+   "model": "tiny_1m",
+   "params": 1049600,
+   "int4_MB": 1.048576,
+   "int8_MB": 2.097152,
+   "int4_padded_MB": 1.114112,
+   "adapter_rank8_MB": 0.190464
+  },
+  {
+   "model": "small_5_8m",
+   "params": 5770240,
+   "int4_MB": 5.767168,
+   "int8_MB": 11.534336,
+   "int4_padded_MB": 5.767168,
+   "adapter_rank8_MB": 0.536576
+  },
+  {
+   "model": "medium_30m",
+   "params": 26746880,
+   "int4_MB": 26.738688,
+   "int8_MB": 53.477376,
+   "int4_padded_MB": 26.738688,
+   "adapter_rank8_MB": 1.302528
+  },
+  {
+   "model": "large_110m",
+   "params": 100091904,
+   "int4_MB": 100.073472,
+   "int8_MB": 200.146944,
+   "int4_padded_MB": 100.073472,
+   "adapter_rank8_MB": 3.129344
+  }
+ ]
+}

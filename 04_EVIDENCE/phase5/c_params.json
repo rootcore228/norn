@@ -1,0 +1,740 @@
+{
+  "by_status": {
+    "simulated": [
+      {
+        "name": "t_settle",
+        "value": 5.767168e-09,
+        "unit": "s",
+        "source": "TileGeometry.rc_settling_s = 2.2 * (rows*10) * (rows*1e-15) at rows=512",
+        "status": "simulated",
+        "note": "Lumped single-pole RC of the column line; the standard conservative form."
+      }
+    ],
+    "estimated": [
+      {
+        "name": "e_add_fp32",
+        "value": 9e-13,
+        "unit": "J/add",
+        "source": "norn.core.energy.HOROWITZ_45NM (Horowitz, ISSCC 2014)",
+        "status": "estimated",
+        "note": ""
+      },
+      {
+        "name": "e_add_int32",
+        "value": 1e-13,
+        "unit": "J/add",
+        "source": "norn.core.energy.HOROWITZ_45NM (Horowitz, ISSCC 2014)",
+        "status": "estimated",
+        "note": ""
+      },
+      {
+        "name": "e_dram_bit",
+        "value": 2e-11,
+        "unit": "J/bit",
+        "source": "norn.core.energy.HOROWITZ_45NM (640 pJ / 32 bit word)",
+        "status": "estimated",
+        "note": ""
+      },
+      {
+        "name": "e_mac_int4",
+        "value": 6e-14,
+        "unit": "J/MAC",
+        "source": "norn.core.energy.HOROWITZ_45NM (Horowitz, ISSCC 2014, 45nm/0.9V)",
+        "status": "estimated",
+        "note": ""
+      },
+      {
+        "name": "e_mac_int8",
+        "value": 2e-13,
+        "unit": "J/MAC",
+        "source": "norn.core.energy.HOROWITZ_45NM (Horowitz, ISSCC 2014)",
+        "status": "estimated",
+        "note": ""
+      },
+      {
+        "name": "e_mul_fp32",
+        "value": 3.7e-12,
+        "unit": "J/mul",
+        "source": "norn.core.energy.HOROWITZ_45NM (Horowitz, ISSCC 2014)",
+        "status": "estimated",
+        "note": ""
+      },
+      {
+        "name": "e_noc_bit_mm",
+        "value": 6e-16,
+        "unit": "J/bit/mm",
+        "source": "norn.core.energy.HOROWITZ_45NM",
+        "status": "estimated",
+        "note": ""
+      },
+      {
+        "name": "e_serdes_bit",
+        "value": 5e-12,
+        "unit": "J/bit",
+        "source": "norn.core.energy.HOROWITZ_45NM",
+        "status": "estimated",
+        "note": ""
+      },
+      {
+        "name": "e_sram_bit",
+        "value": 1.5625e-13,
+        "unit": "J/bit",
+        "source": "norn.core.energy.HOROWITZ_45NM (5 pJ / 32 bit word)",
+        "status": "estimated",
+        "note": ""
+      },
+      {
+        "name": "e_sram_bit_write",
+        "value": 3.125e-13,
+        "unit": "J/bit",
+        "source": "norn.core.energy.HOROWITZ_45NM (10 pJ / 32 bit word)",
+        "status": "estimated",
+        "note": ""
+      },
+      {
+        "name": "fom_adc",
+        "value": 5e-14,
+        "unit": "J per conversion-step",
+        "source": "norn.core.energy.HOROWITZ_45NM (Walden 1999 / Murmann survey)",
+        "status": "estimated",
+        "note": "E_conv = fom * 2**bits.  Mid-range for a >=4-bit converter at hundreds of MHz."
+      },
+      {
+        "name": "fom_dac",
+        "value": 5e-15,
+        "unit": "J per conversion-step",
+        "source": "norn.core.energy.HOROWITZ_45NM (Walden 1999 / Murmann survey)",
+        "status": "estimated",
+        "note": ""
+      }
+    ],
+    "assumed": [
+      {
+        "name": "act_bits",
+        "value": 6,
+        "unit": "bit",
+        "source": "phase4 CONTRACT \u00a707 (20-25 dB SQNR requirement)",
+        "status": "assumed",
+        "note": "6-bit activations = 6 planes in the bit-serial arm, so it multiplies both the settle windows and the conversions per column."
+      },
+      {
+        "name": "adc_bits",
+        "value": 6,
+        "unit": "bit",
+        "source": "phase4 a4 operating point; equal-converter fix",
+        "status": "assumed",
+        "note": "The equal-converter rule pins this at 6 for BOTH analog arms, because Gate 3 compares like with like.  Its cost scales as 2**bits in area and bias."
+      },
+      {
+        "name": "adc_power_budget",
+        "value": 0.005,
+        "unit": "W/converter",
+        "source": "TileGeometry.adc_power_w (ASSUMPTION-8)",
+        "status": "assumed",
+        "note": "Fixes the achievable sample rate via fs = P / (FoM * 2**bits)."
+      },
+      {
+        "name": "c_device",
+        "value": 1e-15,
+        "unit": "F",
+        "source": "TileGeometry.c_device_f (ASSUMPTION-2)",
+        "status": "assumed",
+        "note": "1 fF per cell junction+line.  Feeds the RC settling time, which IS on the critical path for the analog arm at low sharing."
+      },
+      {
+        "name": "c_row_per_column",
+        "value": 1.5625e-16,
+        "unit": "F/column",
+        "source": "Agent1 a1_driver_energy.CONSTANTS['C_ROW'] = 20 fF per 128-column segment",
+        "status": "assumed",
+        "note": "Derived from a 128-column segment; scaled to 512 columns in the model.  Assumed because no netlist exists."
+      },
+      {
+        "name": "cell_f2",
+        "value": 12.0,
+        "unit": "F^2",
+        "source": "TileGeometry.cell_area_factor_f2 (ASSUMPTION-6)",
+        "status": "assumed",
+        "note": "Differential pair = two 6F^2 cells.  Sets array area, hence leakage and the area budget, hence whether the KV cache fits on chip."
+      },
+      {
+        "name": "clock_tree_fraction",
+        "value": 0.15,
+        "unit": "x logic dynamic",
+        "source": "no source: Phase 4 charged no clock tree at all",
+        "status": "assumed",
+        "note": "Clock distribution is charged as a fraction of the logic dynamic energy it clocks.  Applied identically to every arm, so it cannot favour one."
+      },
+      {
+        "name": "converter_area_um2_per_6b",
+        "value": 1000.0,
+        "unit": "um^2/converter",
+        "source": "norn.core.architecture.TileGeometry.adc_area_um2 (ASSUMPTION-10)",
+        "status": "assumed",
+        "note": "A 6-bit SAR with reference buffer in ~1,000 um^2 is aggressive but not absurd; it is what makes converters 60% of the hybrid die at 1:32 sharing."
+      },
+      {
+        "name": "converter_static_w_per_6b",
+        "value": 5e-05,
+        "unit": "W/converter",
+        "source": "norn.energy.leakage.CONVERTER_STATIC_W_PER_6B_ADC",
+        "status": "assumed",
+        "note": "Comparator bias + reference buffer of one 6-bit SAR.  Scales as 2**(bits-6).  This is the single largest static assumption in the model."
+      },
+      {
+        "name": "dac_bits",
+        "value": 6,
+        "unit": "bit",
+        "source": "phase4 a4 operating point",
+        "status": "assumed",
+        "note": "DAC resolution for the multi-level arm.  Its FoM term is 0.004% of the token because row-line charging dominates it."
+      },
+      {
+        "name": "digital_power_density",
+        "value": 10.0,
+        "unit": "W/mm^2",
+        "source": "phase4 agent4_energy.EnergyParams",
+        "status": "assumed",
+        "note": "Used only to turn a peak-MAC figure into a digital area.  10 W/mm^2 is a hot but real dense-logic number."
+      },
+      {
+        "name": "dram_bw",
+        "value": 1000000000000.0,
+        "unit": "B/s",
+        "source": "phase4 agent4_energy.EnergyParams",
+        "status": "assumed",
+        "note": "1 TB/s to HBM-class memory.  Affects latency, not the per-bit DRAM energy that dominates the token."
+      },
+      {
+        "name": "dram_refresh_fraction",
+        "value": 0.05,
+        "unit": "x DRAM read energy",
+        "source": "no source: Phase 4 charged no refresh",
+        "status": "assumed",
+        "note": "tREFI refresh at ~85 C is a few percent of streaming read energy.  Only charged when the KV cache spills off chip."
+      },
+      {
+        "name": "feature_size",
+        "value": 2e-08,
+        "unit": "m",
+        "source": "TileGeometry.feature_size_m (ASSUMPTION-5)",
+        "status": "assumed",
+        "note": "20 nm drawn feature, consistent with the 45 nm Horowitz electrical point being conservative rather than matched."
+      },
+      {
+        "name": "fixed_logic_area",
+        "value": 4.0,
+        "unit": "mm^2",
+        "source": "phase4 agent4_energy.EnergyParams",
+        "status": "assumed",
+        "note": "Controller, NoC endpoints and I/O ring.  Leaks 0.2 W at nominal density."
+      },
+      {
+        "name": "g_off",
+        "value": 1e-07,
+        "unit": "S",
+        "source": "TileGeometry.g_min_s (ASSUMPTION-3)",
+        "status": "assumed",
+        "note": "100:1 on/off.  A real HfO2 device is worse; the array term is negligible either way, so this does not carry Gate 3."
+      },
+      {
+        "name": "g_on",
+        "value": 1e-05,
+        "unit": "S",
+        "source": "TileGeometry.g_max_s (ASSUMPTION-3)",
+        "status": "assumed",
+        "note": "100:1 on/off ratio at the low-current end of the HfO2 range."
+      },
+      {
+        "name": "inter_die_bytes_per_token_per_layer",
+        "value": 4096.0,
+        "unit": "B",
+        "source": "phase4 agent4_energy.EnergyParams",
+        "status": "assumed",
+        "note": "Activation traffic crossing a die boundary when the model is partitioned.  Charged at the serdes rate; negligible at 7B."
+      },
+      {
+        "name": "kv_bits",
+        "value": 4,
+        "unit": "bit",
+        "source": "phase4 a4 operating point",
+        "status": "assumed",
+        "note": "4-bit KV cache: 131,072 B/token at 7B.  Doubling it halves the context at which the cache leaves the chip."
+      },
+      {
+        "name": "leakage_density",
+        "value": 0.05,
+        "unit": "W/mm^2",
+        "source": "norn.energy.leakage.LEAKAGE_DENSITY_NOMINAL_W_PER_MM2 (ASSUMPTION-L1)",
+        "status": "assumed",
+        "note": "Declared band (0.01, 0.2) W/mm^2."
+      },
+      {
+        "name": "nvm_bw",
+        "value": 2000000000000.0,
+        "unit": "B/s",
+        "source": "phase4 agent4_energy.EnergyParams (no citation)",
+        "status": "assumed",
+        "note": "Aggregate NVM read bandwidth.  Generous, and generous *to the digital control*."
+      },
+      {
+        "name": "nvm_read_multiple",
+        "value": 2.0,
+        "unit": "x SRAM bit energy",
+        "source": "phase4 a5_memory.json ASSUMPTION-11",
+        "status": "assumed",
+        "note": "NVM sense-amp read cost in units of an SRAM bit (0.156 pJ)."
+      },
+      {
+        "name": "peak_macs",
+        "value": 50000000000000.0,
+        "unit": "MAC/s",
+        "source": "phase4 agent4_energy.EnergyParams",
+        "status": "assumed",
+        "note": "INT4 digital engine at 1 GHz.  Applied identically to all three arms."
+      },
+      {
+        "name": "periphery_overhead",
+        "value": 2.0,
+        "unit": "x",
+        "source": "phase4 agent4_energy.PERIPHERY_OVERHEAD",
+        "status": "assumed",
+        "note": "TileGeometry uses 6x; Phase 4 used 2x.  The 3x disagreement is itself a finding."
+      },
+      {
+        "name": "r_wire_col",
+        "value": 10.0,
+        "unit": "ohm/row-segment",
+        "source": "TileGeometry.r_wire_col_ohm (ASSUMPTION-1)",
+        "status": "assumed",
+        "note": "10 ohm per row segment at 512 rows gives the 5.77 ns settle.  Halving it would halve the settling floor and help the hybrid's latency, not its energy."
+      },
+      {
+        "name": "sram_budget",
+        "value": 200000000.0,
+        "unit": "B",
+        "source": "norn.core.architecture.REFERENCE_ACCELERATOR",
+        "status": "assumed",
+        "note": "200 MB on-chip KV budget.  At 131,072 B/token this fails at ctx 1,526, and that single number decides most of the Gate-3 answer."
+      },
+      {
+        "name": "sram_bw",
+        "value": 20000000000000.0,
+        "unit": "B/s",
+        "source": "phase4 agent4_energy.EnergyParams",
+        "status": "assumed",
+        "note": "On-chip bandwidth, used for latency only."
+      },
+      {
+        "name": "sram_mm2_per_mb",
+        "value": 1.0,
+        "unit": "mm^2/MB",
+        "source": "phase4 agent4_energy.EnergyParams",
+        "status": "assumed",
+        "note": "1 mm^2 per MB of SRAM.  At 45 nm this is optimistic by roughly 2x; it changes the KV-on-chip area, not the DRAM traffic that sets the ratio."
+      },
+      {
+        "name": "tia_power",
+        "value": 0.0001,
+        "unit": "W/column",
+        "source": "TileGeometry.tia_power_w (ASSUMPTION-9)",
+        "status": "assumed",
+        "note": "One transimpedance-class column buffer at 100 uW, held on for the whole window.  0.008% of a token at 1:32 sharing."
+      },
+      {
+        "name": "v_dd_row",
+        "value": 0.8,
+        "unit": "V",
+        "source": "Agent1 a1_driver_energy.CONSTANTS['V_DD']",
+        "status": "assumed",
+        "note": "Row-driver supply.  The line-charging term it produces is ~40x the DAC FoM term, which is why moving the DAC FoM changes nothing."
+      },
+      {
+        "name": "v_read",
+        "value": 0.2,
+        "unit": "V",
+        "source": "TileGeometry.v_read_v = norn.core.units.VDD_ANALOG (ASSUMPTION-3 context)",
+        "status": "assumed",
+        "note": "Sets the array conduction term quadratically, but that term is 0.015% of a token, so it is inert for Gate 3."
+      },
+      {
+        "name": "weight_bits",
+        "value": 4,
+        "unit": "bit",
+        "source": "phase4 a2/a4 operating point",
+        "status": "assumed",
+        "note": "INT4 weights.  Gate 1 requires the analog arm to hold PPL within 1.05 of this; nobody has measured 4-bit analog weights (Phase 4 open item)."
+      }
+    ]
+  },
+  "externally_sourced": [
+    {
+      "name": "e_add_fp32",
+      "value": 9e-13,
+      "unit": "J/add",
+      "source": "norn.core.energy.HOROWITZ_45NM (Horowitz, ISSCC 2014)",
+      "status": "estimated",
+      "note": ""
+    },
+    {
+      "name": "e_add_int32",
+      "value": 1e-13,
+      "unit": "J/add",
+      "source": "norn.core.energy.HOROWITZ_45NM (Horowitz, ISSCC 2014)",
+      "status": "estimated",
+      "note": ""
+    },
+    {
+      "name": "e_dram_bit",
+      "value": 2e-11,
+      "unit": "J/bit",
+      "source": "norn.core.energy.HOROWITZ_45NM (640 pJ / 32 bit word)",
+      "status": "estimated",
+      "note": ""
+    },
+    {
+      "name": "e_mac_int4",
+      "value": 6e-14,
+      "unit": "J/MAC",
+      "source": "norn.core.energy.HOROWITZ_45NM (Horowitz, ISSCC 2014, 45nm/0.9V)",
+      "status": "estimated",
+      "note": ""
+    },
+    {
+      "name": "e_mac_int8",
+      "value": 2e-13,
+      "unit": "J/MAC",
+      "source": "norn.core.energy.HOROWITZ_45NM (Horowitz, ISSCC 2014)",
+      "status": "estimated",
+      "note": ""
+    },
+    {
+      "name": "e_mul_fp32",
+      "value": 3.7e-12,
+      "unit": "J/mul",
+      "source": "norn.core.energy.HOROWITZ_45NM (Horowitz, ISSCC 2014)",
+      "status": "estimated",
+      "note": ""
+    },
+    {
+      "name": "e_noc_bit_mm",
+      "value": 6e-16,
+      "unit": "J/bit/mm",
+      "source": "norn.core.energy.HOROWITZ_45NM",
+      "status": "estimated",
+      "note": ""
+    },
+    {
+      "name": "e_serdes_bit",
+      "value": 5e-12,
+      "unit": "J/bit",
+      "source": "norn.core.energy.HOROWITZ_45NM",
+      "status": "estimated",
+      "note": ""
+    },
+    {
+      "name": "e_sram_bit",
+      "value": 1.5625e-13,
+      "unit": "J/bit",
+      "source": "norn.core.energy.HOROWITZ_45NM (5 pJ / 32 bit word)",
+      "status": "estimated",
+      "note": ""
+    },
+    {
+      "name": "e_sram_bit_write",
+      "value": 3.125e-13,
+      "unit": "J/bit",
+      "source": "norn.core.energy.HOROWITZ_45NM (10 pJ / 32 bit word)",
+      "status": "estimated",
+      "note": ""
+    },
+    {
+      "name": "fom_adc",
+      "value": 5e-14,
+      "unit": "J per conversion-step",
+      "source": "norn.core.energy.HOROWITZ_45NM (Walden 1999 / Murmann survey)",
+      "status": "estimated",
+      "note": "E_conv = fom * 2**bits.  Mid-range for a >=4-bit converter at hundreds of MHz."
+    },
+    {
+      "name": "fom_dac",
+      "value": 5e-15,
+      "unit": "J per conversion-step",
+      "source": "norn.core.energy.HOROWITZ_45NM (Walden 1999 / Murmann survey)",
+      "status": "estimated",
+      "note": ""
+    }
+  ],
+  "assumed_review_these": [
+    {
+      "name": "act_bits",
+      "value": 6,
+      "unit": "bit",
+      "source": "phase4 CONTRACT \u00a707 (20-25 dB SQNR requirement)",
+      "status": "assumed",
+      "note": "6-bit activations = 6 planes in the bit-serial arm, so it multiplies both the settle windows and the conversions per column."
+    },
+    {
+      "name": "adc_bits",
+      "value": 6,
+      "unit": "bit",
+      "source": "phase4 a4 operating point; equal-converter fix",
+      "status": "assumed",
+      "note": "The equal-converter rule pins this at 6 for BOTH analog arms, because Gate 3 compares like with like.  Its cost scales as 2**bits in area and bias."
+    },
+    {
+      "name": "adc_power_budget",
+      "value": 0.005,
+      "unit": "W/converter",
+      "source": "TileGeometry.adc_power_w (ASSUMPTION-8)",
+      "status": "assumed",
+      "note": "Fixes the achievable sample rate via fs = P / (FoM * 2**bits)."
+    },
+    {
+      "name": "c_device",
+      "value": 1e-15,
+      "unit": "F",
+      "source": "TileGeometry.c_device_f (ASSUMPTION-2)",
+      "status": "assumed",
+      "note": "1 fF per cell junction+line.  Feeds the RC settling time, which IS on the critical path for the analog arm at low sharing."
+    },
+    {
+      "name": "c_row_per_column",
+      "value": 1.5625e-16,
+      "unit": "F/column",
+      "source": "Agent1 a1_driver_energy.CONSTANTS['C_ROW'] = 20 fF per 128-column segment",
+      "status": "assumed",
+      "note": "Derived from a 128-column segment; scaled to 512 columns in the model.  Assumed because no netlist exists."
+    },
+    {
+      "name": "cell_f2",
+      "value": 12.0,
+      "unit": "F^2",
+      "source": "TileGeometry.cell_area_factor_f2 (ASSUMPTION-6)",
+      "status": "assumed",
+      "note": "Differential pair = two 6F^2 cells.  Sets array area, hence leakage and the area budget, hence whether the KV cache fits on chip."
+    },
+    {
+      "name": "clock_tree_fraction",
+      "value": 0.15,
+      "unit": "x logic dynamic",
+      "source": "no source: Phase 4 charged no clock tree at all",
+      "status": "assumed",
+      "note": "Clock distribution is charged as a fraction of the logic dynamic energy it clocks.  Applied identically to every arm, so it cannot favour one."
+    },
+    {
+      "name": "converter_area_um2_per_6b",
+      "value": 1000.0,
+      "unit": "um^2/converter",
+      "source": "norn.core.architecture.TileGeometry.adc_area_um2 (ASSUMPTION-10)",
+      "status": "assumed",
+      "note": "A 6-bit SAR with reference buffer in ~1,000 um^2 is aggressive but not absurd; it is what makes converters 60% of the hybrid die at 1:32 sharing."
+    },
+    {
+      "name": "converter_static_w_per_6b",
+      "value": 5e-05,
+      "unit": "W/converter",
+      "source": "norn.energy.leakage.CONVERTER_STATIC_W_PER_6B_ADC",
+      "status": "assumed",
+      "note": "Comparator bias + reference buffer of one 6-bit SAR.  Scales as 2**(bits-6).  This is the single largest static assumption in the model."
+    },
+    {
+      "name": "dac_bits",
+      "value": 6,
+      "unit": "bit",
+      "source": "phase4 a4 operating point",
+      "status": "assumed",
+      "note": "DAC resolution for the multi-level arm.  Its FoM term is 0.004% of the token because row-line charging dominates it."
+    },
+    {
+      "name": "digital_power_density",
+      "value": 10.0,
+      "unit": "W/mm^2",
+      "source": "phase4 agent4_energy.EnergyParams",
+      "status": "assumed",
+      "note": "Used only to turn a peak-MAC figure into a digital area.  10 W/mm^2 is a hot but real dense-logic number."
+    },
+    {
+      "name": "dram_bw",
+      "value": 1000000000000.0,
+      "unit": "B/s",
+      "source": "phase4 agent4_energy.EnergyParams",
+      "status": "assumed",
+      "note": "1 TB/s to HBM-class memory.  Affects latency, not the per-bit DRAM energy that dominates the token."
+    },
+    {
+      "name": "dram_refresh_fraction",
+      "value": 0.05,
+      "unit": "x DRAM read energy",
+      "source": "no source: Phase 4 charged no refresh",
+      "status": "assumed",
+      "note": "tREFI refresh at ~85 C is a few percent of streaming read energy.  Only charged when the KV cache spills off chip."
+    },
+    {
+      "name": "feature_size",
+      "value": 2e-08,
+      "unit": "m",
+      "source": "TileGeometry.feature_size_m (ASSUMPTION-5)",
+      "status": "assumed",
+      "note": "20 nm drawn feature, consistent with the 45 nm Horowitz electrical point being conservative rather than matched."
+    },
+    {
+      "name": "fixed_logic_area",
+      "value": 4.0,
+      "unit": "mm^2",
+      "source": "phase4 agent4_energy.EnergyParams",
+      "status": "assumed",
+      "note": "Controller, NoC endpoints and I/O ring.  Leaks 0.2 W at nominal density."
+    },
+    {
+      "name": "g_off",
+      "value": 1e-07,
+      "unit": "S",
+      "source": "TileGeometry.g_min_s (ASSUMPTION-3)",
+      "status": "assumed",
+      "note": "100:1 on/off.  A real HfO2 device is worse; the array term is negligible either way, so this does not carry Gate 3."
+    },
+    {
+      "name": "g_on",
+      "value": 1e-05,
+      "unit": "S",
+      "source": "TileGeometry.g_max_s (ASSUMPTION-3)",
+      "status": "assumed",
+      "note": "100:1 on/off ratio at the low-current end of the HfO2 range."
+    },
+    {
+      "name": "inter_die_bytes_per_token_per_layer",
+      "value": 4096.0,
+      "unit": "B",
+      "source": "phase4 agent4_energy.EnergyParams",
+      "status": "assumed",
+      "note": "Activation traffic crossing a die boundary when the model is partitioned.  Charged at the serdes rate; negligible at 7B."
+    },
+    {
+      "name": "kv_bits",
+      "value": 4,
+      "unit": "bit",
+      "source": "phase4 a4 operating point",
+      "status": "assumed",
+      "note": "4-bit KV cache: 131,072 B/token at 7B.  Doubling it halves the context at which the cache leaves the chip."
+    },
+    {
+      "name": "leakage_density",
+      "value": 0.05,
+      "unit": "W/mm^2",
+      "source": "norn.energy.leakage.LEAKAGE_DENSITY_NOMINAL_W_PER_MM2 (ASSUMPTION-L1)",
+      "status": "assumed",
+      "note": "Declared band (0.01, 0.2) W/mm^2."
+    },
+    {
+      "name": "nvm_bw",
+      "value": 2000000000000.0,
+      "unit": "B/s",
+      "source": "phase4 agent4_energy.EnergyParams (no citation)",
+      "status": "assumed",
+      "note": "Aggregate NVM read bandwidth.  Generous, and generous *to the digital control*."
+    },
+    {
+      "name": "nvm_read_multiple",
+      "value": 2.0,
+      "unit": "x SRAM bit energy",
+      "source": "phase4 a5_memory.json ASSUMPTION-11",
+      "status": "assumed",
+      "note": "NVM sense-amp read cost in units of an SRAM bit (0.156 pJ)."
+    },
+    {
+      "name": "peak_macs",
+      "value": 50000000000000.0,
+      "unit": "MAC/s",
+      "source": "phase4 agent4_energy.EnergyParams",
+      "status": "assumed",
+      "note": "INT4 digital engine at 1 GHz.  Applied identically to all three arms."
+    },
+    {
+      "name": "periphery_overhead",
+      "value": 2.0,
+      "unit": "x",
+      "source": "phase4 agent4_energy.PERIPHERY_OVERHEAD",
+      "status": "assumed",
+      "note": "TileGeometry uses 6x; Phase 4 used 2x.  The 3x disagreement is itself a finding."
+    },
+    {
+      "name": "r_wire_col",
+      "value": 10.0,
+      "unit": "ohm/row-segment",
+      "source": "TileGeometry.r_wire_col_ohm (ASSUMPTION-1)",
+      "status": "assumed",
+      "note": "10 ohm per row segment at 512 rows gives the 5.77 ns settle.  Halving it would halve the settling floor and help the hybrid's latency, not its energy."
+    },
+    {
+      "name": "sram_budget",
+      "value": 200000000.0,
+      "unit": "B",
+      "source": "norn.core.architecture.REFERENCE_ACCELERATOR",
+      "status": "assumed",
+      "note": "200 MB on-chip KV budget.  At 131,072 B/token this fails at ctx 1,526, and that single number decides most of the Gate-3 answer."
+    },
+    {
+      "name": "sram_bw",
+      "value": 20000000000000.0,
+      "unit": "B/s",
+      "source": "phase4 agent4_energy.EnergyParams",
+      "status": "assumed",
+      "note": "On-chip bandwidth, used for latency only."
+    },
+    {
+      "name": "sram_mm2_per_mb",
+      "value": 1.0,
+      "unit": "mm^2/MB",
+      "source": "phase4 agent4_energy.EnergyParams",
+      "status": "assumed",
+      "note": "1 mm^2 per MB of SRAM.  At 45 nm this is optimistic by roughly 2x; it changes the KV-on-chip area, not the DRAM traffic that sets the ratio."
+    },
+    {
+      "name": "t_settle",
+      "value": 5.767168e-09,
+      "unit": "s",
+      "source": "TileGeometry.rc_settling_s = 2.2 * (rows*10) * (rows*1e-15) at rows=512",
+      "status": "simulated",
+      "note": "Lumped single-pole RC of the column line; the standard conservative form."
+    },
+    {
+      "name": "tia_power",
+      "value": 0.0001,
+      "unit": "W/column",
+      "source": "TileGeometry.tia_power_w (ASSUMPTION-9)",
+      "status": "assumed",
+      "note": "One transimpedance-class column buffer at 100 uW, held on for the whole window.  0.008% of a token at 1:32 sharing."
+    },
+    {
+      "name": "v_dd_row",
+      "value": 0.8,
+      "unit": "V",
+      "source": "Agent1 a1_driver_energy.CONSTANTS['V_DD']",
+      "status": "assumed",
+      "note": "Row-driver supply.  The line-charging term it produces is ~40x the DAC FoM term, which is why moving the DAC FoM changes nothing."
+    },
+    {
+      "name": "v_read",
+      "value": 0.2,
+      "unit": "V",
+      "source": "TileGeometry.v_read_v = norn.core.units.VDD_ANALOG (ASSUMPTION-3 context)",
+      "status": "assumed",
+      "note": "Sets the array conduction term quadratically, but that term is 0.015% of a token, so it is inert for Gate 3."
+    },
+    {
+      "name": "weight_bits",
+      "value": 4,
+      "unit": "bit",
+      "source": "phase4 a2/a4 operating point",
+      "status": "assumed",
+      "note": "INT4 weights.  Gate 1 requires the analog arm to hold PPL within 1.05 of this; nobody has measured 4-bit analog weights (Phase 4 open item)."
+    }
+  ],
+  "counts": {
+    "total": 45,
+    "assumed": 33,
+    "sourced": 12
+  },
+  "note": "No parameter in this model is 'measured'. There is no power meter and no silicon; every number is a paper value, a project-table value, or an assumption."
+}

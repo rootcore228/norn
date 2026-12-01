@@ -1,0 +1,18 @@
+{
+ "provenance": "ESTIMATED. Combines two independently written models. No power meter, no silicon.",
+ "question": "The coordinator gets 1.1934 and Agent C gets 1.1885 at the same nominal 7B/INT4/ctx2048 point with the DRAM constant corrected. Is that a model disagreement or a term difference?",
+ "coordinator_m1_dram_corrected": 1.193429241463221,
+ "agent_c_realistic": 1.1885488736748662,
+ "raw_gap": 0.004880367788354878,
+ "explained_by_agent_c_extra_terms": {
+  "clock_tree": 0.0022980769966285397,
+  "dram_refresh": -0.006147800967799766,
+  "interaction": -0.000988295798956207,
+  "sum": -0.004838019770127433
+ },
+ "predicted_agent_c_from_coordinator": 1.1885912216930936,
+ "prediction_error": 4.234801822744494e-05,
+ "gap_fully_explained": true,
+ "verdict": "The two models AGREE. Adding Agent C's two extra terms -- a 15% clock tree and a 5% DRAM-refresh fraction -- to the coordinator's DRAM-corrected ratio of 1.1934 predicts Agent C's 1.1885 to within 0.00%. There is no model disagreement. The apparent disagreement is two constants: the DRAM bit energy (4x) and two terms Phase 4 does not model at all.",
+ "prediction_error_frac": 3.563001839083772e-05
+}

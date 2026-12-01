@@ -1,0 +1,324 @@
+{
+  "generated_by": "AGENT 5 independent verification",
+  "note": "Source of truth for reports/verification_report.md. Every finding here was reproduced by a command in the 'reproduce' field at the time recorded.",
+  "findings": [
+    {
+      "id": "V-000",
+      "severity": "CRITICAL",
+      "component": "simulator/analog/backend.py (_fit_periphery + linear)",
+      "title": "Per-tile affine read calibration applied to a SUM of tiles \u2014 root cause of the analog SQNR collapse",
+      "description": "The analog backend splits a KxN layer into ceil(K/16) x ceil(N/16) tiles and calibrates each independently with its own (gain, offset). linear() applies (y-offset)/gain per tile and then SUMS. A per-tile affine map does not commute with summation: the result is sum_t (a_t/a_hat_t) * y_t, correct only if every a_t/a_hat_t is equal. Measured gain spread across tiles was 0.04-0.30 (4-30%), which is why SQNR collapsed to -103..-112 dB for any layer with more than one row tile. My V-001 (per-column gain collapsing to the ridge floor) is the same failure seen from a different angle and at a different tile count; the coordinator diagnosed the composition bug independently and filed it as experiments/a5/findings/P-001.",
+      "expected": "a layer read from multiple tiles must reconstruct the ideal matvec to within the per-tile quantisation error",
+      "actual": "K=32,N=16 (2 row tiles): SQNR -111.68 dB, cosine 0.34; K=128,N=64 (8 tiles): -103.28 dB, cosine 0.054",
+      "reproduce": "./py - <<'EOF'\nimport numpy as np\nfrom simulator.analog.backend import AnalogBackend\nfrom simulator.mathematical.reference import ReferenceBackend\nfrom norn.core.contracts import LayerShape, MatVecRequest\nrng=np.random.default_rng(0)\nfor K,N in [(16,16),(32,16),(64,32),(128,64),(256,128)]:\n    W=rng.normal(0,1,(N,K))/np.sqrt(K); x=rng.normal(0,1,(1,K))\n    r=ReferenceBackend(); r.prepare(LayerShape('l',N,K),W)\n    a=AnalogBackend(); a.prepare(LayerShape('l',N,K),W)\n    yr=r.linear(MatVecRequest('l',x=x)); ya=np.asarray(a.linear(MatVecRequest('l',x=x)))\n    cos=float(np.sum(yr*ya)/(np.linalg.norm(yr)*np.linalg.norm(ya)))\n    sq=float(10*np.log10(np.sum(yr**2)/max(np.sum((ya-yr)**2),1e-300)))\n    print(K,N,round(cos,4),round(sq,2))\nEOF",
+      "evidence": "experiments/a5/findings/P-001-analog-row-tile-calibration.md; re-verification table in reports/verification_report.md \u00a73",
+      "fix": "Characterise the COMPOSITE response: after fitting each tile, sum the per-tile responses to the same reference vector and apply one correction to the layer output. A3 implemented this (one composite per-layer correction, no per-tile gain).",
+      "status": "RESOLVED (verified: multi-tile SQNR now 10.8-15.8 dB up to 16 row tiles)"
+    },
+    {
+      "id": "V-001",
+      "severity": "CRITICAL",
+      "component": "simulator/analog/calibration.py (ReadCalibration.fit) + simulator/analog/backend.py",
+      "title": "Per-column gain calibration collapses to the ridge floor (~1e-6) on near-dead columns, amplifying output by up to 1e6",
+      "description": "ReadCalibration.fit computes a = (sxy + ridge*sxx)/(sxx + ridge*sxx) with ridge=1e-6, guarding only on 'sxx > 0'. When a column's reference sweep is nearly degenerate (sxx tiny but positive), the ridge term dominates and a -> ridge/(1+ridge) ~ 1e-6 instead of ~1.0. AnalogBackend.linear then divides by gain_calibration, multiplying that column's output by ~1e6. Observed on workload 'structured' seed 1: column 2 has a legitimate uncalibrated output of 1.43e-2 and a fitted gain of 9.99999e-07, so the calibrated output is 1.43e+4. Max absolute error vs the oracle is 1.4e4 and SQNR is -89.7 dB. The same mechanism produced -98.8 dB on heavy_tail seed 1. This silently destroys the differential accuracy of the analog backend on exactly the structured/rank-deficient workloads that are supposed to test it.",
+      "expected": "gain in a physically plausible band (e.g. 0.5..2.0) for every live column, and a defined behaviour for dead columns (offset-only, gain=1) rather than a 1e-6 gain",
+      "actual": "gain_calibration contains 9.99999e-07 (and 1.45); dividing by it inflates the column by ~1e6",
+      "reproduce": "./py -c \"import numpy as np; from tests.regression.differential import make_workload, compare, backend_factory; wl=make_workload('structured',1,N=8,K=8,B=4); m=compare(backend_factory('analog'),wl); print(m)\"",
+      "evidence": "SQNR -89.74 dB, cosine 0.0258, max_abs_error 1.43e+04 on structured/seed=1; gain_calibration[2]=9.99999000e-07",
+      "fix": "Replace the guard with a relative condition: if sxx < eps * mean(x**2) * N, set gain=1.0 (or skip calibration for that column) instead of letting the ridge dominate. Alternatively clamp the admissible gain to a documented band and record which columns were clamped. A ridge of 1e-6 intended as 'pull gain toward 1' must be scaled by the *signal* power, not added to it with the same units.",
+      "test": "tests/integration/test_audit_backends.py::test_analog_family_sqnr[structured] and ::test_analog_calibration_gain_stays_physical",
+      "status": "RESOLVED (verified: per-tile gain removed; structured 13.5 dB)",
+      "resolution_note": "A3 removed the per-tile gain fit entirely while this audit was running. backend.py now documents: 'Calibration: one composite correction, no per-tile gain, ever ... gain spread of 4-30% made accuracy collapse for K > 16 (SQNR went negative)', which is the same defect this finding describes. Verified after the change: structured/seed1 improved from -89.7 dB to +13.5 dB.",
+      "severity_original": "CRITICAL",
+      "recheck_reproduce": "./py -c \"from tests.regression.differential import make_workload,compare,backend_factory; print(compare(backend_factory('analog'), make_workload('structured',1,N=8,K=8,B=4)))\""
+    },
+    {
+      "id": "V-002",
+      "severity": "HIGH",
+      "component": "simulator/mathematical/reference.py (oracle)",
+      "title": "affine_quantize_ref(axis=0) returns (N,1) scale while exact_int_linear expects (N,)",
+      "description": "affine_quantize_ref with axis=0 reduces with keepdims=True, so the per-channel scale has shape (N,1). exact_int_linear checks only sw.shape[0] then does sw = sw[None, :], producing an (1,N,1) scale that broadcasts against the (B,N) accumulator. The result is a silent rank-3 array, not an error. This corrupts the integer-exact oracle path used by every differential test and by the golden generator.",
+      "expected": "exact_int_linear(...) returns shape (B,N); sw from affine_quantize_ref(w,bits,axis=0) usable directly",
+      "actual": "returns shape (1,B,N); no exception raised",
+      "reproduce": "./py -c \"import numpy as np; from simulator.mathematical.reference import affine_quantize_ref, exact_int_linear; w=np.array([[0.01,0.02,0.03],[0.04,0.05,0.06]]); x=np.array([[1.,2.,3.]]); cw,sw=affine_quantize_ref(w,4,axis=0); cx,sx=affine_quantize_ref(x,4,axis=None); print(sw.shape); print(exact_int_linear(cx,cw,sx,sw).shape)\"",
+      "evidence": "observed output shape (1, 1, 2)",
+      "fix": "In affine_quantize_ref, return np.asarray(scale).reshape(-1) when axis is not None. In exact_int_linear, assert sw.ndim == 1 and raise on (N,1).",
+      "test": "tests/regression/golden/generate_golden.py documents the workaround inline",
+      "status": "OPEN"
+    },
+    {
+      "id": "V-003",
+      "severity": "HIGH",
+      "component": "norn/digital/backend.py",
+      "title": "Digital backend programs only SRAM bank 0; any layer over 512x512 params raises IndexError inside prepare()",
+      "description": "DigitalBackend creates four 256 KiB SRAM banks but prepare() always writes to bank=0. With the default 128x128 INT8 tiling a layer with N*K > 262144 parameters exceeds bank 0 and raises 'IndexError: SRAM sram0: write past end' from inside prepare. The error names the bank, not the layer. Three of four banks are unused.",
+      "expected": "prepare() distributes across banks, or raises a clear capacity error naming the layer and required vs available bytes",
+      "actual": "IndexError: SRAM 'sram0': write past end; only bank 0 is ever written",
+      "reproduce": "./py -c \"import numpy as np; from simulator.digital.backend import DigitalBackend; from norn.core.contracts import LayerShape; DigitalBackend().prepare(LayerShape('l',1024,1024), np.zeros((1024,1024)))\"",
+      "evidence": "tests/stress/test_stress_digital.py::test_digital_sram_capacity_boundary_is_documented pins the boundary at 512x512",
+      "fix": "Distribute tiles across banks by capacity, or size the banks from the largest layer, or raise a clear ValueError from prepare().",
+      "status": "RESOLVED (verified: 1024x1024 prepares, footprint exceeds one bank)",
+      "resolution_note": "Re-verified: DigitalBackend().prepare(LayerShape(\"l\",1024,1024), ...) now succeeds."
+    },
+    {
+      "id": "V-004",
+      "severity": "MEDIUM",
+      "component": "norn/digital/backend.py, norn/digital/scheduler.py, norn/digital/memory.py",
+      "title": "Energy ledger events are not traceable: SRAM events omit the bit count, so 6 different interpretations reproduce the same number",
+      "description": "The energy audit inverts each documented per-unit formula to check a ledger event. Events like digital_sram/weight_read (note 'l: 1 tile bytes') do not state how many bits were read; because e_sram_bit is linear in bits, the same joule figure is reproducible as 2-bit x 65536, 4-bit x 32768, 8-bit x 16384, ... controller/weight_quantisation and controller/requant do not state the operand count at all. This does not prove the numbers are wrong, but the ledger alone cannot support a per-component attribution claim, which is what reports/energy_report.md needs.",
+      "expected": "each event note states the operation count and operand width, or the event carries structured n_ops/bits fields",
+      "actual": "notes like 'l: 1 tile bytes'; verification succeeds only up to the operand width (verdict UP_TO_OPERAND)",
+      "reproduce": "./py -m pytest tests/integration/test_audit_digital.py::test_digital_energy_events_are_traceable -q",
+      "evidence": "audit by_verdict = {UP_TO_OPERAND: 6, VERIFIED: 1}",
+      "fix": "Add structured n_ops and bits to EnergyEvent (or a documented note format) and populate it at the memory/scheduler call sites.",
+      "status": "RESOLVED (verified)"
+    },
+    {
+      "id": "V-005",
+      "severity": "MEDIUM",
+      "component": "norn/digital/backend.py (energy accounting)",
+      "title": "Small layers are charged a full 128x128 padded tile of SRAM, inflating energy per useful MAC by up to 128x",
+      "description": "For an 8x16 layer the tile map pads to 128x128, so weight_program is charged 16384 bytes for 128 useful bytes (efficiency 0.0078). The reported 40.5 pJ/MAC for that layer is dominated by padded SRAM traffic. This is a legitimate hardware model but must be stated, otherwise a per-MAC energy comparison against a GPU silently compares a 1.5%-utilised array against a fully-utilised one.",
+      "expected": "report energy per padded MAC alongside energy per useful MAC, or state occupancy",
+      "actual": "summary() reports modelled_pj_per_mac = energy/useful_macs only",
+      "reproduce": "./py -c \"import numpy as np; from simulator.digital.backend import DigitalBackend; from norn.core.contracts import LayerShape, MatVecRequest; be=DigitalBackend(); be.prepare(LayerShape('l',8,16), np.random.default_rng(0).normal(0,.1,(8,16))); be.linear(MatVecRequest('l',x=np.random.default_rng(1).normal(0,1,(2,16)))); print(be.layers['l'].tilemap.report.to_dict())\"",
+      "evidence": "tiling_efficiency=0.0078125 for N=8,K=16",
+      "fix": "Report both pJ/useful-MAC and pJ/padded-MAC in BackendStats.summary().",
+      "status": "OPEN"
+    },
+    {
+      "id": "V-006",
+      "severity": "MEDIUM",
+      "component": "simulator/analog/backend.py",
+      "title": "Analog backend uses the ideal matmul on the solve path for diagnostics; it is not the output, but it needs a named guard",
+      "description": "backend.py contains three dense products: 'y_true = x @ self._weights[key].T' (error scoring against the oracle), 'tile.effective_conductance.T @ v_rows' (ADC full-scale sizing in _characterise_layer), and products inside calibration reference generation. None of them produce the value returned by linear(); that value flows from solve_nodal via i_cols. This is verified positively by tests/integration/test_audit_analog_premise.py::test_output_is_derived_from_the_nodal_solver, which stubs solve_nodal to zero currents and observes the output collapse to the ADC quantisation floor. Recorded as a MEDIUM because a future edit could promote one of these products to the output path and the code would look normal.",
+      "expected": "the matmul uses are confined to diagnostics and each carries a comment saying so",
+      "actual": "the uses exist; a docstring at the top of the module explains them and the premise test enforces the property behaviourally",
+      "reproduce": "./py -m pytest tests/integration/test_audit_analog_premise.py -q",
+      "evidence": "9 premise tests pass; causality test shows output follows solve_nodal",
+      "fix": "Keep the diagnostics behind an explicit flag (as DigitalBackend does with cfg.diagnostics) and assert in a unit test that disabling the flag removes the products.",
+      "status": "OPEN"
+    },
+    {
+      "id": "V-007",
+      "severity": "MEDIUM",
+      "component": "norn/runtime/transformer.py",
+      "title": "TinyTransformer(config, backend=...) accepts a backend but never programs the weights; forward() raises KeyError",
+      "description": "The constructor stores self.backend = backend without calling attach_backend(), so no layer is prepared and the first forward() raises KeyError \"layer 'h0.q_proj' not prepared\".",
+      "expected": "TinyTransformer(cfg, backend=be) is immediately usable",
+      "actual": "KeyError until attach_backend(be) is called explicitly",
+      "reproduce": "./py -c \"from norn.runtime.transformer import TinyTransformer; from norn.runtime.model_config import TransformerConfig; from simulator.mathematical.reference import ReferenceBackend; import numpy as np; cfg=TransformerConfig(vocab_size=64,d_model=32,n_layers=2,n_heads=2,n_kv_heads=2,d_ff=64,max_seq_len=16); m=TinyTransformer(cfg, backend=ReferenceBackend(), seed=1); m.forward(np.array([[1,2,3]]))\"",
+      "evidence": "benchmarks/llm/run_llm.py works around it and documents the defect inline",
+      "fix": "In __init__, if backend is not None: self.attach_backend(backend).",
+      "status": "OPEN"
+    },
+    {
+      "id": "V-008",
+      "severity": "MEDIUM",
+      "component": "simulator/hybrid/backend.py",
+      "title": "HybridBackend requires positional analog and digital backends; the generic factory cannot construct it",
+      "description": "HybridBackend.__init__ requires 'analog' and 'digital' arguments with no defaults, so the differential engine's backend_factory('hybrid') raises TypeError. Any harness that discovers backends by name cannot use the hybrid path. This is an API-shape issue, not a physics bug, but it means the hybrid backend is unauditable through the standard route.",
+      "expected": "HybridBackend() constructible, or the factory documented to need sub-backends",
+      "actual": "TypeError: HybridBackend.__init__() missing 2 required positional arguments",
+      "reproduce": "./py -c \"from simulator.hybrid.backend import HybridBackend; HybridBackend()\"",
+      "evidence": "tests/integration/test_audit_backends.py contract check",
+      "fix": "Default the two sub-backends to DigitalBackend() and AnalogBackend() when not supplied, or expose a classmethod HybridBackend.default() and have the harness use it.",
+      "status": "OPEN"
+    },
+    {
+      "id": "V-009",
+      "severity": "INFO",
+      "component": "norn/digital/mac.py (bits_needed)",
+      "title": "The claimed accumulator-width formula is exactly minimal at any power-of-two K, not merely sufficient",
+      "description": "Independent derivation, exhaustive enumeration over boundary codes, and constructed worst-case vectors confirm acc_bits = a + w - 2 + ceil(log2 K) + 1 always holds. Stronger: at K a power of two the formula equals the true minimum width for [-worst, worst] with zero slack, for every (a,w) tested up to K=16384. Off a power of two it can be one bit generous because ceil rounds up. The contract's phrasing ('conservative by a few bits') understates the result.",
+      "expected": "n/a (verification of a positive claim)",
+      "actual": "slack 0 across 4x4, 8x8, 4x8 for K in {1,2,4,16,64,256,1024,4096,16384}",
+      "reproduce": "./py -m pytest tests/regression/test_independent_arithmetic.py -q",
+      "evidence": "benchmarks/results/arithmetic.acc_width__*.json: min_slack_bits=0, max_slack_bits=0",
+      "status": "INFO \u2014 verified positive / process record"
+    },
+    {
+      "id": "V-010",
+      "severity": "INFO",
+      "component": "simulator/analog/solver.py",
+      "title": "Nodal solver agrees with an independently hand-built dense nodal model to 1e-16",
+      "description": "tests/regression/test_independent_physics.py builds the reduced admittance matrix by explicit per-branch stamping with union-find coalescing for zero-resistance wires, solves it with numpy.linalg.solve, and compares against solve_nodal for 2x2 and 3x3 tiles at r_row=r_col in {0, 5, 10, 200, 500} ohm and TIA input conductances 1e-4..1e6 S. Maximum relative difference observed: 2.9e-16. The solver also satisfies KCL to machine precision, Tellegen power balance to 1e-10, superposition exactly, and the ideal matvec limit.",
+      "expected": "agreement within a loose tolerance",
+      "actual": "agreement at float64 machine precision",
+      "reproduce": "./py -m pytest tests/regression/test_independent_physics.py -q",
+      "evidence": "all 26 physics tests pass, including impl-vs-hand comparisons",
+      "status": "INFO \u2014 verified positive / process record"
+    },
+    {
+      "id": "V-011",
+      "severity": "CRITICAL",
+      "component": "simulator/digital/backend.py",
+      "title": "NameError: Dram used but not imported (OBSERVED TRANSIENTLY; since fixed)",
+      "description": "At one point during the audit simulator/digital/backend.py line 119 passed dram=Dram(...) while importing only MemoryHierarchy and SramBank, making DigitalBackend completely uninstantiable. Re-checked later in the session and the digital backend constructs correctly, so this was a transient mid-edit state. Recorded for completeness and as evidence that the audit was running against a moving target.",
+      "expected": "DigitalBackend() constructs",
+      "actual": "first observed: NameError: name 'Dram' is not defined; later: constructs fine",
+      "reproduce": "./py -c \"from simulator.digital.backend import DigitalBackend; DigitalBackend(); print('ok')\"",
+      "evidence": "observed NameError at audit time; norn/digital/memory.py:269 defines Dram",
+      "fix": "Already fixed by A2; add Dram to the import list.",
+      "status_note": "RESOLVED during audit window; retained because it happened and because it shows the code was in flux.",
+      "status": "RESOLVED during audit window (transient)"
+    },
+    {
+      "id": "V-012",
+      "severity": "INFO",
+      "component": "tests/regression/test_independent_physics.py (this agent)",
+      "title": "Two errors in my own first hand-derived model, caught and corrected; documented so the test is trustworthy",
+      "description": "The first version of the independent nodal model (a) made C[K-1,n] itself the grounded sense node instead of the contract's separate (K,n) node, which changed column current by 3.4% at r=5 ohm and looked like an implementation bug; and (b) treated r=0 wires as pinned instead of coalesced, which is wrong when the wire also reaches a floating sense node. Both were test bugs, not implementation bugs. Recorded because a differential test that is wrong is worse than no test: it manufactures false findings. The corrected model agrees with the solver to 1e-16.",
+      "expected": "n/a (process record)",
+      "actual": "n/a",
+      "reproduce": "n/a",
+      "evidence": "git history of tests/regression/test_independent_physics.py within this session",
+      "status": "INFO \u2014 verified positive / process record"
+    },
+    {
+      "id": "V-013",
+      "severity": "MEDIUM",
+      "component": "simulator/analog/backend.py (default configuration)",
+      "title": "Default analog configuration yields 6-17 dB SQNR, far below the project's own 50 dB Q1 threshold",
+      "description": "With the shipped defaults (6-bit ADC after auto-sizing, 4-bit weights, IR drop, differential pairs) the analog backend achieves SQNR of 11-18 dB for five of six families after A3 removed the per-tile gain fit; sparse remains at -1.4 dB (V-018) against the float64 oracle across gaussian/uniform/heavy_tail workloads at 8x8 tiles. docs/project_vision.md Q1 sets 50 dB (8-bit-equivalent) as the threshold at the tile size the project needs. This is not necessarily a defect in the code: it may be the honest research answer that the default operating point does not meet the bar. It must be reported as a result, and the ablation that finds a configuration which does meet 50 dB (if one exists) must be run before any claim that Q1 passes.",
+      "expected": "either measured SQNR >= 50 dB at the target tile size, or an explicit statement that Q1 fails at these defaults",
+      "actual": "6.4 dB (gaussian, seed 0), 17.5 dB (uniform, seed 0), 8.7 dB (heavy_tail, seed 0) at 8x8",
+      "reproduce": "./py -c \"import numpy as np; from tests.regression.differential import make_workload, compare, backend_factory; [print(f, compare(backend_factory('analog'), make_workload(f,0,N=8,K=8,B=4))) for f in ('gaussian','uniform','heavy_tail')]\"",
+      "evidence": "tests/integration/test_audit_backends.py analog family tests print these values",
+      "fix": "Not a code fix. Run the precision ablation (adc_bits, weight_bits, device_levels) and report the achievable SQNR frontier; state clearly whether 50 dB is reachable within the energy budget.",
+      "status": "OPEN \u2014 best measured 15.3 dB vs 50 dB bar",
+      "updated_measured": {
+        "note": "5 seeds, 8x8 tiles, after the V-001 fix",
+        "uniform": {
+          "sqnr_mean": 15.96,
+          "ci95": [
+            13.17,
+            18.75
+          ],
+          "cos_min": 0.9903
+        },
+        "gaussian": {
+          "sqnr_mean": 12.83,
+          "ci95": [
+            11.35,
+            14.32
+          ],
+          "cos_min": 0.9829
+        },
+        "heavy_tail": {
+          "sqnr_mean": 11.73,
+          "ci95": [
+            8.78,
+            14.68
+          ],
+          "cos_min": 0.9597
+        },
+        "sparse": {
+          "sqnr_mean": -1.38,
+          "ci95": [
+            -16.32,
+            13.56
+          ],
+          "cos_min": 0.3233
+        },
+        "adversarial": {
+          "sqnr_mean": 18.48,
+          "ci95": [
+            18.27,
+            18.68
+          ],
+          "cos_min": 0.9937
+        },
+        "structured": {
+          "sqnr_mean": 11.67,
+          "ci95": [
+            7.06,
+            16.27
+          ],
+          "cos_min": 0.9622
+        }
+      }
+    },
+    {
+      "id": "V-014",
+      "severity": "MEDIUM",
+      "component": "simulator/analog/backend.py (ADC configuration)",
+      "title": "ADC auto-sizing selects 6 bits by default, which caps SQNR near 37 dB before any analog error",
+      "description": "The periphery sizer picks the ADC resolution from the expected current range and headroom. For the test layers it selects 6 bits. A 6-bit uniform quantiser has a theoretical SQNR ceiling of about 6.02*6+1.76 = 37.9 dB for a full-scale sinusoid, so no subsequent improvement on the analog side can reach the 50 dB Q1 threshold while the ADC stays at 6 bits. This is useful evidence for the report's central claim that the ADC, not the crossbar, is the precision bottleneck.",
+      "expected": "n/a (measurement)",
+      "actual": "periph.adc.config.bits == 6 for 8x8 INT4-ish layers",
+      "reproduce": "./py -c \"import numpy as np; from simulator.analog.backend import AnalogBackend; from norn.core.contracts import LayerShape; be=AnalogBackend(); be.prepare(LayerShape('l',8,8), np.random.default_rng(0).normal(0,.02,(8,8))); print(be._periphery['l'].adc.config.bits, be._periphery['l'].v_fs)\"",
+      "evidence": "adc bits = 6, v_fs ~ 0.027 V for the probe layers",
+      "fix": "Report the ADC-bit/energy tradeoff explicitly; it is the dominant precision lever.",
+      "status": "OPEN \u2014 the ADC resolution is the precision bottleneck"
+    },
+    {
+      "id": "V-015",
+      "severity": "HIGH",
+      "component": "simulator/analog/adc.py (ADC.sample) + simulator/analog/backend.py",
+      "title": "ADC kT/C sample noise is applied unconditionally, so the analog backend is not reproducible on repeated identical calls",
+      "description": "ADC.sample draws kT/C noise whenever config.sample_capacitance_f > 0, which is the default (1e-13 F). The backend passes its long-lived self._rng session stream on every call, so the stream advances and each call gets different noise. With enable_noise=False and inl_lsb=dnl_sigma_lsb=0, repeated identical linear() calls still differ by up to 6.7e-2 in output units (~0.17 ADC LSB). Contract hard rule 2 and the project's reproducibility requirement (docs/project_vision.md method commitment 4) require that a seeded run be re-runnable; here the same seed does not even reproduce the same call twice in one process.",
+      "expected": "identical seed + identical weights + identical input => identical output on every call (or an explicit noise budget the caller opted into)",
+      "actual": "call 0 differs from calls 1..N by 6.7e-2; sequence alternates with period 2",
+      "reproduce": "./py -c \"import numpy as np; from simulator.analog.backend import AnalogBackend; from norn.core.contracts import LayerShape, MatVecRequest; rng=np.random.default_rng(0); W=rng.normal(0,0.05,(8,12)); x=rng.normal(0,1,(3,12)); be=AnalogBackend(); be.prepare(LayerShape('l',8,12),W); o=[be.linear(MatVecRequest('l',x=x)) for _ in range(4)]; print([float(np.max(np.abs(o[0]-oi))) for oi in o])\"",
+      "evidence": "with sample_capacitance_f=0.0 the four calls are bit-identical; with the default 1e-13 F they differ",
+      "fix": "Gate kT/C noise on cfg.enable_noise (it currently ignores it), and derive a fresh child stream per call from a call counter so that 'same seed, same call index' is reproducible. Document that a noise-enabled backend is stochastic and that accuracy numbers are per-seed, which the multi-seed protocol already assumes.",
+      "status": "RESOLVED (verified: repeated calls bit-identical)",
+      "resolution_note": "Re-verified: four repeated analog linear() calls are now bit-identical (repeat diffs [0,0,0,0])."
+    },
+    {
+      "id": "V-016",
+      "severity": "MEDIUM",
+      "component": "simulator/analog/backend.py",
+      "title": "prepare() is not idempotent for the analog backend: a second prepare() reprograms the device with fresh variation",
+      "description": "contracts.ComputeBackend.prepare is documented idempotent. DigitalBackend short-circuits an identical weight; AnalogBackend reprograms and the read result changes by up to 3.3e-2 on an 8x12 layer. Measured after A3's calibration rewrite, so this is not the old code: prepare() still re-runs the programming path on an unchanged weight.",
+      "expected": "prepare(shape, w) twice with identical arguments leaves the programmed array unchanged",
+      "actual": "device conductances change between the two prepare calls",
+      "reproduce": "./py -m pytest tests/numerical/test_independent_stability.py::test_analog_prepare_is_idempotent -q",
+      "evidence": "nonzero difference in y across re-prepare; DigitalBackend.prepare short-circuits on an identical weight, the analog one does not",
+      "fix": "Cache the programmed weight (and its hash) like DigitalBackend does, and return early when shape and weight are unchanged.",
+      "status": "OPEN \u2014 reproduces (3.3e-2 drift across re-prepare)",
+      "resolution_note": "AnalogBackend was restructured (calibration is now one composite per-layer correction); re-verify prepare() idempotency explicitly before citing."
+    },
+    {
+      "id": "V-017",
+      "severity": "INFO",
+      "component": "simulator/analog/adc.py",
+      "title": "ADC static INL of 0.5 LSB is on by default and produces a 1-LSB code offset at zero input",
+      "description": "With inl_lsb=0.5 (the shipped default) the ADC maps 0 V to code +1 on some channels and -1 on others, so a zero-current crossbar does not read as exactly zero. This is legitimate modelled converter behaviour and is not a bug, but it sets a floor on the achievable accuracy and explains why stubbing the solver to zero does not produce exactly-zero output. Recorded so the energy and accuracy reports can attribute the floor correctly.",
+      "expected": "n/a (documented model)",
+      "actual": "adc.sample(zeros) returns +-1 LSB on alternating channels",
+      "reproduce": "./py -c \"import numpy as np; from simulator.analog.adc import ADC, ADCConfig; a=ADC(ADCConfig(bits=8, v_fs=0.05, inl_lsb=0.5)); print(a.sample(np.zeros(4)).v_hat)\"",
+      "evidence": "observed non-zero v_hat for zero input",
+      "fix": "None required; document the floor. Consider defaulting inl_lsb to 0 for accuracy studies so the floor is opt-in.",
+      "status": "INFO \u2014 documented model behaviour"
+    },
+    {
+      "id": "V-018",
+      "severity": "HIGH",
+      "component": "simulator/analog/backend.py (_characterise_layer ADC sizing)",
+      "title": "All-zero weights collapse the ADC full-scale to its 1e-4 V clamp, making the quantisation floor 800x too coarse",
+      "description": "ADC full-scale sizing is driven by the largest current the layer can produce. For a layer with a near-degenerate weight matrix the full scale collapses toward its floor, so columns with no signal read as large values. Verified two ways: (a) all-zero 8x12 weights now give max|y|=0.132 (was 0.807); (b) the sparse workload, with only 2 nonzero weights out of 64, gives v_fs=12.1 mV and dead columns reading -0.185/+0.185 instead of 0, which is why sparse SQNR is -1.4 dB with cosine 0.32 while the other five families sit at 11-18 dB.",
+      "expected": "all-zero weights => output at the ADC zero-code floor (order 1e-6 for a 40 mV full scale), or an explicit 'layer has no signal, skip' path",
+      "actual": "v_fs=1.637e-3, gain in [-6.489, 2.528], max|y|=8.07e-1 for x ~ N(0,1)",
+      "reproduce": "./py -c \"import numpy as np; from tests.regression.differential import make_workload; from simulator.analog.backend import AnalogBackend; from simulator.mathematical.reference import ReferenceBackend; from norn.core.contracts import MatVecRequest; wl=make_workload('sparse',0,N=8,K=8,B=4); W=np.array(wl.weight); be=AnalogBackend(); be.prepare(wl.shape,W); ref=ReferenceBackend(); ref.prepare(wl.shape,W); print('ref',np.round(ref.linear(MatVecRequest('sparse',x=wl.x2d))[0],4)); print('got',np.round(be.linear(MatVecRequest('sparse',x=wl.x2d))[0],4))\"",
+      "evidence": "tests/numerical/test_independent_stability.py::test_analog_all_zero_weights_give_adc_floor_output",
+      "fix": "Size v_fs from the layer's weight scale rather than from a measured zero current (e.g. v_fs >= a fraction of w_max * v_read), and refuse to fit a gain on a reference sweep whose signal power is below the ADC LSB. Combine with the V-001 fix.",
+      "status": "OPEN \u2014 all-zero now 0.132 (was 0.807); sparse still reads \u00b10.185 on dead columns"
+    },
+    {
+      "id": "V-019",
+      "severity": "MEDIUM",
+      "component": "simulator/analog/adc.py",
+      "title": "ADC.sqnr_db emits a numpy divide-by-zero warning for a silent input",
+      "description": "adc.sqnr_db computes 10*log10(ps/pe) without guarding ps == 0, so any call on an all-zero signal emits 'RuntimeWarning: divide by zero encountered in log10' and returns -inf. Harmless numerically but it pollutes test output and would hide a real zero-division in a caller that filters warnings.",
+      "expected": "return -inf (or a documented sentinel) without a warning",
+      "actual": "RuntimeWarning emitted",
+      "reproduce": "./py -c \"import numpy as np; from simulator.analog.adc import ADC, ADCConfig; a=ADC(ADCConfig(bits=8,v_fs=0.05)); print(a.sqnr_db(np.zeros(4), np.zeros(4)))\"",
+      "evidence": "warning observed in tests/numerical/test_independent_stability.py",
+      "fix": "Guard ps <= 0 before the log.",
+      "status": "OPEN"
+    }
+  ],
+  "state_note": "State verified against the tree after A2 and A3 finished their mid-audit refactors. 'RESOLVED (verified)' means re-run and confirmed at the end of the window, not merely assumed from a diff."
+}

@@ -1,0 +1,6 @@
+{
+  "experiment": "spice_rc_transient_support",
+  "provenance": "simulated",
+  "supported": false,
+  "note": "Norn implements DC nodal analysis only. No capacitor, inductor or time integration is modelled anywhere in simulator/analog/. Transient behaviour (TIA settling, RC delay) is modelled analytically in tia.py as a settling-time parameter, NOT by time-domain integration. This is a limitation and is reported as such."
+}

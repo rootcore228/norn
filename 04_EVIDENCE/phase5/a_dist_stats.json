@@ -1,0 +1,86 @@
+{
+  "provenance": "SIMULATED",
+  "checkpoint": "/home/meth/norn_chip/phase4/models/Qwen2.5-0.5B/model.safetensors",
+  "note": "measured from the stored bf16 weights, upcast exactly to fp32; no model instantiated, no forward pass",
+  "n_weights": 313786368,
+  "n_blocks": 9805824,
+  "block_nrmse": {
+    "min": 0.042855666588925825,
+    "p5": 0.07450085513073472,
+    "p25": 0.08660824734978087,
+    "p50": 0.09691989366870624,
+    "p75": 0.10949552754337419,
+    "p95": 0.1338101711487329,
+    "max": 0.26663088145826375
+  },
+  "per_projection": {
+    "down_proj": {
+      "n_weights": 104595456,
+      "crest_factor_median": 4.421545183669533,
+      "sigma": 0.018548139748819813,
+      "kurtosis": 4.797603322331823,
+      "beyond_5sigma": 29057,
+      "beyond_5sigma_frac": 0.0002778036552563048
+    },
+    "gate_proj": {
+      "n_weights": 104595456,
+      "crest_factor_median": 3.584412883046204,
+      "sigma": 0.02170940385572152,
+      "kurtosis": 4.9367651746830985,
+      "beyond_5sigma": 44821,
+      "beyond_5sigma_frac": 0.0004285176595052083
+    },
+    "up_proj": {
+      "n_weights": 104595456,
+      "crest_factor_median": 3.5719902299140607,
+      "sigma": 0.019307135745494083,
+      "kurtosis": 4.820820094730484,
+      "beyond_5sigma": 20597,
+      "beyond_5sigma_frac": 0.00019692060045132362
+    }
+  },
+  "promotion_sweep": [
+    {
+      "tau": 0.03,
+      "promoted_fraction": 1.0,
+      "bits_if_int8_escape": 8.5,
+      "bits_if_int6_escape": 6.5
+    },
+    {
+      "tau": 0.05,
+      "promoted_fraction": 0.9999903118799603,
+      "bits_if_int8_escape": 8.499961247519842,
+      "bits_if_int6_escape": 6.499980623759921
+    },
+    {
+      "tau": 0.065,
+      "promoted_fraction": 0.9947342518079052,
+      "bits_if_int8_escape": 8.478937007231622,
+      "bits_if_int6_escape": 6.489468503615811
+    },
+    {
+      "tau": 0.08,
+      "promoted_fraction": 0.8806854987403404,
+      "bits_if_int8_escape": 8.022741994961361,
+      "bits_if_int6_escape": 6.261370997480681
+    },
+    {
+      "tau": 0.1,
+      "promoted_fraction": 0.4289846523861738,
+      "bits_if_int8_escape": 6.215938609544695,
+      "bits_if_int6_escape": 5.357969304772348
+    },
+    {
+      "tau": 0.12,
+      "promoted_fraction": 0.12705490125052213,
+      "bits_if_int8_escape": 5.008219605002089,
+      "bits_if_int6_escape": 4.754109802501044
+    },
+    {
+      "tau": 0.15,
+      "promoted_fraction": 0.01784633295478279,
+      "bits_if_int8_escape": 4.5713853318191315,
+      "bits_if_int6_escape": 4.535692665909566
+    }
+  ]
+}

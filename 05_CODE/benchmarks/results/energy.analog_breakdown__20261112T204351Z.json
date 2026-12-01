@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "benchmark": "energy.analog_breakdown",
+  "status": "OK",
+  "config": {
+    "seed": 20261113,
+    "quick": false
+  },
+  "fingerprint": {
+    "timestamp_utc": "2026-11-12T20:43:49+00:00",
+    "seed": 20261113,
+    "hostname": "meth",
+    "platform": "Linux-7.3.0-x86_64-with-glibc2.42",
+    "python": "3.13.15",
+    "python_impl": "CPython",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "cpu_model": "AMD Ryzen 7 PRO 3700U w/ Radeon Vega Mobile Gfx",
+    "cpu_count_logical": 8,
+    "mem_total_gib": 13.528,
+    "omp_num_threads": "4",
+    "openblas_num_threads": "4",
+    "git": {
+      "commit": "no-commits-yet",
+      "dirty": true,
+      "branch": "unknown"
+    },
+    "source_tree_sha256": "7e28bf7e10f8995281603a8a308310dbe77d7639e7f5eaebaebdd46867448ffd",
+    "norn_env": ""
+  },
+  "results": {
+    "rows": [
+      {
+        "K": 8,
+        "N": 8,
+        "tile_devices": 64,
+        "total_j": 2.6883069779106345e-11,
+        "pj_per_mac": 0.42004796529853666,
+        "by_component_j": {
+          "adc": 2.56e-11,
+          "tia": 6.400000000000001e-13,
+          "dac": 6.4e-13,
+          "analog_cim": 3.0697791063438464e-15
+        },
+        "component_fraction": {
+          "adc": 0.9522721999515267,
+          "tia": 0.023806804998788168,
+          "dac": 0.023806804998788164,
+          "analog_cim": 0.00011419005089700336
+        },
+        "n_events": 4,
+        "audit_by_verdict": {
+          "VERIFIED": 2,
+          "UNVERIFIABLE": 1,
+          "UP_TO_OPERAND": 1
+        },
+        "audit_n_failures": 0,
+        "n_unreproducible": 0,
+        "audit_failures": [],
+        "sanity_findings": [],
+        "adc_conversions": 8,
+        "dac_conversions": 8
+      },
+      {
+        "K": 16,
+        "N": 16,
+        "tile_devices": 256,
+        "total_j": 5.3779824674008414e-11,
+        "pj_per_mac": 0.21007744013284538,
+        "by_component_j": {
+          "adc": 5.12e-11,
+          "tia": 1.2800000000000002e-12,
+          "dac": 1.28e-12,
+          "analog_cim": 1.982467400841521e-14
+        },
+        "component_fraction": {
+          "adc": 0.9520298794269735,
+          "tia": 0.02380074698567434,
+          "dac": 0.023800746985674335,
+          "analog_cim": 0.00036862660167794113
+        },
+        "n_events": 4,
+        "audit_by_verdict": {
+          "VERIFIED": 2,
+          "UNVERIFIABLE": 1,
+          "UP_TO_OPERAND": 1
+        },
+        "audit_n_failures": 0,
+        "n_unreproducible": 0,
+        "audit_failures": [],
+        "sanity_findings": [],
+        "adc_conversions": 16,
+        "dac_conversions": 16
+      },
+      {
+        "K": 32,
+        "N": 32,
+        "tile_devices": 1024,
+        "total_j": 1.1013740745042872e-10,
+        "pj_per_mac": 0.1075560619633093,
+        "by_component_j": {
+          "adc": 1.024e-10,
+          "tia": 5.120000000000001e-12,
+          "dac": 2.56e-12,
+          "analog_cim": 5.740745042871417e-14
+        },
+        "component_fraction": {
+          "adc": 0.9297476885506751,
+          "tia": 0.04648738442753376,
+          "dac": 0.023243692213766876,
+          "analog_cim": 0.0005212348080242623
+        },
+        "n_events": 4,
+        "audit_by_verdict": {
+          "VERIFIED": 2,
+          "UNVERIFIABLE": 1,
+          "UP_TO_OPERAND": 1
+        },
+        "audit_n_failures": 0,
+        "n_unreproducible": 0,
+        "audit_failures": [],
+        "sanity_findings": [],
+        "adc_conversions": 32,
+        "dac_conversions": 32
+      }
+    ],
+    "adc_share_mean": 0.9446832559763917,
+    "crossbar_share_mean": 0.00033468382019973556,
+    "headline": "At the modelled precision the ADC is the dominant analog energy term and the crossbar itself is a fraction of a percent. This is the expected failure mode of analog CIM at low precision and it must be reported as a result, not buried.",
+    "provenance": {
+      "measured": 0,
+      "note": "no measured energy: there is no power meter in this environment",
+      "simulated": "crossbar/TIA from the nodal solve",
+      "estimated": "DAC/ADC from the Walden FoM in the technology table"
+    }
+  },
+  "error": null,
+  "wall_seconds": 1.3965837130090222
+}

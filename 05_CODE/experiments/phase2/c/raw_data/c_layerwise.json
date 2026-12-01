@@ -1,0 +1,1458 @@
+{
+ "experiment": "phase2_layerwise",
+ "model": {
+  "n_parameters": 1049728,
+  "config": {
+   "vocab_size": 2048,
+   "d_model": 128,
+   "n_layers": 4,
+   "n_heads": 4,
+   "n_kv_heads": 2,
+   "d_ff": 384,
+   "max_seq_len": 256,
+   "rope_theta": 10000.0,
+   "norm_eps": 1e-05,
+   "tie_embeddings": true,
+   "norm": "rmsnorm",
+   "activation": "silu"
+  },
+  "fingerprint": "4f2081271c8fef38e0bfb87137808ff9"
+ },
+ "input": {
+  "n_tokens": 8,
+  "token_ids": [
+   564,
+   118,
+   469,
+   63,
+   407,
+   554,
+   339,
+   366
+  ],
+  "sha256_of_ids": "fd10886aba73a03978c24be50d1d554e",
+  "decoded_prefix": " provost? Away with him",
+  "corpus": {
+   "file": "experiments/a4/corpus/shakespeare.txt",
+   "note": "held-out tail of the training corpus (last 60000 tokens of the concatenation were never trained on); window is the start of that holdout",
+   "start_token_index_in_concatenation": 1463765,
+   "n_holdout_tokens_available": 60000,
+   "corpus_byte_start": 4309783,
+   "corpus_byte_end": 4310465,
+   "shakespeare_byte_start": 957983,
+   "shakespeare_byte_end": 958665,
+   "n_tokens": 256,
+   "sha256_of_utf8_slice": "5f542d7651d882e5fa3e59b7d5d72de9b5dcda132418c74c41ecdc60fcf3dff0",
+   "first_tokens": [
+    564,
+    118,
+    469,
+    63,
+    407,
+    554,
+    339,
+    366
+   ],
+   "decoded_prefix": null
+  }
+ },
+ "analog_config": {
+  "tile_rows": 16,
+  "tile_cols": 16,
+  "weight_bits": 4,
+  "act_bits": 4,
+  "act_drive": "bipolar",
+  "adc_bits": 6,
+  "device_levels": 32,
+  "sigma_rel": 0.03,
+  "nonlinearity": 1.0,
+  "drift_nu": 0.0,
+  "drift_time_s": null,
+  "r_row": 1.0,
+  "r_col": 1.0,
+  "mode": "physical",
+  "differential": true,
+  "r_tia": 10000.0,
+  "tia_open_loop_gain": 10000.0,
+  "read_time_s": 1e-08,
+  "driver_resistance": 1.0,
+  "v_read": 0.1,
+  "adc_inl_lsb": 0.5,
+  "adc_dnl_sigma_lsb": 0.0,
+  "adc_jitter_s": 0.0,
+  "adc_headroom": 1.1,
+  "adc_sizing": "distribution",
+  "adc_sizing_sigmas": 4.0,
+  "adc_sample_capacitance_f": 0.0,
+  "dac_inl_lsb": 0.3,
+  "enable_noise": false,
+  "noise_bandwidth_hz": 100000000.0,
+  "noise_flicker_corner_hz": 10000.0,
+  "noise_read_a": 0.0,
+  "calibrate": true,
+  "verify_iterations": 4,
+  "verify_pulse_gain": 0.6,
+  "calibration_points": 5,
+  "adc_shared": false,
+  "device_kind": "reram",
+  "seed": 20261113
+ },
+ "layers": [
+  {
+   "call_index": 0,
+   "layer": "h0.q_proj",
+   "block": 0,
+   "role": "q_proj",
+   "shape": [
+    8,
+    128
+   ],
+   "input_drift_analog_vs_reference": {
+    "relative_l2": 0.0,
+    "cosine_similarity": 1.0,
+    "ref_rms": 0.6353654667893447
+   },
+   "digital": {
+    "sqnr_db": 37.03013660737515,
+    "max_abs_error": 0.02486138516064562,
+    "rmse": 0.008001930149785319,
+    "mean_abs_error": 0.006677678945590721,
+    "relative_l2": 0.01407645089442592,
+    "cosine_similarity": 0.9999013259439797,
+    "ref_rms": 0.5684621933326939,
+    "n_elements": 1024,
+    "n_nonfinite": 0
+   },
+   "analog": {
+    "sqnr_db": 14.13929508346401,
+    "max_abs_error": 0.623047928065902,
+    "rmse": 0.11161866714175535,
+    "mean_abs_error": 0.08681623381600787,
+    "relative_l2": 0.19635196227804416,
+    "cosine_similarity": 0.9917064810195233,
+    "ref_rms": 0.5684621933326939,
+    "n_elements": 1024,
+    "n_nonfinite": 0
+   },
+   "analog_pure_sqnr_db": 14.13929508346401,
+   "analog_adc_rail_fraction": 0.0,
+   "ref_output_rms": 0.5684621933326939,
+   "ref_output_max_abs": 2.585420108271727
+  },
+  {
+   "call_index": 1,
+   "layer": "h0.k_proj",
+   "block": 0,
+   "role": "k_proj",
+   "shape": [
+    8,
+    64
+   ],
+   "input_drift_analog_vs_reference": {
+    "relative_l2": 0.0,
+    "cosine_similarity": 1.0,
+    "ref_rms": 0.6353654667893447
+   },
+   "digital": {
+    "sqnr_db": 37.40718817276109,
+    "max_abs_error": 0.03036158912509701,
+    "rmse": 0.0077749113455047375,
+    "mean_abs_error": 0.0063000003755529915,
+    "relative_l2": 0.013478469845702432,
+    "cosine_similarity": 0.9999106596050693,
+    "ref_rms": 0.5768393174084033,
+    "n_elements": 512,
+    "n_nonfinite": 0
+   },
+   "analog": {
+    "sqnr_db": 14.001975648915332,
+    "max_abs_error": 0.4378613578620003,
+    "rmse": 0.11506839932365352,
+    "mean_abs_error": 0.08898155028187624,
+    "relative_l2": 0.1994808534214128,
+    "cosine_similarity": 0.9921356283818705,
+    "ref_rms": 0.5768393174084033,
+    "n_elements": 512,
+    "n_nonfinite": 0
+   },
+   "analog_pure_sqnr_db": 14.001975648915332,
+   "analog_adc_rail_fraction": 0.0,
+   "ref_output_rms": 0.5768393174084033,
+   "ref_output_max_abs": 2.6801592250205415
+  },
+  {
+   "call_index": 2,
+   "layer": "h0.v_proj",
+   "block": 0,
+   "role": "v_proj",
+   "shape": [
+    8,
+    64
+   ],
+   "input_drift_analog_vs_reference": {
+    "relative_l2": 0.0,
+    "cosine_similarity": 1.0,
+    "ref_rms": 0.6353654667893447
+   },
+   "digital": {
+    "sqnr_db": 31.777370960644614,
+    "max_abs_error": 0.00859128762687697,
+    "rmse": 0.003331815024050395,
+    "mean_abs_error": 0.002773438859137802,
+    "relative_l2": 0.025771010742201506,
+    "cosine_similarity": 0.9996691791123229,
+    "ref_rms": 0.12928538416207158,
+    "n_elements": 512,
+    "n_nonfinite": 0
+   },
+   "analog": {
+    "sqnr_db": 9.9741143731406,
+    "max_abs_error": 0.12536624699294793,
+    "rmse": 0.04100565104728907,
+    "mean_abs_error": 0.03224238415864274,
+    "relative_l2": 0.3171715914606757,
+    "cosine_similarity": 0.9646488750583373,
+    "ref_rms": 0.12928538416207158,
+    "n_elements": 512,
+    "n_nonfinite": 0
+   },
+   "analog_pure_sqnr_db": 9.9741143731406,
+   "analog_adc_rail_fraction": 0.0,
+   "ref_output_rms": 0.12928538416207158,
+   "ref_output_max_abs": 0.5428411822312664
+  },
+  {
+   "call_index": 3,
+   "layer": "h0.o_proj",
+   "block": 0,
+   "role": "o_proj",
+   "shape": [
+    8,
+    128
+   ],
+   "input_drift_analog_vs_reference": {
+    "relative_l2": 0.3825083734950826,
+    "cosine_similarity": 0.9469681737961684,
+    "ref_rms": 0.07977300636467596
+   },
+   "digital": {
+    "sqnr_db": 17.346457483823773,
+    "max_abs_error": 0.0075984409927023315,
+    "rmse": 0.002867215675924614,
+    "mean_abs_error": 0.0024606264668124303,
+    "relative_l2": 0.13573039901243084,
+    "cosine_similarity": 0.9909886905883174,
+    "ref_rms": 0.021124344264706836,
+    "n_elements": 1024,
+    "n_nonfinite": 0
+   },
+   "analog": {
+    "sqnr_db": 5.062118182026262,
+    "max_abs_error": 0.04129693824996741,
+    "rmse": 0.011794440056665332,
+    "mean_abs_error": 0.009367205722017491,
+    "relative_l2": 0.5583340201650996,
+    "cosine_similarity": 0.9320341301771724,
+    "ref_rms": 0.021124344264706836,
+    "n_elements": 1024,
+    "n_nonfinite": 0
+   },
+   "analog_pure_sqnr_db": 10.123335485041299,
+   "analog_adc_rail_fraction": 0.0,
+   "ref_output_rms": 0.021124344264706836,
+   "ref_output_max_abs": 0.08735695186181443
+  },
+  {
+   "call_index": 4,
+   "layer": "h0.gate",
+   "block": 0,
+   "role": "gate",
+   "shape": [
+    8,
+    384
+   ],
+   "input_drift_analog_vs_reference": {
+    "relative_l2": 0.1832527934273026,
+    "cosine_similarity": 0.9832303713381605,
+    "ref_rms": 1.0753770625899641
+   },
+   "digital": {
+    "sqnr_db": 29.327587463290676,
+    "max_abs_error": 0.19818734151946682,
+    "rmse": 0.03958596829799741,
+    "mean_abs_error": 0.031153369531399706,
+    "relative_l2": 0.03416808405749596,
+    "cosine_similarity": 0.9994184411724126,
+    "ref_rms": 1.158565643639385,
+    "n_elements": 3072,
+    "n_nonfinite": 0
+   },
+   "analog": {
+    "sqnr_db": 11.426670971887635,
+    "max_abs_error": 1.2568779456672305,
+    "rmse": 0.3108759297158865,
+    "mean_abs_error": 0.24509641067865906,
+    "relative_l2": 0.26832828284061366,
+    "cosine_similarity": 0.9762765287685263,
+    "ref_rms": 1.158565643639385,
+    "n_elements": 3072,
+    "n_nonfinite": 0
+   },
+   "analog_pure_sqnr_db": 12.99343932702211,
+   "analog_adc_rail_fraction": 0.0,
+   "ref_output_rms": 1.158565643639385,
+   "ref_output_max_abs": 5.5622856132582505
+  },
+  {
+   "call_index": 5,
+   "layer": "h0.up",
+   "block": 0,
+   "role": "up",
+   "shape": [
+    8,
+    384
+   ],
+   "input_drift_analog_vs_reference": {
+    "relative_l2": 0.1832527934273026,
+    "cosine_similarity": 0.9832303713381605,
+    "ref_rms": 1.0753770625899641
+   },
+   "digital": {
+    "sqnr_db": 29.361605511366893,
+    "max_abs_error": 0.2089389283104124,
+    "rmse": 0.0366280917815464,
+    "mean_abs_error": 0.028757334096347644,
+    "relative_l2": 0.03403452740143828,
+    "cosine_similarity": 0.9994228478712556,
+    "ref_rms": 1.0762039193174906,
+    "n_elements": 3072,
+    "n_nonfinite": 0
+   },
+   "analog": {
+    "sqnr_db": 11.247632724466577,
+    "max_abs_error": 1.1455413294935946,
+    "rmse": 0.29479012625311424,
+    "mean_abs_error": 0.23552785353829186,
+    "relative_l2": 0.27391660721702715,
+    "cosine_similarity": 0.9751975460145561,
+    "ref_rms": 1.0762039193174906,
+    "n_elements": 3072,
+    "n_nonfinite": 0
+   },
+   "analog_pure_sqnr_db": 12.648232523640779,
+   "analog_adc_rail_fraction": 0.0,
+   "ref_output_rms": 1.0762039193174906,
+   "ref_output_max_abs": 4.598269890143835
+  },
+  {
+   "call_index": 6,
+   "layer": "h0.down",
+   "block": 0,
+   "role": "down",
+   "shape": [
+    8,
+    128
+   ],
+   "input_drift_analog_vs_reference": {
+    "relative_l2": 0.34945187555858964,
+    "cosine_similarity": 0.978547448349156,
+    "ref_rms": 1.4065478269095428
+   },
+   "digital": {
+    "sqnr_db": 17.019230094309606,
+    "max_abs_error": 6.218757881630502,
+    "rmse": 0.446653989536319,
+    "mean_abs_error": 0.11942193529133989,
+    "relative_l2": 0.14094137214406194,
+    "cosine_similarity": 0.991165481491016,
+    "ref_rms": 3.169076494301302,
+    "n_elements": 1024,
+    "n_nonfinite": 0
+   },
+   "analog": {
+    "sqnr_db": 5.175960519276881,
+    "max_abs_error": 7.5700970333441955,
+    "rmse": 1.7463637028367986,
+    "mean_abs_error": 1.3533612762136285,
+    "relative_l2": 0.551063915931706,
+    "cosine_similarity": 0.8734948081655035,
+    "ref_rms": 3.169076494301302,
+    "n_elements": 1024,
+    "n_nonfinite": 0
+   },
+   "analog_pure_sqnr_db": 6.474328528009257,
+   "analog_adc_rail_fraction": 0.0,
+   "ref_output_rms": 3.169076494301302,
+   "ref_output_max_abs": 13.171486469512779
+  },
+  {
+   "call_index": 7,
+   "layer": "h1.q_proj",
+   "block": 1,
+   "role": "q_proj",
+   "shape": [
+    8,
+    128
+   ],
+   "input_drift_analog_vs_reference": {
+    "relative_l2": 0.5329187222034112,
+    "cosine_similarity": 0.8587689329644256,
+    "ref_rms": 0.900654517713966
+   },
+   "digital": {
+    "sqnr_db": 27.899437501430235,
+    "max_abs_error": 0.3330807662519797,
+    "rmse": 0.05274639729028953,
+    "mean_abs_error": 0.03405336267750263,
+    "relative_l2": 0.04027431151416333,
+    "cosine_similarity": 0.9991908644414276,
+    "ref_rms": 1.309678435390264,
+    "n_elements": 1024,
+    "n_nonfinite": 0
+   },
+   "analog": {
+    "sqnr_db": 10.329072336641886,
+    "max_abs_error": 1.8810936559408058,
+    "rmse": 0.3987595156664102,
+    "mean_abs_error": 0.3107998337478437,
+    "relative_l2": 0.30447131516492143,
+    "cosine_similarity": 0.9529643876030878,
+    "ref_rms": 1.309678435390264,
+    "n_elements": 1024,
+    "n_nonfinite": 0
+   },
+   "analog_pure_sqnr_db": 13.81225630280511,
+   "analog_adc_rail_fraction": 0.0,
+   "ref_output_rms": 1.309678435390264,
+   "ref_output_max_abs": 5.653050450056553
+  },
+  {
+   "call_index": 8,
+   "layer": "h1.k_proj",
+   "block": 1,
+   "role": "k_proj",
+   "shape": [
+    8,
+    64
+   ],
+   "input_drift_analog_vs_reference": {
+    "relative_l2": 0.5329187222034112,
+    "cosine_similarity": 0.8587689329644256,
+    "ref_rms": 0.900654517713966
+   },
+   "digital": {
+    "sqnr_db": 26.314014386187754,
+    "max_abs_error": 0.23331308870894668,
+    "rmse": 0.054779467328593255,
+    "mean_abs_error": 0.03703524743731908,
+    "relative_l2": 0.04833918018875627,
+    "cosine_similarity": 0.9988322943356056,
+    "ref_rms": 1.1332312032328384,
+    "n_elements": 512,
+    "n_nonfinite": 0
+   },
+   "analog": {
+    "sqnr_db": 8.423722249242218,
+    "max_abs_error": 2.0117265828561623,
+    "rmse": 0.4296674077901267,
+    "mean_abs_error": 0.31595079568056755,
+    "relative_l2": 0.37915246823806825,
+    "cosine_similarity": 0.9255129387486658,
+    "ref_rms": 1.1332312032328384,
+    "n_elements": 512,
+    "n_nonfinite": 0
+   },
+   "analog_pure_sqnr_db": 13.120716831755994,
+   "analog_adc_rail_fraction": 0.0,
+   "ref_output_rms": 1.1332312032328384,
+   "ref_output_max_abs": 4.7028116656253545
+  },
+  {
+   "call_index": 9,
+   "layer": "h1.v_proj",
+   "block": 1,
+   "role": "v_proj",
+   "shape": [
+    8,
+    64
+   ],
+   "input_drift_analog_vs_reference": {
+    "relative_l2": 0.5329187222034112,
+    "cosine_similarity": 0.8587689329644256,
+    "ref_rms": 0.900654517713966
+   },
+   "digital": {
+    "sqnr_db": 23.789572670568674,
+    "max_abs_error": 0.1924015696224478,
+    "rmse": 0.05146086532346185,
+    "mean_abs_error": 0.03623889375458663,
+    "relative_l2": 0.06464297963472129,
+    "cosine_similarity": 0.9979128155169206,
+    "ref_rms": 0.796078176071899,
+    "n_elements": 512,
+    "n_nonfinite": 0
+   },
+   "analog": {
+    "sqnr_db": 6.539356677409267,
+    "max_abs_error": 1.1557033499127307,
+    "rmse": 0.37496254163539805,
+    "mean_abs_error": 0.2979159879486981,
+    "relative_l2": 0.4710122107423942,
+    "cosine_similarity": 0.9051099159289558,
+    "ref_rms": 0.796078176071899,
+    "n_elements": 512,
+    "n_nonfinite": 0
+   },
+   "analog_pure_sqnr_db": 12.873152870486367,
+   "analog_adc_rail_fraction": 0.0,
+   "ref_output_rms": 0.796078176071899,
+   "ref_output_max_abs": 2.891395337240311
+  },
+  {
+   "call_index": 10,
+   "layer": "h1.o_proj",
+   "block": 1,
+   "role": "o_proj",
+   "shape": [
+    8,
+    128
+   ],
+   "input_drift_analog_vs_reference": {
+    "relative_l2": 0.537466403871161,
+    "cosine_similarity": 0.864178075348224,
+    "ref_rms": 0.731334491085864
+   },
+   "digital": {
+    "sqnr_db": 20.585742752162034,
+    "max_abs_error": 0.6390820241681201,
+    "rmse": 0.09490946233933148,
+    "mean_abs_error": 0.06595731495334012,
+    "relative_l2": 0.09347874268792446,
+    "cosine_similarity": 0.9957820108682578,
+    "ref_rms": 1.0153052941264245,
+    "n_elements": 1024,
+    "n_nonfinite": 0
+   },
+   "analog": {
+    "sqnr_db": 4.036932703884079,
+    "max_abs_error": 2.1877998098988862,
+    "rmse": 0.6378962007576359,
+    "mean_abs_error": 0.4858573860067289,
+    "relative_l2": 0.6282801876912166,
+    "cosine_similarity": 0.8755350947841779,
+    "ref_rms": 1.0153052941264245,
+    "n_elements": 1024,
+    "n_nonfinite": 0
+   },
+   "analog_pure_sqnr_db": 14.716876633738341,
+   "analog_adc_rail_fraction": 0.0,
+   "ref_output_rms": 1.0153052941264245,
+   "ref_output_max_abs": 4.126718920662363
+  },
+  {
+   "call_index": 11,
+   "layer": "h1.gate",
+   "block": 1,
+   "role": "gate",
+   "shape": [
+    8,
+    384
+   ],
+   "input_drift_analog_vs_reference": {
+    "relative_l2": 0.5329325960096336,
+    "cosine_similarity": 0.8583013676857255,
+    "ref_rms": 0.8851727044386599
+   },
+   "digital": {
+    "sqnr_db": 24.589827404049394,
+    "max_abs_error": 0.2730036520619822,
+    "rmse": 0.05520928892286605,
+    "mean_abs_error": 0.03984543156995249,
+    "relative_l2": 0.058953369148061784,
+    "cosine_similarity": 0.998261730070141,
+    "ref_rms": 0.9364908184332529,
+    "n_elements": 3072,
+    "n_nonfinite": 0
+   },
+   "analog": {
+    "sqnr_db": 6.7310422704868,
+    "max_abs_error": 2.0120817107718523,
+    "rmse": 0.4314708003331263,
+    "mean_abs_error": 0.3392117789514611,
+    "relative_l2": 0.46073147951944254,
+    "cosine_similarity": 0.8974635572277151,
+    "ref_rms": 0.9364908184332529,
+    "n_elements": 3072,
+    "n_nonfinite": 0
+   },
+   "analog_pure_sqnr_db": 13.04765449309058,
+   "analog_adc_rail_fraction": 0.0,
+   "ref_output_rms": 0.9364908184332529,
+   "ref_output_max_abs": 3.1296718177567517
+  },
+  {
+   "call_index": 12,
+   "layer": "h1.up",
+   "block": 1,
+   "role": "up",
+   "shape": [
+    8,
+    384
+   ],
+   "input_drift_analog_vs_reference": {
+    "relative_l2": 0.5329325960096336,
+    "cosine_similarity": 0.8583013676857255,
+    "ref_rms": 0.8851727044386599
+   },
+   "digital": {
+    "sqnr_db": 23.334673229170924,
+    "max_abs_error": 0.22103217199079872,
+    "rmse": 0.05200211373330065,
+    "mean_abs_error": 0.03767297865337065,
+    "relative_l2": 0.06811869802254186,
+    "cosine_similarity": 0.9976783852182849,
+    "ref_rms": 0.7634043991282995,
+    "n_elements": 3072,
+    "n_nonfinite": 0
+   },
+   "analog": {
+    "sqnr_db": 5.735344131358002,
+    "max_abs_error": 1.3980266761104543,
+    "rmse": 0.394445904958718,
+    "mean_abs_error": 0.30789531022391764,
+    "relative_l2": 0.5166932564301696,
+    "cosine_similarity": 0.8787526813212322,
+    "ref_rms": 0.7634043991282995,
+    "n_elements": 3072,
+    "n_nonfinite": 0
+   },
+   "analog_pure_sqnr_db": 12.83542237749627,
+   "analog_adc_rail_fraction": 0.0,
+   "ref_output_rms": 0.7634043991282995,
+   "ref_output_max_abs": 2.9189257301885374
+  },
+  {
+   "call_index": 13,
+   "layer": "h1.down",
+   "block": 1,
+   "role": "down",
+   "shape": [
+    8,
+    128
+   ],
+   "input_drift_analog_vs_reference": {
+    "relative_l2": 0.8280703899363002,
+    "cosine_similarity": 0.7678844964117976,
+    "ref_rms": 0.2971736400278911
+   },
+   "digital": {
+    "sqnr_db": 21.908746763296463,
+    "max_abs_error": 0.1823309101872962,
+    "rmse": 0.038117809734720336,
+    "mean_abs_error": 0.02907378895638752,
+    "relative_l2": 0.08027173719574926,
+    "cosine_similarity": 0.9967810669849289,
+    "ref_rms": 0.47485965878335124,
+    "n_elements": 1024,
+    "n_nonfinite": 0
+   },
+   "analog": {
+    "sqnr_db": 0.13682554205248232,
+    "max_abs_error": 2.234332933370874,
+    "rmse": 0.4674379826578796,
+    "mean_abs_error": 0.35808592543113826,
+    "relative_l2": 0.9843708009551981,
+    "cosine_similarity": 0.7387538826454965,
+    "ref_rms": 0.47485965878335124,
+    "n_elements": 1024,
+    "n_nonfinite": 0
+   },
+   "analog_pure_sqnr_db": 8.236146211818074,
+   "analog_adc_rail_fraction": 0.0,
+   "ref_output_rms": 0.47485965878335124,
+   "ref_output_max_abs": 2.574068534813998
+  },
+  {
+   "call_index": 14,
+   "layer": "h2.q_proj",
+   "block": 2,
+   "role": "q_proj",
+   "shape": [
+    8,
+    128
+   ],
+   "input_drift_analog_vs_reference": {
+    "relative_l2": 0.5257603516075626,
+    "cosine_similarity": 0.8622039454852731,
+    "ref_rms": 0.910732582663247
+   },
+   "digital": {
+    "sqnr_db": 27.619305122824915,
+    "max_abs_error": 0.28277560216470654,
+    "rmse": 0.052131566187325215,
+    "mean_abs_error": 0.03653179095455417,
+    "relative_l2": 0.04159438849613283,
+    "cosine_similarity": 0.9991365255642312,
+    "ref_rms": 1.2533317130548045,
+    "n_elements": 1024,
+    "n_nonfinite": 0
+   },
+   "analog": {
+    "sqnr_db": 10.162616589109346,
+    "max_abs_error": 1.6290922955937137,
+    "rmse": 0.38898710024500943,
+    "mean_abs_error": 0.303425531438233,
+    "relative_l2": 0.31036244929677304,
+    "cosine_similarity": 0.9507694003730679,
+    "ref_rms": 1.2533317130548045,
+    "n_elements": 1024,
+    "n_nonfinite": 0
+   },
+   "analog_pure_sqnr_db": 14.215879427479337,
+   "analog_adc_rail_fraction": 0.0,
+   "ref_output_rms": 1.2533317130548045,
+   "ref_output_max_abs": 5.247949673341597
+  },
+  {
+   "call_index": 15,
+   "layer": "h2.k_proj",
+   "block": 2,
+   "role": "k_proj",
+   "shape": [
+    8,
+    64
+   ],
+   "input_drift_analog_vs_reference": {
+    "relative_l2": 0.5257603516075626,
+    "cosine_similarity": 0.8622039454852731,
+    "ref_rms": 0.910732582663247
+   },
+   "digital": {
+    "sqnr_db": 27.872198333862972,
+    "max_abs_error": 0.20993555096365135,
+    "rmse": 0.04277704744301617,
+    "mean_abs_error": 0.031106234621718742,
+    "relative_l2": 0.040400811013444365,
+    "cosine_similarity": 0.9991845770851033,
+    "ref_rms": 1.0588165526870503,
+    "n_elements": 512,
+    "n_nonfinite": 0
+   },
+   "analog": {
+    "sqnr_db": 9.806455335544866,
+    "max_abs_error": 1.1776931792011136,
+    "rmse": 0.34237177571620464,
+    "mean_abs_error": 0.2711192585727592,
+    "relative_l2": 0.32335325212600635,
+    "cosine_similarity": 0.9463783835735732,
+    "ref_rms": 1.0588165526870503,
+    "n_elements": 512,
+    "n_nonfinite": 0
+   },
+   "analog_pure_sqnr_db": 14.161164376680917,
+   "analog_adc_rail_fraction": 0.0,
+   "ref_output_rms": 1.0588165526870503,
+   "ref_output_max_abs": 4.957556151473815
+  },
+  {
+   "call_index": 16,
+   "layer": "h2.v_proj",
+   "block": 2,
+   "role": "v_proj",
+   "shape": [
+    8,
+    64
+   ],
+   "input_drift_analog_vs_reference": {
+    "relative_l2": 0.5257603516075626,
+    "cosine_similarity": 0.8622039454852731,
+    "ref_rms": 0.910732582663247
+   },
+   "digital": {
+    "sqnr_db": 23.83604680295435,
+    "max_abs_error": 0.18874165326589565,
+    "rmse": 0.04556408938609179,
+    "mean_abs_error": 0.031800216949003035,
+    "relative_l2": 0.06429802894708328,
+    "cosine_similarity": 0.9980165394955186,
+    "ref_rms": 0.708638975909987,
+    "n_elements": 512,
+    "n_nonfinite": 0
+   },
+   "analog": {
+    "sqnr_db": 6.269604576981045,
+    "max_abs_error": 1.0995561096009894,
+    "rmse": 0.34430617087007315,
+    "mean_abs_error": 0.2668587983097403,
+    "relative_l2": 0.48586964953196105,
+    "cosine_similarity": 0.8988461495715139,
+    "ref_rms": 0.708638975909987,
+    "n_elements": 512,
+    "n_nonfinite": 0
+   },
+   "analog_pure_sqnr_db": 12.868696254974319,
+   "analog_adc_rail_fraction": 0.0,
+   "ref_output_rms": 0.708638975909987,
+   "ref_output_max_abs": 2.380759856072101
+  },
+  {
+   "call_index": 17,
+   "layer": "h2.o_proj",
+   "block": 2,
+   "role": "o_proj",
+   "shape": [
+    8,
+    128
+   ],
+   "input_drift_analog_vs_reference": {
+    "relative_l2": 0.45895599219223315,
+    "cosine_similarity": 0.8951134578879859,
+    "ref_rms": 0.6477768987130336
+   },
+   "digital": {
+    "sqnr_db": 24.518710994485254,
+    "max_abs_error": 0.20695477566063092,
+    "rmse": 0.05752508615691501,
+    "mean_abs_error": 0.042864372944884495,
+    "relative_l2": 0.0594380359450032,
+    "cosine_similarity": 0.998397186395326,
+    "ref_rms": 0.9678160666368887,
+    "n_elements": 1024,
+    "n_nonfinite": 0
+   },
+   "analog": {
+    "sqnr_db": 8.197463921511133,
+    "max_abs_error": 1.3842226820493422,
+    "rmse": 0.37663409434747874,
+    "mean_abs_error": 0.29294271516171844,
+    "relative_l2": 0.3891587537457018,
+    "cosine_similarity": 0.9271712930824222,
+    "ref_rms": 0.9678160666368887,
+    "n_elements": 1024,
+    "n_nonfinite": 0
+   },
+   "analog_pure_sqnr_db": 15.99934504163084,
+   "analog_adc_rail_fraction": 0.0,
+   "ref_output_rms": 0.9678160666368887,
+   "ref_output_max_abs": 2.7335046219639434
+  },
+  {
+   "call_index": 18,
+   "layer": "h2.gate",
+   "block": 2,
+   "role": "gate",
+   "shape": [
+    8,
+    384
+   ],
+   "input_drift_analog_vs_reference": {
+    "relative_l2": 0.5242182529765813,
+    "cosine_similarity": 0.863632293217152,
+    "ref_rms": 0.8785787257923936
+   },
+   "digital": {
+    "sqnr_db": 24.535814139267544,
+    "max_abs_error": 0.264574872975234,
+    "rmse": 0.0545206946348748,
+    "mean_abs_error": 0.03984172877294675,
+    "relative_l2": 0.0593211133065497,
+    "cosine_similarity": 0.9982401162905493,
+    "ref_rms": 0.9190774008763442,
+    "n_elements": 3072,
+    "n_nonfinite": 0
+   },
+   "analog": {
+    "sqnr_db": 6.516444674333205,
+    "max_abs_error": 1.952192110656635,
+    "rmse": 0.43404009881751704,
+    "mean_abs_error": 0.3421869689642474,
+    "relative_l2": 0.47225630660013845,
+    "cosine_similarity": 0.9018067406942275,
+    "ref_rms": 0.9190774008763442,
+    "n_elements": 3072,
+    "n_nonfinite": 0
+   },
+   "analog_pure_sqnr_db": 12.108729031936935,
+   "analog_adc_rail_fraction": 0.0,
+   "ref_output_rms": 0.9190774008763442,
+   "ref_output_max_abs": 3.7878286196938413
+  },
+  {
+   "call_index": 19,
+   "layer": "h2.up",
+   "block": 2,
+   "role": "up",
+   "shape": [
+    8,
+    384
+   ],
+   "input_drift_analog_vs_reference": {
+    "relative_l2": 0.5242182529765813,
+    "cosine_similarity": 0.863632293217152,
+    "ref_rms": 0.8785787257923936
+   },
+   "digital": {
+    "sqnr_db": 23.575441776661414,
+    "max_abs_error": 0.3062280920327491,
+    "rmse": 0.05203062642958733,
+    "mean_abs_error": 0.03779113595826209,
+    "relative_l2": 0.06625641160968483,
+    "cosine_similarity": 0.9978112202648806,
+    "ref_rms": 0.7852919463266239,
+    "n_elements": 3072,
+    "n_nonfinite": 0
+   },
+   "analog": {
+    "sqnr_db": 6.019289690516767,
+    "max_abs_error": 2.039188623992839,
+    "rmse": 0.3927052063007968,
+    "mean_abs_error": 0.31007947570718986,
+    "relative_l2": 0.5000754281738936,
+    "cosine_similarity": 0.8940653087730575,
+    "ref_rms": 0.7852919463266239,
+    "n_elements": 3072,
+    "n_nonfinite": 0
+   },
+   "analog_pure_sqnr_db": 12.289860212028785,
+   "analog_adc_rail_fraction": 0.0,
+   "ref_output_rms": 0.7852919463266239,
+   "ref_output_max_abs": 3.678384487653233
+  },
+  {
+   "call_index": 20,
+   "layer": "h2.down",
+   "block": 2,
+   "role": "down",
+   "shape": [
+    8,
+    128
+   ],
+   "input_drift_analog_vs_reference": {
+    "relative_l2": 0.7885480068154418,
+    "cosine_similarity": 0.7835927167288562,
+    "ref_rms": 0.38284045527754884
+   },
+   "digital": {
+    "sqnr_db": 23.583351122025924,
+    "max_abs_error": 0.1500595234504395,
+    "rmse": 0.03742514770815209,
+    "mean_abs_error": 0.028896647202393655,
+    "relative_l2": 0.0661961061787588,
+    "cosine_similarity": 0.9978410842657811,
+    "ref_rms": 0.5653678119236745,
+    "n_elements": 1024,
+    "n_nonfinite": 0
+   },
+   "analog": {
+    "sqnr_db": 0.8241487992566534,
+    "max_abs_error": 2.5845977291877924,
+    "rmse": 0.5141900154055227,
+    "mean_abs_error": 0.39424007043783615,
+    "relative_l2": 0.9094787580070779,
+    "cosine_similarity": 0.7180886818098925,
+    "ref_rms": 0.5653678119236745,
+    "n_elements": 1024,
+    "n_nonfinite": 0
+   },
+   "analog_pure_sqnr_db": 5.752060607793633,
+   "analog_adc_rail_fraction": 0.0,
+   "ref_output_rms": 0.5653678119236745,
+   "ref_output_max_abs": 2.544473800850829
+  },
+  {
+   "call_index": 21,
+   "layer": "h3.q_proj",
+   "block": 3,
+   "role": "q_proj",
+   "shape": [
+    8,
+    128
+   ],
+   "input_drift_analog_vs_reference": {
+    "relative_l2": 0.5280590550143063,
+    "cosine_similarity": 0.8611662701465154,
+    "ref_rms": 0.9260566341529295
+   },
+   "digital": {
+    "sqnr_db": 26.46200735138704,
+    "max_abs_error": 0.33632914855871077,
+    "rmse": 0.054940081275911275,
+    "mean_abs_error": 0.03777061705288044,
+    "relative_l2": 0.04752253863503992,
+    "cosine_similarity": 0.9988942386497529,
+    "ref_rms": 1.1560847306124797,
+    "n_elements": 1024,
+    "n_nonfinite": 0
+   },
+   "analog": {
+    "sqnr_db": 9.346513438723692,
+    "max_abs_error": 1.5197877549375436,
+    "rmse": 0.3941522346966163,
+    "mean_abs_error": 0.3072127738327109,
+    "relative_l2": 0.34093715128284696,
+    "cosine_similarity": 0.9440387941009232,
+    "ref_rms": 1.1560847306124797,
+    "n_elements": 1024,
+    "n_nonfinite": 0
+   },
+   "analog_pure_sqnr_db": 13.995177010407398,
+   "analog_adc_rail_fraction": 0.0,
+   "ref_output_rms": 1.1560847306124797,
+   "ref_output_max_abs": 4.046467150671106
+  },
+  {
+   "call_index": 22,
+   "layer": "h3.k_proj",
+   "block": 3,
+   "role": "k_proj",
+   "shape": [
+    8,
+    64
+   ],
+   "input_drift_analog_vs_reference": {
+    "relative_l2": 0.5280590550143063,
+    "cosine_similarity": 0.8611662701465154,
+    "ref_rms": 0.9260566341529295
+   },
+   "digital": {
+    "sqnr_db": 27.695569735963165,
+    "max_abs_error": 0.2543201455211621,
+    "rmse": 0.04992670855428788,
+    "mean_abs_error": 0.03487550479254646,
+    "relative_l2": 0.04123077642853164,
+    "cosine_similarity": 0.9991531933692301,
+    "ref_rms": 1.21090876473863,
+    "n_elements": 512,
+    "n_nonfinite": 0
+   },
+   "analog": {
+    "sqnr_db": 11.152433848141555,
+    "max_abs_error": 1.046097015461652,
+    "rmse": 0.3353433745298756,
+    "mean_abs_error": 0.2637604380138542,
+    "relative_l2": 0.2769352938016418,
+    "cosine_similarity": 0.9610262588489454,
+    "ref_rms": 1.21090876473863,
+    "n_elements": 512,
+    "n_nonfinite": 0
+   },
+   "analog_pure_sqnr_db": 14.599449997462068,
+   "analog_adc_rail_fraction": 0.0,
+   "ref_output_rms": 1.21090876473863,
+   "ref_output_max_abs": 4.71878111085398
+  },
+  {
+   "call_index": 23,
+   "layer": "h3.v_proj",
+   "block": 3,
+   "role": "v_proj",
+   "shape": [
+    8,
+    64
+   ],
+   "input_drift_analog_vs_reference": {
+    "relative_l2": 0.5280590550143063,
+    "cosine_similarity": 0.8611662701465154,
+    "ref_rms": 0.9260566341529295
+   },
+   "digital": {
+    "sqnr_db": 23.644145450035325,
+    "max_abs_error": 0.22919315201479784,
+    "rmse": 0.04885715352087055,
+    "mean_abs_error": 0.03456979797009582,
+    "relative_l2": 0.06573440367725651,
+    "cosine_similarity": 0.9979520399564371,
+    "ref_rms": 0.7432508821522126,
+    "n_elements": 512,
+    "n_nonfinite": 0
+   },
+   "analog": {
+    "sqnr_db": 6.461557104556807,
+    "max_abs_error": 1.3288276160669303,
+    "rmse": 0.35322999738721333,
+    "mean_abs_error": 0.2755755905687041,
+    "relative_l2": 0.4752500210485783,
+    "cosine_similarity": 0.9149788844795187,
+    "ref_rms": 0.7432508821522126,
+    "n_elements": 512,
+    "n_nonfinite": 0
+   },
+   "analog_pure_sqnr_db": 12.129663861877756,
+   "analog_adc_rail_fraction": 0.0,
+   "ref_output_rms": 0.7432508821522126,
+   "ref_output_max_abs": 2.639589508015886
+  },
+  {
+   "call_index": 24,
+   "layer": "h3.o_proj",
+   "block": 3,
+   "role": "o_proj",
+   "shape": [
+    8,
+    128
+   ],
+   "input_drift_analog_vs_reference": {
+    "relative_l2": 0.4826807564897262,
+    "cosine_similarity": 0.8952050005882315,
+    "ref_rms": 0.6310007292802244
+   },
+   "digital": {
+    "sqnr_db": 22.400984829363807,
+    "max_abs_error": 0.34381233331058714,
+    "rmse": 0.07142548835799435,
+    "mean_abs_error": 0.04943946132717001,
+    "relative_l2": 0.07584915703536724,
+    "cosine_similarity": 0.9971263853779885,
+    "ref_rms": 0.9416780772486345,
+    "n_elements": 1024,
+    "n_nonfinite": 0
+   },
+   "analog": {
+    "sqnr_db": 5.822856890284687,
+    "max_abs_error": 2.335859399109893,
+    "rmse": 0.48168111046858836,
+    "mean_abs_error": 0.3707813339713385,
+    "relative_l2": 0.5115135650985411,
+    "cosine_similarity": 0.9217732803336065,
+    "ref_rms": 0.9416780772486345,
+    "n_elements": 1024,
+    "n_nonfinite": 0
+   },
+   "analog_pure_sqnr_db": 15.31138820482404,
+   "analog_adc_rail_fraction": 0.0,
+   "ref_output_rms": 0.9416780772486345,
+   "ref_output_max_abs": 3.3065127691598506
+  },
+  {
+   "call_index": 25,
+   "layer": "h3.gate",
+   "block": 3,
+   "role": "gate",
+   "shape": [
+    8,
+    384
+   ],
+   "input_drift_analog_vs_reference": {
+    "relative_l2": 0.514817613252405,
+    "cosine_similarity": 0.8686558696666031,
+    "ref_rms": 0.934816420307689
+   },
+   "digital": {
+    "sqnr_db": 22.61836511162261,
+    "max_abs_error": 0.2977182577184507,
+    "rmse": 0.07186934273185634,
+    "mean_abs_error": 0.051891356893308545,
+    "relative_l2": 0.07397444992393946,
+    "cosine_similarity": 0.9972917712148484,
+    "ref_rms": 0.9715427800511176,
+    "n_elements": 3072,
+    "n_nonfinite": 0
+   },
+   "analog": {
+    "sqnr_db": 6.623174721729517,
+    "max_abs_error": 1.5967768629567336,
+    "rmse": 0.45321387022453585,
+    "mean_abs_error": 0.359413718750987,
+    "relative_l2": 0.4664888459164814,
+    "cosine_similarity": 0.9036017298408796,
+    "ref_rms": 0.9715427800511176,
+    "n_elements": 3072,
+    "n_nonfinite": 0
+   },
+   "analog_pure_sqnr_db": 12.804608399762529,
+   "analog_adc_rail_fraction": 0.0,
+   "ref_output_rms": 0.9715427800511176,
+   "ref_output_max_abs": 3.599135380499989
+  },
+  {
+   "call_index": 26,
+   "layer": "h3.up",
+   "block": 3,
+   "role": "up",
+   "shape": [
+    8,
+    384
+   ],
+   "input_drift_analog_vs_reference": {
+    "relative_l2": 0.514817613252405,
+    "cosine_similarity": 0.8686558696666031,
+    "ref_rms": 0.934816420307689
+   },
+   "digital": {
+    "sqnr_db": 22.899245743078946,
+    "max_abs_error": 0.3327229114795569,
+    "rmse": 0.06570743708491388,
+    "mean_abs_error": 0.04759760467668043,
+    "relative_l2": 0.07162056006849878,
+    "cosine_similarity": 0.997451465511108,
+    "ref_rms": 0.9174381912410413,
+    "n_elements": 3072,
+    "n_nonfinite": 0
+   },
+   "analog": {
+    "sqnr_db": 6.467914260561887,
+    "max_abs_error": 1.6966343369880486,
+    "rmse": 0.4356935212260544,
+    "mean_abs_error": 0.34553695350351915,
+    "relative_l2": 0.47490231536653266,
+    "cosine_similarity": 0.9004626533456311,
+    "ref_rms": 0.9174381912410413,
+    "n_elements": 3072,
+    "n_nonfinite": 0
+   },
+   "analog_pure_sqnr_db": 13.173639323486789,
+   "analog_adc_rail_fraction": 0.0,
+   "ref_output_rms": 0.9174381912410413,
+   "ref_output_max_abs": 4.096281815962394
+  },
+  {
+   "call_index": 27,
+   "layer": "h3.down",
+   "block": 3,
+   "role": "down",
+   "shape": [
+    8,
+    128
+   ],
+   "input_drift_analog_vs_reference": {
+    "relative_l2": 0.6585023441139893,
+    "cosine_similarity": 0.8149840024471314,
+    "ref_rms": 0.4867805984352328
+   },
+   "digital": {
+    "sqnr_db": 19.529073297077662,
+    "max_abs_error": 0.5258215901390193,
+    "rmse": 0.09370098373829301,
+    "mean_abs_error": 0.06271715707566325,
+    "relative_l2": 0.10557141319994397,
+    "cosine_similarity": 0.9945631040144886,
+    "ref_rms": 0.8875601917048388,
+    "n_elements": 1024,
+    "n_nonfinite": 0
+   },
+   "analog": {
+    "sqnr_db": 2.675753399894116,
+    "max_abs_error": 2.3086480233773647,
+    "rmse": 0.6522440789770286,
+    "mean_abs_error": 0.5159141219523997,
+    "relative_l2": 0.7348730655936567,
+    "cosine_similarity": 0.7055944578365956,
+    "ref_rms": 0.8875601917048388,
+    "n_elements": 1024,
+    "n_nonfinite": 0
+   },
+   "analog_pure_sqnr_db": 4.435729693337888,
+   "analog_adc_rail_fraction": 0.0,
+   "ref_output_rms": 0.8875601917048388,
+   "ref_output_max_abs": 3.8336644129533055
+  },
+  {
+   "call_index": 28,
+   "layer": "lm_head",
+   "block": 99,
+   "role": "lm_head",
+   "shape": [
+    8,
+    2048
+   ],
+   "input_drift_analog_vs_reference": {
+    "relative_l2": 0.5218563963389995,
+    "cosine_similarity": 0.8642222697997382,
+    "ref_rms": 1.6286710240500726
+   },
+   "digital": {
+    "sqnr_db": 22.88140427526716,
+    "max_abs_error": 2.528511050872587,
+    "rmse": 0.26799257734581955,
+    "mean_abs_error": 0.13480681859465837,
+    "relative_l2": 0.07176782525770185,
+    "cosine_similarity": 0.9979234748271331,
+    "ref_rms": 3.7341604874262164,
+    "n_elements": 16384,
+    "n_nonfinite": 0
+   },
+   "analog": {
+    "sqnr_db": 8.882898560846758,
+    "max_abs_error": 7.974120798775679,
+    "rmse": 1.3429135353992614,
+    "mean_abs_error": 0.9103583196307217,
+    "relative_l2": 0.3596293035398887,
+    "cosine_similarity": 0.9582374342447145,
+    "ref_rms": 3.7341604874262164,
+    "n_elements": 16384,
+    "n_nonfinite": 0
+   },
+   "analog_pure_sqnr_db": 15.826187485588664,
+   "analog_adc_rail_fraction": 0.0,
+   "ref_output_rms": 3.7341604874262164,
+   "ref_output_max_abs": 11.273228968070041
+  }
+ ],
+ "by_role": {
+  "q_proj": {
+   "analog_sqnr_db_mean": 10.994374361984733,
+   "digital_sqnr_db_mean": 29.752721645754335,
+   "analog_rail_fraction_mean": 0.0,
+   "n": 4
+  },
+  "k_proj": {
+   "analog_sqnr_db_mean": 10.846146770460994,
+   "digital_sqnr_db_mean": 29.822242657193744,
+   "analog_rail_fraction_mean": 0.0,
+   "n": 4
+  },
+  "v_proj": {
+   "analog_sqnr_db_mean": 7.31115818302193,
+   "digital_sqnr_db_mean": 25.76178397105074,
+   "analog_rail_fraction_mean": 0.0,
+   "n": 4
+  },
+  "o_proj": {
+   "analog_sqnr_db_mean": 5.77984292442654,
+   "digital_sqnr_db_mean": 21.212974014958718,
+   "analog_rail_fraction_mean": 0.0,
+   "n": 4
+  },
+  "gate": {
+   "analog_sqnr_db_mean": 7.824333159609289,
+   "digital_sqnr_db_mean": 25.267898529557556,
+   "analog_rail_fraction_mean": 0.0,
+   "n": 4
+  },
+  "up": {
+   "analog_sqnr_db_mean": 7.367545201725808,
+   "digital_sqnr_db_mean": 24.792741565069548,
+   "analog_rail_fraction_mean": 0.0,
+   "n": 4
+  },
+  "down": {
+   "analog_sqnr_db_mean": 2.2031720651200333,
+   "digital_sqnr_db_mean": 20.510100319177415,
+   "analog_rail_fraction_mean": 0.0,
+   "n": 4
+  },
+  "lm_head": {
+   "analog_sqnr_db_mean": 8.882898560846758,
+   "digital_sqnr_db_mean": 22.88140427526716,
+   "analog_rail_fraction_mean": 0.0,
+   "n": 1
+  }
+ },
+ "compounding": {
+  "input_drift_relative_l2_by_block": {
+   "0": 0.15692369084403965,
+   "1": 0.5757368789195659,
+   "2": 0.5533173656833608,
+   "3": 0.5364279274502064,
+   "99": 0.5218563963389995
+  },
+  "corr_layer_input_drift_vs_layer_sqnr": -0.7541913606112971,
+  "corr_depth_vs_analog_sqnr": -0.2379711895882421,
+  "corr_depth_vs_input_drift": 0.587614350265592,
+  "analog_sqnr_db_mean": 7.523765145732556,
+  "analog_sqnr_db_min": 0.13682554205248232,
+  "analog_sqnr_db_max": 14.13929508346401,
+  "digital_sqnr_db_mean": 25.21942258918329
+ },
+ "logits": {
+  "reference": {
+   "sqnr_db": null,
+   "max_abs_error": 0.0,
+   "rmse": 0.0,
+   "mean_abs_error": 0.0,
+   "relative_l2": 0.0,
+   "cosine_similarity": 1.0,
+   "ref_rms": 3.7341604874262164,
+   "n_elements": 16384,
+   "n_nonfinite": 0,
+   "ppl": 94.59237733266549,
+   "mean_nll": 4.549576894932461
+  },
+  "digital": {
+   "sqnr_db": 22.88140427526716,
+   "max_abs_error": 2.528511050872587,
+   "rmse": 0.26799257734581955,
+   "mean_abs_error": 0.13480681859465837,
+   "relative_l2": 0.07176782525770185,
+   "cosine_similarity": 0.9979234748271331,
+   "ref_rms": 3.7341604874262164,
+   "n_elements": 16384,
+   "n_nonfinite": 0,
+   "top1_agreement": 0.75,
+   "ppl": 107.97545432216135,
+   "mean_nll": 4.681903926498587
+  },
+  "analog": {
+   "sqnr_db": 8.882898560846758,
+   "max_abs_error": 7.974120798775679,
+   "rmse": 1.3429135353992614,
+   "mean_abs_error": 0.9103583196307217,
+   "relative_l2": 0.3596293035398887,
+   "cosine_similarity": 0.9582374342447145,
+   "ref_rms": 3.7341604874262164,
+   "n_elements": 16384,
+   "n_nonfinite": 0,
+   "top1_agreement": 0.5,
+   "ppl": 116.78109996467644,
+   "mean_nll": 4.760301241929686
+  }
+ },
+ "worst_layers": [
+  {
+   "layer": "h1.down",
+   "analog_sqnr_db": 0.13682554205248232
+  },
+  {
+   "layer": "h2.down",
+   "analog_sqnr_db": 0.8241487992566534
+  },
+  {
+   "layer": "h3.down",
+   "analog_sqnr_db": 2.675753399894116
+  },
+  {
+   "layer": "h1.o_proj",
+   "analog_sqnr_db": 4.036932703884079
+  },
+  {
+   "layer": "h0.o_proj",
+   "analog_sqnr_db": 5.062118182026262
+  }
+ ],
+ "best_layers": [
+  {
+   "layer": "h0.q_proj",
+   "analog_sqnr_db": 14.13929508346401
+  },
+  {
+   "layer": "h0.k_proj",
+   "analog_sqnr_db": 14.001975648915332
+  },
+  {
+   "layer": "h0.gate",
+   "analog_sqnr_db": 11.426670971887635
+  },
+  {
+   "layer": "h0.up",
+   "analog_sqnr_db": 11.247632724466577
+  },
+  {
+   "layer": "h3.k_proj",
+   "analog_sqnr_db": 11.152433848141555
+  }
+ ],
+ "environment": {
+  "python": "3.13.15",
+  "numpy": "2.5.4",
+  "platform": "Linux-7.3.0-x86_64-with-glibc2.42",
+  "machine": "x86_64",
+  "nproc": 8
+ },
+ "findings": [
+  "Mean analog SQNR across all 29 linear ops is 7.52 dB (min 0.14, max 14.14); digital is 25.22 dB.",
+  "Worst analog layers: h1.down (0.14 dB), h2.down (0.82 dB), h3.down (2.68 dB). These are the widest-K layers (down: K=384, 24 row tiles).",
+  "Analog error depends on K, not depth: corr(depth, SQNR) = -0.238. The width dependence is the DAC normalisation of final report 6.2/A2 (x is divided by max|x| over the whole row, so more inputs => fewer effective codes).",
+  "Error compounds through the residual stream: the analog input to a layer has already drifted 0.458 (relative L2) on average before that layer adds its own error; corr(input drift, output SQNR) = -0.754.",
+  "Final logits: analog 8.88 dB, digital 22.88 dB; top-1 agreement with the oracle is 0.500 (analog) and 0.750 (digital)."
+ ]
+}

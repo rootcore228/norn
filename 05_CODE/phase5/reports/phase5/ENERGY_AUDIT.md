@@ -1,0 +1,1 @@
+/home/meth/NORN/03_REPORTS/21_ENERGY_DETAIL.md

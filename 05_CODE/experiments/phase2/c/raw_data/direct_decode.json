@@ -1,0 +1,39 @@
+{
+  "experiment": "analog_direct_decode",
+  "provenance": "simulated",
+  "note": "FULLY MEASURED end-to-end analog decode: every linear layer of every step ran through the real nodal solver. Deliberately short because the measured cost is tens of seconds per token at this tile geometry.",
+  "model": {
+    "n_parameters": 1049728,
+    "weights_sha256": "6d97ab246ba86f24ab4bfec2997856d27e749cd8c74775ad1abe7d861569ed69"
+  },
+  "analog_config": {
+    "tile_rows": 32,
+    "tile_cols": 32,
+    "weight_bits": 4,
+    "act_bits": 4,
+    "adc_bits": 6,
+    "device_levels": 32,
+    "differential": true
+  },
+  "prompt_token_ids": [
+    1387,
+    433,
+    1873,
+    58,
+    10,
+    1447
+  ],
+  "generated_token_ids": [
+    521,
+    44
+  ],
+  "generated_text": "fore,",
+  "matvecs": 87,
+  "nodal_solves": 8192,
+  "adc_conversions": 57344,
+  "dac_conversions": 37888,
+  "prepare_seconds": 471.03973624100036,
+  "generate_seconds": 674.766767558991,
+  "seconds_per_token": 337.3833837794955,
+  "all_tokens_in_vocab": true
+}

@@ -1,0 +1,233 @@
+{
+  "experiment": "coordinator_group128",
+  "provenance": "SIMULATED",
+  "note": "Direct weight replacement: FFN tensors overwritten with the values a device would hold, then an unmodified torch forward. No hooks. The only variable across INT4 rows is the scale granularity.",
+  "config": {
+    "model": "Qwen2.5-0.5B",
+    "windows": 6,
+    "context": 512,
+    "corpus": "wikitext2_test",
+    "quantisation": "symmetric, RNE, group along input features"
+  },
+  "baseline_ppl": 17.115798601149976,
+  "thresholds": {
+    "strict": 1.05,
+    "pass": 1.15,
+    "fail": 1.2
+  },
+  "quant_error_probe": {
+    "layer": "model.layers.0.mlp.gate_proj",
+    "per_channel": 0.0355050191283226,
+    "group128": 0.0352608785033226,
+    "group1": 2.9802322387695312e-08
+  },
+  "rows": [
+    {
+      "mean_nll": 2.840001931784593,
+      "perplexity": 17.115798601149976,
+      "n_tokens": 3066,
+      "per_window_mean_nll": [
+        2.5153727372798436,
+        3.0189483702299413,
+        3.012509459852006,
+        2.8814565878791587,
+        2.7446867164567026,
+        2.867037719009907
+      ],
+      "variant": "fp32",
+      "provenance": "SIMULATED",
+      "wall_s": 48.8,
+      "ratio": 1.0,
+      "ratio_ci95": [
+        0.8253204729878201,
+        1.2324688732851212
+      ]
+    },
+    {
+      "mean_nll": 3.260352565817637,
+      "perplexity": 26.058722938083665,
+      "n_tokens": 3066,
+      "per_window_mean_nll": [
+        2.9722800058861303,
+        3.396202012750734,
+        3.473340894844667,
+        3.3028184625733856,
+        3.1720895188661937,
+        3.2453844999847115
+      ],
+      "variant": "int4_group896",
+      "provenance": "SIMULATED",
+      "wall_s": 68.5,
+      "bits": 4,
+      "group": 896,
+      "ratio": 1.522495300706146,
+      "ratio_ci95": [
+        1.2710731642965822,
+        1.864937224131714
+      ]
+    },
+    {
+      "mean_nll": 3.0847268300513697,
+      "perplexity": 21.861494123102144,
+      "n_tokens": 3066,
+      "per_window_mean_nll": [
+        2.7814618911295255,
+        3.2038043893713306,
+        3.2332276346165605,
+        3.185263079439824,
+        3.027534619236179,
+        3.0770693665147992
+      ],
+      "variant": "int4_group256",
+      "provenance": "SIMULATED",
+      "wall_s": 69.1,
+      "bits": 4,
+      "group": 256,
+      "ratio": 1.277269885708594,
+      "ratio_ci95": [
+        1.0662992134789,
+        1.543051524068076
+      ]
+    },
+    {
+      "mean_nll": 3.0572349712573383,
+      "perplexity": 21.268667307053587,
+      "n_tokens": 3066,
+      "per_window_mean_nll": [
+        2.7396947334423922,
+        3.221669893208782,
+        3.2257827788649704,
+        3.1255845519661203,
+        2.98268321535592,
+        3.0479946547058465
+      ],
+      "variant": "int4_group128",
+      "provenance": "SIMULATED",
+      "wall_s": 68.9,
+      "bits": 4,
+      "group": 128,
+      "ratio": 1.2426336510891516,
+      "ratio_ci95": [
+        1.029145950361147,
+        1.5207334596286297
+      ]
+    },
+    {
+      "mean_nll": 2.9917506586859917,
+      "perplexity": 19.920526025013643,
+      "n_tokens": 3066,
+      "per_window_mean_nll": [
+        2.6786891989511985,
+        3.1887734967435177,
+        3.1348755121697653,
+        3.0526923312133074,
+        2.915936792899951,
+        2.979536620138209
+      ],
+      "variant": "int4_group64",
+      "provenance": "SIMULATED",
+      "wall_s": 69.0,
+      "bits": 4,
+      "group": 64,
+      "ratio": 1.163867751030631,
+      "ratio_ci95": [
+        0.9620036262864019,
+        1.4227955986685104
+      ]
+    },
+    {
+      "mean_nll": 2.950611211549046,
+      "perplexity": 19.117635077329965,
+      "n_tokens": 3066,
+      "per_window_mean_nll": [
+        2.615289079699731,
+        3.1415365857387476,
+        3.103709360857999,
+        3.0129889023513945,
+        2.8654400551155823,
+        2.9647032855308217
+      ],
+      "variant": "int4_group32",
+      "provenance": "SIMULATED",
+      "wall_s": 68.9,
+      "bits": 4,
+      "group": 32,
+      "ratio": 1.1169584033341855,
+      "ratio_ci95": [
+        0.9203090371256953,
+        1.3695321293924336
+      ]
+    },
+    {
+      "mean_nll": 2.8400017327136333,
+      "perplexity": 17.115795193891863,
+      "n_tokens": 3066,
+      "per_window_mean_nll": [
+        2.5153722595095402,
+        3.018948609115093,
+        3.0125092209668543,
+        2.8814561101088554,
+        2.744686477571551,
+        2.867037719009907
+      ],
+      "variant": "int4_group1_lossless",
+      "provenance": "SIMULATED",
+      "wall_s": 79.7,
+      "bits": 4,
+      "group": 1,
+      "note": "upper bound: per-weight scales, not implementable",
+      "ratio": 0.9999998009290602,
+      "ratio_ci95": [
+        0.8253203415499596,
+        1.2324687260758738
+      ]
+    },
+    {
+      "mean_nll": 2.8412034842832683,
+      "perplexity": 17.13637649195833,
+      "n_tokens": 3066,
+      "per_window_mean_nll": [
+        2.5126965069257583,
+        3.0213434327605184,
+        3.0170929492569716,
+        2.8828712657473092,
+        2.7474900337114727,
+        2.865726717297578
+      ],
+      "variant": "int8_group128",
+      "provenance": "SIMULATED",
+      "wall_s": 69.3,
+      "bits": 8,
+      "group": 128,
+      "ratio": 1.001202274652085,
+      "ratio_ci95": [
+        0.8255152869014457,
+        1.2337562031084142
+      ]
+    },
+    {
+      "mean_nll": 2.8432109158410794,
+      "perplexity": 17.1708111459567,
+      "n_tokens": 3066,
+      "per_window_mean_nll": [
+        2.51232480162977,
+        3.026307466212084,
+        3.01816697689885,
+        2.8884700170468443,
+        2.750048493685788,
+        2.863947739573141
+      ],
+      "variant": "int8_perchannel",
+      "provenance": "SIMULATED",
+      "wall_s": 69.0,
+      "bits": 8,
+      "group": 896,
+      "ratio": 1.003214138357706,
+      "ratio_ci95": [
+        0.8264388462615825,
+        1.2381612133968438
+      ]
+    }
+  ],
+  "wall_seconds": 617.5
+}

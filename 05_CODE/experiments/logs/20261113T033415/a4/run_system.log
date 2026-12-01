@@ -1,0 +1,17 @@
+$ /home/meth/norn/py /home/meth/norn/experiments/a4/run_system.py
+
+--- stdout ---
+running cases ...
+
+--- stderr ---
+Traceback (most recent call last):
+  File "/home/meth/norn/experiments/a4/run_system.py", line 252, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/home/meth/norn/experiments/a4/run_system.py", line 134, in main
+    a = run_case("norn_int4_nvm", weight_level="nvm", kv_level="sram", case="norn_int4_nvm")
+  File "/home/meth/norn/experiments/a4/run_system.py", line 117, in run_case
+    config=SystemConfig(case=name, **cfg_kw),
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+TypeError: simulator.system.system.SystemConfig() got multiple values for keyword argument 'case'
+

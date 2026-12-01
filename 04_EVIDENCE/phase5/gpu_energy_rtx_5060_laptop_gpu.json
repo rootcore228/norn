@@ -1,0 +1,385 @@
+{
+  "experiment": "gpu_energy_rtx_5060_laptop_gpu",
+  "provenance": "MEASURED",
+  "provenance_note": "power.draw sampled from the GPU's own sensor while the GPU decoded tokens; energy obtained by trapezoid integration over a perf_counter window closed by torch.cuda.synchronize(). Nothing here is a model of a GPU.",
+  "generated_utc": "2026-11-21T14:26:06+00:00",
+  "device": {
+    "name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+    "slug": "rtx_5060_laptop_gpu",
+    "driver_version": "615.78.08",
+    "power_limit_w": null,
+    "power_min_limit_w": 5.0,
+    "power_max_limit_w": 115.0,
+    "vram_gib": 7.96,
+    "looks_laptop": true,
+    "competing_processes": [
+      {
+        "pid": 9703,
+        "process": "/opt/caido-desktop/caido --type=gpu-process --ozone-platform=wayland --render-node-override=/dev/dri/renderD128 --enable-crash-reporter=5d3194fc-7bf4-4adf-a294-15eae06c7867?no_channel --user-data-dir=/home/cabbit/.config/Caido --gpu-preferences=UAAAAAAAAAAgAQAEAAAAAAAAAAAAAGAAAQAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAYAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAgAAAAAAAAA --shared-files --field-trial-handle=3?i?6687384675159157223?3816504370816728432?262144 --enable-features=PdfUseShowSaveFilePicker --disable-features=DropInputEventsWhilePaintHolding?LocalNetworkAccessChecks?ScreenAIOCREnabled?SpareRendererForSitePerProcess?TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=7?i?412589097658624244?3106733405600427560?4 --trace-process-track-uuid=3190708988185955192",
+        "used_mib": 36.0
+      }
+    ],
+    "note": "a laptop part has a smaller cap and shares the die with the display; compare J/token only against runs with the same power_limit_w"
+  },
+  "host": {
+    "captured_utc": "2026-11-21T14:23:40+00:00",
+    "platform": "Linux-7.2.14-zen1-1-zen-x86_64-with-glibc2.44",
+    "python": "3.13.14",
+    "is_wsl": false,
+    "is_nixos": false,
+    "os": "Arch Linux",
+    "ld_library_path": "/usr/lib/gcc/x86_64-pc-linux-gnu/16/../../../../lib",
+    "inventory": {
+      "nvidia_smi": "/usr/bin/nvidia-smi",
+      "os": "Arch Linux",
+      "is_nixos": false,
+      "is_wsl": false,
+      "hostname": "zephyrus",
+      "name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "driver_version": "615.78.08",
+      "memory_total_mib": 8151.0,
+      "power_draw_w": 7.5,
+      "power_limit_w": null,
+      "power_min_limit_w": 5.0,
+      "power_max_limit_w": 115.0,
+      "clock_mhz": 1680.0,
+      "temperature_c": 48.0,
+      "looks_laptop": true,
+      "vram_gib": 7.96,
+      "power_readable": true,
+      "competing_processes": [
+        {
+          "pid": 9703,
+          "process": "/opt/caido-desktop/caido --type=gpu-process --ozone-platform=wayland --render-node-override=/dev/dri/renderD128 --enable-crash-reporter=5d3194fc-7bf4-4adf-a294-15eae06c7867?no_channel --user-data-dir=/home/cabbit/.config/Caido --gpu-preferences=UAAAAAAAAAAgAQAEAAAAAAAAAAAAAGAAAQAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAYAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAgAAAAAAAAA --shared-files --field-trial-handle=3?i?6687384675159157223?3816504370816728432?262144 --enable-features=PdfUseShowSaveFilePicker --disable-features=DropInputEventsWhilePaintHolding?LocalNetworkAccessChecks?ScreenAIOCREnabled?SpareRendererForSitePerProcess?TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=7?i?412589097658624244?3106733405600427560?4 --trace-process-track-uuid=3190708988185955192",
+          "used_mib": 36.0
+        },
+        {
+          "pid": 12986,
+          "process": "/home/cabbit/Downloads/AyuGram Desktop/07_WSL_4060_BENCH/.venv/bin/python",
+          "used_mib": 102.0
+        }
+      ]
+    },
+    "battery": {
+      "batteries": [
+        {
+          "name": "BAT1",
+          "status": "Not charging",
+          "capacity_percent": 82.0
+        }
+      ],
+      "mains": [
+        {
+          "name": "ACAD",
+          "online": "1"
+        }
+      ],
+      "on_ac": true
+    },
+    "torch": "2.11.0+cu128",
+    "torch_cuda": "12.8",
+    "cuda_available": true,
+    "allow_tf32": {
+      "matmul": false,
+      "cudnn": true
+    },
+    "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+    "device_total_memory_gb": 7.592,
+    "device_capability": "12.0",
+    "torch_arch_list": [
+      "sm_75",
+      "sm_80",
+      "sm_86",
+      "sm_90",
+      "sm_100",
+      "sm_120"
+    ]
+  },
+  "dtype_selection": {
+    "requested": "auto",
+    "chosen": "fp32",
+    "free_vram_gib": 6.771,
+    "estimated_params": 532496384,
+    "estimates": {
+      "fp32": {
+        "weights_gib": 1.984,
+        "scratch_gib": 0.879,
+        "total_gib": 2.863
+      }
+    },
+    "note": "fp32 is preferred because the published baseline is fp32; a fp16 run is a different measurement, not a faster one"
+  },
+  "model": {
+    "error": "could not hash checkpoint at Qwen/Qwen2.5-0.5B: [Errno 2] No such file or directory: 'Qwen/Qwen2.5-0.5B'",
+    "note": "revision is recorded instead",
+    "name": "Qwen/Qwen2.5-0.5B",
+    "revision": null,
+    "dtype": "fp32",
+    "n_parameters": 494032768
+  },
+  "prompt": {
+    "text": "The following is a passage from an encyclopedia article.\n\n",
+    "n_tokens": 10,
+    "token_ids_sha256": "801ee2a275cf7b45839d5b20d9a58fb13195fa296da955c14d9aa0c318f16615"
+  },
+  "protocol": {
+    "decoding": "greedy (argmax), no sampling, temperature not used",
+    "batch": 1,
+    "tokens_per_run": 512,
+    "runs": 5,
+    "warmup_tokens": 32,
+    "idle_seconds": 10.0,
+    "settle_seconds": 5.0,
+    "sampling_interval_ms": 20,
+    "energy_window": "decode only; prefill is reported separately",
+    "integration": "trapezoid over perf_counter timestamps",
+    "ci": "two-sided 95%, t distribution, df = n-1",
+    "idle_source": "after_load",
+    "total_tokens_measured": 2560
+  },
+  "power_sampler": {
+    "backend": "pynvml",
+    "error": null,
+    "health": {
+      "n_samples": 7118,
+      "median_period_ms": 20.207,
+      "max_gap_ms": 201.919,
+      "distinct_power_values": 268,
+      "constant_power": false,
+      "min_w": 4.242,
+      "max_w": 48.605
+    },
+    "constant_power": false,
+    "allowed_constant_power": false,
+    "throttle": {
+      "n_clock_samples": 0,
+      "clock_drop_fraction": null,
+      "throttled": null
+    }
+  },
+  "battery": {
+    "batteries": [
+      {
+        "name": "BAT1",
+        "status": "Not charging",
+        "capacity_percent": 82.0
+      }
+    ],
+    "mains": [
+      {
+        "name": "ACAD",
+        "online": "1"
+      }
+    ],
+    "on_ac": true
+  },
+  "idle": {
+    "before_load": {
+      "label": "before_load",
+      "window_s": 10.000197169999979,
+      "n_samples": 494,
+      "mean_w": 7.513083360602478,
+      "median_w": 7.51,
+      "min_w": 7.457,
+      "max_w": 7.583,
+      "std_w": 0.034268281007806635,
+      "pstate_mode": null
+    },
+    "after_load": {
+      "label": "after_load",
+      "window_s": 10.000215772000047,
+      "n_samples": 496,
+      "mean_w": 7.772569768852875,
+      "median_w": 7.775,
+      "min_w": 7.534,
+      "max_w": 8.006,
+      "std_w": 0.12500271903201116,
+      "pstate_mode": null
+    }
+  },
+  "runs": [
+    {
+      "tokens": 512,
+      "prefill_s": 0.02607697099995221,
+      "decode_s": 8.323914731000059,
+      "total_s": 8.35100524500001,
+      "prefill_energy_j": 0.6241001469418562,
+      "decode_energy_j": 356.71587517849764,
+      "dynamic_energy_j": 292.0176671818175,
+      "mean_power_w": 42.85434038025529,
+      "peak_power_w": 47.35,
+      "idle_power_w": 7.772569768852875,
+      "tokens_per_sec": 61.50952004508182,
+      "s_per_token": 0.01625764595898449,
+      "j_per_token_total": 0.6967106937080032,
+      "j_per_token_dynamic": 0.5703470062144873,
+      "per_token_j_median": 0.7452468943254869,
+      "per_token_j_p95": 0.777484432497241
+    },
+    {
+      "tokens": 512,
+      "prefill_s": 0.02627681500007384,
+      "decode_s": 8.343067562999977,
+      "total_s": 8.37038664299996,
+      "prefill_energy_j": 0.47266734822132817,
+      "decode_energy_j": 357.75003883228374,
+      "dynamic_energy_j": 292.90296411261306,
+      "mean_power_w": 42.879916305465585,
+      "peak_power_w": 47.766,
+      "idle_power_w": 7.772569768852875,
+      "tokens_per_sec": 61.36831520706234,
+      "s_per_token": 0.01629505383398433,
+      "j_per_token_total": 0.6987305445943042,
+      "j_per_token_dynamic": 0.5720761017824474,
+      "per_token_j_median": 0.7533108833118682,
+      "per_token_j_p95": 0.7814670891326441
+    },
+    {
+      "tokens": 512,
+      "prefill_s": 0.026286110000000917,
+      "decode_s": 8.30023428200002,
+      "total_s": 8.327697606000015,
+      "prefill_energy_j": 0.26083706953000907,
+      "decode_energy_j": 357.79053174398314,
+      "dynamic_energy_j": 293.27638168931355,
+      "mean_power_w": 43.106076236895106,
+      "peak_power_w": 48.129,
+      "idle_power_w": 7.772569768852875,
+      "tokens_per_sec": 61.685005820899406,
+      "s_per_token": 0.016211395082031288,
+      "j_per_token_total": 0.6988096323124671,
+      "j_per_token_dynamic": 0.5728054329869405,
+      "per_token_j_median": 0.7590718793740157,
+      "per_token_j_p95": 0.7824992522331414
+    },
+    {
+      "tokens": 512,
+      "prefill_s": 0.026510306999966815,
+      "decode_s": 8.33023704499999,
+      "total_s": 8.357990528999949,
+      "prefill_energy_j": 0.28342169213664525,
+      "decode_energy_j": 361.46344904201436,
+      "dynamic_energy_j": 296.71610041866916,
+      "mean_power_w": 43.39173628426018,
+      "peak_power_w": 48.495,
+      "idle_power_w": 7.772569768852875,
+      "tokens_per_sec": 61.46283679974207,
+      "s_per_token": 0.016269994228515605,
+      "j_per_token_total": 0.7059832989101843,
+      "j_per_token_dynamic": 0.5795236336302132,
+      "per_token_j_median": 0.7664994654409945,
+      "per_token_j_p95": 0.7898632353050994
+    },
+    {
+      "tokens": 512,
+      "prefill_s": 0.02600277900000947,
+      "decode_s": 8.281123130999958,
+      "total_s": 8.308484584000098,
+      "prefill_energy_j": 0.3985185909541451,
+      "decode_energy_j": 362.00522272483624,
+      "dynamic_energy_j": 297.6396154246777,
+      "mean_power_w": 43.71450792341057,
+      "peak_power_w": 48.605,
+      "idle_power_w": 7.772569768852875,
+      "tokens_per_sec": 61.827362291396724,
+      "s_per_token": 0.016174068615234294,
+      "j_per_token_total": 0.7070414506344458,
+      "j_per_token_dynamic": 0.5813273738763236,
+      "per_token_j_median": 0.7642937388534051,
+      "per_token_j_p95": 0.7902053740562762
+    }
+  ],
+  "aggregate": {
+    "j_per_token_total": {
+      "mean": 0.7014551240318809,
+      "sd": 0.0047075203474415675,
+      "ci95": [
+        0.695609965495651,
+        0.7073002825681108
+      ],
+      "n": 5
+    },
+    "j_per_token_dynamic": {
+      "mean": 0.5752159096980825,
+      "sd": 0.004880611968083098,
+      "ci95": [
+        0.5691558295281113,
+        0.5812759898680536
+      ],
+      "n": 5
+    },
+    "tokens_per_sec": {
+      "mean": 61.57060803283647,
+      "sd": 0.18390104097910995,
+      "ci95": [
+        61.342264731020514,
+        61.79895133465242
+      ],
+      "n": 5
+    },
+    "mean_power_w": {
+      "mean": 43.18931542605735,
+      "sd": 0.3645772287380018,
+      "ci95": [
+        42.736633006568475,
+        43.64199784554622
+      ],
+      "n": 5
+    },
+    "peak_power_w": {
+      "mean": 48.069,
+      "sd": 0.5198898921887194,
+      "ci95": [
+        47.42347143783923,
+        48.71452856216077
+      ],
+      "n": 5
+    },
+    "decode_s": {
+      "mean": 8.315715350400001,
+      "sd": 0.02481198355744568,
+      "ci95": [
+        8.284907203692697,
+        8.346523497107306
+      ],
+      "n": 5
+    },
+    "prefill_s": {
+      "mean": 0.02623059640000065,
+      "sd": 0.0001993473537508917,
+      "ci95": [
+        0.025983073967710976,
+        0.026478118832290322
+      ],
+      "n": 5
+    },
+    "decode_energy_j": {
+      "mean": 359.14502350432304,
+      "sd": 2.4102504178900825,
+      "ci95": [
+        356.1523023337733,
+        362.13774467487275
+      ],
+      "n": 5
+    },
+    "dynamic_energy_j": {
+      "mean": 294.5105457654182,
+      "sd": 2.498873327658546,
+      "ci95": [
+        291.407784718393,
+        297.61330681244345
+      ],
+      "n": 5
+    },
+    "tokens": 512,
+    "runs": 5
+  },
+  "sanity_checks": {
+    "tokens_exact": true,
+    "sample_rate_ok": true,
+    "idle_below_load": true,
+    "on_ac": true,
+    "clock_stable": null,
+    "stayed_under_cap": null
+  }
+}

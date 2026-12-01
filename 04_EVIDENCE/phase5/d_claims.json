@@ -1,0 +1,341 @@
+{
+  "experiment": "agent_d_claim_checks",
+  "provenance": "ARITHMETIC over ESTIMATED/ASSUMED constants; no measured energy",
+  "method": "independent re-implementation; agent4_energy not imported",
+  "c1_leakage": {
+    "claim": "leakage_w already includes converter bias (22.3836 = 8.8668 + 13.5168)",
+    "artifact_leakage_w": 22.3836444672,
+    "artifact_logic_leakage_w": 8.866844467200002,
+    "artifact_converter_static_w": 13.5168,
+    "logic_plus_converter": 22.3836444672,
+    "residual_w": 0.0,
+    "holds": true,
+    "static_j_equals_leakage_times_duration": true,
+    "what_double_count_would_be_w": 35.9004444672,
+    "what_double_count_would_be_mj": 30.087242307767735,
+    "shipped_mj": 18.759158690385334,
+    "n_converters": 270336,
+    "conv_bias_check_50uw_each": 13.5168
+  },
+  "c2_weight_bits": {
+    "claim": "Gate 3 was computed at weight_bits=4",
+    "parameters_weight_bits": 4,
+    "weight_bits_read_values_across_sweep": [
+      1975844864.0,
+      5194645504.0,
+      26428309504.0,
+      51406438400.0,
+      394373627904.0
+    ],
+    "artifact_base_weight_read_uj": 8258.84672,
+    "independent_at_4bit_uj": 8258.84672,
+    "independent_at_8bit_uj": 16517.69344,
+    "matches_4bit": true,
+    "matches_8bit": false,
+    "ratio_matches_8_over_4": 1.0
+  },
+  "c3_int8": {
+    "claim": "INT8 raises the 7B ratio from 1.383 to 2.227",
+    "ratio_int4": 1.3828882328121201,
+    "ratio_int8": 2.2268032690846136,
+    "delta": 0.8439150362724934,
+    "delta_claimed": 0.8439150362724934,
+    "delta_matches": true,
+    "digital_arm": {
+      "total_int4_mj": 45.50164730322984,
+      "total_int8_mj": 121.75350603996826,
+      "delta_mj": 76.25185873673843,
+      "weight_read_int4_mj": 8.25884672,
+      "weight_read_int8_mj": 16.51769344,
+      "static_int4_mj": 25.30301255983144,
+      "static_int8_mj": 93.28029593656986,
+      "area_int4_mm2": 263.54493603840007,
+      "area_int8_mm2": 522.2898720768001,
+      "leakage_int4_w": 13.177246801920004,
+      "leakage_int8_w": 26.114493603840003,
+      "frac_of_delta_from_static": 0.8914836241754027,
+      "frac_of_delta_from_weight_read": 0.10831010360696763
+    },
+    "hybrid_arm": {
+      "total_int4_mj": 32.90334404733611,
+      "total_int8_mj": 54.67636397445126,
+      "delta_mj": 21.773019927115147,
+      "weight_read_int4_mj": 2.84819456,
+      "weight_read_int8_mj": 5.69638912,
+      "area_int4_mm2": 447.67288934400005,
+      "area_int8_mm2": 535.1694262272,
+      "n_cells_from_devices_per_weight": "width-independent (n_tiles*R*C*dev)",
+      "static_int4_mj": 18.759158690385334,
+      "static_int8_mj": 37.66825541750048
+    },
+    "ratio_change_attribution": {
+      "from_digital_arm_worsening": 2.3174501238244765,
+      "from_hybrid_arm_worsening": -0.915094010100443,
+      "sum_check": 1.4023561137240335
+    }
+  },
+  "c4_kv": {
+    "claim": "KV 268 MB > 200 MB budget caused the 1.383",
+    "kv_bytes": 268435456.0,
+    "kv_MB": 268.435456,
+    "reported_MB": 268.4,
+    "matches": true,
+    "max_ctx_under_budget": 1525.87890625,
+    "ratio_with_kv_on_chip": 2.197286786354786,
+    "ratio_with_kv_spilled": 1.3828882328121201,
+    "claimed_on_chip_ratio": 2.197286786354786,
+    "hybrid_area_on_chip_mm2": 716.1083453440001,
+    "claimed_716_mm2": true,
+    "ctx4096_area_mm2": 984.543801344,
+    "ctx4096_exceeds_858": true,
+    "baseline_total_spilled_mj": 45.50164730322984,
+    "baseline_total_onchip_mj": 54.084296780104665,
+    "hybrid_total_spilled_mj": 32.90334404733611,
+    "hybrid_total_onchip_mj": 24.614127348314163,
+    "baseline_delta_mj": 8.58264947687483,
+    "hybrid_delta_mj": -8.289216699021953,
+    "baseline_area_growth_mm2": 268.435456,
+    "hybrid_area_growth_mm2": 268.43545600000004
+  },
+  "c5_fom": {
+    "claim": "ADC FoM is irrelevant: 0.7% over a 100x range",
+    "rows": [
+      {
+        "fom_j": 5e-15,
+        "adc_uj": 2.76824064,
+        "tia_uj": 5.0443988238336,
+        "conv_w": 13.5168,
+        "leak_w": 22.3836444672,
+        "area_mm2": 447.67288934400005,
+        "duration_us": 838.0743679999999,
+        "static_mj": 18.759158690385334,
+        "dynamic_mj": 14.118772907875583,
+        "ratio": 1.3839571132156214
+      },
+      {
+        "fom_j": 5e-14,
+        "adc_uj": 27.6824064,
+        "tia_uj": 5.5426821390336,
+        "conv_w": 13.5168,
+        "leak_w": 22.3836444672,
+        "area_mm2": 447.67288934400005,
+        "duration_us": 838.0743679999999,
+        "static_mj": 18.759158690385334,
+        "dynamic_mj": 14.144185356950782,
+        "ratio": 1.3828882328121201
+      },
+      {
+        "fom_j": 5e-13,
+        "adc_uj": 276.824064,
+        "tia_uj": 10.5255152910336,
+        "conv_w": 13.5168,
+        "leak_w": 22.3836444672,
+        "area_mm2": 447.67288934400005,
+        "duration_us": 838.0743679999999,
+        "static_mj": 18.759158690385334,
+        "dynamic_mj": 14.39830984770278,
+        "ratio": 1.372289541674809
+      },
+      {
+        "fom_j": 5e-12,
+        "adc_uj": 2768.24064,
+        "tia_uj": 60.35384681103359,
+        "conv_w": 13.5168,
+        "leak_w": 22.3836444672,
+        "area_mm2": 447.67288934400005,
+        "duration_us": 838.0743679999999,
+        "static_mj": 18.759158690385334,
+        "dynamic_mj": 16.939554755222783,
+        "ratio": 1.2746018808929303
+      },
+      {
+        "fom_j": 5e-11,
+        "adc_uj": 27682.4064,
+        "tia_uj": 558.6371620110336,
+        "conv_w": 13.5168,
+        "leak_w": 22.3836444672,
+        "area_mm2": 447.67288934400005,
+        "duration_us": 1579.5245547519999,
+        "static_mj": 35.35551606078115,
+        "dynamic_mj": 42.35200383042279,
+        "ratio": 0.5855501162170069
+      }
+    ],
+    "ratio_range": [
+      1.3839571132156214,
+      0.5855501162170069
+    ],
+    "ratio_spread_frac": 0.5773474515543777,
+    "adc_share_of_dynamic_at_baseline": 0.0019571580618742545,
+    "conv_static_invariant_to_fom": true,
+    "leak_w_invariant_to_fom": true,
+    "tia_varies_with_fom": [
+      5.0443988238336,
+      558.6371620110336
+    ],
+    "duration_varies_with_fom": [
+      838.0743679999999,
+      1579.5245547519999
+    ],
+    "NOTE": "fom_adc_j enters THREE places, not one: adc_j directly, t_conv = fom*2^bits/adc_power_w (line 664), hence TIA energy (line 884) and analog latency (line 923), hence static_j. The invariance is empirical (those terms are small), not structural."
+  },
+  "c6_sharing": {
+    "claim": "sharing cuts area+static but NOT conversions, so adc_j is invariant",
+    "rows": [
+      {
+        "share": 1,
+        "adc_mj": 0.0276824064,
+        "n_converters": 8650752,
+        "conv_w": 432.5376,
+        "conv_area_mm2": 8650.752,
+        "area_mm2": 8828.088889344,
+        "static_mj": 369.92975082923965,
+        "dynamic_mj": 14.144185356950782,
+        "duration_us": 838.0743679999999,
+        "n_tiles": 16896.0
+      },
+      {
+        "share": 8,
+        "adc_mj": 0.0276824064,
+        "n_converters": 1081344,
+        "conv_w": 54.0672,
+        "conv_area_mm2": 1081.344,
+        "area_mm2": 1258.680889344,
+        "static_mj": 52.743409542532525,
+        "dynamic_mj": 14.144185356950782,
+        "duration_us": 838.0743679999999,
+        "n_tiles": 16896.0
+      },
+      {
+        "share": 32,
+        "adc_mj": 0.0276824064,
+        "n_converters": 270336,
+        "conv_w": 13.5168,
+        "conv_area_mm2": 270.336,
+        "area_mm2": 447.67288934400005,
+        "static_mj": 18.759158690385334,
+        "dynamic_mj": 14.144185356950782,
+        "duration_us": 838.0743679999999,
+        "n_tiles": 16896.0
+      },
+      {
+        "share": 128,
+        "adc_mj": 0.0276824064,
+        "n_converters": 67584,
+        "conv_w": 3.3792,
+        "conv_area_mm2": 67.584,
+        "area_mm2": 244.92088934400005,
+        "static_mj": 10.263095977348536,
+        "dynamic_mj": 14.144185356950782,
+        "duration_us": 838.0743679999999,
+        "n_tiles": 16896.0
+      },
+      {
+        "share": 512,
+        "adc_mj": 0.0276824064,
+        "n_converters": 16896,
+        "conv_w": 0.8448,
+        "conv_area_mm2": 16.896,
+        "area_mm2": 194.23288934400006,
+        "static_mj": 8.139080299089336,
+        "dynamic_mj": 14.144185356950782,
+        "duration_us": 838.0743679999999,
+        "n_tiles": 16896.0
+      }
+    ],
+    "adc_energy_invariant": true,
+    "n_converters_ratio_512_vs_1": 512.0,
+    "conv_static_ratio_512_vs_1": 512.0,
+    "latency_scales_with_share": 1.0,
+    "columns_per_tile": 512
+  },
+  "c7_min_R": {
+    "claim": "min_R_pass_and_fit_7b == 45",
+    "rows": [
+      {
+        "share": 36,
+        "ratio": 1.4132992218487734,
+        "area_mm2": 430.77688934400004
+      },
+      {
+        "share": 37,
+        "ratio": 1.4450778172661534,
+        "area_mm2": 413.8808893440001
+      },
+      {
+        "share": 38,
+        "ratio": 1.4450778172661534,
+        "area_mm2": 413.8808893440001
+      },
+      {
+        "share": 39,
+        "ratio": 1.4450778172661534,
+        "area_mm2": 413.8808893440001
+      },
+      {
+        "share": 40,
+        "ratio": 1.4783183946581497,
+        "area_mm2": 396.984889344
+      },
+      {
+        "share": 41,
+        "ratio": 1.4783183946581497,
+        "area_mm2": 396.984889344
+      },
+      {
+        "share": 42,
+        "ratio": 1.4783183946581497,
+        "area_mm2": 396.984889344
+      },
+      {
+        "share": 43,
+        "ratio": 1.5131242176098278,
+        "area_mm2": 380.08888934400005
+      },
+      {
+        "share": 44,
+        "ratio": 1.5131242176098278,
+        "area_mm2": 380.08888934400005
+      },
+      {
+        "share": 45,
+        "ratio": 1.5131242176098278,
+        "area_mm2": 380.08888934400005
+      },
+      {
+        "share": 46,
+        "ratio": 1.5131242176098278,
+        "area_mm2": 380.08888934400005
+      },
+      {
+        "share": 47,
+        "ratio": 1.549608509228961,
+        "area_mm2": 363.19288934400004
+      },
+      {
+        "share": 48,
+        "ratio": 1.549608509228961,
+        "area_mm2": 363.19288934400004
+      },
+      {
+        "share": 49,
+        "ratio": 1.549608509228961,
+        "area_mm2": 363.19288934400004
+      },
+      {
+        "share": 50,
+        "ratio": 1.549608509228961,
+        "area_mm2": 363.19288934400004
+      },
+      {
+        "share": 51,
+        "ratio": 1.549608509228961,
+        "area_mm2": 363.19288934400004
+      }
+    ],
+    "smallest_integer_passing": 43,
+    "interpolated_crossing": 42.43305602437368,
+    "coordinator_reported": 45,
+    "is_true_minimum": false
+  }
+}

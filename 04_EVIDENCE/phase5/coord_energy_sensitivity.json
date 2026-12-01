@@ -1,0 +1,808 @@
+{
+  "experiment": "phase5_energy_sensitivity",
+  "provenance": "SIMULATED from ESTIMATED/ASSUMED constants; no measured energy",
+  "model": "phase4/scripts/agent4_energy.py, realistic preset, batch 1",
+  "gate3_threshold": 1.5,
+  "sweeps": {
+    "ctx": {
+      "qwen-0.5b": [
+        {
+          "ctx": 128,
+          "total_ratio": 2.4567666669003003,
+          "weight_share_base": 0.8787914699972028,
+          "weight_share_hybrid": 0.8520297233364231,
+          "kv_share_base": 0.0006995587011155551,
+          "kv_share_hybrid": 0.001859481073026658,
+          "base_total_j": 0.0008841054603217228,
+          "hybrid_total_j": 0.00035986545740511765
+        },
+        {
+          "ctx": 256,
+          "total_ratio": 2.4501526770788007,
+          "weight_share_base": 0.8765857062974671,
+          "weight_share_hybrid": 0.8463687408008322,
+          "kv_share_base": 0.0013956056221525895,
+          "kv_share_hybrid": 0.0036942529379321585,
+          "base_total_j": 0.0008883310394865027,
+          "hybrid_total_j": 0.0003625615039408961
+        },
+        {
+          "ctx": 512,
+          "total_ratio": 2.4372064081174636,
+          "weight_share_base": 0.8722072317307876,
+          "weight_share_hybrid": 0.8352694895346862,
+          "kv_share_base": 0.0027772693703325356,
+          "kv_share_hybrid": 0.007291613257736644,
+          "base_total_j": 0.0008967845170984025,
+          "hybrid_total_j": 0.00036795591629479297
+        },
+        {
+          "ctx": 1024,
+          "total_ratio": 2.412385626845698,
+          "weight_share_base": 0.8635802054430985,
+          "weight_share_hybrid": 0.8139219979951389,
+          "kv_share_base": 0.005499598641582637,
+          "kv_share_hybrid": 0.014210514105216574,
+          "base_total_j": 0.0009137007494515613,
+          "hybrid_total_j": 0.00037875401813194595
+        },
+        {
+          "ctx": 2048,
+          "total_ratio": 2.3666341337755656,
+          "weight_share_base": 0.846828202257941,
+          "weight_share_hybrid": 0.7743413691473102,
+          "kv_share_base": 0.010785831359814566,
+          "kv_share_hybrid": 0.027038927503188794,
+          "base_total_j": 0.0009475703226753163,
+          "hybrid_total_j": 0.00040038733032368956
+        },
+        {
+          "ctx": 4096,
+          "total_ratio": 2.288085708576453,
+          "weight_share_base": 0.8152011408189045,
+          "weight_share_hybrid": 0.7057051739472733,
+          "kv_share_base": 0.020766011348599244,
+          "kv_share_hybrid": 0.04928449337014694,
+          "base_total_j": 0.001015457903192576,
+          "hybrid_total_j": 0.0004438023887769263
+        },
+        {
+          "ctx": 8192,
+          "total_ratio": 2.1682415316139876,
+          "weight_share_base": 0.7585416148534949,
+          "weight_share_hybrid": 0.5994388576144218,
+          "kv_share_base": 0.038645391900725336,
+          "kv_share_hybrid": 0.08372629674418042,
+          "base_total_j": 0.0011518268005060947,
+          "hybrid_total_j": 0.000531226241962399
+        },
+        {
+          "ctx": 16384,
+          "total_ratio": 2.014174280520865,
+          "weight_share_base": 0.6659671966378645,
+          "weight_share_hybrid": 0.46069449573626636,
+          "kv_share_base": 0.06785801280545026,
+          "kv_share_hybrid": 0.12869450676564612,
+          "base_total_j": 0.0014269395402491283,
+          "hybrid_total_j": 0.0007084488934493405
+        },
+        {
+          "ctx": 32768,
+          "total_ratio": 1.8525512479711854,
+          "weight_share_base": 0.5353067121632972,
+          "weight_share_hybrid": 0.31491560774235716,
+          "kv_share_base": 0.1090890059216325,
+          "kv_share_hybrid": 0.1759426656332675,
+          "base_total_j": 0.00198666480019918,
+          "hybrid_total_j": 0.001072393976887208
+        }
+      ],
+      "llama-7b": [
+        {
+          "ctx": 128,
+          "total_ratio": 1.9636457536024006,
+          "weight_share_base": 0.88060040378107,
+          "weight_share_hybrid": 0.8568047627617001,
+          "kv_share_base": 0.0022360905349146356,
+          "kv_share_hybrid": 0.006308732721669213,
+          "base_total_j": 0.03254178867289105,
+          "hybrid_total_j": 0.016572127947819308
+        },
+        {
+          "ctx": 256,
+          "total_ratio": 1.9866236110099764,
+          "weight_share_base": 0.878021562332575,
+          "weight_share_hybrid": 0.8497631827869485,
+          "kv_share_base": 0.0044590842714874466,
+          "kv_share_hybrid": 0.012513769833954143,
+          "base_total_j": 0.033968104255853754,
+          "hybrid_total_j": 0.017098409617000758
+        },
+        {
+          "ctx": 512,
+          "total_ratio": 2.0283427076455722,
+          "weight_share_base": 0.8729089284618362,
+          "weight_share_hybrid": 0.8360216317672361,
+          "kv_share_base": 0.00886623891787931,
+          "kv_share_hybrid": 0.024622818422965074,
+          "base_total_j": 0.03682495754642981,
+          "hybrid_total_j": 0.018155195080014317
+        },
+        {
+          "ctx": 1024,
+          "total_ratio": 2.097815114441694,
+          "weight_share_base": 0.8628602266762024,
+          "weight_share_hybrid": 0.8098300499840507,
+          "kv_share_base": 0.01752834613784382,
+          "kv_share_hybrid": 0.04770282853104394,
+          "base_total_j": 0.04255555262618458,
+          "hybrid_total_j": 0.020285654504644077
+        },
+        {
+          "ctx": 2048,
+          "total_ratio": 1.3828882328121201,
+          "weight_share_base": 0.40888143307305813,
+          "weight_share_hybrid": 0.20136858278658876,
+          "kv_share_base": 0.5315912870551488,
+          "kv_share_hybrid": 0.7591400967269835,
+          "base_total_j": 0.045501647303229836,
+          "hybrid_total_j": 0.032903344047336115
+        },
+        {
+          "ctx": 4096,
+          "total_ratio": 1.2035388916414482,
+          "weight_share_base": 0.2660604115575512,
+          "weight_share_hybrid": 0.113987982913217,
+          "kv_share_base": 0.6918161852021772,
+          "kv_share_hybrid": 0.8594473594340301,
+          "base_total_j": 0.05988149894164777,
+          "hybrid_total_j": 0.049754519241150826
+        },
+        {
+          "ctx": 8192,
+          "total_ratio": 1.0621199023251597,
+          "weight_share_base": 0.15663568778394724,
+          "weight_share_hybrid": 0.061025740688062304,
+          "kv_share_base": 0.81457518128938,
+          "kv_share_hybrid": 0.9202445793218709,
+          "base_total_j": 0.08864120221848365,
+          "hybrid_total_j": 0.08345686962878024
+        },
+        {
+          "ctx": 16384,
+          "total_ratio": 0.9688392370615424,
+          "weight_share_base": 0.08594289180536913,
+          "weight_share_hybrid": 0.031631681323998365,
+          "kv_share_base": 0.8938824563333869,
+          "kv_share_hybrid": 0.9539870534972649,
+          "base_total_j": 0.1461606087721554,
+          "hybrid_total_j": 0.15086157040403908
+        },
+        {
+          "ctx": 32768,
+          "total_ratio": 0.914336588321789,
+          "weight_share_base": 0.045170344814872955,
+          "weight_share_hybrid": 0.016111214440563324,
+          "kv_share_base": 0.939623462240125,
+          "kv_share_hybrid": 0.9718035430987189,
+          "base_total_j": 0.2611994218794989,
+          "hybrid_total_j": 0.28567097195455676
+        }
+      ]
+    },
+    "adc_share": {
+      "qwen-0.5b": [
+        {
+          "adc_share": 1,
+          "multibit_total_ratio": 0.46904257869575877,
+          "bitserial_total_ratio": 1.2228209598601407,
+          "multibit_area_mm2": 762.5379274751999,
+          "multibit_conv_w": 36.864000000000004
+        },
+        {
+          "adc_share": 4,
+          "multibit_total_ratio": 1.2367842268537437,
+          "bitserial_total_ratio": 2.053735269485463,
+          "multibit_area_mm2": 209.57792747520003,
+          "multibit_conv_w": 9.216000000000001
+        },
+        {
+          "adc_share": 16,
+          "multibit_total_ratio": 2.0934300258401857,
+          "bitserial_total_ratio": 2.474011801231414,
+          "multibit_area_mm2": 71.33792747519999,
+          "multibit_conv_w": 2.3040000000000003
+        },
+        {
+          "adc_share": 32,
+          "multibit_total_ratio": 2.3666341337755656,
+          "bitserial_total_ratio": 2.56137168178057,
+          "multibit_area_mm2": 48.2979274752,
+          "multibit_conv_w": 1.1520000000000001
+        },
+        {
+          "adc_share": 64,
+          "multibit_total_ratio": 2.5318438958551788,
+          "bitserial_total_ratio": 2.6074067784184103,
+          "multibit_area_mm2": 36.7779274752,
+          "multibit_conv_w": 0.5760000000000001
+        },
+        {
+          "adc_share": 256,
+          "multibit_total_ratio": 2.67172450638427,
+          "bitserial_total_ratio": 2.607111169036905,
+          "multibit_area_mm2": 28.1379274752,
+          "multibit_conv_w": 0.14400000000000002
+        },
+        {
+          "adc_share": 1024,
+          "multibit_total_ratio": 2.696554611829372,
+          "bitserial_total_ratio": 1.7422032053861292,
+          "multibit_area_mm2": 26.6979274752,
+          "multibit_conv_w": 0.07200000000000001
+        }
+      ],
+      "llama-7b": [
+        {
+          "adc_share": 1,
+          "multibit_total_ratio": 0.11847106251222331,
+          "bitserial_total_ratio": 0.40517009638446677,
+          "multibit_area_mm2": 8828.088889344,
+          "multibit_conv_w": 432.5376
+        },
+        {
+          "adc_share": 4,
+          "multibit_total_ratio": 0.4055407838411382,
+          "bitserial_total_ratio": 1.026335692468344,
+          "multibit_area_mm2": 2340.0248893440003,
+          "multibit_conv_w": 108.1344
+        },
+        {
+          "adc_share": 16,
+          "multibit_total_ratio": 1.0287175817190393,
+          "bitserial_total_ratio": 1.6641695984003622,
+          "multibit_area_mm2": 718.008889344,
+          "multibit_conv_w": 27.0336
+        },
+        {
+          "adc_share": 32,
+          "multibit_total_ratio": 1.3828882328121201,
+          "bitserial_total_ratio": 1.856457485249122,
+          "multibit_area_mm2": 447.67288934400005,
+          "multibit_conv_w": 13.5168
+        },
+        {
+          "adc_share": 64,
+          "multibit_total_ratio": 1.6704410011896629,
+          "bitserial_total_ratio": 1.9702867091939895,
+          "multibit_area_mm2": 312.50488934400005,
+          "multibit_conv_w": 6.7584
+        },
+        {
+          "adc_share": 256,
+          "multibit_total_ratio": 1.9790836068398006,
+          "bitserial_total_ratio": 2.0652607513288728,
+          "multibit_area_mm2": 211.12888934400004,
+          "multibit_conv_w": 1.6896
+        },
+        {
+          "adc_share": 1024,
+          "multibit_total_ratio": 2.041964943809577,
+          "bitserial_total_ratio": 2.0819871439746263,
+          "multibit_area_mm2": 194.23288934400006,
+          "multibit_conv_w": 0.8448
+        }
+      ]
+    },
+    "fom_adc": {
+      "qwen-0.5b": [
+        {
+          "fom_adc_j": 5e-15,
+          "multibit_total_ratio": 2.379505704176928,
+          "adc_area_mm2": 23.04
+        },
+        {
+          "fom_adc_j": 1e-14,
+          "multibit_total_ratio": 2.3780686197435523,
+          "adc_area_mm2": 23.04
+        },
+        {
+          "fom_adc_j": 2e-14,
+          "multibit_total_ratio": 2.3751996520918346,
+          "adc_area_mm2": 23.04
+        },
+        {
+          "fom_adc_j": 5e-14,
+          "multibit_total_ratio": 2.3666341337755656,
+          "adc_area_mm2": 23.04
+        },
+        {
+          "fom_adc_j": 1e-13,
+          "multibit_total_ratio": 2.3524947352022325,
+          "adc_area_mm2": 23.04
+        },
+        {
+          "fom_adc_j": 2e-13,
+          "multibit_total_ratio": 2.3247168061817547,
+          "adc_area_mm2": 23.04
+        },
+        {
+          "fom_adc_j": 5e-13,
+          "multibit_total_ratio": 2.2451843376463856,
+          "adc_area_mm2": 23.04
+        }
+      ],
+      "llama-7b": [
+        {
+          "fom_adc_j": 5e-15,
+          "multibit_total_ratio": 1.3839571132156214,
+          "adc_area_mm2": 270.336
+        },
+        {
+          "fom_adc_j": 1e-14,
+          "multibit_total_ratio": 1.3838382671359888,
+          "adc_area_mm2": 270.336
+        },
+        {
+          "fom_adc_j": 2e-14,
+          "multibit_total_ratio": 1.3836006362010138,
+          "adc_area_mm2": 270.336
+        },
+        {
+          "fom_adc_j": 5e-14,
+          "multibit_total_ratio": 1.3828882328121201,
+          "adc_area_mm2": 270.336
+        },
+        {
+          "fom_adc_j": 1e-13,
+          "multibit_total_ratio": 1.3817025226996071,
+          "adc_area_mm2": 270.336
+        },
+        {
+          "fom_adc_j": 2e-13,
+          "multibit_total_ratio": 1.3793371919111765,
+          "adc_area_mm2": 270.336
+        },
+        {
+          "fom_adc_j": 5e-13,
+          "multibit_total_ratio": 1.372289541674809,
+          "adc_area_mm2": 270.336
+        }
+      ]
+    },
+    "leakage": {
+      "qwen-0.5b": [
+        {
+          "leakage_w_per_mm2": 0.005,
+          "multibit_total_ratio": 2.1528306383447946,
+          "base_static_fraction": 0.02908687127026487
+        },
+        {
+          "leakage_w_per_mm2": 0.01,
+          "multibit_total_ratio": 2.179656986523382,
+          "base_static_fraction": 0.056529476922314956
+        },
+        {
+          "leakage_w_per_mm2": 0.02,
+          "multibit_total_ratio": 2.23079064250783,
+          "base_static_fraction": 0.10700974872369129
+        },
+        {
+          "leakage_w_per_mm2": 0.05,
+          "multibit_total_ratio": 2.3666341337755656,
+          "base_static_fraction": 0.230522189455867
+        },
+        {
+          "leakage_w_per_mm2": 0.1,
+          "multibit_total_ratio": 2.547700181293335,
+          "base_static_fraction": 0.37467376278326714
+        },
+        {
+          "leakage_w_per_mm2": 0.2,
+          "multibit_total_ratio": 2.801080186929392,
+          "base_static_fraction": 0.5451093531088782
+        }
+      ],
+      "llama-7b": [
+        {
+          "leakage_w_per_mm2": 0.005,
+          "multibit_total_ratio": 0.8670078041910045,
+          "base_static_fraction": 0.11132510804958023
+        },
+        {
+          "leakage_w_per_mm2": 0.01,
+          "multibit_total_ratio": 0.9369680159215701,
+          "base_static_fraction": 0.20034660828451942
+        },
+        {
+          "leakage_w_per_mm2": 0.02,
+          "multibit_total_ratio": 1.0659223275157041,
+          "base_static_fraction": 0.3338145947208459
+        },
+        {
+          "leakage_w_per_mm2": 0.05,
+          "multibit_total_ratio": 1.3828882328121201,
+          "base_static_fraction": 0.5560900332071134
+        },
+        {
+          "leakage_w_per_mm2": 0.1,
+          "multibit_total_ratio": 1.7554401775767061,
+          "base_static_fraction": 0.7147273246921421
+        },
+        {
+          "leakage_w_per_mm2": 0.2,
+          "multibit_total_ratio": 2.1996056384749267,
+          "base_static_fraction": 0.8336337963477225
+        }
+      ]
+    },
+    "converter_static": {
+      "qwen-0.5b": [
+        {
+          "converter_static_w_per_6b": 5e-06,
+          "multibit_total_ratio": 2.68160147264863,
+          "converter_static_w": 0.11520000000000001,
+          "static_fraction": 0.1768964015581741
+        },
+        {
+          "converter_static_w_per_6b": 1e-05,
+          "multibit_total_ratio": 2.642525386719892,
+          "converter_static_w": 0.23040000000000002,
+          "static_fraction": 0.1888906025119787
+        },
+        {
+          "converter_static_w_per_6b": 2e-05,
+          "multibit_total_ratio": 2.567692947030286,
+          "converter_static_w": 0.46080000000000004,
+          "static_fraction": 0.21186002992949074
+        },
+        {
+          "converter_static_w_per_6b": 5e-05,
+          "multibit_total_ratio": 2.3666341337755656,
+          "converter_static_w": 1.1520000000000001,
+          "static_fraction": 0.273573984958366
+        },
+        {
+          "converter_static_w_per_6b": 0.0001,
+          "multibit_total_ratio": 2.0934300258401857,
+          "converter_static_w": 2.3040000000000003,
+          "static_fraction": 0.35743256224673164
+        },
+        {
+          "converter_static_w_per_6b": 0.0002,
+          "multibit_total_ratio": 1.7007589870519948,
+          "converter_static_w": 4.6080000000000005,
+          "static_fraction": 0.4779608914287763
+        }
+      ],
+      "llama-7b": [
+        {
+          "converter_static_w_per_6b": 5e-06,
+          "multibit_total_ratio": 2.00376560951221,
+          "converter_static_w": 1.3516800000000002,
+          "static_fraction": 0.3771295354660183
+        },
+        {
+          "converter_static_w_per_6b": 1e-05,
+          "multibit_total_ratio": 1.9085559231063405,
+          "converter_static_w": 2.7033600000000004,
+          "static_fraction": 0.4067254629129394
+        },
+        {
+          "converter_static_w_per_6b": 2e-05,
+          "multibit_total_ratio": 1.7429244814632021,
+          "converter_static_w": 5.406720000000001,
+          "static_fraction": 0.45821199033308463
+        },
+        {
+          "converter_static_w_per_6b": 5e-05,
+          "multibit_total_ratio": 1.3828882328121201,
+          "converter_static_w": 13.5168,
+          "static_fraction": 0.5701292447174254
+        },
+        {
+          "converter_static_w_per_6b": 0.0001,
+          "multibit_total_ratio": 1.028717581719039,
+          "converter_static_w": 27.0336,
+          "static_fraction": 0.6802231783209434
+        },
+        {
+          "converter_static_w_per_6b": 0.0002,
+          "multibit_total_ratio": 0.6802703456688547,
+          "converter_static_w": 54.0672,
+          "static_fraction": 0.7885379885731242
+        }
+      ]
+    },
+    "adc_bits": {
+      "qwen-0.5b": [
+        {
+          "adc_bits": 4,
+          "multibit_total_ratio": 2.6384224460789656,
+          "converter_area_mm2": 5.76,
+          "converter_static_w": 0.28800000000000003,
+          "e_adc_per_conv_j": 8e-13
+        },
+        {
+          "adc_bits": 5,
+          "multibit_total_ratio": 2.5411459308777347,
+          "converter_area_mm2": 11.52,
+          "converter_static_w": 0.5760000000000001,
+          "e_adc_per_conv_j": 1.6e-12
+        },
+        {
+          "adc_bits": 6,
+          "multibit_total_ratio": 2.3666341337755656,
+          "converter_area_mm2": 23.04,
+          "converter_static_w": 1.1520000000000001,
+          "e_adc_per_conv_j": 3.2e-12
+        },
+        {
+          "adc_bits": 7,
+          "multibit_total_ratio": 2.0808338911363173,
+          "converter_area_mm2": 46.08,
+          "converter_static_w": 2.3040000000000003,
+          "e_adc_per_conv_j": 6.4e-12
+        },
+        {
+          "adc_bits": 8,
+          "multibit_total_ratio": 1.676031070338984,
+          "converter_area_mm2": 92.16,
+          "converter_static_w": 4.6080000000000005,
+          "e_adc_per_conv_j": 1.28e-11
+        }
+      ],
+      "llama-7b": [
+        {
+          "adc_bits": 4,
+          "multibit_total_ratio": 1.8661088277737508,
+          "converter_area_mm2": 67.584,
+          "converter_static_w": 3.3792,
+          "e_adc_per_conv_j": 8e-13
+        },
+        {
+          "adc_bits": 5,
+          "multibit_total_ratio": 1.671427362042017,
+          "converter_area_mm2": 135.168,
+          "converter_static_w": 6.7584,
+          "e_adc_per_conv_j": 1.6e-12
+        },
+        {
+          "adc_bits": 6,
+          "multibit_total_ratio": 1.3828882328121201,
+          "converter_area_mm2": 270.336,
+          "converter_static_w": 13.5168,
+          "e_adc_per_conv_j": 3.2e-12
+        },
+        {
+          "adc_bits": 7,
+          "multibit_total_ratio": 1.0279704039397786,
+          "converter_area_mm2": 540.672,
+          "converter_static_w": 27.0336,
+          "e_adc_per_conv_j": 6.4e-12
+        },
+        {
+          "adc_bits": 8,
+          "multibit_total_ratio": 0.6792908427634046,
+          "converter_area_mm2": 1081.344,
+          "converter_static_w": 54.0672,
+          "e_adc_per_conv_j": 1.28e-11
+        }
+      ]
+    },
+    "nvm_read_multiple": {
+      "qwen-0.5b": [
+        {
+          "nvm_read_multiple": 1.0,
+          "multibit_total_ratio": 2.2199210883413487
+        },
+        {
+          "nvm_read_multiple": 2.0,
+          "multibit_total_ratio": 2.3666341337755656
+        },
+        {
+          "nvm_read_multiple": 4.0,
+          "multibit_total_ratio": 2.5016098263805846
+        },
+        {
+          "nvm_read_multiple": 8.0,
+          "multibit_total_ratio": 2.60205666113017
+        },
+        {
+          "nvm_read_multiple": 16.0,
+          "multibit_total_ratio": 2.665630522376432
+        }
+      ],
+      "llama-7b": [
+        {
+          "nvm_read_multiple": 1.0,
+          "multibit_total_ratio": 1.3142698187479822
+        },
+        {
+          "nvm_read_multiple": 2.0,
+          "multibit_total_ratio": 1.3828882328121201
+        },
+        {
+          "nvm_read_multiple": 4.0,
+          "multibit_total_ratio": 1.5037253253262322
+        },
+        {
+          "nvm_read_multiple": 8.0,
+          "multibit_total_ratio": 1.6955778326374402
+        },
+        {
+          "nvm_read_multiple": 16.0,
+          "multibit_total_ratio": 1.9551891378418356
+        }
+      ]
+    },
+    "sram_budget": {
+      "qwen-0.5b": [
+        {
+          "sram_budget_bytes": 64000000.0,
+          "sram_budget_mb": 64.0,
+          "kv_on_chip": true,
+          "multibit_total_ratio": 2.3666341337755656,
+          "base_total_ratio_gap": 2.3666341337755656,
+          "multibit_area_mm2": 48.2979274752,
+          "base_area_mm2": 35.2871374848
+        },
+        {
+          "sram_budget_bytes": 128000000.0,
+          "sram_budget_mb": 128.0,
+          "kv_on_chip": true,
+          "multibit_total_ratio": 2.3666341337755656,
+          "base_total_ratio_gap": 2.3666341337755656,
+          "multibit_area_mm2": 48.2979274752,
+          "base_area_mm2": 35.2871374848
+        },
+        {
+          "sram_budget_bytes": 200000000.0,
+          "sram_budget_mb": 200.0,
+          "kv_on_chip": true,
+          "multibit_total_ratio": 2.3666341337755656,
+          "base_total_ratio_gap": 2.3666341337755656,
+          "multibit_area_mm2": 48.2979274752,
+          "base_area_mm2": 35.2871374848
+        },
+        {
+          "sram_budget_bytes": 256000000.0,
+          "sram_budget_mb": 256.0,
+          "kv_on_chip": true,
+          "multibit_total_ratio": 2.3666341337755656,
+          "base_total_ratio_gap": 2.3666341337755656,
+          "multibit_area_mm2": 48.2979274752,
+          "base_area_mm2": 35.2871374848
+        },
+        {
+          "sram_budget_bytes": 320000000.0,
+          "sram_budget_mb": 320.0,
+          "kv_on_chip": true,
+          "multibit_total_ratio": 2.3666341337755656,
+          "base_total_ratio_gap": 2.3666341337755656,
+          "multibit_area_mm2": 48.2979274752,
+          "base_area_mm2": 35.2871374848
+        },
+        {
+          "sram_budget_bytes": 512000000.0,
+          "sram_budget_mb": 512.0,
+          "kv_on_chip": true,
+          "multibit_total_ratio": 2.3666341337755656,
+          "base_total_ratio_gap": 2.3666341337755656,
+          "multibit_area_mm2": 48.2979274752,
+          "base_area_mm2": 35.2871374848
+        },
+        {
+          "sram_budget_bytes": 1000000000.0,
+          "sram_budget_mb": 1000.0,
+          "kv_on_chip": true,
+          "multibit_total_ratio": 2.3666341337755656,
+          "base_total_ratio_gap": 2.3666341337755656,
+          "multibit_area_mm2": 48.2979274752,
+          "base_area_mm2": 35.2871374848
+        },
+        {
+          "sram_budget_bytes": 2000000000.0,
+          "sram_budget_mb": 2000.0,
+          "kv_on_chip": true,
+          "multibit_total_ratio": 2.3666341337755656,
+          "base_total_ratio_gap": 2.3666341337755656,
+          "multibit_area_mm2": 48.2979274752,
+          "base_area_mm2": 35.2871374848
+        }
+      ],
+      "llama-7b": [
+        {
+          "sram_budget_bytes": 64000000.0,
+          "sram_budget_mb": 64.0,
+          "kv_on_chip": false,
+          "multibit_total_ratio": 1.3828882328121201,
+          "base_total_ratio_gap": 1.3828882328121201,
+          "multibit_area_mm2": 447.67288934400005,
+          "base_area_mm2": 263.54493603840007
+        },
+        {
+          "sram_budget_bytes": 128000000.0,
+          "sram_budget_mb": 128.0,
+          "kv_on_chip": false,
+          "multibit_total_ratio": 1.3828882328121201,
+          "base_total_ratio_gap": 1.3828882328121201,
+          "multibit_area_mm2": 447.67288934400005,
+          "base_area_mm2": 263.54493603840007
+        },
+        {
+          "sram_budget_bytes": 200000000.0,
+          "sram_budget_mb": 200.0,
+          "kv_on_chip": false,
+          "multibit_total_ratio": 1.3828882328121201,
+          "base_total_ratio_gap": 1.3828882328121201,
+          "multibit_area_mm2": 447.67288934400005,
+          "base_area_mm2": 263.54493603840007
+        },
+        {
+          "sram_budget_bytes": 256000000.0,
+          "sram_budget_mb": 256.0,
+          "kv_on_chip": false,
+          "multibit_total_ratio": 1.3828882328121201,
+          "base_total_ratio_gap": 1.3828882328121201,
+          "multibit_area_mm2": 447.67288934400005,
+          "base_area_mm2": 263.54493603840007
+        },
+        {
+          "sram_budget_bytes": 320000000.0,
+          "sram_budget_mb": 320.0,
+          "kv_on_chip": true,
+          "multibit_total_ratio": 2.197286786354786,
+          "base_total_ratio_gap": 2.197286786354786,
+          "multibit_area_mm2": 716.1083453440001,
+          "base_area_mm2": 531.9803920384
+        },
+        {
+          "sram_budget_bytes": 512000000.0,
+          "sram_budget_mb": 512.0,
+          "kv_on_chip": true,
+          "multibit_total_ratio": 2.197286786354786,
+          "base_total_ratio_gap": 2.197286786354786,
+          "multibit_area_mm2": 716.1083453440001,
+          "base_area_mm2": 531.9803920384
+        },
+        {
+          "sram_budget_bytes": 1000000000.0,
+          "sram_budget_mb": 1000.0,
+          "kv_on_chip": true,
+          "multibit_total_ratio": 2.197286786354786,
+          "base_total_ratio_gap": 2.197286786354786,
+          "multibit_area_mm2": 716.1083453440001,
+          "base_area_mm2": 531.9803920384
+        },
+        {
+          "sram_budget_bytes": 2000000000.0,
+          "sram_budget_mb": 2000.0,
+          "kv_on_chip": true,
+          "multibit_total_ratio": 2.197286786354786,
+          "base_total_ratio_gap": 2.197286786354786,
+          "multibit_area_mm2": 716.1083453440001,
+          "base_area_mm2": 531.9803920384
+        }
+      ]
+    }
+  },
+  "crossings": {
+    "ctx_qwen-0.5b": null,
+    "ctx_llama-7b": 1880.25914050533,
+    "adc_share_qwen-0.5b": 7.687159011918608,
+    "adc_share_llama-7b": 45.03265682732628
+  },
+  "targets": {
+    "qwen-0.5b": {
+      "baseline_multibit": 2.3666341337755656,
+      "needed_ctx_for_1.5x": null,
+      "needed_adc_share_for_1.5x": 7.687159011918608
+    },
+    "llama-7b": {
+      "baseline_multibit": 1.3828882328121201,
+      "needed_ctx_for_1.5x": 1880.25914050533,
+      "needed_adc_share_for_1.5x": 45.03265682732628
+    }
+  }
+}

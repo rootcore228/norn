@@ -1,0 +1,690 @@
+{
+ "experiment": "energy_model_reconciliation",
+ "provenance": "ESTIMATED \u2014 both models are analytic; no measured energy",
+ "shape": "llama-7b",
+ "ctx": 2048,
+ "project_dram_bit_j": 2e-11,
+ "phase4_hardcoded_dram_bit_j": 5e-12,
+ "models": {
+  "M1_agent4_energy": [
+   {
+    "control_mj": 45.50164730322984,
+    "hybrid_mj": 32.90334404733611,
+    "ratio": 1.3828882328121201,
+    "hybrid_area_mm2": 447.67288934400005,
+    "weight_bits": 4,
+    "dram_bit_j": 5e-12,
+    "share": 32
+   },
+   {
+    "control_mj": 45.50164730322984,
+    "hybrid_mj": 24.40728133429932,
+    "ratio": 1.8642652854288528,
+    "hybrid_area_mm2": 244.92088934400005,
+    "weight_bits": 4,
+    "dram_bit_j": 5e-12,
+    "share": 128
+   },
+   {
+    "control_mj": 77.72963066322984,
+    "hybrid_mj": 65.13132740733612,
+    "ratio": 1.193429241463221,
+    "hybrid_area_mm2": 447.67288934400005,
+    "weight_bits": 4,
+    "dram_bit_j": 2e-11,
+    "share": 32
+   },
+   {
+    "control_mj": 77.72963066322984,
+    "hybrid_mj": 56.635264694299316,
+    "ratio": 1.3724599166754454,
+    "hybrid_area_mm2": 244.92088934400005,
+    "weight_bits": 4,
+    "dram_bit_j": 2e-11,
+    "share": 128
+   },
+   {
+    "control_mj": 120.70027514322985,
+    "hybrid_mj": 108.1019718873361,
+    "ratio": 1.1165409199845464,
+    "hybrid_area_mm2": 447.67288934400005,
+    "weight_bits": 4,
+    "dram_bit_j": 4e-11,
+    "share": 32
+   },
+   {
+    "control_mj": 120.70027514322985,
+    "hybrid_mj": 99.60590917429931,
+    "ratio": 1.2117782583763952,
+    "hybrid_area_mm2": 244.92088934400005,
+    "weight_bits": 4,
+    "dram_bit_j": 4e-11,
+    "share": 128
+   },
+   {
+    "control_mj": 121.75350603996826,
+    "hybrid_mj": 54.67636397445126,
+    "ratio": 2.2268032690846136,
+    "hybrid_area_mm2": 535.1694262272,
+    "weight_bits": 8,
+    "dram_bit_j": 5e-12,
+    "share": 32
+   },
+   {
+    "control_mj": 121.75350603996826,
+    "hybrid_mj": 40.40552982712327,
+    "ratio": 3.0132881949796397,
+    "hybrid_area_mm2": 332.41742622720005,
+    "weight_bits": 8,
+    "dram_bit_j": 5e-12,
+    "share": 128
+   },
+   {
+    "control_mj": 153.98148939996824,
+    "hybrid_mj": 86.90434733445126,
+    "ratio": 1.7718502482663,
+    "hybrid_area_mm2": 535.1694262272,
+    "weight_bits": 8,
+    "dram_bit_j": 2e-11,
+    "share": 32
+   },
+   {
+    "control_mj": 153.98148939996824,
+    "hybrid_mj": 72.63351318712327,
+    "ratio": 2.119978542181636,
+    "hybrid_area_mm2": 332.41742622720005,
+    "weight_bits": 8,
+    "dram_bit_j": 2e-11,
+    "share": 128
+   },
+   {
+    "control_mj": 196.95213387996824,
+    "hybrid_mj": 129.87499181445125,
+    "ratio": 1.5164746586575206,
+    "hybrid_area_mm2": 535.1694262272,
+    "weight_bits": 8,
+    "dram_bit_j": 4e-11,
+    "share": 32
+   },
+   {
+    "control_mj": 196.95213387996824,
+    "hybrid_mj": 115.60415766712326,
+    "ratio": 1.7036769079454968,
+    "hybrid_area_mm2": 332.41742622720005,
+    "weight_bits": 8,
+    "dram_bit_j": 4e-11,
+    "share": 128
+   }
+  ],
+  "M2_agent_c_energy": [
+   {
+    "control_mj": 46.216901562941835,
+    "hybrid_mj": 33.516942368776306,
+    "ratio_own": 1.3789116278696276,
+    "ratio_gated": 1.0720188158413313,
+    "ratio_ungated": 0.8004456155769285,
+    "hybrid_area_mm2": 447.67288934400005,
+    "weight_bits": 4,
+    "dram_bit": 5e-12
+   },
+   {
+    "control_mj": 80.05628409094184,
+    "hybrid_mj": 67.35632489677631,
+    "ratio_own": 1.1885488736748662,
+    "ratio_gated": 1.040348540412397,
+    "ratio_ungated": 0.8741835385168141,
+    "hybrid_area_mm2": 447.67288934400005,
+    "weight_bits": 4,
+    "dram_bit": 2e-11
+   },
+   {
+    "control_mj": 122.59377939472029,
+    "hybrid_mj": 55.33923226069145,
+    "ratio_own": 2.2153140617709846,
+    "ratio_gated": 1.4581753721936992,
+    "ratio_ungated": 1.0817674671942012,
+    "hybrid_area_mm2": 535.8694262272,
+    "weight_bits": 8,
+    "dram_bit": 5e-12
+   },
+   {
+    "control_mj": 156.43316192272027,
+    "hybrid_mj": 89.17861478869146,
+    "ratio_own": 1.7541555483160207,
+    "ratio_gated": 1.3266852171504346,
+    "ratio_ungated": 1.0629659241210343,
+    "hybrid_area_mm2": 535.8694262272,
+    "weight_bits": 8,
+    "dram_bit": 2e-11
+   }
+  ],
+  "M2_at_its_phase4_equivalent_point": {
+   "control_mj": 45.502958023229844,
+   "hybrid_mj": 32.906753589256304,
+   "ratio_own": 1.382784780024185,
+   "ratio_gated": 1.0706115898781907,
+   "ratio_ungated": 0.7964980322310288
+  }
+ },
+ "m1_has_clock_tree_parameter": false,
+ "m1_has_dram_refresh_parameter": false,
+ "m2_has_clock_tree_parameter": true,
+ "m2_has_dram_refresh_parameter": true,
+ "M2_shared_vs_owned": {
+  "note": "ratio_owned < 1 means the hybrid's ARCHITECTURE-OWNED cost exceeds the control's. Whatever advantage exists comes from doing less SHARED work, so the ratio is a measure of avoided shared cost.",
+  "ratio_all": 1.1885488736748662,
+  "ratio_owned": 1.1885488736748662,
+  "shared_fraction_of_control": null,
+  "ratio_owned_from_artifact": 0.11088806899387348,
+  "shared_fraction_of_control_from_artifact": 0.9835135714231665,
+  "shared_fraction_of_hybrid_from_artifact": 0.8232909428966688
+ },
+ "kv_on_chip_frontier": [
+  {
+   "weight_bits": 4,
+   "devices_per_weight": 2,
+   "adc_share": 32,
+   "dram_bit_j": 5e-12,
+   "kv_on_chip": true,
+   "ratio": 2.197286786354786,
+   "dynamic_ratio": 2.6199645428516947,
+   "control_mj": 54.084296780104665,
+   "hybrid_mj": 24.614127348314163,
+   "hybrid_area_mm2": 716.1083453440001,
+   "fits_one_die": true
+  },
+  {
+   "weight_bits": 4,
+   "devices_per_weight": 2,
+   "adc_share": 32,
+   "dram_bit_j": 2e-11,
+   "kv_on_chip": true,
+   "ratio": 2.197286786354786,
+   "dynamic_ratio": 2.6199645428516947,
+   "control_mj": 54.084296780104665,
+   "hybrid_mj": 24.614127348314163,
+   "hybrid_area_mm2": 716.1083453440001,
+   "fits_one_die": true
+  },
+  {
+   "weight_bits": 4,
+   "devices_per_weight": 2,
+   "adc_share": 64,
+   "dram_bit_j": 5e-12,
+   "kv_on_chip": true,
+   "ratio": 2.616108235675965,
+   "dynamic_ratio": 2.6199645428516947,
+   "control_mj": 54.084296780104665,
+   "hybrid_mj": 20.673570016161836,
+   "hybrid_area_mm2": 580.940345344,
+   "fits_one_die": true
+  },
+  {
+   "weight_bits": 4,
+   "devices_per_weight": 2,
+   "adc_share": 64,
+   "dram_bit_j": 2e-11,
+   "kv_on_chip": true,
+   "ratio": 2.616108235675965,
+   "dynamic_ratio": 2.6199645428516947,
+   "control_mj": 54.084296780104665,
+   "hybrid_mj": 20.673570016161836,
+   "hybrid_area_mm2": 580.940345344,
+   "fits_one_die": true
+  },
+  {
+   "weight_bits": 4,
+   "devices_per_weight": 2,
+   "adc_share": 128,
+   "dram_bit_j": 5e-12,
+   "kv_on_chip": true,
+   "ratio": 2.8916994216559058,
+   "dynamic_ratio": 2.6199645428516947,
+   "control_mj": 54.084296780104665,
+   "hybrid_mj": 18.703291350085678,
+   "hybrid_area_mm2": 513.356345344,
+   "fits_one_die": true
+  },
+  {
+   "weight_bits": 4,
+   "devices_per_weight": 2,
+   "adc_share": 128,
+   "dram_bit_j": 2e-11,
+   "kv_on_chip": true,
+   "ratio": 2.8916994216559058,
+   "dynamic_ratio": 2.6199645428516947,
+   "control_mj": 54.084296780104665,
+   "hybrid_mj": 18.703291350085678,
+   "hybrid_area_mm2": 513.356345344,
+   "fits_one_die": true
+  },
+  {
+   "weight_bits": 4,
+   "devices_per_weight": 2,
+   "adc_share": 256,
+   "dram_bit_j": 5e-12,
+   "kv_on_chip": true,
+   "ratio": 3.0524795547564567,
+   "dynamic_ratio": 2.6199645428516947,
+   "control_mj": 54.084296780104665,
+   "hybrid_mj": 17.718152017047597,
+   "hybrid_area_mm2": 479.564345344,
+   "fits_one_die": true
+  },
+  {
+   "weight_bits": 4,
+   "devices_per_weight": 2,
+   "adc_share": 256,
+   "dram_bit_j": 2e-11,
+   "kv_on_chip": true,
+   "ratio": 3.0524795547564567,
+   "dynamic_ratio": 2.6199645428516947,
+   "control_mj": 54.084296780104665,
+   "hybrid_mj": 17.718152017047597,
+   "hybrid_area_mm2": 479.564345344,
+   "fits_one_die": true
+  },
+  {
+   "weight_bits": 8,
+   "devices_per_weight": 2,
+   "adc_share": 32,
+   "dram_bit_j": 5e-12,
+   "kv_on_chip": true,
+   "ratio": 2.81963176825015,
+   "dynamic_ratio": 2.736789388235311,
+   "control_mj": 149.2066534125911,
+   "hybrid_mj": 52.917070623441035,
+   "hybrid_area_mm2": 803.6048822272,
+   "fits_one_die": true
+  },
+  {
+   "weight_bits": 8,
+   "devices_per_weight": 2,
+   "adc_share": 32,
+   "dram_bit_j": 2e-11,
+   "kv_on_chip": true,
+   "ratio": 2.81963176825015,
+   "dynamic_ratio": 2.736789388235311,
+   "control_mj": 149.2066534125911,
+   "hybrid_mj": 52.917070623441035,
+   "hybrid_area_mm2": 803.6048822272,
+   "fits_one_die": true
+  },
+  {
+   "weight_bits": 8,
+   "devices_per_weight": 2,
+   "adc_share": 64,
+   "dram_bit_j": 5e-12,
+   "kv_on_chip": true,
+   "ratio": 3.306396588414042,
+   "dynamic_ratio": 2.736789388235311,
+   "control_mj": 149.2066534125911,
+   "hybrid_mj": 45.126665668427904,
+   "hybrid_area_mm2": 668.4368822272,
+   "fits_one_die": true
+  },
+  {
+   "weight_bits": 8,
+   "devices_per_weight": 2,
+   "adc_share": 64,
+   "dram_bit_j": 2e-11,
+   "kv_on_chip": true,
+   "ratio": 3.306396588414042,
+   "dynamic_ratio": 2.736789388235311,
+   "control_mj": 149.2066534125911,
+   "hybrid_mj": 45.126665668427904,
+   "hybrid_area_mm2": 668.4368822272,
+   "fits_one_die": true
+  },
+  {
+   "weight_bits": 8,
+   "devices_per_weight": 2,
+   "adc_share": 128,
+   "dram_bit_j": 5e-12,
+   "kv_on_chip": true,
+   "ratio": 3.6187571787518937,
+   "dynamic_ratio": 2.736789388235311,
+   "control_mj": 149.2066534125911,
+   "hybrid_mj": 41.23146319092135,
+   "hybrid_area_mm2": 600.8528822272001,
+   "fits_one_die": true
+  },
+  {
+   "weight_bits": 8,
+   "devices_per_weight": 2,
+   "adc_share": 128,
+   "dram_bit_j": 2e-11,
+   "kv_on_chip": true,
+   "ratio": 3.6187571787518937,
+   "dynamic_ratio": 2.736789388235311,
+   "control_mj": 149.2066534125911,
+   "hybrid_mj": 41.23146319092135,
+   "hybrid_area_mm2": 600.8528822272001,
+   "fits_one_die": true
+  },
+  {
+   "weight_bits": 8,
+   "devices_per_weight": 2,
+   "adc_share": 256,
+   "dram_bit_j": 5e-12,
+   "kv_on_chip": true,
+   "ratio": 3.7981666261393734,
+   "dynamic_ratio": 2.736789388235311,
+   "control_mj": 149.2066534125911,
+   "hybrid_mj": 39.28386195216807,
+   "hybrid_area_mm2": 567.0608822272001,
+   "fits_one_die": true
+  },
+  {
+   "weight_bits": 8,
+   "devices_per_weight": 2,
+   "adc_share": 256,
+   "dram_bit_j": 2e-11,
+   "kv_on_chip": true,
+   "ratio": 3.7981666261393734,
+   "dynamic_ratio": 2.736789388235311,
+   "control_mj": 149.2066534125911,
+   "hybrid_mj": 39.28386195216807,
+   "hybrid_area_mm2": 567.0608822272001,
+   "fits_one_die": true
+  },
+  {
+   "weight_bits": 8,
+   "devices_per_weight": 8,
+   "adc_share": 32,
+   "dram_bit_j": 5e-12,
+   "kv_on_chip": true,
+   "ratio": 2.2065146160831874,
+   "dynamic_ratio": 2.736789388235311,
+   "control_mj": 149.2066534125911,
+   "hybrid_mj": 67.62096762243512,
+   "hybrid_area_mm2": 1058.7259396096,
+   "fits_one_die": false
+  },
+  {
+   "weight_bits": 8,
+   "devices_per_weight": 8,
+   "adc_share": 32,
+   "dram_bit_j": 2e-11,
+   "kv_on_chip": true,
+   "ratio": 2.2065146160831874,
+   "dynamic_ratio": 2.736789388235311,
+   "control_mj": 149.2066534125911,
+   "hybrid_mj": 67.62096762243512,
+   "hybrid_area_mm2": 1058.7259396096,
+   "fits_one_die": false
+  },
+  {
+   "weight_bits": 8,
+   "devices_per_weight": 8,
+   "adc_share": 64,
+   "dram_bit_j": 5e-12,
+   "kv_on_chip": true,
+   "ratio": 2.4938199936708054,
+   "dynamic_ratio": 2.736789388235311,
+   "control_mj": 149.2066534125911,
+   "hybrid_mj": 59.830562667422015,
+   "hybrid_area_mm2": 923.5579396096,
+   "fits_one_die": false
+  },
+  {
+   "weight_bits": 8,
+   "devices_per_weight": 8,
+   "adc_share": 64,
+   "dram_bit_j": 2e-11,
+   "kv_on_chip": true,
+   "ratio": 2.4938199936708054,
+   "dynamic_ratio": 2.736789388235311,
+   "control_mj": 149.2066534125911,
+   "hybrid_mj": 59.830562667422015,
+   "hybrid_area_mm2": 923.5579396096,
+   "fits_one_die": false
+  },
+  {
+   "weight_bits": 8,
+   "devices_per_weight": 8,
+   "adc_share": 128,
+   "dram_bit_j": 5e-12,
+   "kv_on_chip": true,
+   "ratio": 2.6674835543383426,
+   "dynamic_ratio": 2.736789388235311,
+   "control_mj": 149.2066534125911,
+   "hybrid_mj": 55.93536018991545,
+   "hybrid_area_mm2": 855.9739396095999,
+   "fits_one_die": true
+  },
+  {
+   "weight_bits": 8,
+   "devices_per_weight": 8,
+   "adc_share": 128,
+   "dram_bit_j": 2e-11,
+   "kv_on_chip": true,
+   "ratio": 2.6674835543383426,
+   "dynamic_ratio": 2.736789388235311,
+   "control_mj": 149.2066534125911,
+   "hybrid_mj": 55.93536018991545,
+   "hybrid_area_mm2": 855.9739396095999,
+   "fits_one_die": true
+  },
+  {
+   "weight_bits": 8,
+   "devices_per_weight": 8,
+   "adc_share": 256,
+   "dram_bit_j": 5e-12,
+   "kv_on_chip": true,
+   "ratio": 2.7637126695250456,
+   "dynamic_ratio": 2.736789388235311,
+   "control_mj": 149.2066534125911,
+   "hybrid_mj": 53.98775895116217,
+   "hybrid_area_mm2": 822.1819396096,
+   "fits_one_die": true
+  },
+  {
+   "weight_bits": 8,
+   "devices_per_weight": 8,
+   "adc_share": 256,
+   "dram_bit_j": 2e-11,
+   "kv_on_chip": true,
+   "ratio": 2.7637126695250456,
+   "dynamic_ratio": 2.736789388235311,
+   "control_mj": 149.2066534125911,
+   "hybrid_mj": 53.98775895116217,
+   "hybrid_area_mm2": 822.1819396096,
+   "fits_one_die": true
+  }
+ ],
+ "min_passing_share": {
+  "M1_dram5pJ": {
+   "share": 22,
+   "ratio": 1.8940603752176026,
+   "area_mm2": 851.276345344
+  },
+  "M1_dram20pJ": {
+   "share": 22,
+   "ratio": 1.8940603752176026,
+   "area_mm2": 851.276345344
+  },
+  "M2_dram5pJ": {
+   "share": null,
+   "note": "M2 (agent_c_energy) has no share parameter in compare(); its share is fixed inside its Point. Not swept."
+  },
+  "M2_dram20pJ": {
+   "share": null,
+   "note": "M2 (agent_c_energy) has no share parameter in compare(); its share is fixed inside its Point. Not swept."
+  }
+ },
+ "agent_d_dram_claim_reproduction": {
+  "D_claimed_control_j": [
+   0.045503,
+   0.077731
+  ],
+  "D_claimed_ratio": [
+   1.3828,
+   2.3622
+  ],
+  "D_implied_hybrid_j_at_20pJ": 0.03290618914571162,
+  "symmetric_rerun_spilling": {
+   "dram_5e-12": {
+    "kv_placement": "dram",
+    "control_kv_read_mj": 10.73741824,
+    "hybrid_kv_read_mj": 10.73741824,
+    "kv_read_identical_across_arms": true,
+    "control_mj": 45.50164730322984,
+    "hybrid_mj": 32.90334404733611,
+    "ratio": 1.3828882328121201
+   },
+   "dram_2e-11": {
+    "kv_placement": "dram",
+    "control_kv_read_mj": 42.94967296,
+    "hybrid_kv_read_mj": 42.94967296,
+    "kv_read_identical_across_arms": true,
+    "control_mj": 77.72963066322984,
+    "hybrid_mj": 65.13132740733612,
+    "ratio": 1.193429241463221
+   }
+  },
+  "ratio_5pJ": 1.3828882328121201,
+  "ratio_20pJ": 1.193429241463221,
+  "relative_change": -0.13700238880739618,
+  "direction_measured": "down",
+  "direction_claimed_by_D": "up",
+  "direction_agrees": false,
+  "D_control_figure_reproduces": true,
+  "verdict": "PARTIALLY REFUTED. D's control figure reproduces exactly, and the constant really is wrong (5 pJ vs the table's 20 pJ/bit). But D applied the 4x only to the control and left the hybrid at its 5 pJ value, so its ratio is not a symmetric comparison. Correcting both arms \u2014 kv_read_j is identical in all three architectures, checked per run above \u2014 moves the spilling-case ratio 1.3829x -> 1.1934x, i.e. -13.7%, not to 2.3622x. The direction and magnitude of D's stated effect are both wrong; the underlying constant defect is real and should be fixed."
+ },
+ "dram_constant_invariance_when_kv_on_chip": {
+  "note": "When the KV cache is held on chip the DRAM term is negligible, so the 4x constant error cannot move the ratio. This is why the INT8 headline survives the correction while the spilling-INT4 number does not.",
+  "rows_all_identical_across_the_two_constants": true,
+  "max_ratio": 3.7981666261393734,
+  "min_ratio": 2.197286786354786
+ },
+ "accounting_convention": {
+  "question": "Gate 3 names equal model quality and batch 1. It does not say whether static power is charged over each arm's own token time (crediting the faster arm) or over the shared interval (charging the faster arm for idling). The choice decides the verdict.",
+  "rows": [
+   {
+    "weight_bits": 4,
+    "devices_per_weight": 2,
+    "adc_share": 32,
+    "kv_on_chip": false,
+    "interval_us": 1920.2047999999998,
+    "control_duration_us": 1920.2047999999998,
+    "hybrid_duration_us": 838.0743679999999,
+    "ratio_own_duration": 1.193429241463221,
+    "ratio_matched_throughput": 1.0401895532857746,
+    "ratio_matched_no_bias_gating": 0.8699128844442678,
+    "hybrid_area_mm2": 447.67288934400005,
+    "fits_one_die": true
+   },
+   {
+    "weight_bits": 4,
+    "devices_per_weight": 2,
+    "adc_share": 32,
+    "kv_on_chip": true,
+    "interval_us": 1665.1911168,
+    "control_duration_us": 1665.1911168,
+    "hybrid_duration_us": 583.0606848,
+    "ratio_own_duration": 2.197286786354786,
+    "ratio_matched_throughput": 1.1098012320439496,
+    "ratio_matched_no_bias_gating": 0.8535996795250402,
+    "hybrid_area_mm2": 716.1083453440001,
+    "fits_one_die": true
+   },
+   {
+    "weight_bits": 4,
+    "devices_per_weight": 2,
+    "adc_share": 128,
+    "kv_on_chip": true,
+    "interval_us": 1665.1911168,
+    "control_duration_us": 1665.1911168,
+    "hybrid_duration_us": 583.0606848,
+    "ratio_own_duration": 2.8916994216559058,
+    "ratio_matched_throughput": 1.2629883596538651,
+    "ratio_matched_no_bias_gating": 1.1636232201189547,
+    "hybrid_area_mm2": 513.356345344,
+    "fits_one_die": true
+   },
+   {
+    "weight_bits": 8,
+    "devices_per_weight": 2,
+    "adc_share": 32,
+    "kv_on_chip": false,
+    "interval_us": 3571.974144,
+    "control_duration_us": 3571.974144,
+    "hybrid_duration_us": 1407.71328,
+    "ratio_own_duration": 1.7718502482663,
+    "ratio_matched_throughput": 1.332448835415549,
+    "ratio_matched_no_bias_gating": 1.063285742488658,
+    "hybrid_area_mm2": 535.1694262272,
+    "fits_one_die": true
+   },
+   {
+    "weight_bits": 8,
+    "devices_per_weight": 2,
+    "adc_share": 32,
+    "kv_on_chip": true,
+    "interval_us": 3316.9604608,
+    "control_duration_us": 3316.9604608,
+    "hybrid_duration_us": 1152.6995967999999,
+    "ratio_own_duration": 2.81963176825015,
+    "ratio_matched_throughput": 1.3487763245887174,
+    "ratio_matched_no_bias_gating": 1.0666944022653577,
+    "hybrid_area_mm2": 803.6048822272,
+    "fits_one_die": true
+   },
+   {
+    "weight_bits": 8,
+    "devices_per_weight": 2,
+    "adc_share": 128,
+    "kv_on_chip": true,
+    "interval_us": 3316.9604608,
+    "control_duration_us": 3316.9604608,
+    "hybrid_duration_us": 1152.6995967999999,
+    "ratio_own_duration": 3.6187571787518937,
+    "ratio_matched_throughput": 1.508080665047262,
+    "ratio_matched_no_bias_gating": 1.4042770043940773,
+    "hybrid_area_mm2": 600.8528822272001,
+    "fits_one_die": true
+   },
+   {
+    "weight_bits": 8,
+    "devices_per_weight": 8,
+    "adc_share": 128,
+    "kv_on_chip": true,
+    "interval_us": 3316.9604608,
+    "control_duration_us": 3316.9604608,
+    "hybrid_duration_us": 1152.6995967999999,
+    "ratio_own_duration": 2.6674835543383426,
+    "ratio_matched_throughput": 1.0563345166050568,
+    "ratio_matched_no_bias_gating": 1.004333169960673,
+    "hybrid_area_mm2": 855.9739396095999,
+    "fits_one_die": true
+   },
+   {
+    "weight_bits": 8,
+    "devices_per_weight": 16,
+    "adc_share": 128,
+    "kv_on_chip": true,
+    "interval_us": 3316.9604608,
+    "control_duration_us": 3316.9604608,
+    "hybrid_duration_us": 1152.6995967999999,
+    "ratio_own_duration": 1.97518605820325,
+    "ratio_matched_throughput": 0.7548478819749082,
+    "ratio_matched_no_bias_gating": 0.7279154428393871,
+    "hybrid_area_mm2": 1196.1353494528,
+    "fits_one_die": false
+   }
+  ],
+  "best_matched_throughput_ratio": 1.508080665047262,
+  "best_own_duration_ratio": 3.6187571787518937,
+  "verdict_matched": "PASS",
+  "verdict_own": "PASS"
+ },
+ "verdict": {
+  "ratio_min": 1.1165409199845464,
+  "ratio_max": 3.0132881949796397,
+  "gate3_threshold": 1.5,
+  "any_configuration_passes": true,
+  "spread_factor": 2.698770946094251,
+  "statement": "The Gate-3 ratio is not a single number: across two independently built models and the named constant ranges it spans 1.117x to 3.013x. Both models agree the INT8 ratio exceeds the INT4 ratio. Neither is a measurement."
+ }
+}

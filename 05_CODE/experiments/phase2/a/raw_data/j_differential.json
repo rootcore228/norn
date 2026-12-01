@@ -1,0 +1,123 @@
+{
+  "experiment": "spice_differential",
+  "provenance": "simulated",
+  "config": {
+    "K": 4,
+    "N": 4,
+    "P": 2,
+    "r_row": 4.0,
+    "r_col": 4.0,
+    "driver_resistance": 0.0,
+    "r_tia": 1.0,
+    "tia_input_conductance": 1000000001.0,
+    "tia_model": "ideal",
+    "mode": "physical",
+    "v_rows": [
+      -0.03530645928604257,
+      -0.09184375911188292,
+      -0.010399375045882354,
+      0.02564402883029704
+    ],
+    "coalesced_nodes": {
+      "r0_0": "drv0",
+      "r1_0": "drv1",
+      "r2_0": "drv2",
+      "r3_0": "drv3",
+      "r0_0_p1": "drv0_p1",
+      "r1_0_p1": "drv1_p1",
+      "r2_0_p1": "drv2_p1",
+      "r3_0_p1": "drv3_p1"
+    },
+    "node_map": {
+      "R|0|0": "r0_0",
+      "R|0|1": "r0_1",
+      "R|0|2": "r0_2",
+      "R|0|3": "r0_3",
+      "R|1|0": "r1_0",
+      "R|1|1": "r1_1",
+      "R|1|2": "r1_2",
+      "R|1|3": "r1_3",
+      "R|2|0": "r2_0",
+      "R|2|1": "r2_1",
+      "R|2|2": "r2_2",
+      "R|2|3": "r2_3",
+      "R|3|0": "r3_0",
+      "R|3|1": "r3_1",
+      "R|3|2": "r3_2",
+      "R|3|3": "r3_3",
+      "C|0|0": "c0_0",
+      "C|0|1": "c0_1",
+      "C|0|2": "c0_2",
+      "C|0|3": "c0_3",
+      "C|1|0": "c1_0",
+      "C|1|1": "c1_1",
+      "C|1|2": "c1_2",
+      "C|1|3": "c1_3",
+      "C|2|0": "c2_0",
+      "C|2|1": "c2_1",
+      "C|2|2": "c2_2",
+      "C|2|3": "c2_3",
+      "C|3|0": "c3_0",
+      "C|3|1": "c3_1",
+      "C|3|2": "c3_2",
+      "C|3|3": "c3_3",
+      "S|0|0": "s0",
+      "S|1|0": "s1",
+      "S|2|0": "s2",
+      "S|3|0": "s3",
+      "D|0|0": "drv0",
+      "D|1|0": "drv1",
+      "D|2|0": "drv2",
+      "D|3|0": "drv3"
+    }
+  },
+  "comparison": {
+    "quantities": {
+      "row_tap_voltage": {
+        "n": 32,
+        "max_abs_error": 8.326672684688674e-17,
+        "max_rel_error": 9.066127916808398e-16,
+        "unit": "V",
+        "tolerance_abs": 1e-12,
+        "tolerance_rel": 1e-09,
+        "passed": true,
+        "reference_scale": 0.0918437591118829,
+        "reference_is_zero": false
+      },
+      "col_tap_voltage": {
+        "n": 32,
+        "max_abs_error": 1.4109075236259927e-14,
+        "max_rel_error": 6.781108859381921e-11,
+        "unit": "V",
+        "tolerance_abs": 1e-12,
+        "tolerance_rel": 1e-09,
+        "passed": true,
+        "reference_scale": 0.000208064426156288,
+        "reference_is_zero": false
+      },
+      "sense_voltage": {
+        "n": 8,
+        "max_abs_error": 1.413869459870995e-14,
+        "max_rel_error": null,
+        "unit": "V",
+        "tolerance_abs": 1e-12,
+        "tolerance_rel": 1e-09,
+        "passed": true,
+        "reference_scale": 0.0,
+        "reference_is_zero": true
+      },
+      "col_current": {
+        "n": 8,
+        "max_abs_error": 7.370880707006922e-18,
+        "max_rel_error": 5.213268203915193e-13,
+        "unit": "A",
+        "tolerance_abs": 1e-12,
+        "tolerance_rel": 1e-09,
+        "passed": true,
+        "reference_scale": 1.4138694612856e-05,
+        "reference_is_zero": false
+      }
+    },
+    "passed": true
+  }
+}

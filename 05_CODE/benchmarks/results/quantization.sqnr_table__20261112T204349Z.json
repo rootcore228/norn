@@ -1,0 +1,310 @@
+{
+  "schema_version": 1,
+  "benchmark": "quantization.sqnr_table",
+  "status": "OK",
+  "config": {
+    "seed": 20261113,
+    "quick": false
+  },
+  "fingerprint": {
+    "timestamp_utc": "2026-11-12T20:43:49+00:00",
+    "seed": 20261113,
+    "hostname": "meth",
+    "platform": "Linux-7.3.0-x86_64-with-glibc2.42",
+    "python": "3.13.15",
+    "python_impl": "CPython",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "cpu_model": "AMD Ryzen 7 PRO 3700U w/ Radeon Vega Mobile Gfx",
+    "cpu_count_logical": 8,
+    "mem_total_gib": 13.528,
+    "omp_num_threads": "4",
+    "openblas_num_threads": "4",
+    "git": {
+      "commit": "no-commits-yet",
+      "dirty": true,
+      "branch": "unknown"
+    },
+    "source_tree_sha256": "7e28bf7e10f8995281603a8a308310dbe77d7639e7f5eaebaebdd46867448ffd",
+    "norn_env": ""
+  },
+  "results": {
+    "shape": {
+      "N": 64,
+      "K": 128,
+      "B": 16
+    },
+    "rows": [
+      {
+        "family": "uniform",
+        "bits": 2,
+        "sqnr_weight_only_db": 6.0309172668147015,
+        "sqnr_act_only_db": 5.874742053712355,
+        "sqnr_both_db": 1.5264044677437283,
+        "n_levels": 4
+      },
+      {
+        "family": "uniform",
+        "bits": 3,
+        "sqnr_weight_only_db": 15.548929610909772,
+        "sqnr_act_only_db": 15.50043702551392,
+        "sqnr_both_db": 12.279301367359805,
+        "n_levels": 8
+      },
+      {
+        "family": "uniform",
+        "bits": 4,
+        "sqnr_weight_only_db": 22.795336877163088,
+        "sqnr_act_only_db": 22.67518399218188,
+        "sqnr_both_db": 19.705571892666555,
+        "n_levels": 16
+      },
+      {
+        "family": "uniform",
+        "bits": 5,
+        "sqnr_weight_only_db": 29.50221698842386,
+        "sqnr_act_only_db": 29.205222049670752,
+        "sqnr_both_db": 26.096423426252663,
+        "n_levels": 32
+      },
+      {
+        "family": "uniform",
+        "bits": 6,
+        "sqnr_weight_only_db": 35.60577450127789,
+        "sqnr_act_only_db": 35.763944322925255,
+        "sqnr_both_db": 32.4903736383988,
+        "n_levels": 64
+      },
+      {
+        "family": "uniform",
+        "bits": 8,
+        "sqnr_weight_only_db": 47.793586414689024,
+        "sqnr_act_only_db": 47.799199671952934,
+        "sqnr_both_db": 44.67982914629437,
+        "n_levels": 256
+      },
+      {
+        "family": "gaussian",
+        "bits": 2,
+        "sqnr_weight_only_db": 2.3360631649243753,
+        "sqnr_act_only_db": 1.8116308067861129,
+        "sqnr_both_db": -0.7018656732402204,
+        "n_levels": 4
+      },
+      {
+        "family": "gaussian",
+        "bits": 3,
+        "sqnr_weight_only_db": 11.281192228283075,
+        "sqnr_act_only_db": 10.335539852669092,
+        "sqnr_both_db": 7.581960373949306,
+        "n_levels": 8
+      },
+      {
+        "family": "gaussian",
+        "bits": 4,
+        "sqnr_weight_only_db": 18.89535866256507,
+        "sqnr_act_only_db": 17.667272294138435,
+        "sqnr_both_db": 15.245256930350997,
+        "n_levels": 16
+      },
+      {
+        "family": "gaussian",
+        "bits": 5,
+        "sqnr_weight_only_db": 25.243193165011878,
+        "sqnr_act_only_db": 24.404897723088304,
+        "sqnr_both_db": 21.51649126175211,
+        "n_levels": 32
+      },
+      {
+        "family": "gaussian",
+        "bits": 6,
+        "sqnr_weight_only_db": 31.78222158658318,
+        "sqnr_act_only_db": 30.931237523864475,
+        "sqnr_both_db": 28.305994013806046,
+        "n_levels": 64
+      },
+      {
+        "family": "gaussian",
+        "bits": 8,
+        "sqnr_weight_only_db": 43.792655363901574,
+        "sqnr_act_only_db": 42.850158522376006,
+        "sqnr_both_db": 40.30913876089706,
+        "n_levels": 256
+      },
+      {
+        "family": "heavy_tail",
+        "bits": 2,
+        "sqnr_weight_only_db": 3.622696358715685,
+        "sqnr_act_only_db": 1.4532369642236331,
+        "sqnr_both_db": 0.779458346279529,
+        "n_levels": 4
+      },
+      {
+        "family": "heavy_tail",
+        "bits": 3,
+        "sqnr_weight_only_db": 7.588091891873452,
+        "sqnr_act_only_db": 3.6488069186593695,
+        "sqnr_both_db": 2.2478400290631537,
+        "n_levels": 8
+      },
+      {
+        "family": "heavy_tail",
+        "bits": 4,
+        "sqnr_weight_only_db": 12.700999655812492,
+        "sqnr_act_only_db": 7.93481777470992,
+        "sqnr_both_db": 6.807108115285999,
+        "n_levels": 16
+      },
+      {
+        "family": "heavy_tail",
+        "bits": 5,
+        "sqnr_weight_only_db": 19.29282390386826,
+        "sqnr_act_only_db": 14.346031569232574,
+        "sqnr_both_db": 13.239159746820661,
+        "n_levels": 32
+      },
+      {
+        "family": "heavy_tail",
+        "bits": 6,
+        "sqnr_weight_only_db": 25.106995958209538,
+        "sqnr_act_only_db": 21.046141777209236,
+        "sqnr_both_db": 19.70764826083917,
+        "n_levels": 64
+      },
+      {
+        "family": "heavy_tail",
+        "bits": 8,
+        "sqnr_weight_only_db": 37.26467742657081,
+        "sqnr_act_only_db": 32.96334982700201,
+        "sqnr_both_db": 31.638917185818343,
+        "n_levels": 256
+      },
+      {
+        "family": "sparse",
+        "bits": 2,
+        "sqnr_weight_only_db": 2.1379849339074783,
+        "sqnr_act_only_db": 0.4518317955018546,
+        "sqnr_both_db": -0.9959502881258958,
+        "n_levels": 4
+      },
+      {
+        "family": "sparse",
+        "bits": 3,
+        "sqnr_weight_only_db": 11.44181058878593,
+        "sqnr_act_only_db": 9.415906894494523,
+        "sqnr_both_db": 7.253619044851222,
+        "n_levels": 8
+      },
+      {
+        "family": "sparse",
+        "bits": 4,
+        "sqnr_weight_only_db": 18.794148374486035,
+        "sqnr_act_only_db": 16.715775759613077,
+        "sqnr_both_db": 14.707705201009315,
+        "n_levels": 16
+      },
+      {
+        "family": "sparse",
+        "bits": 5,
+        "sqnr_weight_only_db": 25.766264770514113,
+        "sqnr_act_only_db": 23.380726108154715,
+        "sqnr_both_db": 21.514433732036235,
+        "n_levels": 32
+      },
+      {
+        "family": "sparse",
+        "bits": 6,
+        "sqnr_weight_only_db": 31.68254864918751,
+        "sqnr_act_only_db": 29.338597198457816,
+        "sqnr_both_db": 27.333620836258753,
+        "n_levels": 64
+      },
+      {
+        "family": "sparse",
+        "bits": 8,
+        "sqnr_weight_only_db": 43.74740661501393,
+        "sqnr_act_only_db": 41.33403840464858,
+        "sqnr_both_db": 39.30031873235753,
+        "n_levels": 256
+      },
+      {
+        "family": "lowrank",
+        "bits": 2,
+        "sqnr_weight_only_db": 1.8029657096030585,
+        "sqnr_act_only_db": 2.539391337342263,
+        "sqnr_both_db": 0.08364689924093877,
+        "n_levels": 4
+      },
+      {
+        "family": "lowrank",
+        "bits": 3,
+        "sqnr_weight_only_db": 11.620170985318943,
+        "sqnr_act_only_db": 8.10723757368529,
+        "sqnr_both_db": 6.723297019215993,
+        "n_levels": 8
+      },
+      {
+        "family": "lowrank",
+        "bits": 4,
+        "sqnr_weight_only_db": 18.456692538503777,
+        "sqnr_act_only_db": 18.78981159302746,
+        "sqnr_both_db": 15.822061242096817,
+        "n_levels": 16
+      },
+      {
+        "family": "lowrank",
+        "bits": 5,
+        "sqnr_weight_only_db": 25.260929448575485,
+        "sqnr_act_only_db": 24.7793373894179,
+        "sqnr_both_db": 22.122430764338475,
+        "n_levels": 32
+      },
+      {
+        "family": "lowrank",
+        "bits": 6,
+        "sqnr_weight_only_db": 31.247865520457133,
+        "sqnr_act_only_db": 31.05457378606086,
+        "sqnr_both_db": 27.917251747634655,
+        "n_levels": 64
+      },
+      {
+        "family": "lowrank",
+        "bits": 8,
+        "sqnr_weight_only_db": 43.93532053421937,
+        "sqnr_act_only_db": 42.1327146656435,
+        "sqnr_both_db": 40.026921853075734,
+        "n_levels": 256
+      }
+    ],
+    "summary_by_family": {
+      "uniform": {
+        "slope_db_per_bit": 6.997676043981568,
+        "sqnr_at_4bit_db": 19.705571892666555,
+        "sqnr_at_8bit_db": 44.67982914629437
+      },
+      "gaussian": {
+        "slope_db_per_bit": 6.7863780654488615,
+        "sqnr_at_4bit_db": 15.245256930350997,
+        "sqnr_at_8bit_db": 40.30913876089706
+      },
+      "heavy_tail": {
+        "slope_db_per_bit": 5.390997735746242,
+        "sqnr_at_4bit_db": 6.807108115285999,
+        "sqnr_at_8bit_db": 31.638917185818343
+      },
+      "sparse": {
+        "slope_db_per_bit": 6.659088586848274,
+        "sqnr_at_4bit_db": 14.707705201009315,
+        "sqnr_at_8bit_db": 39.30031873235753
+      },
+      "lowrank": {
+        "slope_db_per_bit": 6.687583907306192,
+        "sqnr_at_4bit_db": 15.822061242096817,
+        "sqnr_at_8bit_db": 40.026921853075734
+      }
+    },
+    "theory_note": "full-scale quantisation slope is 6.02 dB/bit; per-channel weight scales should land near that"
+  },
+  "error": null,
+  "wall_seconds": 0.028506032002042048
+}

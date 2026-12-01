@@ -1,0 +1,1 @@
+/home/meth/NORN/03_REPORTS/40_MEMORY_AREA.md

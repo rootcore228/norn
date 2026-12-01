@@ -1,0 +1,11 @@
+# Norn runtime dependencies.  Everything is numpy/scipy; no deep-learning
+# framework is used, because the transformer, tokenizer and training loop are
+# implemented here from scratch (see docs/COMPONENT_CONTRACT.md §1).
+#
+# NixOS note: the manylinux wheels need the Nix store on the loader path.
+# Use ./py (which sets LD_LIBRARY_PATH) instead of .venv/bin/python directly.
+
+numpy>=1.26,<3
+scipy>=1.11,<2
+pytest>=8          # tests only
+matplotlib>=3.8    # figures only

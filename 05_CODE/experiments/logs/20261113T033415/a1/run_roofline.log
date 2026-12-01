@@ -1,0 +1,200 @@
+$ /home/meth/norn/py /home/meth/norn/experiments/a1/run_roofline.py
+
+--- stdout ---
+====================================================================================================
+NORN A1 ROOFLINE  (all energies ESTIMATED; no measured silicon)
+====================================================================================================
+reference accelerator: 50 TMAC/s, 1 TB/s DRAM, roofline knee 100 FLOP/byte
+
+model        batcharch                         J/token    pJ/MAC    lat ms     tok/s      AI  regime
+----------------------------------------------------------------------------------------------------
+tiny-20m         1dram-fed-digital          2.1238e-03      80.2      0.01   75468.5     4.0  deeply memory-bound
+tiny-20m         1sram-resident-digital     2.2260e-05       0.8      0.00 1509370.2     4.0  deeply memory-bound
+tiny-20m         1norn-hybrid               1.1047e-05       0.4      0.00 4729070.4    11.6  deeply memory-bound
+tiny-20m         1norn-hybrid-full-analog   7.8279e-06       0.3      0.00 6087459.9    16.7  deeply memory-bound
+tiny-20m         1dram-fed-digital-hbm3     5.3524e-04      20.2      0.01   75468.5     4.0  deeply memory-bound
+tiny-20m         1nvm-resident-digital      3.4875e-05       1.3      0.00 1888464.0     4.0  deeply memory-bound
+tiny-20m         8dram-fed-digital          5.6870e-03      26.8      0.04   28283.2    12.0  deeply memory-bound
+tiny-20m         8sram-resident-digital     8.9768e-05       0.4      0.00  236058.0    12.0  deeply memory-bound
+tiny-20m         8norn-hybrid               8.8377e-05       0.4      0.00  702956.4    11.6  deeply memory-bound
+tiny-20m         8norn-hybrid-full-analog   6.2623e-05       0.3      0.00  956868.2    16.7  deeply memory-bound
+tiny-20m         8dram-fed-digital-hbm3     1.4560e-03       6.9      0.04   28283.2    12.0  deeply memory-bound
+tiny-20m         8nvm-resident-digital      1.0238e-04       0.5      0.00  236058.0    12.0  deeply memory-bound
+tiny-20m        32dram-fed-digital          1.7904e-02      21.1      0.11    8996.9    15.2  deeply memory-bound
+tiny-20m        32sram-resident-digital     3.2122e-04       0.4      0.02   59014.5    15.2  deeply memory-bound
+tiny-20m        32norn-hybrid               3.5351e-04       0.4      0.01  178146.2    11.6  deeply memory-bound
+tiny-20m        32norn-hybrid-full-analog   2.5049e-04       0.3      0.00  243699.3    16.7  deeply memory-bound
+tiny-20m        32dram-fed-digital-hbm3     4.6130e-03       5.4      0.11    8996.9    15.2  deeply memory-bound
+tiny-20m        32nvm-resident-digital      3.3384e-04       0.4      0.02   59014.5    15.2  deeply memory-bound
+tiny-20m       128dram-fed-digital          6.6770e-02      19.7      0.41    2413.6    16.4  deeply memory-bound
+tiny-20m       128sram-resident-digital     1.2470e-03       0.4      0.07   14753.6    16.4  deeply memory-bound
+tiny-20m       128norn-hybrid               1.4140e-03       0.4      0.02   44612.9    11.6  deeply memory-bound
+tiny-20m       128norn-hybrid-full-analog   1.0020e-03       0.3      0.02   60924.8    16.7  deeply memory-bound
+tiny-20m       128dram-fed-digital-hbm3     1.7241e-02       5.1      0.41    2413.6    16.4  deeply memory-bound
+tiny-20m       128nvm-resident-digital      1.2597e-03       0.4      0.07   14753.6    16.4  deeply memory-bound
+gpt2-125m        1dram-fed-digital          1.2932e-02      80.2      0.08   12389.4     4.0  deeply memory-bound
+gpt2-125m        1sram-resident-digital     1.3057e-04       0.8      0.00  247788.1     4.0  deeply memory-bound
+gpt2-125m        1norn-hybrid               9.7925e-05       0.7      0.00  605695.7     6.9  deeply memory-bound
+gpt2-125m        1norn-hybrid-full-analog   4.1224e-05       0.3      0.00 1202124.3    17.0  deeply memory-bound
+gpt2-125m        1dram-fed-digital-hbm3     3.2554e-03      20.2      0.08   12389.4     4.0  deeply memory-bound
+gpt2-125m        1nvm-resident-digital      2.0778e-04       1.3      0.00  310018.4     4.0  deeply memory-bound
+gpt2-125m        8dram-fed-digital          3.4280e-02      26.6      0.21    4687.1    12.1  deeply memory-bound
+gpt2-125m        8sram-resident-digital     5.0410e-04       0.4      0.03   38752.3    12.1  deeply memory-bound
+gpt2-125m        8norn-hybrid               7.8340e-04       0.7      0.01   78928.1     6.9  deeply memory-bound
+gpt2-125m        8norn-hybrid-full-analog   3.2979e-04       0.3      0.01  163487.3    17.0  deeply memory-bound
+gpt2-125m        8dram-fed-digital-hbm3     8.7486e-03       6.8      0.21    4687.1    12.1  deeply memory-bound
+gpt2-125m        8nvm-resident-digital      5.8131e-04       0.5      0.03   38752.3    12.1  deeply memory-bound
+gpt2-125m       32dram-fed-digital          1.0747e-01      20.8      0.67    1496.8    15.4  deeply memory-bound
+gpt2-125m       32sram-resident-digital     1.7848e-03       0.3      0.10    9688.1    15.4  deeply memory-bound
+gpt2-125m       32norn-hybrid               3.1336e-03       0.7      0.05   19822.3     6.9  deeply memory-bound
+gpt2-125m       32norn-hybrid-full-analog   1.3192e-03       0.3      0.02   41130.3    17.0  deeply memory-bound
+gpt2-125m       32dram-fed-digital-hbm3     2.7582e-02       5.3      0.67    1496.8    15.4  deeply memory-bound
+gpt2-125m       32nvm-resident-digital      1.8620e-03       0.4      0.10    9688.1    15.4  deeply memory-bound
+gpt2-125m      128dram-fed-digital          4.0024e-01      19.4      2.49     402.1    16.6  deeply memory-bound
+gpt2-125m      128sram-resident-digital     6.9075e-03       0.3      0.41    2422.0    16.6  deeply memory-bound
+gpt2-125m      128norn-hybrid               1.2534e-02       0.7      0.20    4955.6     6.9  deeply memory-bound
+gpt2-125m      128norn-hybrid-full-analog   5.2767e-03       0.3      0.10   10290.7    17.0  deeply memory-bound
+gpt2-125m      128dram-fed-digital-hbm3     1.0292e-01       5.0      2.49     402.1    16.6  deeply memory-bound
+gpt2-125m      128nvm-resident-digital      6.9847e-03       0.3      0.41    2422.0    16.6  deeply memory-bound
+llama-1.3b       1dram-fed-digital          1.2551e-01      80.2      0.78    1276.9     4.0  deeply memory-bound
+llama-1.3b       1sram-resident-digital     INFEASIBLE  weights 650 MiB > SRAM budget 200 MiB
+llama-1.3b       1norn-hybrid               3.2753e-04       0.3      0.01  171627.6    15.6  deeply memory-bound
+llama-1.3b       1norn-hybrid-full-analog   2.1627e-04       0.1      0.00  239217.1    29.6  memory-bound
+llama-1.3b       1dram-fed-digital-hbm3     3.1575e-02      20.2      0.78    1276.9     4.0  deeply memory-bound
+llama-1.3b       1nvm-resident-digital      2.0955e-03       1.3      0.03   29321.3     4.0  deeply memory-bound
+llama-1.3b       8dram-fed-digital          2.4010e-01      19.2      1.49     670.9    16.8  deeply memory-bound
+llama-1.3b       8sram-resident-digital     INFEASIBLE  weights 650 MiB > SRAM budget 200 MiB
+llama-1.3b       8norn-hybrid               2.6203e-03       0.3      0.05   21960.6    15.6  deeply memory-bound
+llama-1.3b       8norn-hybrid-full-analog   1.7302e-03       0.1      0.03   30896.6    29.6  memory-bound
+llama-1.3b       8dram-fed-digital-hbm3     6.1612e-02       4.9      1.49     670.9    16.8  deeply memory-bound
+llama-1.3b       8nvm-resident-digital      4.8274e-03       0.4      0.25    3992.3    16.8  deeply memory-bound
+llama-1.3b      32dram-fed-digital          6.3299e-01      12.6      3.92     255.4    25.6  memory-bound
+llama-1.3b      32sram-resident-digital     INFEASIBLE  weights 650 MiB > SRAM budget 200 MiB
+llama-1.3b      32norn-hybrid               1.0481e-02       0.3      0.18    5504.1    15.6  deeply memory-bound
+llama-1.3b      32norn-hybrid-full-analog   6.9207e-03       0.1      0.13    7742.5    29.6  memory-bound
+llama-1.3b      32dram-fed-digital-hbm3     1.6459e-01       3.3      3.92     255.4    25.6  memory-bound
+llama-1.3b      32nvm-resident-digital      1.4194e-02       0.3      1.00     998.1    25.6  memory-bound
+llama-1.3b     128dram-fed-digital          2.2046e+00      11.0     13.62      73.4    29.4  memory-bound
+llama-1.3b     128sram-resident-digital     INFEASIBLE  weights 650 MiB > SRAM budget 200 MiB
+llama-1.3b     128norn-hybrid               4.1924e-02       0.3      0.73    1376.0    15.6  deeply memory-bound
+llama-1.3b     128norn-hybrid-full-analog   2.7683e-02       0.1      0.52    1937.4    29.6  memory-bound
+llama-1.3b     128dram-fed-digital-hbm3     5.7653e-01       2.9     13.62      73.4    29.4  memory-bound
+llama-1.3b     128nvm-resident-digital      5.1659e-02       0.3      4.01     249.5    29.4  memory-bound
+llama-7b         1dram-fed-digital          5.9134e-01      76.0      3.69     271.1     4.2  deeply memory-bound
+llama-7b         1sram-resident-digital     INFEASIBLE  weights 3453 MiB > SRAM budget 200 MiB
+llama-7b         1norn-hybrid               5.9329e-04       0.1      0.01   69431.2    81.5  memory-bound
+llama-7b         1norn-hybrid-full-analog   3.6445e-04       0.0      0.01   91387.2   221.0  compute-bound
+llama-7b         1dram-fed-digital-hbm3     1.4880e-01      19.1      3.69     271.1     4.2  deeply memory-bound
+llama-7b         1nvm-resident-digital      1.0419e-02       1.3      0.18    5523.7     4.2  deeply memory-bound
+llama-7b         8dram-fed-digital          6.7549e-01      10.9      4.17     240.0    29.9  memory-bound
+llama-7b         8sram-resident-digital     INFEASIBLE  weights 3453 MiB > SRAM budget 200 MiB
+llama-7b         8norn-hybrid               4.7463e-03       0.1      0.11    8788.4    81.5  memory-bound
+llama-7b         8norn-hybrid-full-analog   2.9156e-03       0.0      0.09   11613.8   221.0  compute-bound
+llama-7b         8dram-fed-digital-hbm3     1.7657e-01       2.8      4.17     240.0    29.9  memory-bound
+llama-7b         8nvm-resident-digital      1.9993e-02       0.3      1.24     803.5    29.9  memory-bound
+llama-7b        32dram-fed-digital          9.6399e-01       3.9      5.80     172.4    85.8  memory-bound
+llama-7b        32sram-resident-digital     INFEASIBLE  weights 3453 MiB > SRAM budget 200 MiB
+llama-7b        32norn-hybrid               1.8985e-02       0.1      0.45    2200.1    81.5  memory-bound
+llama-7b        32norn-hybrid-full-analog   1.1662e-02       0.0      0.34    2908.6   221.0  compute-bound
+llama-7b        32dram-fed-digital-hbm3     2.7181e-01       1.1      5.80     172.4    85.8  memory-bound
+llama-7b        32nvm-resident-digital      5.2816e-02       0.2      4.98     200.9    85.8  memory-bound
+llama-7b       128dram-fed-digital          2.1180e+00       2.1     19.91      50.2   161.3  compute-bound
+llama-7b       128sram-resident-digital     INFEASIBLE  weights 3453 MiB > SRAM budget 200 MiB
+llama-7b       128norn-hybrid               7.5941e-02       0.1      1.82     550.0    81.5  memory-bound
+llama-7b       128norn-hybrid-full-analog   4.6649e-02       0.0      1.38     727.2   221.0  compute-bound
+llama-7b       128dram-fed-digital-hbm3     6.5275e-01       0.7     19.91      50.2   161.3  compute-bound
+llama-7b       128nvm-resident-digital      1.8411e-01       0.2     19.91      50.2   161.3  compute-bound
+
+HEADLINE: norn-hybrid vs dram-fed-digital, energy per token
+model        batch    dram-fed J        norn J   speedup
+tiny-20m         1    2.1238e-03    1.1047e-05   192.25x
+tiny-20m         8    5.6870e-03    8.8377e-05    64.35x
+tiny-20m        32    1.7904e-02    3.5351e-04    50.65x
+tiny-20m       128    6.6770e-02    1.4140e-03    47.22x
+gpt2-125m        1    1.2932e-02    9.7925e-05   132.06x
+gpt2-125m        8    3.4280e-02    7.8340e-04    43.76x
+gpt2-125m       32    1.0747e-01    3.1336e-03    34.30x
+gpt2-125m      128    4.0024e-01    1.2534e-02    31.93x
+llama-1.3b       1    1.2551e-01    3.2753e-04   383.19x
+llama-1.3b       8    2.4010e-01    2.6203e-03    91.63x
+llama-1.3b      32    6.3299e-01    1.0481e-02    60.39x
+llama-1.3b     128    2.2046e+00    4.1924e-02    52.58x
+llama-7b         1    5.9134e-01    5.9329e-04   996.71x
+llama-7b         8    6.7549e-01    4.7463e-03   142.32x
+llama-7b        32    9.6399e-01    1.8985e-02    50.78x
+llama-7b       128    2.1180e+00    7.5941e-02    27.89x
+
+CONTROL: does the analog crossbar itself buy anything?
+  (nvm-resident-digital = same NVM residency, all-digital arithmetic)
+model        batch  nvm-digital J  norn-hybrid J  crossbar gain
+tiny-20m         1     3.4875e-05     1.1047e-05          3.16x
+tiny-20m         8     1.0238e-04     8.8377e-05          1.16x
+tiny-20m        32     3.3384e-04     3.5351e-04          0.94x
+tiny-20m       128     1.2597e-03     1.4140e-03          0.89x
+gpt2-125m        1     2.0778e-04     9.7925e-05          2.12x
+gpt2-125m        8     5.8131e-04     7.8340e-04          0.74x
+gpt2-125m       32     1.8620e-03     3.1336e-03          0.59x
+gpt2-125m      128     6.9847e-03     1.2534e-02          0.56x
+llama-1.3b       1     2.0955e-03     3.2753e-04          6.40x
+llama-1.3b       8     4.8274e-03     2.6203e-03          1.84x
+llama-1.3b      32     1.4194e-02     1.0481e-02          1.35x
+llama-1.3b     128     5.1659e-02     4.1924e-02          1.23x
+llama-7b         1     1.0419e-02     5.9329e-04         17.56x
+llama-7b         8     1.9993e-02     4.7463e-03          4.21x
+llama-7b        32     5.2816e-02     1.8985e-02          2.78x
+llama-7b       128     1.8411e-01     7.5941e-02          2.42x
+
+Norn analog/digital split and machine size (batch 1)
+  tiny-20m     analog 3.384e-07 J (3.1%)  digital 1.071e-05 J  chips=  1  area=211 mm^2 (ADC 205 mm^2)
+  gpt2-125m    analog 7.736e-07 J (0.8%)  digital 9.715e-05 J  chips=  2  area=422 mm^2 (ADC 410 mm^2)
+  llama-1.3b   analog 8.509e-06 J (2.6%)  digital 3.190e-04 J  chips= 14  area=2952 mm^2 (ADC 2867 mm^2)
+  llama-7b     analog 5.776e-05 J (9.7%)  digital 5.355e-04 J  chips= 70  area=14759 mm^2 (ADC 14336 mm^2)
+
+SENSITIVITY (llama-1.3b, batch 1) -- how close is the verdict to flipping?
+  NVM read =  0.25x SRAM bit: norn 2.375e-04 J, nvm-digital 6.034e-04 J, crossbar gain 2.54x
+  NVM read =   0.5x SRAM bit: norn 2.504e-04 J, nvm-digital 8.166e-04 J, crossbar gain 3.26x
+  NVM read =   1.0x SRAM bit: norn 2.761e-04 J, nvm-digital 1.243e-03 J, crossbar gain 4.50x
+  NVM read =   2.0x SRAM bit: norn 3.275e-04 J, nvm-digital 2.096e-03 J, crossbar gain 6.40x
+  NVM read =   4.0x SRAM bit: norn 4.304e-04 J, nvm-digital 3.801e-03 J, crossbar gain 8.83x
+  ADC 3 bits:              norn 3.227e-04 J, analog 0.004 pJ/MAC
+  ADC 4 bits:              norn 3.234e-04 J, analog 0.005 pJ/MAC
+  ADC 5 bits:              norn 3.248e-04 J, analog 0.007 pJ/MAC
+  ADC 6 bits:              norn 3.275e-04 J, analog 0.010 pJ/MAC
+  ADC 7 bits:              norn 3.330e-04 J, analog 0.017 pJ/MAC
+  ADC 8 bits:              norn 3.441e-04 J, analog 0.030 pJ/MAC
+
+SEQUENCE-LENGTH SWEEP (batch 1) -- where decode becomes KV-bound, not weight-bound
+  model           seq    KV MB  KV share  crossbar gain
+  gpt2-125m       256     2.36      4.2%          2.58x
+  gpt2-125m       512     4.72      8.0%          2.49x
+  gpt2-125m      1024     9.44     14.4%          2.34x
+  gpt2-125m      2048    18.87     24.1%          2.12x
+  gpt2-125m      4096    37.75     36.2%          1.84x
+  gpt2-125m      8192    75.50     48.4%          1.56x
+  gpt2-125m     16384   150.99     58.2%          1.34x
+  llama-1.3b      256    12.58      8.6%         10.67x
+  llama-1.3b      512    25.17     15.5%          9.68x
+  llama-1.3b     1024    50.33     25.7%          8.22x
+  llama-1.3b     2048   100.66     38.4%          6.40x
+  llama-1.3b     4096   201.33     51.1%          4.59x
+  llama-1.3b     8192   402.65     61.1%          3.15x
+  llama-1.3b    16384   805.31     67.8%          2.19x
+  llama-7b        256     8.39      2.5%         23.97x
+  llama-7b        512    16.78      4.6%         22.76x
+  llama-7b       1024    33.55      8.4%         20.70x
+  llama-7b       2048    67.11     14.1%         17.56x
+  llama-7b       4096   134.22     21.4%         13.56x
+  llama-7b       8192   268.44     28.9%          9.47x
+  llama-7b      16384   536.87     35.0%          6.13x
+
+wrote:
+  /home/meth/norn/experiments/a1/raw_data/roofline.json  (127509 bytes)
+  /home/meth/norn/experiments/a1/raw_data/roofline.csv  (19649 bytes)
+  /home/meth/norn/experiments/a1/raw_data/seq_sweep.csv  (2837 bytes)
+  /home/meth/norn/experiments/a1/raw_data/fig_energy_vs_size.png  (209562 bytes)
+  /home/meth/norn/experiments/a1/raw_data/fig_analog_digital_split.png  (52314 bytes)
+  /home/meth/norn/experiments/a1/raw_data/fig_tile_tradeoff.png  (130462 bytes)
+script wall-clock (simulation time, NOT hardware latency): 0.06 s
+
+--- stderr ---
+

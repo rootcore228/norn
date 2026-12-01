@@ -1,0 +1,774 @@
+{
+ "experiment": "run_kv_cache",
+ "note": "KV bytes are architectural (n_layers, n_kv_heads, head_dim, dtype); sram/hbm energies come from the Horowitz table in norn.core.energy",
+ "models": {
+  "tiny_1m_gqa2": {
+   "geometry": {
+    "d_model": 128,
+    "n_layers": 4,
+    "n_heads": 4,
+    "n_kv_heads": 2,
+    "head_dim": 32,
+    "gqa_repeat": 2
+   },
+   "bytes_per_token": {
+    "8b": 512,
+    "16b": 1024,
+    "32b": 2048
+   },
+   "by_context": {
+    "128": {
+     "fp16_bytes": 131072,
+     "fp16_MB": 0.131072,
+     "int8_bytes": 65536,
+     "int8_MB": 0.065536
+    },
+    "512": {
+     "fp16_bytes": 524288,
+     "fp16_MB": 0.524288,
+     "int8_bytes": 262144,
+     "int8_MB": 0.262144
+    },
+    "1024": {
+     "fp16_bytes": 1048576,
+     "fp16_MB": 1.048576,
+     "int8_bytes": 524288,
+     "int8_MB": 0.524288
+    },
+    "2048": {
+     "fp16_bytes": 2097152,
+     "fp16_MB": 2.097152,
+     "int8_bytes": 1048576,
+     "int8_MB": 1.048576
+    },
+    "4096": {
+     "fp16_bytes": 4194304,
+     "fp16_MB": 4.194304,
+     "int8_bytes": 2097152,
+     "int8_MB": 2.097152
+    },
+    "8192": {
+     "fp16_bytes": 8388608,
+     "fp16_MB": 8.388608,
+     "int8_bytes": 4194304,
+     "int8_MB": 4.194304
+    },
+    "16384": {
+     "fp16_bytes": 16777216,
+     "fp16_MB": 16.777216,
+     "int8_bytes": 8388608,
+     "int8_MB": 8.388608
+    },
+    "32768": {
+     "fp16_bytes": 33554432,
+     "fp16_MB": 33.554432,
+     "int8_bytes": 16777216,
+     "int8_MB": 16.777216
+    }
+   },
+   "kv_fraction_of_params": 3.9960975609756098
+  },
+  "tiny_1m_mha": {
+   "geometry": {
+    "d_model": 128,
+    "n_layers": 4,
+    "n_heads": 4,
+    "n_kv_heads": 4,
+    "head_dim": 32,
+    "gqa_repeat": 1
+   },
+   "bytes_per_token": {
+    "8b": 1024,
+    "16b": 2048,
+    "32b": 4096
+   },
+   "by_context": {
+    "128": {
+     "fp16_bytes": 262144,
+     "fp16_MB": 0.262144,
+     "int8_bytes": 131072,
+     "int8_MB": 0.131072
+    },
+    "512": {
+     "fp16_bytes": 1048576,
+     "fp16_MB": 1.048576,
+     "int8_bytes": 524288,
+     "int8_MB": 0.524288
+    },
+    "1024": {
+     "fp16_bytes": 2097152,
+     "fp16_MB": 2.097152,
+     "int8_bytes": 1048576,
+     "int8_MB": 1.048576
+    },
+    "2048": {
+     "fp16_bytes": 4194304,
+     "fp16_MB": 4.194304,
+     "int8_bytes": 2097152,
+     "int8_MB": 2.097152
+    },
+    "4096": {
+     "fp16_bytes": 8388608,
+     "fp16_MB": 8.388608,
+     "int8_bytes": 4194304,
+     "int8_MB": 4.194304
+    },
+    "8192": {
+     "fp16_bytes": 16777216,
+     "fp16_MB": 16.777216,
+     "int8_bytes": 8388608,
+     "int8_MB": 8.388608
+    },
+    "16384": {
+     "fp16_bytes": 33554432,
+     "fp16_MB": 33.554432,
+     "int8_bytes": 16777216,
+     "int8_MB": 16.777216
+    },
+    "32768": {
+     "fp16_bytes": 67108864,
+     "fp16_MB": 67.108864,
+     "int8_bytes": 33554432,
+     "int8_MB": 33.554432
+    }
+   },
+   "kv_fraction_of_params": 7.522497704315886
+  },
+  "small_5_8m_gqa2": {
+   "geometry": {
+    "d_model": 256,
+    "n_layers": 6,
+    "n_heads": 8,
+    "n_kv_heads": 4,
+    "head_dim": 32,
+    "gqa_repeat": 2
+   },
+   "bytes_per_token": {
+    "8b": 1536,
+    "16b": 3072,
+    "32b": 6144
+   },
+   "by_context": {
+    "128": {
+     "fp16_bytes": 393216,
+     "fp16_MB": 0.393216,
+     "int8_bytes": 196608,
+     "int8_MB": 0.196608
+    },
+    "512": {
+     "fp16_bytes": 1572864,
+     "fp16_MB": 1.572864,
+     "int8_bytes": 786432,
+     "int8_MB": 0.786432
+    },
+    "1024": {
+     "fp16_bytes": 3145728,
+     "fp16_MB": 3.145728,
+     "int8_bytes": 1572864,
+     "int8_MB": 1.572864
+    },
+    "2048": {
+     "fp16_bytes": 6291456,
+     "fp16_MB": 6.291456,
+     "int8_bytes": 3145728,
+     "int8_MB": 3.145728
+    },
+    "4096": {
+     "fp16_bytes": 12582912,
+     "fp16_MB": 12.582912,
+     "int8_bytes": 6291456,
+     "int8_MB": 6.291456
+    },
+    "8192": {
+     "fp16_bytes": 25165824,
+     "fp16_MB": 25.165824,
+     "int8_bytes": 12582912,
+     "int8_MB": 12.582912
+    },
+    "16384": {
+     "fp16_bytes": 50331648,
+     "fp16_MB": 50.331648,
+     "int8_bytes": 25165824,
+     "int8_MB": 25.165824
+    },
+    "32768": {
+     "fp16_bytes": 100663296,
+     "fp16_MB": 100.663296,
+     "int8_bytes": 50331648,
+     "int8_MB": 50.331648
+    }
+   },
+   "kv_fraction_of_params": 2.180656610470275
+  },
+  "small_5_8m_mha": {
+   "geometry": {
+    "d_model": 256,
+    "n_layers": 6,
+    "n_heads": 8,
+    "n_kv_heads": 8,
+    "head_dim": 32,
+    "gqa_repeat": 1
+   },
+   "bytes_per_token": {
+    "8b": 3072,
+    "16b": 6144,
+    "32b": 12288
+   },
+   "by_context": {
+    "128": {
+     "fp16_bytes": 786432,
+     "fp16_MB": 0.786432,
+     "int8_bytes": 393216,
+     "int8_MB": 0.393216
+    },
+    "512": {
+     "fp16_bytes": 3145728,
+     "fp16_MB": 3.145728,
+     "int8_bytes": 1572864,
+     "int8_MB": 1.572864
+    },
+    "1024": {
+     "fp16_bytes": 6291456,
+     "fp16_MB": 6.291456,
+     "int8_bytes": 3145728,
+     "int8_MB": 3.145728
+    },
+    "2048": {
+     "fp16_bytes": 12582912,
+     "fp16_MB": 12.582912,
+     "int8_bytes": 6291456,
+     "int8_MB": 6.291456
+    },
+    "4096": {
+     "fp16_bytes": 25165824,
+     "fp16_MB": 25.165824,
+     "int8_bytes": 12582912,
+     "int8_MB": 12.582912
+    },
+    "8192": {
+     "fp16_bytes": 50331648,
+     "fp16_MB": 50.331648,
+     "int8_bytes": 25165824,
+     "int8_MB": 25.165824
+    },
+    "16384": {
+     "fp16_bytes": 100663296,
+     "fp16_MB": 100.663296,
+     "int8_bytes": 50331648,
+     "int8_MB": 50.331648
+    },
+    "32768": {
+     "fp16_bytes": 201326592,
+     "fp16_MB": 201.326592,
+     "int8_bytes": 100663296,
+     "int8_MB": 100.663296
+    }
+   },
+   "kv_fraction_of_params": 4.083070277454727
+  },
+  "large_110m_gqa3": {
+   "geometry": {
+    "d_model": 768,
+    "n_layers": 12,
+    "n_heads": 12,
+    "n_kv_heads": 4,
+    "head_dim": 64,
+    "gqa_repeat": 3
+   },
+   "bytes_per_token": {
+    "8b": 6144,
+    "16b": 12288,
+    "32b": 24576
+   },
+   "by_context": {
+    "128": {
+     "fp16_bytes": 1572864,
+     "fp16_MB": 1.572864,
+     "int8_bytes": 786432,
+     "int8_MB": 0.786432
+    },
+    "512": {
+     "fp16_bytes": 6291456,
+     "fp16_MB": 6.291456,
+     "int8_bytes": 3145728,
+     "int8_MB": 3.145728
+    },
+    "1024": {
+     "fp16_bytes": 12582912,
+     "fp16_MB": 12.582912,
+     "int8_bytes": 6291456,
+     "int8_MB": 6.291456
+    },
+    "2048": {
+     "fp16_bytes": 25165824,
+     "fp16_MB": 25.165824,
+     "int8_bytes": 12582912,
+     "int8_MB": 12.582912
+    },
+    "4096": {
+     "fp16_bytes": 50331648,
+     "fp16_MB": 50.331648,
+     "int8_bytes": 25165824,
+     "int8_MB": 25.165824
+    },
+    "8192": {
+     "fp16_bytes": 100663296,
+     "fp16_MB": 100.663296,
+     "int8_bytes": 50331648,
+     "int8_MB": 50.331648
+    },
+    "16384": {
+     "fp16_bytes": 201326592,
+     "fp16_MB": 201.326592,
+     "int8_bytes": 100663296,
+     "int8_MB": 100.663296
+    },
+    "32768": {
+     "fp16_bytes": 402653184,
+     "fp16_MB": 402.653184,
+     "int8_bytes": 201326592,
+     "int8_MB": 201.326592
+    }
+   },
+   "kv_fraction_of_params": 0.502854336750353
+  }
+ },
+ "fragmentation": {
+  "block4": {
+   "block_size": 4,
+   "sequences": 24,
+   "blocks_used": 172,
+   "tokens_live": 650,
+   "bytes_live": 1996800,
+   "bytes_reserved": 50331648,
+   "internal_frag_bytes": 116736,
+   "frag_fraction": 0.0023193359375,
+   "utilisation": 0.0396728515625,
+   "block_table_bytes": 1376,
+   "block_table_overhead_fraction": 2.7338663736979168e-05
+  },
+  "block8": {
+   "block_size": 8,
+   "sequences": 24,
+   "blocks_used": 113,
+   "tokens_live": 801,
+   "bytes_live": 2460672,
+   "bytes_reserved": 100663296,
+   "internal_frag_bytes": 316416,
+   "frag_fraction": 0.003143310546875,
+   "utilisation": 0.024444580078125,
+   "block_table_bytes": 904,
+   "block_table_overhead_fraction": 8.980433146158854e-06
+  },
+  "block16": {
+   "block_size": 16,
+   "sequences": 24,
+   "blocks_used": 80,
+   "tokens_live": 1101,
+   "bytes_live": 3382272,
+   "bytes_reserved": 201326592,
+   "internal_frag_bytes": 549888,
+   "frag_fraction": 0.0027313232421875,
+   "utilisation": 0.0167999267578125,
+   "block_table_bytes": 640,
+   "block_table_overhead_fraction": 3.1789143880208335e-06
+  },
+  "block32": {
+   "block_size": 32,
+   "sequences": 24,
+   "blocks_used": 67,
+   "tokens_live": 1701,
+   "bytes_live": 5225472,
+   "bytes_reserved": 402653184,
+   "internal_frag_bytes": 1360896,
+   "frag_fraction": 0.00337982177734375,
+   "utilisation": 0.01297760009765625,
+   "block_table_bytes": 536,
+   "block_table_overhead_fraction": 1.3311703999837239e-06
+  },
+  "block64": {
+   "block_size": 64,
+   "sequences": 24,
+   "blocks_used": 59,
+   "tokens_live": 2904,
+   "bytes_live": 8921088,
+   "bytes_reserved": 805306368,
+   "internal_frag_bytes": 2678784,
+   "frag_fraction": 0.003326416015625,
+   "utilisation": 0.011077880859375,
+   "block_table_bytes": 472,
+   "block_table_overhead_fraction": 5.861123402913412e-07
+  }
+ },
+ "crossover": {
+  "small_5_8m_gqa2": {
+   "sram": {
+    "context_tokens": 32768,
+    "kv_bytes": 100666368,
+    "weight_bytes": 2885120,
+    "ratio": 34.89157054125998
+   }
+  },
+  "small_5_8m_mha": {
+   "sram": {
+    "context_tokens": 32768,
+    "kv_bytes": 201332736,
+    "weight_bytes": 3081728,
+    "ratio": 65.33111812593454
+   }
+  },
+  "large_110m_gqa3": {
+   "sram": {
+    "context_tokens": 32768,
+    "kv_bytes": 402665472,
+    "weight_bytes": 50045952,
+    "ratio": 8.045914922349764
+   }
+  }
+ },
+ "gqa_saving": {
+  "tiny_1m_gqa2": {
+   "gqa_bytes_per_token": 1024,
+   "mha_bytes_per_token": 2048,
+   "reduction_factor": 2.0,
+   "repeat": 2
+  },
+  "small_5_8m_gqa2": {
+   "gqa_bytes_per_token": 3072,
+   "mha_bytes_per_token": 6144,
+   "reduction_factor": 2.0,
+   "repeat": 2
+  }
+ },
+ "decode_cost_vs_context": {
+  "small_5_8m_gqa2": {
+   "128": {
+    "sram": {
+     "total_energy_j": 9.63056e-07,
+     "kv_energy_j": 4.992e-07,
+     "weight_energy_j": 4.508e-07,
+     "kv_bytes": 396288,
+     "weight_bytes": 2885120,
+     "kv_share": 0.5183499194231697
+    },
+    "hbm": {
+     "total_energy_j": 6.3869936e-05,
+     "kv_energy_j": 6.340608e-05,
+     "weight_energy_j": 4.508e-07,
+     "kv_bytes": 396288,
+     "weight_bytes": 2885120,
+     "kv_share": 0.9927374907656085
+    }
+   },
+   "512": {
+    "sram": {
+     "total_energy_j": 2.4376159999999998e-06,
+     "kv_energy_j": 1.97376e-06,
+     "weight_energy_j": 4.508e-07,
+     "kv_bytes": 1575936,
+     "weight_bytes": 2885120,
+     "kv_share": 0.8097091584564591
+    },
+    "hbm": {
+     "total_energy_j": 0.00025261361600000003,
+     "kv_energy_j": 0.00025214976,
+     "weight_energy_j": 4.508e-07,
+     "kv_bytes": 1575936,
+     "weight_bytes": 2885120,
+     "kv_share": 0.9981637727714565
+    }
+   },
+   "1024": {
+    "sram": {
+     "total_energy_j": 4.403696000000001e-06,
+     "kv_energy_j": 3.93984e-06,
+     "weight_energy_j": 4.508e-07,
+     "kv_bytes": 3148800,
+     "weight_bytes": 2885120,
+     "kv_share": 0.8946666618222511
+    }
+   },
+   "2048": {
+    "sram": {
+     "total_energy_j": 8.335855999999999e-06,
+     "kv_energy_j": 7.872e-06,
+     "weight_energy_j": 4.508e-07,
+     "kv_bytes": 6294528,
+     "weight_bytes": 2885120,
+     "kv_share": 0.9443541251192441
+    }
+   },
+   "4096": {
+    "sram": {
+     "total_energy_j": 1.6200176e-05,
+     "kv_energy_j": 1.573632e-05,
+     "weight_energy_j": 4.508e-07,
+     "kv_bytes": 12585984,
+     "weight_bytes": 2885120,
+     "kv_share": 0.9713672246523741
+    }
+   },
+   "8192": {
+    "sram": {
+     "total_energy_j": 3.1928816e-05,
+     "kv_energy_j": 3.146496e-05,
+     "weight_energy_j": 4.508e-07,
+     "kv_bytes": 25168896,
+     "weight_bytes": 2885120,
+     "kv_share": 0.9854721828707961
+    }
+   },
+   "16384": {
+    "sram": {
+     "total_energy_j": 6.338609599999999e-05,
+     "kv_energy_j": 6.292224e-05,
+     "weight_energy_j": 4.508e-07,
+     "kv_bytes": 50334720,
+     "weight_bytes": 2885120,
+     "kv_share": 0.9926820544366702
+    }
+   },
+   "32768": {
+    "sram": {
+     "total_energy_j": 0.000126300656,
+     "kv_energy_j": 0.0001258368,
+     "weight_energy_j": 4.508e-07,
+     "kv_bytes": 100666368,
+     "weight_bytes": 2885120,
+     "kv_share": 0.9963273666607084
+    }
+   }
+  },
+  "small_5_8m_mha": {
+   "128": {
+    "sram": {
+     "total_energy_j": 1.4929760000000001e-06,
+     "kv_energy_j": 9.984e-07,
+     "weight_energy_j": 4.8152e-07,
+     "kv_bytes": 792576,
+     "weight_bytes": 3081728,
+     "kv_share": 0.6687314464532584
+    },
+    "hbm": {
+     "total_energy_j": 0.00012730673599999998,
+     "kv_energy_j": 0.00012681216,
+     "weight_energy_j": 4.8152e-07,
+     "kv_bytes": 792576,
+     "weight_bytes": 3081728,
+     "kv_share": 0.9961150838082914
+    }
+   },
+   "512": {
+    "sram": {
+     "total_energy_j": 4.442096e-06,
+     "kv_energy_j": 3.94752e-06,
+     "weight_energy_j": 4.8152e-07,
+     "kv_bytes": 3151872,
+     "weight_bytes": 3081728,
+     "kv_share": 0.8886615687729396
+    }
+   },
+   "1024": {
+    "sram": {
+     "total_energy_j": 8.374256e-06,
+     "kv_energy_j": 7.87968e-06,
+     "weight_energy_j": 4.8152e-07,
+     "kv_bytes": 6297600,
+     "weight_bytes": 3081728,
+     "kv_share": 0.9409409026903406
+    }
+   },
+   "2048": {
+    "sram": {
+     "total_energy_j": 1.6238576000000002e-05,
+     "kv_energy_j": 1.5744e-05,
+     "weight_energy_j": 4.8152e-07,
+     "kv_bytes": 12589056,
+     "weight_bytes": 3081728,
+     "kv_share": 0.9695431422065579
+    }
+   },
+   "4096": {
+    "sram": {
+     "total_energy_j": 3.1967216e-05,
+     "kv_energy_j": 3.147264e-05,
+     "weight_energy_j": 4.8152e-07,
+     "kv_bytes": 25171968,
+     "weight_bytes": 3081728,
+     "kv_share": 0.9845286496015168
+    }
+   },
+   "8192": {
+    "sram": {
+     "total_energy_j": 6.342449599999999e-05,
+     "kv_energy_j": 6.292992e-05,
+     "weight_energy_j": 4.8152e-07,
+     "kv_bytes": 50337792,
+     "weight_bytes": 3081728,
+     "kv_share": 0.9922021295998948
+    }
+   },
+   "16384": {
+    "sram": {
+     "total_energy_j": 0.00012633905599999996,
+     "kv_energy_j": 0.00012584448,
+     "weight_energy_j": 4.8152e-07,
+     "kv_bytes": 100669440,
+     "weight_bytes": 3081728,
+     "kv_share": 0.9960853277232025
+    }
+   },
+   "32768": {
+    "sram": {
+     "total_energy_j": 0.00025216817600000004,
+     "kv_energy_j": 0.0002516736,
+     "weight_energy_j": 4.8152e-07,
+     "kv_bytes": 201332736,
+     "weight_bytes": 3081728,
+     "kv_share": 0.9980387057247063
+    }
+   }
+  },
+  "large_110m_gqa3": {
+   "128": {
+    "sram": {
+     "total_energy_j": 9.894816e-06,
+     "kv_energy_j": 1.9968e-06,
+     "weight_energy_j": 7.81968e-06,
+     "kv_bytes": 1585152,
+     "weight_bytes": 50045952,
+     "kv_share": 0.20180264089802177
+    },
+    "hbm": {
+     "total_energy_j": 0.000261522336,
+     "kv_energy_j": 0.00025362432,
+     "weight_energy_j": 7.81968e-06,
+     "kv_bytes": 1585152,
+     "weight_bytes": 50045952,
+     "kv_share": 0.9697998414942272
+    }
+   },
+   "512": {
+    "sram": {
+     "total_energy_j": 1.5793056e-05,
+     "kv_energy_j": 7.89504e-06,
+     "weight_energy_j": 7.81968e-06,
+     "kv_bytes": 6303744,
+     "weight_bytes": 50045952,
+     "kv_share": 0.4999057813763213
+    },
+    "hbm": {
+     "total_energy_j": 0.001016497056,
+     "kv_energy_j": 0.00100859904,
+     "weight_energy_j": 7.81968e-06,
+     "kv_bytes": 6303744,
+     "weight_bytes": 50045952,
+     "kv_share": 0.9922301634290223
+    }
+   },
+   "1024": {
+    "sram": {
+     "total_energy_j": 2.3657376e-05,
+     "kv_energy_j": 1.575936e-05,
+     "weight_energy_j": 7.81968e-06,
+     "kv_bytes": 12595200,
+     "weight_bytes": 50045952,
+     "kv_share": 0.6661499567830347
+    },
+    "hbm": {
+     "total_energy_j": 0.0020231300159999997,
+     "kv_energy_j": 0.002015232,
+     "weight_energy_j": 7.81968e-06,
+     "kv_bytes": 12595200,
+     "weight_bytes": 50045952,
+     "kv_share": 0.9960961401701631
+    }
+   },
+   "2048": {
+    "sram": {
+     "total_energy_j": 3.9386016e-05,
+     "kv_energy_j": 3.1488e-05,
+     "weight_energy_j": 7.81968e-06,
+     "kv_bytes": 25178112,
+     "weight_bytes": 50045952,
+     "kv_share": 0.7994715687923348
+    },
+    "hbm": {
+     "total_energy_j": 0.004036395936,
+     "kv_energy_j": 0.00402849792,
+     "weight_energy_j": 7.81968e-06,
+     "kv_bytes": 25178112,
+     "weight_bytes": 50045952,
+     "kv_share": 0.9980432999821551
+    }
+   },
+   "4096": {
+    "sram": {
+     "total_energy_j": 7.0843296e-05,
+     "kv_energy_j": 6.294528e-05,
+     "weight_energy_j": 7.81968e-06,
+     "kv_bytes": 50343936,
+     "weight_bytes": 50045952,
+     "kv_share": 0.8885142780482714
+    }
+   },
+   "8192": {
+    "sram": {
+     "total_energy_j": 0.000133757856,
+     "kv_energy_j": 0.00012585984,
+     "weight_energy_j": 7.81968e-06,
+     "kv_bytes": 100675584,
+     "weight_bytes": 50045952,
+     "kv_share": 0.9409528813021645
+    }
+   },
+   "16384": {
+    "sram": {
+     "total_energy_j": 0.00025958697599999997,
+     "kv_energy_j": 0.00025168896,
+     "weight_energy_j": 7.81968e-06,
+     "kv_bytes": 201338880,
+     "weight_bytes": 50045952,
+     "kv_share": 0.9695746831304819
+    }
+   },
+   "32768": {
+    "sram": {
+     "total_energy_j": 0.000511245216,
+     "kv_energy_j": 0.0005033472,
+     "weight_energy_j": 7.81968e-06,
+     "kv_bytes": 402665472,
+     "weight_bytes": 50045952,
+     "kv_share": 0.9845514133867219
+    }
+   }
+  }
+ },
+ "crossover_exact": {
+  "tiny_1m_gqa2": {
+   "weight_bytes_int4": 524800,
+   "kv_bytes_per_token_fp16": 1024,
+   "tokens_until_kv_matches_weights": 512.5
+  },
+  "tiny_1m_mha": {
+   "weight_bytes_int4": 557568,
+   "kv_bytes_per_token_fp16": 2048,
+   "tokens_until_kv_matches_weights": 272.25
+  },
+  "small_5_8m_gqa2": {
+   "weight_bytes_int4": 2885120,
+   "kv_bytes_per_token_fp16": 3072,
+   "tokens_until_kv_matches_weights": 939.1666666666666
+  },
+  "small_5_8m_mha": {
+   "weight_bytes_int4": 3081728,
+   "kv_bytes_per_token_fp16": 6144,
+   "tokens_until_kv_matches_weights": 501.5833333333333
+  },
+  "large_110m_gqa3": {
+   "weight_bytes_int4": 50045952,
+   "kv_bytes_per_token_fp16": 12288,
+   "tokens_until_kv_matches_weights": 4072.75
+  }
+ }
+}

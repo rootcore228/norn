@@ -1,0 +1,1698 @@
+{
+  "experiment": "phase5_agent_a_quantization_formats",
+  "provenance": "SIMULATED",
+  "note": "Weight-only quantisation of the FFN (gate/up/down) of Qwen2.5-0.5B. Every row is a real codec: encode() produces packed bytes at the stated width and decode() of those bytes is what the forward pass sees. bits_per_weight is 8*packed_bytes/n_weights, not an estimate. Method: physical weight overwrite + unmodified torch forward (Gate-1). Assembled by consolidate() from one file per format; same windows, same seed, one shared fp32 denominator, enforced.",
+  "sources": [
+    "raw_data/phase5/a_per_format/A_uniform_g128/formats.json",
+    "raw_data/phase5/a_per_format/B_uniform_g64/formats.json",
+    "raw_data/phase5/a_per_format/C_uniform_g32/formats.json",
+    "raw_data/phase5/a_per_format/D_asym_g32/formats.json",
+    "raw_data/phase5/a_per_format/E2_superblock_fp16scale/formats.json",
+    "raw_data/phase5/a_per_format/E_superblock/formats.json",
+    "raw_data/phase5/a_per_format/F_mixed_block/formats.json",
+    "raw_data/phase5/a_per_format/F_mixed_int46/formats.json",
+    "raw_data/phase5/a_per_format/G_outlier_k1/formats.json",
+    "raw_data/phase5/a_per_format/G_outlier_k2/formats.json",
+    "raw_data/phase5/a_per_format/G_outlier_k4/formats.json",
+    "raw_data/phase5/a_per_format/G_outlier_k8/formats.json",
+    "raw_data/phase5/a_per_format/P_int8_g32/formats.json",
+    "raw_data/phase5/a_per_format/P_lloyd_g32/formats.json",
+    "raw_data/phase5/a_per_format/P_uniform_g16/formats.json",
+    "raw_data/phase5/a_per_format/P_uniform_g32_i5/formats.json",
+    "raw_data/phase5/a_per_format/P_uniform_g32_i6/formats.json",
+    "raw_data/phase5/a_per_format/P_uniform_g8/formats.json"
+  ],
+  "config": {
+    "model": "Qwen2.5-0.5B",
+    "checkpoint": "/home/meth/norn_chip/phase4/models/Qwen2.5-0.5B",
+    "checkpoint_dtype": "bfloat16 on disk, loaded as float32 (exact upcast)",
+    "corpus": "/home/meth/norn_chip/phase4/data/wikitext2_test.txt",
+    "context": 512,
+    "windows_per_region": 20,
+    "regions": {
+      "region1": "windows 0..19 = Phase-4 prefix",
+      "region2": "windows 300..319 (token offset 153600)",
+      "independence": "NOT independent; adjacent windows share topic and style"
+    },
+    "seed": 20261113,
+    "scoring": "all positions except index 0 of each window",
+    "rounding": "round-half-to-even (np.rint) except where stated",
+    "bootstrap": {
+      "n_boot": 2000,
+      "paired": true,
+      "resample": "windows"
+    },
+    "tau_derivation": {
+      "nrmse_g64": 0.11553085653227993,
+      "nrmse_g32": 0.10227228825109021,
+      "c": 11.736465246598545,
+      "nrmse_for_1p05": 0.06527041043119272,
+      "tau": 0.03263520521559636,
+      "base_bits_per_weight": 4.500251483200188,
+      "promotable_block_fraction_at_4p5": 0.0,
+      "rate_constraint_binding": true
+    }
+  },
+  "thresholds": {
+    "target": 1.05,
+    "bits_budget": 4.5
+  },
+  "formats": {
+    "D_asym_g32": {
+      "description": "asymmetric INT4 with zero point, one fp16 scale + 4-bit zp per 32 weights",
+      "rounding": "RNE against the stored fp16 scale; group min/max pinned to codes 0/15",
+      "signed": "unsigned q in [0,15], zp in [0,15]",
+      "reconstruction": "w_hat = s_g * (q - z_g)",
+      "representable_range": "[min_g, max_g], step (max_g-min_g)/15 rounded to fp16",
+      "metadata": "16-bit scale + 4-bit zp per 32 weights = 0.625 b/w"
+    },
+    "F_mixed_int46": {
+      "description": "ablation, not in the brief: F_mixed_block with a 6-bit INT4 escape instead of 8-bit, so a promoted block costs 2 extra bits/weight rather than 4 and the 4.5 b/w budget can admit some blocks",
+      "rounding": "RNE",
+      "signed": "4-bit or 6-bit two's complement per block",
+      "reconstruction": "w_hat = s_b * q",
+      "representable_range": "[-amax_b, +amax_b] with 7 or 31 levels",
+      "metadata": "16-bit scale + 1-bit flag per 32 weights = 0.53125 b/w (plus 6-bit blocks)"
+    },
+    "P_uniform_g16": {
+      "description": "probe: uniform symmetric INT4, group 16 (changes grouping at fixed 4-bit codes; locates the 1.05 crossing along the grouping axis)",
+      "rounding": "RNE",
+      "signed": "4-bit two's complement, q in [-7,+7]",
+      "reconstruction": "w_hat = s_g * q, with s_g stored as fp16",
+      "representable_range": "[-7*s_g, +7*s_g]: within one fp16 ulp of [-amax_g, +amax_g]",
+      "metadata": "16-bit fp16 scale / 16 weights = 1.0 b/w"
+    },
+    "P_lloyd_g32": {
+      "description": "probe: 16-level non-uniform Lloyd-Max codebook (global, shared), fp16 scale per 32 weights",
+      "rounding": "nearest centroid",
+      "signed": "4-bit code into a signed codebook",
+      "reconstruction": "w_hat = centroid[q] * s_g, s_g = amax_g / max(centroid)",
+      "representable_range": "[-amax_g, +amax_g]: the outermost centroid is 2.738, so the per-group scale is amax_g/2.738 rather than amax_g/4",
+      "metadata": "16/32 b/w + 32 bytes codebook per tensor"
+    },
+    "P_uniform_g32_i6": {
+      "description": "probe: uniform symmetric INT6, group 32 (walks the rate axis to locate the 1.05 crossing; not a candidate format)",
+      "rounding": "RNE",
+      "signed": "6-bit two's complement, q in [-31,+31]",
+      "reconstruction": "w_hat = s_g * q",
+      "representable_range": "[-31*s_g, +31*s_g]",
+      "metadata": "16-bit scale / 32 weights = 0.5 b/w"
+    },
+    "E2_superblock_fp16scale": {
+      "description": "ablation of E with the 6-bit sub-scale replaced by fp16 (isolates the cost of quantising the sub-scale)",
+      "rounding": "RNE against the stored fp16 sub-scale and the reconstructed minimum",
+      "signed": "unsigned q in [0,15] with per-sub-block affine minimum",
+      "reconstruction": "w_hat = shat_j*q + minhat_j, with shat_j stored as fp16 and minhat_j = -dmin*m6_j",
+      "representable_range": "per sub-block: [minhat_j, minhat_j + 15*shat_j]",
+      "metadata": "16/256 (dmin) + 16/32 (fp16 sub-scale) + 4/32 (m6) = 0.6875 b/w"
+    },
+    "A_uniform_g128": {
+      "description": "uniform symmetric INT4, one fp16 scale per 128 weights along the input dim",
+      "rounding": "RNE",
+      "signed": "4-bit two's complement, q in [-7,+7]",
+      "reconstruction": "w_hat = s_g * q, with s_g stored as fp16",
+      "representable_range": "[-7*s_g, +7*s_g]: within one fp16 ulp of [-amax_g, +amax_g]",
+      "metadata": "16-bit fp16 scale / 128 weights = 0.125 b/w"
+    },
+    "G_outlier_k8": {
+      "description": "INT4 body, group 32, symmetric; the k largest-|w| weights per output row are removed from the body, stored as int8 with a per-row fp16 scale and an explicit index",
+      "rounding": "RNE",
+      "signed": "4-bit two's complement body, signed int8 outliers",
+      "reconstruction": "w_hat = s_g*q for body positions; s8_row*q8 at the k stored indices",
+      "representable_range": "body [-7*s_g, +7*s_g]; outliers [-127*s8_row, +127*s8_row], where s8_row = (largest stored outlier in that row)/127",
+      "metadata": "0.5 b/w body scale + 16/row (outlier scale) + k*(index_bits+8)/row (index + int8 value)"
+    },
+    "P_uniform_g32_i5": {
+      "description": "probe: uniform symmetric INT5, group 32 (walks the rate axis to locate the 1.05 crossing; not a candidate format)",
+      "rounding": "RNE",
+      "signed": "5-bit two's complement, q in [-15,+15]",
+      "reconstruction": "w_hat = s_g * q",
+      "representable_range": "[-15*s_g, +15*s_g]",
+      "metadata": "16-bit scale / 32 weights = 0.5 b/w"
+    },
+    "G_outlier_k1": {
+      "description": "INT4 body, group 32, symmetric; the k largest-|w| weights per output row are removed from the body, stored as int8 with a per-row fp16 scale and an explicit index",
+      "rounding": "RNE",
+      "signed": "4-bit two's complement body, signed int8 outliers",
+      "reconstruction": "w_hat = s_g*q for body positions; s8_row*q8 at the k stored indices",
+      "representable_range": "body [-7*s_g, +7*s_g]; outliers [-127*s8_row, +127*s8_row], where s8_row = (largest stored outlier in that row)/127",
+      "metadata": "0.5 b/w body scale + 16/row (outlier scale) + k*(index_bits+8)/row (index + int8 value)"
+    },
+    "C_uniform_g32": {
+      "description": "uniform symmetric INT4, one fp16 scale per 32 weights",
+      "rounding": "RNE",
+      "signed": "4-bit two's complement, q in [-7,+7]",
+      "reconstruction": "w_hat = s_g * q, with s_g stored as fp16",
+      "representable_range": "[-7*s_g, +7*s_g]: within one fp16 ulp of [-amax_g, +amax_g]",
+      "metadata": "16-bit fp16 scale / 32 weights = 0.5 b/w"
+    },
+    "F_mixed_block": {
+      "description": "per 32-weight block, INT4 if the block's INT4 relative RMS error <= tau, else INT8; one fp16 scale per block; 1 flag bit per block",
+      "rounding": "RNE",
+      "signed": "4-bit or 8-bit two's complement per block",
+      "reconstruction": "w_hat = s_b * q",
+      "representable_range": "[-amax_b, +amax_b] with 7 or 127 levels",
+      "metadata": "16-bit scale + 1-bit flag per 32 weights = 0.53125 b/w (plus INT8 blocks)"
+    },
+    "E_superblock": {
+      "description": "256-weight superblock; 32-weight sub-blocks; 6-bit sub-scale, 4-bit sub-minimum, both relative to per-superblock fp16 d/dmin; 4-bit codes",
+      "rounding": "RNE",
+      "signed": "unsigned q in [0,15] with per-sub-block affine min; min stored as an unsigned magnitude (a sub-block min is always <= 0, so a sign bit is dead)",
+      "reconstruction": "w_hat = (d*s6_j)*q - dmin*m6_j",
+      "representable_range": "per sub-block: [-dmin*m6_j, -dmin*m6_j + 15*d*s6_j]",
+      "metadata": "(16+16)/256 + (6+4)/32 = 0.4375 b/w (+ byte padding)"
+    },
+    "P_uniform_g8": {
+      "description": "probe: uniform symmetric INT4, group 8 (changes grouping at fixed 4-bit codes; locates the 1.05 crossing along the grouping axis)",
+      "rounding": "RNE",
+      "signed": "4-bit two's complement, q in [-7,+7]",
+      "reconstruction": "w_hat = s_g * q, with s_g stored as fp16",
+      "representable_range": "[-7*s_g, +7*s_g]: within one fp16 ulp of [-amax_g, +amax_g]",
+      "metadata": "16-bit fp16 scale / 8 weights = 2.0 b/w"
+    },
+    "G_outlier_k4": {
+      "description": "INT4 body, group 32, symmetric; the k largest-|w| weights per output row are removed from the body, stored as int8 with a per-row fp16 scale and an explicit index",
+      "rounding": "RNE",
+      "signed": "4-bit two's complement body, signed int8 outliers",
+      "reconstruction": "w_hat = s_g*q for body positions; s8_row*q8 at the k stored indices",
+      "representable_range": "body [-7*s_g, +7*s_g]; outliers [-127*s8_row, +127*s8_row], where s8_row = (largest stored outlier in that row)/127",
+      "metadata": "0.5 b/w body scale + 16/row (outlier scale) + k*(index_bits+8)/row (index + int8 value)"
+    },
+    "P_int8_g32": {
+      "description": "probe: uniform symmetric INT8, group 32 (reference point; isolates code width at the finest grouping that stays near the 4-bit budget)",
+      "rounding": "RNE",
+      "signed": "8-bit two's complement, q in [-127,+127]",
+      "reconstruction": "w_hat = s_g * q, with s_g stored as fp16",
+      "representable_range": "[-127*s_g, +127*s_g]: within one fp16 ulp of [-amax_g, +amax_g]",
+      "metadata": "16-bit fp16 scale / 32 weights = 0.5 b/w"
+    },
+    "B_uniform_g64": {
+      "description": "uniform symmetric INT4, one fp16 scale per 64 weights",
+      "rounding": "RNE",
+      "signed": "4-bit two's complement, q in [-7,+7]",
+      "reconstruction": "w_hat = s_g * q, with s_g stored as fp16",
+      "representable_range": "[-7*s_g, +7*s_g]: within one fp16 ulp of [-amax_g, +amax_g]",
+      "metadata": "16-bit fp16 scale / 64 weights = 0.25 b/w"
+    },
+    "G_outlier_k2": {
+      "description": "INT4 body, group 32, symmetric; the k largest-|w| weights per output row are removed from the body, stored as int8 with a per-row fp16 scale and an explicit index",
+      "rounding": "RNE",
+      "signed": "4-bit two's complement body, signed int8 outliers",
+      "reconstruction": "w_hat = s_g*q for body positions; s8_row*q8 at the k stored indices",
+      "representable_range": "body [-7*s_g, +7*s_g]; outliers [-127*s8_row, +127*s8_row], where s8_row = (largest stored outlier in that row)/127",
+      "metadata": "0.5 b/w body scale + 16/row (outlier scale) + k*(index_bits+8)/row (index + int8 value)"
+    }
+  },
+  "stats": {
+    "A_uniform_g128": {
+      "format": "A_uniform_g128",
+      "bits_per_weight": 4.125253318843985,
+      "packed_bytes": 161806032,
+      "n_weights": 313786368,
+      "sqnr_db": 17.818660101682703,
+      "nrmse": 0.1285484945478256,
+      "sqnr_by_proj": {
+        "gate_proj": 17.88786648801089,
+        "up_proj": 17.944148215685143,
+        "down_proj": 17.6022931808718
+      },
+      "clipping": {
+        "frac_at_qmax": 0.006109261572510377,
+        "frac_at_qmin": 0.0060857997502300675,
+        "frac_saturated": 0.0
+      },
+      "int8_block_frac": null
+    },
+    "B_uniform_g64": {
+      "format": "B_uniform_g64",
+      "bits_per_weight": 4.250249647556391,
+      "packed_bytes": 166708800,
+      "n_weights": 313786368,
+      "sqnr_db": 18.74604013674188,
+      "nrmse": 0.11553085653227993,
+      "sqnr_by_proj": {
+        "gate_proj": 18.78850274234688,
+        "up_proj": 18.833844906611855,
+        "down_proj": 18.59502286604707
+      },
+      "clipping": {
+        "frac_at_qmax": 0.011394299958881578,
+        "frac_at_qmin": 0.011348236772350799,
+        "frac_saturated": 0.0
+      },
+      "int8_block_frac": null
+    },
+    "C_uniform_g32": {
+      "format": "C_uniform_g32",
+      "bits_per_weight": 4.500251483200188,
+      "packed_bytes": 176514696,
+      "n_weights": 313786368,
+      "sqnr_db": 19.804840539833233,
+      "nrmse": 0.10227228825109021,
+      "sqnr_by_proj": {
+        "gate_proj": 19.831899662217953,
+        "up_proj": 19.86204712730906,
+        "down_proj": 19.701898070112552
+      },
+      "clipping": {
+        "frac_at_qmax": 0.021230224379919525,
+        "frac_at_qmin": 0.021162117533416874,
+        "frac_saturated": 0.0
+      },
+      "int8_block_frac": null
+    },
+    "D_asym_g32": {
+      "format": "D_asym_g32",
+      "bits_per_weight": 4.62526249706297,
+      "packed_bytes": 181418040,
+      "n_weights": 313786368,
+      "sqnr_db": 21.58343829970032,
+      "nrmse": 0.08333512381637345,
+      "sqnr_by_proj": {
+        "gate_proj": 21.59827521515412,
+        "up_proj": 21.609624850991555,
+        "down_proj": 21.52811154248128
+      },
+      "clipping": {
+        "frac_at_qmax": 0.04027238047511356,
+        "frac_at_qmin": 0.04026753322821213,
+        "frac_saturated": 1.1727724258563074e-06
+      },
+      "int8_block_frac": null
+    },
+    "E2_superblock_fp16scale": {
+      "format": "E2_superblock_fp16scale",
+      "bits_per_weight": 4.693812167136591,
+      "packed_bytes": 184106784,
+      "n_weights": 313786368,
+      "sqnr_db": 21.79425177148429,
+      "nrmse": 0.08133686167085541,
+      "sqnr_by_proj": {
+        "gate_proj": 21.810769417645957,
+        "up_proj": 21.821783110078346,
+        "down_proj": 21.734998751423863
+      },
+      "clipping": {
+        "frac_at_qmax": 0.039919025417955695,
+        "frac_at_qmin": 0.04010516161109969,
+        "frac_saturated": 0.0002944965410352052
+      },
+      "int8_block_frac": null
+    },
+    "E_superblock": {
+      "format": "E_superblock",
+      "bits_per_weight": 4.449724163925438,
+      "packed_bytes": 174532848,
+      "n_weights": 313786368,
+      "sqnr_db": 21.78261453060593,
+      "nrmse": 0.081445908763667,
+      "sqnr_by_proj": {
+        "gate_proj": 21.799390150830476,
+        "up_proj": 21.81044965112875,
+        "down_proj": 21.72265950835369
+      },
+      "clipping": {
+        "frac_at_qmax": 0.03995281273659409,
+        "frac_at_qmin": 0.04010333234106588,
+        "frac_saturated": 0.00030512160426293596
+      },
+      "int8_block_frac": null
+    },
+    "F_mixed_block": {
+      "format": "F_mixed_block",
+      "bits_per_weight": 8.53160978618421,
+      "packed_bytes": 334637856,
+      "n_weights": 313786368,
+      "sqnr_db": 44.96150430367348,
+      "nrmse": 0.005648391422108295,
+      "sqnr_by_proj": {
+        "gate_proj": 44.98823980009214,
+        "up_proj": 45.019746950188846,
+        "down_proj": 44.85766988411
+      },
+      "clipping": {
+        "frac_at_qmax": 0.015857903680506606,
+        "frac_at_qmin": 0.015806215647965943,
+        "frac_saturated": 0.0
+      },
+      "int8_block_frac": 1.0
+    },
+    "F_mixed_int46": {
+      "format": "F_mixed_int46",
+      "bits_per_weight": 6.531609786184211,
+      "packed_bytes": 256191264,
+      "n_weights": 313786368,
+      "sqnr_db": 32.717143736579,
+      "nrmse": 0.0231282521337775,
+      "sqnr_by_proj": {
+        "gate_proj": 32.7444782259694,
+        "up_proj": 32.77501447124708,
+        "down_proj": 32.61283298925082
+      },
+      "clipping": {
+        "frac_at_qmax": 0.01678782298152608,
+        "frac_at_qmin": 0.016731478914979506,
+        "frac_saturated": 0.0
+      },
+      "int8_block_frac": 1.0
+    },
+    "G_outlier_k1": {
+      "format": "G_outlier_k1",
+      "bits_per_weight": 4.528101259006892,
+      "packed_bytes": 177607056,
+      "n_weights": 313786368,
+      "sqnr_db": 20.002215148755912,
+      "nrmse": 0.0999745004091778,
+      "sqnr_by_proj": {
+        "gate_proj": 20.073045183941627,
+        "up_proj": 20.100254411636612,
+        "down_proj": 19.79933359608489
+      },
+      "clipping": {
+        "frac_at_qmax": 0.021364564186548727,
+        "frac_at_qmin": 0.02130230845464899,
+        "frac_saturated": 0.0
+      },
+      "int8_block_frac": null
+    },
+    "G_outlier_k2": {
+      "format": "G_outlier_k2",
+      "bits_per_weight": 4.542933260886591,
+      "packed_bytes": 178188816,
+      "n_weights": 313786368,
+      "sqnr_db": 20.14466633168597,
+      "nrmse": 0.09834826061824072,
+      "sqnr_by_proj": {
+        "gate_proj": 20.248692880731266,
+        "up_proj": 20.272328152071637,
+        "down_proj": 19.869566318825797
+      },
+      "clipping": {
+        "frac_at_qmax": 0.02149219242054518,
+        "frac_at_qmin": 0.021436782110305058,
+        "frac_saturated": 0.0
+      },
+      "int8_block_frac": null
+    },
+    "G_outlier_k4": {
+      "format": "G_outlier_k4",
+      "bits_per_weight": 4.57259726464599,
+      "packed_bytes": 179352336,
+      "n_weights": 313786368,
+      "sqnr_db": 20.366284131802455,
+      "nrmse": 0.09587067682682981,
+      "sqnr_by_proj": {
+        "gate_proj": 20.524178751270426,
+        "up_proj": 20.54129978971785,
+        "down_proj": 19.978589571445074
+      },
+      "clipping": {
+        "frac_at_qmax": 0.021746327106217694,
+        "frac_at_qmin": 0.021683287401446323,
+        "frac_saturated": 0.0
+      },
+      "int8_block_frac": null
+    },
+    "G_outlier_k8": {
+      "format": "G_outlier_k8",
+      "bits_per_weight": 4.6319252721647866,
+      "packed_bytes": 181679376,
+      "n_weights": 313786368,
+      "sqnr_db": 20.700531386966485,
+      "nrmse": 0.09225149876354159,
+      "sqnr_by_proj": {
+        "gate_proj": 20.94429078566321,
+        "up_proj": 20.95023412430075,
+        "down_proj": 20.14316005125309
+      },
+      "clipping": {
+        "frac_at_qmax": 0.022210098049893615,
+        "frac_at_qmin": 0.02214598436602574,
+        "frac_saturated": 0.0
+      },
+      "int8_block_frac": null
+    },
+    "P_int8_g32": {
+      "format": "P_int8_g32",
+      "bits_per_weight": 8.500249647556391,
+      "packed_bytes": 333407808,
+      "n_weights": 313786368,
+      "sqnr_db": 44.96150430367348,
+      "nrmse": 0.005648391422108295,
+      "sqnr_by_proj": {
+        "gate_proj": 44.98823980009214,
+        "up_proj": 45.019746950188846,
+        "down_proj": 44.85766988411
+      },
+      "clipping": {
+        "frac_at_qmax": 0.015857903680506606,
+        "frac_at_qmin": 0.015806215647965943,
+        "frac_saturated": 0.0
+      },
+      "int8_block_frac": null
+    },
+    "P_lloyd_g32": {
+      "format": "P_lloyd_g32",
+      "bits_per_weight": 4.5003212376644735,
+      "packed_bytes": 176517432,
+      "n_weights": 313786368,
+      "sqnr_db": 21.415317658305284,
+      "nrmse": 0.08496383699928856,
+      "sqnr_by_proj": {
+        "gate_proj": 21.428715268391016,
+        "up_proj": 21.442319877156127,
+        "down_proj": 21.361586064975196
+      },
+      "clipping": {
+        "frac_at_qmax": 0.025985982284609636,
+        "frac_at_qmin": 0.025907680603894177,
+        "frac_saturated": 0.0
+      },
+      "int8_block_frac": null
+    },
+    "P_uniform_g16": {
+      "format": "P_uniform_g16",
+      "bits_per_weight": 5.000251483200188,
+      "packed_bytes": 196126344,
+      "n_weights": 313786368,
+      "sqnr_db": 21.070090102286333,
+      "nrmse": 0.08840879981464714,
+      "sqnr_by_proj": {
+        "gate_proj": 21.08880249825923,
+        "up_proj": 21.103883348751356,
+        "down_proj": 21.001744716672313
+      },
+      "clipping": {
+        "frac_at_qmax": 0.03955429000663279,
+        "frac_at_qmin": 0.03945430478356536,
+        "frac_saturated": 0.0
+      },
+      "int8_block_frac": null
+    },
+    "P_uniform_g32_i5": {
+      "format": "P_uniform_g32_i5",
+      "bits_per_weight": 5.500258825775376,
+      "packed_bytes": 215738280,
+      "n_weights": 313786368,
+      "sqnr_db": 26.41395272892407,
+      "nrmse": 0.047786185380426616,
+      "sqnr_by_proj": {
+        "gate_proj": 26.441691715745932,
+        "up_proj": 26.472003784626008,
+        "down_proj": 26.30899852473009
+      },
+      "clipping": {
+        "frac_at_qmax": 0.018046500987576364,
+        "frac_at_qmin": 0.017988254352719363,
+        "frac_saturated": 0.0
+      },
+      "int8_block_frac": null
+    },
+    "P_uniform_g32_i6": {
+      "format": "P_uniform_g32_i6",
+      "bits_per_weight": 6.500258825775376,
+      "packed_bytes": 254961576,
+      "n_weights": 313786368,
+      "sqnr_db": 32.717143736579,
+      "nrmse": 0.0231282521337775,
+      "sqnr_by_proj": {
+        "gate_proj": 32.7444782259694,
+        "up_proj": 32.77501447124708,
+        "down_proj": 32.61283298925082
+      },
+      "clipping": {
+        "frac_at_qmax": 0.01678782298152608,
+        "frac_at_qmin": 0.016731478914979506,
+        "frac_saturated": 0.0
+      },
+      "int8_block_frac": null
+    },
+    "P_uniform_g8": {
+      "format": "P_uniform_g8",
+      "bits_per_weight": 6.000247811912594,
+      "packed_bytes": 235349496,
+      "n_weights": 313786368,
+      "sqnr_db": 22.67494400782458,
+      "nrmse": 0.07349415477146838,
+      "sqnr_by_proj": {
+        "gate_proj": 22.68697015777607,
+        "up_proj": 22.69200718520739,
+        "down_proj": 22.63435838826969
+      },
+      "clipping": {
+        "frac_at_qmax": 0.07382975923288038,
+        "frac_at_qmin": 0.07367300927489623,
+        "frac_saturated": 0.0
+      },
+      "int8_block_frac": null
+    }
+  },
+  "rows": [
+    {
+      "format": "A_uniform_g128",
+      "region": "region1",
+      "windows": 20,
+      "ppl": 23.67470761175291,
+      "ppl_ratio": 1.2254724387487281,
+      "ci95": [
+        1.2065292408089512,
+        1.243785251117507
+      ],
+      "nll": 3.1644072889115247,
+      "n_tokens": 10220,
+      "bits_per_weight": 4.125253318843985,
+      "sqnr_db": 17.818660101682703,
+      "nrmse": 0.1285484945478256,
+      "sqnr_by_proj": {
+        "gate_proj": 17.88786648801089,
+        "up_proj": 17.944148215685143,
+        "down_proj": 17.6022931808718
+      },
+      "clipping": {
+        "frac_at_qmax": 0.006109261572510377,
+        "frac_at_qmin": 0.0060857997502300675,
+        "frac_saturated": 0.0
+      },
+      "packed_bytes": 161806032,
+      "provenance": "SIMULATED",
+      "window_fingerprint": "92e315565ce895555c79114b0e9cad0e"
+    },
+    {
+      "format": "B_uniform_g64",
+      "region": "region1",
+      "windows": 20,
+      "ppl": 22.22616251476181,
+      "ppl_ratio": 1.150491487695041,
+      "ci95": [
+        1.1383215994443519,
+        1.161865561864526
+      ],
+      "nll": 3.1012700866579777,
+      "n_tokens": 10220,
+      "bits_per_weight": 4.250249647556391,
+      "sqnr_db": 18.74604013674188,
+      "nrmse": 0.11553085653227993,
+      "sqnr_by_proj": {
+        "gate_proj": 18.78850274234688,
+        "up_proj": 18.833844906611855,
+        "down_proj": 18.59502286604707
+      },
+      "clipping": {
+        "frac_at_qmax": 0.011394299958881578,
+        "frac_at_qmin": 0.011348236772350799,
+        "frac_saturated": 0.0
+      },
+      "packed_bytes": 166708800,
+      "provenance": "SIMULATED",
+      "window_fingerprint": "92e315565ce895555c79114b0e9cad0e"
+    },
+    {
+      "format": "C_uniform_g32",
+      "region": "region1",
+      "windows": 20,
+      "ppl": 21.73619949666056,
+      "ppl_ratio": 1.125129562025845,
+      "ci95": [
+        1.114850520764457,
+        1.1358040756704408
+      ],
+      "nll": 3.0789790502499694,
+      "n_tokens": 10220,
+      "bits_per_weight": 4.500251483200188,
+      "sqnr_db": 19.804840539833233,
+      "nrmse": 0.10227228825109021,
+      "sqnr_by_proj": {
+        "gate_proj": 19.831899662217953,
+        "up_proj": 19.86204712730906,
+        "down_proj": 19.701898070112552
+      },
+      "clipping": {
+        "frac_at_qmax": 0.021230224379919525,
+        "frac_at_qmin": 0.021162117533416874,
+        "frac_saturated": 0.0
+      },
+      "packed_bytes": 176514696,
+      "provenance": "SIMULATED",
+      "window_fingerprint": "92e315565ce895555c79114b0e9cad0e"
+    },
+    {
+      "format": "D_asym_g32",
+      "region": "region1",
+      "windows": 20,
+      "ppl": 20.666196476414033,
+      "ppl_ratio": 1.0697430612844774,
+      "ci95": [
+        1.0605631482406113,
+        1.0792890400991022
+      ],
+      "nll": 3.028499344976914,
+      "n_tokens": 10220,
+      "bits_per_weight": 4.62526249706297,
+      "sqnr_db": 21.58343829970032,
+      "nrmse": 0.08333512381637345,
+      "sqnr_by_proj": {
+        "gate_proj": 21.59827521515412,
+        "up_proj": 21.609624850991555,
+        "down_proj": 21.52811154248128
+      },
+      "clipping": {
+        "frac_at_qmax": 0.04027238047511356,
+        "frac_at_qmin": 0.04026753322821213,
+        "frac_saturated": 1.1727724258563074e-06
+      },
+      "packed_bytes": 181418040,
+      "provenance": "SIMULATED",
+      "window_fingerprint": "92e315565ce895555c79114b0e9cad0e"
+    },
+    {
+      "format": "E_superblock",
+      "region": "region1",
+      "windows": 20,
+      "ppl": 20.931290524412184,
+      "ppl_ratio": 1.0834651082396334,
+      "ci95": [
+        1.0713098423604759,
+        1.0969080347003954
+      ],
+      "nll": 3.0412451936307487,
+      "n_tokens": 10220,
+      "bits_per_weight": 4.449724163925438,
+      "sqnr_db": 21.78261453060593,
+      "nrmse": 0.081445908763667,
+      "sqnr_by_proj": {
+        "gate_proj": 21.799390150830476,
+        "up_proj": 21.81044965112875,
+        "down_proj": 21.72265950835369
+      },
+      "clipping": {
+        "frac_at_qmax": 0.03995281273659409,
+        "frac_at_qmin": 0.04010333234106588,
+        "frac_saturated": 0.00030512160426293596
+      },
+      "packed_bytes": 174532848,
+      "provenance": "SIMULATED",
+      "window_fingerprint": "92e315565ce895555c79114b0e9cad0e"
+    },
+    {
+      "format": "G_outlier_k1",
+      "region": "region1",
+      "windows": 20,
+      "ppl": 21.64573023094167,
+      "ppl_ratio": 1.1204466069705818,
+      "ci95": [
+        1.1106892821687149,
+        1.1303973522862103
+      ],
+      "nll": 3.074808217028116,
+      "n_tokens": 10220,
+      "bits_per_weight": 4.528101259006892,
+      "sqnr_db": 20.002215148755912,
+      "nrmse": 0.0999745004091778,
+      "sqnr_by_proj": {
+        "gate_proj": 20.073045183941627,
+        "up_proj": 20.100254411636612,
+        "down_proj": 19.79933359608489
+      },
+      "clipping": {
+        "frac_at_qmax": 0.021364564186548727,
+        "frac_at_qmin": 0.02130230845464899,
+        "frac_saturated": 0.0
+      },
+      "packed_bytes": 177607056,
+      "provenance": "SIMULATED",
+      "window_fingerprint": "92e315565ce895555c79114b0e9cad0e"
+    },
+    {
+      "format": "G_outlier_k2",
+      "region": "region1",
+      "windows": 20,
+      "ppl": 21.609288783566438,
+      "ppl_ratio": 1.1185602905641105,
+      "ci95": [
+        1.1089631068571575,
+        1.128651263655563
+      ],
+      "nll": 3.0731232585272443,
+      "n_tokens": 10220,
+      "bits_per_weight": 4.542933260886591,
+      "sqnr_db": 20.14466633168597,
+      "nrmse": 0.09834826061824072,
+      "sqnr_by_proj": {
+        "gate_proj": 20.248692880731266,
+        "up_proj": 20.272328152071637,
+        "down_proj": 19.869566318825797
+      },
+      "clipping": {
+        "frac_at_qmax": 0.02149219242054518,
+        "frac_at_qmin": 0.021436782110305058,
+        "frac_saturated": 0.0
+      },
+      "packed_bytes": 178188816,
+      "provenance": "SIMULATED",
+      "window_fingerprint": "92e315565ce895555c79114b0e9cad0e"
+    },
+    {
+      "format": "G_outlier_k4",
+      "region": "region1",
+      "windows": 20,
+      "ppl": 21.585975472565828,
+      "ppl_ratio": 1.1173535250759894,
+      "ci95": [
+        1.106791504582668,
+        1.1278793181446596
+      ],
+      "nll": 3.0720438201366806,
+      "n_tokens": 10220,
+      "bits_per_weight": 4.57259726464599,
+      "sqnr_db": 20.366284131802455,
+      "nrmse": 0.09587067682682981,
+      "sqnr_by_proj": {
+        "gate_proj": 20.524178751270426,
+        "up_proj": 20.54129978971785,
+        "down_proj": 19.978589571445074
+      },
+      "clipping": {
+        "frac_at_qmax": 0.021746327106217694,
+        "frac_at_qmin": 0.021683287401446323,
+        "frac_saturated": 0.0
+      },
+      "packed_bytes": 179352336,
+      "provenance": "SIMULATED",
+      "window_fingerprint": "92e315565ce895555c79114b0e9cad0e"
+    },
+    {
+      "format": "G_outlier_k8",
+      "region": "region1",
+      "windows": 20,
+      "ppl": 21.345453427787746,
+      "ppl_ratio": 1.1049033972171471,
+      "ci95": [
+        1.0946467820743782,
+        1.115374350777546
+      ],
+      "nll": 3.0608387627946887,
+      "n_tokens": 10220,
+      "bits_per_weight": 4.6319252721647866,
+      "sqnr_db": 20.700531386966485,
+      "nrmse": 0.09225149876354159,
+      "sqnr_by_proj": {
+        "gate_proj": 20.94429078566321,
+        "up_proj": 20.95023412430075,
+        "down_proj": 20.14316005125309
+      },
+      "clipping": {
+        "frac_at_qmax": 0.022210098049893615,
+        "frac_at_qmin": 0.02214598436602574,
+        "frac_saturated": 0.0
+      },
+      "packed_bytes": 181679376,
+      "provenance": "SIMULATED",
+      "window_fingerprint": "92e315565ce895555c79114b0e9cad0e"
+    },
+    {
+      "format": "P_uniform_g32_i5",
+      "region": "region1",
+      "windows": 20,
+      "ppl": 19.944644193625408,
+      "ppl_ratio": 1.0323933947046577,
+      "ci95": [
+        1.026008008245731,
+        1.0389277509697978
+      ],
+      "nll": 2.99296064582123,
+      "n_tokens": 10220,
+      "bits_per_weight": 5.500258825775376,
+      "sqnr_db": 26.41395272892407,
+      "nrmse": 0.047786185380426616,
+      "sqnr_by_proj": {
+        "gate_proj": 26.441691715745932,
+        "up_proj": 26.472003784626008,
+        "down_proj": 26.30899852473009
+      },
+      "clipping": {
+        "frac_at_qmax": 0.018046500987576364,
+        "frac_at_qmin": 0.017988254352719363,
+        "frac_saturated": 0.0
+      },
+      "packed_bytes": 215738280,
+      "provenance": "SIMULATED",
+      "window_fingerprint": "92e315565ce895555c79114b0e9cad0e"
+    },
+    {
+      "format": "P_uniform_g32_i6",
+      "region": "region1",
+      "windows": 20,
+      "ppl": 19.451150767838342,
+      "ppl_ratio": 1.0068487247588496,
+      "ci95": [
+        1.0041389242865961,
+        1.0096419520851376
+      ],
+      "nll": 2.9679062337558095,
+      "n_tokens": 10220,
+      "bits_per_weight": 6.500258825775376,
+      "sqnr_db": 32.717143736579,
+      "nrmse": 0.0231282521337775,
+      "sqnr_by_proj": {
+        "gate_proj": 32.7444782259694,
+        "up_proj": 32.77501447124708,
+        "down_proj": 32.61283298925082
+      },
+      "clipping": {
+        "frac_at_qmax": 0.01678782298152608,
+        "frac_at_qmin": 0.016731478914979506,
+        "frac_saturated": 0.0
+      },
+      "packed_bytes": 254961576,
+      "provenance": "SIMULATED",
+      "window_fingerprint": "92e315565ce895555c79114b0e9cad0e"
+    },
+    {
+      "format": "E2_superblock_fp16scale",
+      "region": "region1",
+      "windows": 20,
+      "ppl": 20.759498619463095,
+      "ppl_ratio": 1.074572654395315,
+      "ci95": [
+        1.0629658834883449,
+        1.0879862211681843
+      ],
+      "nll": 3.03300390672777,
+      "n_tokens": 10220,
+      "bits_per_weight": 4.693812167136591,
+      "sqnr_db": 21.79425177148429,
+      "nrmse": 0.08133686167085541,
+      "sqnr_by_proj": {
+        "gate_proj": 21.810769417645957,
+        "up_proj": 21.821783110078346,
+        "down_proj": 21.734998751423863
+      },
+      "clipping": {
+        "frac_at_qmax": 0.039919025417955695,
+        "frac_at_qmin": 0.04010516161109969,
+        "frac_saturated": 0.0002944965410352052
+      },
+      "packed_bytes": 184106784,
+      "provenance": "SIMULATED",
+      "window_fingerprint": "92e315565ce895555c79114b0e9cad0e"
+    },
+    {
+      "format": "F_mixed_int46",
+      "region": "region1",
+      "windows": 20,
+      "ppl": 19.451150767838342,
+      "ppl_ratio": 1.0068487247588496,
+      "ci95": [
+        1.0041389242865961,
+        1.0096419520851376
+      ],
+      "nll": 2.9679062337558095,
+      "n_tokens": 10220,
+      "bits_per_weight": 6.531609786184211,
+      "sqnr_db": 32.717143736579,
+      "nrmse": 0.0231282521337775,
+      "sqnr_by_proj": {
+        "gate_proj": 32.7444782259694,
+        "up_proj": 32.77501447124708,
+        "down_proj": 32.61283298925082
+      },
+      "clipping": {
+        "frac_at_qmax": 0.01678782298152608,
+        "frac_at_qmin": 0.016731478914979506,
+        "frac_saturated": 0.0
+      },
+      "packed_bytes": 256191264,
+      "provenance": "SIMULATED",
+      "window_fingerprint": "92e315565ce895555c79114b0e9cad0e"
+    },
+    {
+      "format": "F_mixed_block",
+      "region": "region1",
+      "windows": 20,
+      "ppl": 19.33961554775103,
+      "ppl_ratio": 1.0010753339990448,
+      "ci95": [
+        1.0004224100693473,
+        1.0018299311204537
+      ],
+      "nll": 2.9621556112211045,
+      "n_tokens": 10220,
+      "bits_per_weight": 8.53160978618421,
+      "sqnr_db": 44.96150430367348,
+      "nrmse": 0.005648391422108295,
+      "sqnr_by_proj": {
+        "gate_proj": 44.98823980009214,
+        "up_proj": 45.019746950188846,
+        "down_proj": 44.85766988411
+      },
+      "clipping": {
+        "frac_at_qmax": 0.015857903680506606,
+        "frac_at_qmin": 0.015806215647965943,
+        "frac_saturated": 0.0
+      },
+      "packed_bytes": 334637856,
+      "provenance": "SIMULATED",
+      "window_fingerprint": "92e315565ce895555c79114b0e9cad0e"
+    },
+    {
+      "format": "P_lloyd_g32",
+      "region": "region1",
+      "windows": 20,
+      "ppl": 20.947735054505333,
+      "ppl_ratio": 1.0843163254427268,
+      "ci95": [
+        1.0718843949088683,
+        1.0956268191334217
+      ],
+      "nll": 3.042030528566842,
+      "n_tokens": 10220,
+      "bits_per_weight": 4.5003212376644735,
+      "sqnr_db": 21.415317658305284,
+      "nrmse": 0.08496383699928856,
+      "sqnr_by_proj": {
+        "gate_proj": 21.428715268391016,
+        "up_proj": 21.442319877156127,
+        "down_proj": 21.361586064975196
+      },
+      "clipping": {
+        "frac_at_qmax": 0.025985982284609636,
+        "frac_at_qmin": 0.025907680603894177,
+        "frac_saturated": 0.0
+      },
+      "packed_bytes": 176517432,
+      "provenance": "SIMULATED",
+      "window_fingerprint": "92e315565ce895555c79114b0e9cad0e"
+    },
+    {
+      "format": "P_uniform_g16",
+      "region": "region1",
+      "windows": 20,
+      "ppl": 20.769097758028728,
+      "ppl_ratio": 1.0750695340164205,
+      "ci95": [
+        1.0658635715652531,
+        1.0843444141100096
+      ],
+      "nll": 3.0334661972732695,
+      "n_tokens": 10220,
+      "bits_per_weight": 5.000251483200188,
+      "sqnr_db": 21.070090102286333,
+      "nrmse": 0.08840879981464714,
+      "sqnr_by_proj": {
+        "gate_proj": 21.08880249825923,
+        "up_proj": 21.103883348751356,
+        "down_proj": 21.001744716672313
+      },
+      "clipping": {
+        "frac_at_qmax": 0.03955429000663279,
+        "frac_at_qmin": 0.03945430478356536,
+        "frac_saturated": 0.0
+      },
+      "packed_bytes": 196126344,
+      "provenance": "SIMULATED",
+      "window_fingerprint": "92e315565ce895555c79114b0e9cad0e"
+    },
+    {
+      "format": "P_uniform_g8",
+      "region": "region1",
+      "windows": 20,
+      "ppl": 20.429760934557866,
+      "ppl_ratio": 1.0575044628258625,
+      "ci95": [
+        1.0494199652564593,
+        1.065884371669068
+      ],
+      "nll": 3.0169927070752047,
+      "n_tokens": 10220,
+      "bits_per_weight": 6.000247811912594,
+      "sqnr_db": 22.67494400782458,
+      "nrmse": 0.07349415477146838,
+      "sqnr_by_proj": {
+        "gate_proj": 22.68697015777607,
+        "up_proj": 22.69200718520739,
+        "down_proj": 22.63435838826969
+      },
+      "clipping": {
+        "frac_at_qmax": 0.07382975923288038,
+        "frac_at_qmin": 0.07367300927489623,
+        "frac_saturated": 0.0
+      },
+      "packed_bytes": 235349496,
+      "provenance": "SIMULATED",
+      "window_fingerprint": "92e315565ce895555c79114b0e9cad0e"
+    },
+    {
+      "format": "P_int8_g32",
+      "region": "region1",
+      "windows": 20,
+      "ppl": 19.33961554775103,
+      "ppl_ratio": 1.0010753339990448,
+      "ci95": [
+        1.0004224100693473,
+        1.0018299311204537
+      ],
+      "nll": 2.9621556112211045,
+      "n_tokens": 10220,
+      "bits_per_weight": 8.500249647556391,
+      "sqnr_db": 44.96150430367348,
+      "nrmse": 0.005648391422108295,
+      "sqnr_by_proj": {
+        "gate_proj": 44.98823980009214,
+        "up_proj": 45.019746950188846,
+        "down_proj": 44.85766988411
+      },
+      "clipping": {
+        "frac_at_qmax": 0.015857903680506606,
+        "frac_at_qmin": 0.015806215647965943,
+        "frac_saturated": 0.0
+      },
+      "packed_bytes": 333407808,
+      "provenance": "SIMULATED",
+      "window_fingerprint": "92e315565ce895555c79114b0e9cad0e"
+    },
+    {
+      "format": "fp32",
+      "region": "region1",
+      "windows": 20,
+      "ppl": 19.31884134083508,
+      "ppl_ratio": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "nll": 2.9610808549795133,
+      "n_tokens": 10220,
+      "bits_per_weight": 32.0,
+      "sqnr_db": "inf",
+      "nrmse": 0.0,
+      "clipping": {
+        "frac_at_qmax": 0.0,
+        "frac_saturated": 0.0
+      },
+      "packed_bytes": 1255145472,
+      "provenance": "SIMULATED",
+      "window_fingerprint": "92e315565ce895555c79114b0e9cad0e"
+    },
+    {
+      "format": "A_uniform_g128",
+      "region": "region2",
+      "windows": 20,
+      "ppl": 20.5513117054628,
+      "ppl_ratio": 1.224731770811537,
+      "ci95": [
+        1.2055816631476588,
+        1.2448341745231732
+      ],
+      "nll": 3.022924768854727,
+      "n_tokens": 10220,
+      "bits_per_weight": 4.125253318843985,
+      "sqnr_db": 17.818660101682703,
+      "nrmse": 0.1285484945478256,
+      "sqnr_by_proj": {
+        "gate_proj": 17.88786648801089,
+        "up_proj": 17.944148215685143,
+        "down_proj": 17.6022931808718
+      },
+      "clipping": {
+        "frac_at_qmax": 0.006109261572510377,
+        "frac_at_qmin": 0.0060857997502300675,
+        "frac_saturated": 0.0
+      },
+      "packed_bytes": 161806032,
+      "provenance": "SIMULATED",
+      "window_fingerprint": "305255d6efc8942025b3f04e47da4ede"
+    },
+    {
+      "format": "B_uniform_g64",
+      "region": "region2",
+      "windows": 20,
+      "ppl": 19.355948871725737,
+      "ppl_ratio": 1.1534954983484056,
+      "ci95": [
+        1.1345235721755715,
+        1.17100553461567
+      ],
+      "nll": 2.962999807458568,
+      "n_tokens": 10220,
+      "bits_per_weight": 4.250249647556391,
+      "sqnr_db": 18.74604013674188,
+      "nrmse": 0.11553085653227993,
+      "sqnr_by_proj": {
+        "gate_proj": 18.78850274234688,
+        "up_proj": 18.833844906611855,
+        "down_proj": 18.59502286604707
+      },
+      "clipping": {
+        "frac_at_qmax": 0.011394299958881578,
+        "frac_at_qmin": 0.011348236772350799,
+        "frac_saturated": 0.0
+      },
+      "packed_bytes": 166708800,
+      "provenance": "SIMULATED",
+      "window_fingerprint": "305255d6efc8942025b3f04e47da4ede"
+    },
+    {
+      "format": "C_uniform_g32",
+      "region": "region2",
+      "windows": 20,
+      "ppl": 18.977579251386967,
+      "ppl_ratio": 1.1309469962488723,
+      "ci95": [
+        1.113986537377517,
+        1.1483657599248005
+      ],
+      "nll": 2.9432582429710434,
+      "n_tokens": 10220,
+      "bits_per_weight": 4.500251483200188,
+      "sqnr_db": 19.804840539833233,
+      "nrmse": 0.10227228825109021,
+      "sqnr_by_proj": {
+        "gate_proj": 19.831899662217953,
+        "up_proj": 19.86204712730906,
+        "down_proj": 19.701898070112552
+      },
+      "clipping": {
+        "frac_at_qmax": 0.021230224379919525,
+        "frac_at_qmin": 0.021162117533416874,
+        "frac_saturated": 0.0
+      },
+      "packed_bytes": 176514696,
+      "provenance": "SIMULATED",
+      "window_fingerprint": "305255d6efc8942025b3f04e47da4ede"
+    },
+    {
+      "format": "D_asym_g32",
+      "region": "region2",
+      "windows": 20,
+      "ppl": 17.986290157504286,
+      "ppl_ratio": 1.0718722634660307,
+      "ci95": [
+        1.0634895307042114,
+        1.0805050747836142
+      ],
+      "nll": 2.889609809770976,
+      "n_tokens": 10220,
+      "bits_per_weight": 4.62526249706297,
+      "sqnr_db": 21.58343829970032,
+      "nrmse": 0.08333512381637345,
+      "sqnr_by_proj": {
+        "gate_proj": 21.59827521515412,
+        "up_proj": 21.609624850991555,
+        "down_proj": 21.52811154248128
+      },
+      "clipping": {
+        "frac_at_qmax": 0.04027238047511356,
+        "frac_at_qmin": 0.04026753322821213,
+        "frac_saturated": 1.1727724258563074e-06
+      },
+      "packed_bytes": 181418040,
+      "provenance": "SIMULATED",
+      "window_fingerprint": "305255d6efc8942025b3f04e47da4ede"
+    },
+    {
+      "format": "E_superblock",
+      "region": "region2",
+      "windows": 20,
+      "ppl": 18.309676863330836,
+      "ppl_ratio": 1.0911441220490807,
+      "ci95": [
+        1.0822945458685862,
+        1.1007758887848833
+      ],
+      "nll": 2.9074297104329747,
+      "n_tokens": 10220,
+      "bits_per_weight": 4.449724163925438,
+      "sqnr_db": 21.78261453060593,
+      "nrmse": 0.081445908763667,
+      "sqnr_by_proj": {
+        "gate_proj": 21.799390150830476,
+        "up_proj": 21.81044965112875,
+        "down_proj": 21.72265950835369
+      },
+      "clipping": {
+        "frac_at_qmax": 0.03995281273659409,
+        "frac_at_qmin": 0.04010333234106588,
+        "frac_saturated": 0.00030512160426293596
+      },
+      "packed_bytes": 174532848,
+      "provenance": "SIMULATED",
+      "window_fingerprint": "305255d6efc8942025b3f04e47da4ede"
+    },
+    {
+      "format": "G_outlier_k1",
+      "region": "region2",
+      "windows": 20,
+      "ppl": 18.86550453539171,
+      "ppl_ratio": 1.1242680325237693,
+      "ci95": [
+        1.1079431322976523,
+        1.1413603759193485
+      ],
+      "nll": 2.937335097579807,
+      "n_tokens": 10220,
+      "bits_per_weight": 4.528101259006892,
+      "sqnr_db": 20.002215148755912,
+      "nrmse": 0.0999745004091778,
+      "sqnr_by_proj": {
+        "gate_proj": 20.073045183941627,
+        "up_proj": 20.100254411636612,
+        "down_proj": 19.79933359608489
+      },
+      "clipping": {
+        "frac_at_qmax": 0.021364564186548727,
+        "frac_at_qmin": 0.02130230845464899,
+        "frac_saturated": 0.0
+      },
+      "packed_bytes": 177607056,
+      "provenance": "SIMULATED",
+      "window_fingerprint": "305255d6efc8942025b3f04e47da4ede"
+    },
+    {
+      "format": "G_outlier_k2",
+      "region": "region2",
+      "windows": 20,
+      "ppl": 18.793016161144948,
+      "ppl_ratio": 1.119948171279541,
+      "ci95": [
+        1.1034800836099836,
+        1.1368217969710388
+      ],
+      "nll": 2.93348532002966,
+      "n_tokens": 10220,
+      "bits_per_weight": 4.542933260886591,
+      "sqnr_db": 20.14466633168597,
+      "nrmse": 0.09834826061824072,
+      "sqnr_by_proj": {
+        "gate_proj": 20.248692880731266,
+        "up_proj": 20.272328152071637,
+        "down_proj": 19.869566318825797
+      },
+      "clipping": {
+        "frac_at_qmax": 0.02149219242054518,
+        "frac_at_qmin": 0.021436782110305058,
+        "frac_saturated": 0.0
+      },
+      "packed_bytes": 178188816,
+      "provenance": "SIMULATED",
+      "window_fingerprint": "305255d6efc8942025b3f04e47da4ede"
+    },
+    {
+      "format": "G_outlier_k4",
+      "region": "region2",
+      "windows": 20,
+      "ppl": 18.81897995951582,
+      "ppl_ratio": 1.1214954539645337,
+      "ci95": [
+        1.1040858562976135,
+        1.14025942188712
+      ],
+      "nll": 2.9348659328751836,
+      "n_tokens": 10220,
+      "bits_per_weight": 4.57259726464599,
+      "sqnr_db": 20.366284131802455,
+      "nrmse": 0.09587067682682981,
+      "sqnr_by_proj": {
+        "gate_proj": 20.524178751270426,
+        "up_proj": 20.54129978971785,
+        "down_proj": 19.978589571445074
+      },
+      "clipping": {
+        "frac_at_qmax": 0.021746327106217694,
+        "frac_at_qmin": 0.021683287401446323,
+        "frac_saturated": 0.0
+      },
+      "packed_bytes": 179352336,
+      "provenance": "SIMULATED",
+      "window_fingerprint": "305255d6efc8942025b3f04e47da4ede"
+    },
+    {
+      "format": "G_outlier_k8",
+      "region": "region2",
+      "windows": 20,
+      "ppl": 18.608488699262782,
+      "ppl_ratio": 1.108951469541314,
+      "ci95": [
+        1.0934411373155775,
+        1.1251800898558526
+      ],
+      "nll": 2.923617858289506,
+      "n_tokens": 10220,
+      "bits_per_weight": 4.6319252721647866,
+      "sqnr_db": 20.700531386966485,
+      "nrmse": 0.09225149876354159,
+      "sqnr_by_proj": {
+        "gate_proj": 20.94429078566321,
+        "up_proj": 20.95023412430075,
+        "down_proj": 20.14316005125309
+      },
+      "clipping": {
+        "frac_at_qmax": 0.022210098049893615,
+        "frac_at_qmin": 0.02214598436602574,
+        "frac_saturated": 0.0
+      },
+      "packed_bytes": 181679376,
+      "provenance": "SIMULATED",
+      "window_fingerprint": "305255d6efc8942025b3f04e47da4ede"
+    },
+    {
+      "format": "P_uniform_g32_i5",
+      "region": "region2",
+      "windows": 20,
+      "ppl": 17.231814389075303,
+      "ppl_ratio": 1.0269101482908323,
+      "ci95": [
+        1.0211829011235922,
+        1.0319616904853854
+      ],
+      "nll": 2.846757349062806,
+      "n_tokens": 10220,
+      "bits_per_weight": 5.500258825775376,
+      "sqnr_db": 26.41395272892407,
+      "nrmse": 0.047786185380426616,
+      "sqnr_by_proj": {
+        "gate_proj": 26.441691715745932,
+        "up_proj": 26.472003784626008,
+        "down_proj": 26.30899852473009
+      },
+      "clipping": {
+        "frac_at_qmax": 0.018046500987576364,
+        "frac_at_qmin": 0.017988254352719363,
+        "frac_saturated": 0.0
+      },
+      "packed_bytes": 215738280,
+      "provenance": "SIMULATED",
+      "window_fingerprint": "305255d6efc8942025b3f04e47da4ede"
+    },
+    {
+      "format": "P_uniform_g32_i6",
+      "region": "region2",
+      "windows": 20,
+      "ppl": 16.96130930336945,
+      "ppl_ratio": 1.0107897090031543,
+      "ci95": [
+        1.0084528917972646,
+        1.0130973319679595
+      ],
+      "nll": 2.830934826875153,
+      "n_tokens": 10220,
+      "bits_per_weight": 6.500258825775376,
+      "sqnr_db": 32.717143736579,
+      "nrmse": 0.0231282521337775,
+      "sqnr_by_proj": {
+        "gate_proj": 32.7444782259694,
+        "up_proj": 32.77501447124708,
+        "down_proj": 32.61283298925082
+      },
+      "clipping": {
+        "frac_at_qmax": 0.01678782298152608,
+        "frac_at_qmin": 0.016731478914979506,
+        "frac_saturated": 0.0
+      },
+      "packed_bytes": 254961576,
+      "provenance": "SIMULATED",
+      "window_fingerprint": "305255d6efc8942025b3f04e47da4ede"
+    },
+    {
+      "format": "E2_superblock_fp16scale",
+      "region": "region2",
+      "windows": 20,
+      "ppl": 18.217652639565344,
+      "ppl_ratio": 1.085660044334474,
+      "ci95": [
+        1.0767887332823918,
+        1.0950830233942568
+      ],
+      "nll": 2.9023910492600296,
+      "n_tokens": 10220,
+      "bits_per_weight": 4.693812167136591,
+      "sqnr_db": 21.79425177148429,
+      "nrmse": 0.08133686167085541,
+      "sqnr_by_proj": {
+        "gate_proj": 21.810769417645957,
+        "up_proj": 21.821783110078346,
+        "down_proj": 21.734998751423863
+      },
+      "clipping": {
+        "frac_at_qmax": 0.039919025417955695,
+        "frac_at_qmin": 0.04010516161109969,
+        "frac_saturated": 0.0002944965410352052
+      },
+      "packed_bytes": 184106784,
+      "provenance": "SIMULATED",
+      "window_fingerprint": "305255d6efc8942025b3f04e47da4ede"
+    },
+    {
+      "format": "F_mixed_int46",
+      "region": "region2",
+      "windows": 20,
+      "ppl": 16.96130930336945,
+      "ppl_ratio": 1.0107897090031543,
+      "ci95": [
+        1.0084528917972646,
+        1.0130973319679595
+      ],
+      "nll": 2.830934826875153,
+      "n_tokens": 10220,
+      "bits_per_weight": 6.531609786184211,
+      "sqnr_db": 32.717143736579,
+      "nrmse": 0.0231282521337775,
+      "sqnr_by_proj": {
+        "gate_proj": 32.7444782259694,
+        "up_proj": 32.77501447124708,
+        "down_proj": 32.61283298925082
+      },
+      "clipping": {
+        "frac_at_qmax": 0.01678782298152608,
+        "frac_at_qmin": 0.016731478914979506,
+        "frac_saturated": 0.0
+      },
+      "packed_bytes": 256191264,
+      "provenance": "SIMULATED",
+      "window_fingerprint": "305255d6efc8942025b3f04e47da4ede"
+    },
+    {
+      "format": "F_mixed_block",
+      "region": "region2",
+      "windows": 20,
+      "ppl": 16.78099081816056,
+      "ppl_ratio": 1.0000438363861168,
+      "ci95": [
+        0.9993448685144019,
+        1.0007868130569169
+      ],
+      "nll": 2.8202467468620047,
+      "n_tokens": 10220,
+      "bits_per_weight": 8.53160978618421,
+      "sqnr_db": 44.96150430367348,
+      "nrmse": 0.005648391422108295,
+      "sqnr_by_proj": {
+        "gate_proj": 44.98823980009214,
+        "up_proj": 45.019746950188846,
+        "down_proj": 44.85766988411
+      },
+      "clipping": {
+        "frac_at_qmax": 0.015857903680506606,
+        "frac_at_qmin": 0.015806215647965943,
+        "frac_saturated": 0.0
+      },
+      "packed_bytes": 334637856,
+      "provenance": "SIMULATED",
+      "window_fingerprint": "305255d6efc8942025b3f04e47da4ede"
+    },
+    {
+      "format": "P_lloyd_g32",
+      "region": "region2",
+      "windows": 20,
+      "ppl": 18.143716750235814,
+      "ppl_ratio": 1.081253920094676,
+      "ci95": [
+        1.0703748370553818,
+        1.0925732988946337
+      ],
+      "nll": 2.8983243162151417,
+      "n_tokens": 10220,
+      "bits_per_weight": 4.5003212376644735,
+      "sqnr_db": 21.415317658305284,
+      "nrmse": 0.08496383699928856,
+      "sqnr_by_proj": {
+        "gate_proj": 21.428715268391016,
+        "up_proj": 21.442319877156127,
+        "down_proj": 21.361586064975196
+      },
+      "clipping": {
+        "frac_at_qmax": 0.025985982284609636,
+        "frac_at_qmin": 0.025907680603894177,
+        "frac_saturated": 0.0
+      },
+      "packed_bytes": 176517432,
+      "provenance": "SIMULATED",
+      "window_fingerprint": "305255d6efc8942025b3f04e47da4ede"
+    },
+    {
+      "format": "P_uniform_g16",
+      "region": "region2",
+      "windows": 20,
+      "ppl": 18.18273408312818,
+      "ppl_ratio": 1.0835791131475803,
+      "ci95": [
+        1.0725993679872827,
+        1.0953523620395698
+      ],
+      "nll": 2.90047246705296,
+      "n_tokens": 10220,
+      "bits_per_weight": 5.000251483200188,
+      "sqnr_db": 21.070090102286333,
+      "nrmse": 0.08840879981464714,
+      "sqnr_by_proj": {
+        "gate_proj": 21.08880249825923,
+        "up_proj": 21.103883348751356,
+        "down_proj": 21.001744716672313
+      },
+      "clipping": {
+        "frac_at_qmax": 0.03955429000663279,
+        "frac_at_qmin": 0.03945430478356536,
+        "frac_saturated": 0.0
+      },
+      "packed_bytes": 196126344,
+      "provenance": "SIMULATED",
+      "window_fingerprint": "305255d6efc8942025b3f04e47da4ede"
+    },
+    {
+      "format": "P_uniform_g8",
+      "region": "region2",
+      "windows": 20,
+      "ppl": 17.740796358613764,
+      "ppl_ratio": 1.0572423430333353,
+      "ci95": [
+        1.0486987501777414,
+        1.065245068671086
+      ],
+      "nll": 2.875866866438356,
+      "n_tokens": 10220,
+      "bits_per_weight": 6.000247811912594,
+      "sqnr_db": 22.67494400782458,
+      "nrmse": 0.07349415477146838,
+      "sqnr_by_proj": {
+        "gate_proj": 22.68697015777607,
+        "up_proj": 22.69200718520739,
+        "down_proj": 22.63435838826969
+      },
+      "clipping": {
+        "frac_at_qmax": 0.07382975923288038,
+        "frac_at_qmin": 0.07367300927489623,
+        "frac_saturated": 0.0
+      },
+      "packed_bytes": 235349496,
+      "provenance": "SIMULATED",
+      "window_fingerprint": "305255d6efc8942025b3f04e47da4ede"
+    },
+    {
+      "format": "P_int8_g32",
+      "region": "region2",
+      "windows": 20,
+      "ppl": 16.78099081816056,
+      "ppl_ratio": 1.0000438363861168,
+      "ci95": [
+        0.9993448685144019,
+        1.0007868130569169
+      ],
+      "nll": 2.8202467468620047,
+      "n_tokens": 10220,
+      "bits_per_weight": 8.500249647556391,
+      "sqnr_db": 44.96150430367348,
+      "nrmse": 0.005648391422108295,
+      "sqnr_by_proj": {
+        "gate_proj": 44.98823980009214,
+        "up_proj": 45.019746950188846,
+        "down_proj": 44.85766988411
+      },
+      "clipping": {
+        "frac_at_qmax": 0.015857903680506606,
+        "frac_at_qmin": 0.015806215647965943,
+        "frac_saturated": 0.0
+      },
+      "packed_bytes": 333407808,
+      "provenance": "SIMULATED",
+      "window_fingerprint": "305255d6efc8942025b3f04e47da4ede"
+    },
+    {
+      "format": "fp32",
+      "region": "region2",
+      "windows": 20,
+      "ppl": 16.780255232413055,
+      "ppl_ratio": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "nll": 2.8202029114366742,
+      "n_tokens": 10220,
+      "bits_per_weight": 32.0,
+      "sqnr_db": "inf",
+      "nrmse": 0.0,
+      "clipping": {
+        "frac_at_qmax": 0.0,
+        "frac_saturated": 0.0
+      },
+      "packed_bytes": 1255145472,
+      "provenance": "SIMULATED",
+      "window_fingerprint": "305255d6efc8942025b3f04e47da4ede"
+    }
+  ],
+  "baseline": {
+    "region1": {
+      "ppl": 19.31884134083508,
+      "nll": 2.9610808549795133,
+      "n_tokens": 10220,
+      "per_window_mean_nll": [
+        2.5153727372798436,
+        3.0189483702299413,
+        3.012509459852006,
+        2.8814565878791587,
+        2.7446867164567026,
+        2.867037719009907,
+        2.956022199119374,
+        3.1314840596715996,
+        3.406611433234467,
+        3.182873989038038,
+        2.9407273383989727,
+        2.894551077467588,
+        3.3492615582191783,
+        3.0126757239175634,
+        3.006354106149095,
+        3.2396632006023727,
+        1.8236258370535714,
+        3.0463934075342465,
+        3.180409410928327,
+        3.010952167548312
+      ]
+    },
+    "region2": {
+      "ppl": 16.780255232413055,
+      "nll": 2.8202029114366742,
+      "n_tokens": 10220,
+      "per_window_mean_nll": [
+        2.5492860678357387,
+        2.7422266771648727,
+        2.486607620627446,
+        2.978983362126957,
+        2.9262664257430284,
+        2.7266721482846137,
+        2.967745726822407,
+        2.584871594453278,
+        2.571091265594423,
+        2.875638062240093,
+        2.8600780390013454,
+        2.733122525149829,
+        2.71643353068432,
+        2.9879807324792074,
+        2.6113441303051617,
+        2.9758580276877447,
+        3.021043154124878,
+        3.064895062530577,
+        2.7744704393957926,
+        3.249443636481776
+      ]
+    }
+  }
+}

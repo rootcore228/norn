@@ -1,0 +1,1023 @@
+{
+  "_what": "Agent E FPGA readiness table for Phase 5, derived from the repository: software-model symbols by import, tests by AST, protocol vocabulary by word-boundary count, accumulator width from norn.digital.mac.bits_needed, cycles from the real Scheduler.",
+  "created_utc": "2026-11-15T11:03:31+00:00",
+  "provenance": "REPOSITORY-DERIVED. No synthesis, no simulation, no place-and-route, no measurement. EDA tool availability is recorded below rather than assumed.",
+  "status_definition": "READY = an RTL engineer could start today: the block's behaviour is pinned including its edge cases, a test pins each edge case, and nothing an RTL engineer would need is left as a modelling choice. NEEDS-REWRITE = an executable software model exists and is tested, but at least one required behaviour is unmodelled, heuristic, contradicted elsewhere in the repository, or modelled in floating point where hardware needs fixed point. SPEC-ONLY = the block is named in prose or a configuration flag but there is nothing executable that behaves like it. ABSENT = the block is not modelled, not specified, and not named anywhere the search covers. The scale judges whether RTL can be written without asking a question; it does not judge whether RTL exists, because in the main repository none does.",
+  "environment": {
+    "eda_tools": {
+      "verilator": false,
+      "yosys": false,
+      "vivado": false,
+      "iverilog": false,
+      "sby": false
+    },
+    "interpreter": "python3",
+    "norn_root": "/home/meth/norn"
+  },
+  "rtl_inventory": {
+    "main_repo_verilog_files": [],
+    "main_repo_verilog_count": 0,
+    "k8_reference": {
+      "path": "/home/meth/norn_chip/norn/rtl/asic",
+      "sv_files": 26,
+      "analog_macro_instantiated": false,
+      "tb_check_calls": 8,
+      "tb_unconditional_checks": 3,
+      "tb_hardcoded_adc_value": true,
+      "synth_area_um2_combinational_only": true,
+      "synth_flop_area_unknown": true,
+      "sta_fmax_mhz": 939.2,
+      "sta_config": "smoke",
+      "sta_note": "one corner, no extracted parasitics (per-endpoint arrival 0.0953 ns), Nangate45, smoke geometry (2 tiles x 8x4), not the 128x128 production array"
+    },
+    "k8_size": {
+      "_what": "SystemVerilog volume in /home/meth/norn_chip/norn/rtl/asic, counted from source.",
+      "files": 26,
+      "total_lines": 3245,
+      "code_lines": 2919,
+      "module_declarations": 41,
+      "note": "Line count is not evidence of function. 41 module declarations and 2,919 code lines contain a datapath that the testbench never exercises with non-constant data, so the volume measures ambition, not readiness."
+    }
+  },
+  "protocol_vocabulary": {
+    "valid_in": 0,
+    "valid_out": 0,
+    "ready_in": 0,
+    "ready_out": 0,
+    "handshake": 0,
+    "stall": 0,
+    "backpressure": 0,
+    "full_flag": 0,
+    "empty_flag": 0
+  },
+  "facts": {
+    "no_protocol_vocabulary": true,
+    "no_inband_error": true,
+    "no_bank_conflict_penalty": true,
+    "no_occupancy_model": true,
+    "cycle_model_only": true,
+    "clip_policy_diverges": true,
+    "adc_code_range_asymmetric": true,
+    "bit_serial_not_configurable": true,
+    "output_scale_heuristic": true,
+    "no_host_command_protocol": true,
+    "no_register_map": true,
+    "no_reset_model": true,
+    "no_pack_model": true,
+    "attention_float_only": true,
+    "no_fifo_depth": true
+  },
+  "blocks": [
+    {
+      "block": "controller",
+      "kind": "model",
+      "role": "assigns layers to chips, issues matvec requests, aggregates results",
+      "software_model": "3/3 required symbols",
+      "software_present": 3,
+      "software_required": 3,
+      "missing_evidence": [],
+      "tests": 24,
+      "test_files": {
+        "tests/unit/test_controller_interconnect.py": 24
+      },
+      "test_names_sample": [
+        "test_topology_distance_manhattan",
+        "test_same_node_transfer_is_free",
+        "test_hop_count_drives_latency_and_energy",
+        "test_more_bytes_cost_more_and_scale_linearly",
+        "test_contention_slows_transfers",
+        "test_contention_is_capped"
+      ],
+      "as_rtl": "no",
+      "status": "NEEDS-REWRITE",
+      "gap_facts": [
+        "no_protocol_vocabulary",
+        "no_host_command_protocol"
+      ]
+    },
+    {
+      "block": "scheduler",
+      "kind": "model",
+      "role": "turns a layer shape into tiles, waves and cycles",
+      "software_model": "5/5 required symbols",
+      "software_present": 5,
+      "software_required": 5,
+      "missing_evidence": [],
+      "tests": 50,
+      "test_files": {
+        "tests/unit/test_digital_scheduler.py": 50
+      },
+      "test_names_sample": [
+        "test_layer_job_validation",
+        "test_layer_job_macs",
+        "test_pe_config_validation",
+        "test_cycles_are_positive_and_finite",
+        "test_latency_is_cycles_over_clock",
+        "test_latency_scales_inversely_with_clock"
+      ],
+      "as_rtl": "no",
+      "status": "NEEDS-REWRITE",
+      "gap_facts": [
+        "cycle_model_only",
+        "no_bank_conflict_penalty"
+      ]
+    },
+    {
+      "block": "tile interface",
+      "kind": "model",
+      "role": "the port list, memory map and handshake between a tile and its host",
+      "software_model": "6/6 required symbols",
+      "software_present": 6,
+      "software_required": 6,
+      "missing_evidence": [],
+      "tests": 56,
+      "test_files": {
+        "tests/unit/test_digital_tiling.py": 31,
+        "tests/numerical/test_digital_accuracy.py": 25
+      },
+      "test_names_sample": [
+        "test_tile_config_defaults_are_valid",
+        "test_tile_config_rejects_bad_values",
+        "test_tile_config_rejects_narrow_accumulator",
+        "test_tile_config_accumulator_note_is_the_formula",
+        "test_tile_config_weight_bytes_and_passes",
+        "test_tile_config_rejects_bad_clock_and_group"
+      ],
+      "as_rtl": "no",
+      "status": "NEEDS-REWRITE",
+      "gap_facts": [
+        "no_protocol_vocabulary",
+        "no_register_map"
+      ]
+    },
+    {
+      "block": "accumulator",
+      "kind": "model",
+      "role": "exact int32 (or wider) sum of products, per output column",
+      "software_model": "5/5 required symbols",
+      "software_present": 5,
+      "software_required": 5,
+      "missing_evidence": [],
+      "tests": 57,
+      "test_files": {
+        "tests/unit/test_digital_mac.py": 32,
+        "tests/numerical/test_digital_accuracy.py": 25
+      },
+      "test_names_sample": [
+        "test_exact_vs_int64_reference",
+        "test_mac_array_matches_shared_kernel",
+        "test_k_equals_one_is_a_single_product",
+        "test_k_equals_4096_worst_case_int8_fits_int32",
+        "test_all_negative_worst_case",
+        "test_bits_needed_formula_examples"
+      ],
+      "as_rtl": "no",
+      "status": "NEEDS-REWRITE",
+      "gap_facts": [
+        "clip_policy_diverges"
+      ]
+    },
+    {
+      "block": "bit-serial logic",
+      "kind": "model",
+      "role": "reuse one narrow multiplier across several passes over a weight code",
+      "software_model": "3/3 required symbols",
+      "software_present": 3,
+      "software_required": 3,
+      "missing_evidence": [],
+      "tests": 32,
+      "test_files": {
+        "tests/unit/test_digital_mac.py": 32
+      },
+      "test_names_sample": [
+        "test_exact_vs_int64_reference",
+        "test_mac_array_matches_shared_kernel",
+        "test_k_equals_one_is_a_single_product",
+        "test_k_equals_4096_worst_case_int8_fits_int32",
+        "test_all_negative_worst_case",
+        "test_bits_needed_formula_examples"
+      ],
+      "as_rtl": "no",
+      "status": "NEEDS-REWRITE",
+      "gap_facts": [
+        "bit_serial_not_configurable"
+      ]
+    },
+    {
+      "block": "memory interface",
+      "kind": "model",
+      "role": "SRAM banks, word crossings, DRAM bursts, address interleaving",
+      "software_model": "5/5 required symbols",
+      "software_present": 5,
+      "software_required": 5,
+      "missing_evidence": [],
+      "tests": 28,
+      "test_files": {
+        "tests/unit/test_memory_rom_hierarchy.py": 28
+      },
+      "test_names_sample": [
+        "test_tile_count_is_ceil_in_both_dimensions",
+        "test_exact_fit_needs_exactly_one_tile",
+        "test_differential_cells_double",
+        "test_quantise_weight_bits_is_symmetric_per_channel",
+        "test_quantise_rejects_non_2d",
+        "test_storage_bytes_rounds_up"
+      ],
+      "as_rtl": "no",
+      "status": "NEEDS-REWRITE",
+      "gap_facts": [
+        "no_bank_conflict_penalty",
+        "cycle_model_only"
+      ]
+    },
+    {
+      "block": "buffering",
+      "kind": "spec",
+      "role": "double-buffered weight tiles and activation rows feeding the array",
+      "software_model": "2/2 required symbols",
+      "software_present": 2,
+      "software_required": 2,
+      "missing_evidence": [],
+      "tests": 50,
+      "test_files": {
+        "tests/unit/test_digital_scheduler.py": 50
+      },
+      "test_names_sample": [
+        "test_layer_job_validation",
+        "test_layer_job_macs",
+        "test_pe_config_validation",
+        "test_cycles_are_positive_and_finite",
+        "test_latency_is_cycles_over_clock",
+        "test_latency_scales_inversely_with_clock"
+      ],
+      "as_rtl": "no",
+      "status": "SPEC-ONLY",
+      "gap_facts": [
+        "no_occupancy_model",
+        "no_fifo_depth"
+      ]
+    },
+    {
+      "block": "valid/ready handshake",
+      "kind": "model",
+      "role": "the transfer protocol between producer and consumer",
+      "software_model": "0/1 required symbols",
+      "software_present": 0,
+      "software_required": 1,
+      "missing_evidence": [
+        "module norn.digital.protocol"
+      ],
+      "tests": 0,
+      "test_files": {},
+      "test_names_sample": [],
+      "as_rtl": "no",
+      "status": "ABSENT",
+      "gap_facts": [
+        "no_protocol_vocabulary"
+      ]
+    },
+    {
+      "block": "reset",
+      "kind": "model",
+      "role": "defined power-on and recovery state for every register",
+      "software_model": "0/1 required symbols",
+      "software_present": 0,
+      "software_required": 1,
+      "missing_evidence": [
+        "module norn.digital.reset"
+      ],
+      "tests": 0,
+      "test_files": {},
+      "test_names_sample": [],
+      "as_rtl": "no",
+      "status": "ABSENT",
+      "gap_facts": [
+        "no_reset_model"
+      ]
+    },
+    {
+      "block": "error handling",
+      "kind": "model",
+      "role": "in-band fault signalling an FPGA can observe and act on",
+      "software_model": "0/1 required symbols",
+      "software_present": 0,
+      "software_required": 1,
+      "missing_evidence": [
+        "module norn.digital.errors"
+      ],
+      "tests": 0,
+      "test_files": {},
+      "test_names_sample": [],
+      "as_rtl": "no",
+      "status": "ABSENT",
+      "gap_facts": [
+        "no_inband_error"
+      ]
+    },
+    {
+      "block": "ADC interface",
+      "kind": "model",
+      "role": "accept converted column values, saturate, and accumulate them",
+      "software_model": "4/4 required symbols",
+      "software_present": 4,
+      "software_required": 4,
+      "missing_evidence": [],
+      "tests": 21,
+      "test_files": {
+        "tests/physical/test_adc.py": 21
+      },
+      "test_names_sample": [
+        "test_sqnr_matches_the_quantisation_law",
+        "test_sqnr_improves_by_6dB_per_bit",
+        "test_half_scale_sine_loses_six_db",
+        "test_quantisation_error_is_uniform_within_one_lsb",
+        "test_zero_input_quantises_exactly_to_zero",
+        "test_transfer_function_is_monotone"
+      ],
+      "as_rtl": "no",
+      "status": "NEEDS-REWRITE",
+      "gap_facts": [
+        "adc_code_range_asymmetric",
+        "no_protocol_vocabulary"
+      ]
+    },
+    {
+      "block": "quantizer (dequant/pack)",
+      "kind": "model",
+      "role": "real->code at the edges, code->code between layers, and nibble packing for INT4 tiles",
+      "software_model": "7/7 required symbols",
+      "software_present": 7,
+      "software_required": 7,
+      "missing_evidence": [],
+      "tests": 75,
+      "test_files": {
+        "tests/unit/test_digital_quant.py": 44,
+        "tests/unit/test_digital_requant.py": 31
+      },
+      "test_names_sample": [
+        "test_per_tensor_roundtrip_within_half_step",
+        "test_per_channel_roundtrip_beats_per_tensor_on_skewed_rows",
+        "test_per_tensor_scale_is_max_over_abs",
+        "test_per_channel_scale_matches_oracle_definition",
+        "test_oracle_equivalence_per_tensor",
+        "test_zero_tensor_gets_unit_scale_and_zero_codes"
+      ],
+      "as_rtl": "no",
+      "status": "NEEDS-REWRITE",
+      "gap_facts": [
+        "output_scale_heuristic",
+        "no_pack_model"
+      ]
+    },
+    {
+      "block": "attention datapath",
+      "kind": "model",
+      "role": "QK^T, scaling, causal mask, softmax and PV as a fixed-point datapath",
+      "software_model": "7/7 required symbols",
+      "software_present": 7,
+      "software_required": 7,
+      "missing_evidence": [],
+      "tests": 82,
+      "test_files": {
+        "tests/unit/test_runtime_transformer.py": 43,
+        "tests/unit/test_runtime_ops.py": 39
+      },
+      "test_names_sample": [
+        "test_config_validate_rejects_bad_head_split",
+        "test_config_validate_rejects_bad_gqa",
+        "test_config_validate_rejects_odd_head_dim",
+        "test_config_derived_geometry",
+        "test_gqa_shrinks_the_kv_cache_by_the_repeat_factor",
+        "test_linear_shapes_are_complete_and_consistent"
+      ],
+      "as_rtl": "no",
+      "status": "NEEDS-REWRITE",
+      "gap_facts": [
+        "attention_float_only"
+      ]
+    }
+  ],
+  "counts": {
+    "READY": 0,
+    "NEEDS-REWRITE": 9,
+    "SPEC-ONLY": 1,
+    "ABSENT": 3
+  },
+  "readiness_score": {
+    "_what": "Single scalar readiness score, with its weights and penalties exposed.",
+    "weights": {
+      "READY": 1.0,
+      "NEEDS-REWRITE": 0.4,
+      "SPEC-ONLY": 0.15,
+      "ABSENT": 0.0
+    },
+    "earned": 3.75,
+    "blocks": 13,
+    "weighted_block_score": 0.2885,
+    "cross_cutting_penalties": [
+      "no_protocol_vocabulary",
+      "no_reset_model",
+      "no_inband_error"
+    ],
+    "penalty_per_item": 0.05,
+    "score": 0.1385,
+    "interpretation": "0.0 means nothing here can be built; 1.0 would mean an RTL engineer needs no further answers. The score moves only when a block changes verdict or a cross-cutting fact flips, so it cannot be gamed by adding tests or prose.",
+    "headroom_note": "The accumulator is not the binding constraint: the design point (32 bits) covers K <= 131072 at INT8xINT8, while the missing handshake, reset and error contract means no tile can be instantiated at all."
+  },
+  "accumulator": {
+    "formula": "bits_needed(k, a, w) = a + w - 2 + ceil(log2 k) + 1",
+    "authority": "norn/digital/mac.py:bits_needed",
+    "closed_form_rows": [
+      {
+        "k": 1,
+        "bits_needed": 15,
+        "closed_form": 15,
+        "exact_bits_needed": 15,
+        "max_abs_accumulator": 16129,
+        "fits_int32": true,
+        "agrees_with_closed_form": true
+      },
+      {
+        "k": 127,
+        "bits_needed": 22,
+        "closed_form": 22,
+        "exact_bits_needed": 22,
+        "max_abs_accumulator": 2048383,
+        "fits_int32": true,
+        "agrees_with_closed_form": true
+      },
+      {
+        "k": 128,
+        "bits_needed": 22,
+        "closed_form": 22,
+        "exact_bits_needed": 22,
+        "max_abs_accumulator": 2064512,
+        "fits_int32": true,
+        "agrees_with_closed_form": true
+      },
+      {
+        "k": 129,
+        "bits_needed": 23,
+        "closed_form": 23,
+        "exact_bits_needed": 22,
+        "max_abs_accumulator": 2080641,
+        "fits_int32": true,
+        "agrees_with_closed_form": true
+      },
+      {
+        "k": 896,
+        "bits_needed": 25,
+        "closed_form": 25,
+        "exact_bits_needed": 25,
+        "max_abs_accumulator": 14451584,
+        "fits_int32": true,
+        "agrees_with_closed_form": true
+      },
+      {
+        "k": 1024,
+        "bits_needed": 25,
+        "closed_form": 25,
+        "exact_bits_needed": 25,
+        "max_abs_accumulator": 16516096,
+        "fits_int32": true,
+        "agrees_with_closed_form": true
+      },
+      {
+        "k": 4096,
+        "bits_needed": 27,
+        "closed_form": 27,
+        "exact_bits_needed": 27,
+        "max_abs_accumulator": 66064384,
+        "fits_int32": true,
+        "agrees_with_closed_form": true
+      },
+      {
+        "k": 4864,
+        "bits_needed": 28,
+        "closed_form": 28,
+        "exact_bits_needed": 28,
+        "max_abs_accumulator": 78451456,
+        "fits_int32": true,
+        "agrees_with_closed_form": true
+      },
+      {
+        "k": 14336,
+        "bits_needed": 29,
+        "closed_form": 29,
+        "exact_bits_needed": 29,
+        "max_abs_accumulator": 231225344,
+        "fits_int32": true,
+        "agrees_with_closed_form": true
+      },
+      {
+        "k": 131072,
+        "bits_needed": 32,
+        "closed_form": 32,
+        "exact_bits_needed": 32,
+        "max_abs_accumulator": 2114060288,
+        "fits_int32": true,
+        "agrees_with_closed_form": true
+      },
+      {
+        "k": 151936,
+        "bits_needed": 33,
+        "closed_form": 33,
+        "exact_bits_needed": 33,
+        "max_abs_accumulator": 2450575744,
+        "fits_int32": false,
+        "agrees_with_closed_form": true
+      }
+    ],
+    "brute_force": [
+      {
+        "k": 1,
+        "bits": 15,
+        "worst_case_magnitude": 16129,
+        "signed_max_at_bits": 16383,
+        "bound_holds": true,
+        "one_bit_less_would_overflow": true,
+        "exact_bits_needed": 15,
+        "bits_over_exact": 0
+      },
+      {
+        "k": 2,
+        "bits": 16,
+        "worst_case_magnitude": 32258,
+        "signed_max_at_bits": 32767,
+        "bound_holds": true,
+        "one_bit_less_would_overflow": true,
+        "exact_bits_needed": 16,
+        "bits_over_exact": 0
+      },
+      {
+        "k": 3,
+        "bits": 17,
+        "worst_case_magnitude": 48387,
+        "signed_max_at_bits": 65535,
+        "bound_holds": true,
+        "one_bit_less_would_overflow": true,
+        "exact_bits_needed": 17,
+        "bits_over_exact": 0
+      },
+      {
+        "k": 127,
+        "bits": 22,
+        "worst_case_magnitude": 2048383,
+        "signed_max_at_bits": 2097151,
+        "bound_holds": true,
+        "one_bit_less_would_overflow": true,
+        "exact_bits_needed": 22,
+        "bits_over_exact": 0
+      },
+      {
+        "k": 128,
+        "bits": 22,
+        "worst_case_magnitude": 2064512,
+        "signed_max_at_bits": 2097151,
+        "bound_holds": true,
+        "one_bit_less_would_overflow": true,
+        "exact_bits_needed": 22,
+        "bits_over_exact": 0
+      },
+      {
+        "k": 129,
+        "bits": 23,
+        "worst_case_magnitude": 2080641,
+        "signed_max_at_bits": 4194303,
+        "bound_holds": true,
+        "one_bit_less_would_overflow": false,
+        "exact_bits_needed": 22,
+        "bits_over_exact": 1
+      },
+      {
+        "k": 1024,
+        "bits": 25,
+        "worst_case_magnitude": 16516096,
+        "signed_max_at_bits": 16777215,
+        "bound_holds": true,
+        "one_bit_less_would_overflow": true,
+        "exact_bits_needed": 25,
+        "bits_over_exact": 0
+      }
+    ],
+    "tile_pass": {
+      "rows": 128,
+      "act_bits": 8,
+      "weight_bits": 8,
+      "bits": 22,
+      "note": "bits_needed = 8 + 8 - 2 + ceil(log2 128) + 1 = 22"
+    },
+    "full_k_reduction": {
+      "k_int8": 4864,
+      "bits_int8": 28,
+      "k_int4": 4864,
+      "bits_int4": 20,
+      "why": "TileMap.run accumulates row-tiles into the same output lanes (out[:, n0:c1] += res.values[...]), so the hardware register holds the full-K partial sum, not one 128-row tile's contribution."
+    },
+    "max_k_for_32_bit_accumulator_int8": 131072,
+    "max_k_for_32_bit_accumulator_int8_exact": 133144,
+    "spec_choice_bits": 32,
+    "spec_choice_headroom_over_full_k": 4,
+    "clip_policy": {
+      "accumulator_negative_rail_8bit": -128,
+      "requant_negative_rail_8bit": -127,
+      "quantiser_negative_rail_8bit": -127,
+      "diverges": true,
+      "why": "norn/digital/mac.py clips AccumulatorResult.saturated against the full two's-complement range +/-2**(acc_bits-1); norn/core/fixedpoint.py:saturate_int and norn/digital/requant.py clip against symmetric +/-(2**(bits-1)-1). Both are pinned by tests for the requant side (tests/unit/test_digital_requant.py::test_apply_never_emits_int8_min, tests/unit/test_digital_quant.py::test_negative_full_scale_code_is_never_emitted) and neither is pinned for the accumulator's negative rail."
+    },
+    "fixedpoint_docstring_form": {
+      "expression": "2*(bits-1) + ceil(log2 k)",
+      "at_k_4096_int8": 26,
+      "mac_bits_needed_at_k_4096_int8": 27,
+      "mac_is_stricter": true
+    },
+    "brief_case_k512_int8xint4": {
+      "k": 512,
+      "act_bits": 8,
+      "weight_bits": 4,
+      "closed_form": "B = a + w - 2 + ceil(log2 K) + 1",
+      "arithmetic": "8 + 4 - 2 + 9 + 1 = 20",
+      "bits_needed": 20,
+      "max_abs_accumulator_symmetric": 455168,
+      "largest_single_product": 1024,
+      "asymmetric_worst_case_positive": 524288,
+      "adc_fed_bits_required": 21,
+      "measured": {
+        "symmetric_at_20": {
+          "any_overflow": false,
+          "value": 455168
+        },
+        "symmetric_at_19": {
+          "any_overflow": true,
+          "value": 455168,
+          "saturated": 262143
+        },
+        "asymmetric_at_19": {
+          "any_overflow": true,
+          "saturated": 262143
+        },
+        "asymmetric_at_20": {
+          "any_overflow": true,
+          "value": 524288,
+          "saturated": 524287
+        },
+        "asymmetric_at_21": {
+          "any_overflow": false,
+          "value": 524288
+        }
+      },
+      "full_k_same_dtype": {
+        "k_4864_bits": 24,
+        "k_14336_bits": 25
+      },
+      "why": "mac.py bounds operands by 2**(b-1)-1, which is what the quantiser emits (it never emits the -128 code). A real ADC can reach -128 (see simulator/analog/adc.py code_min), and -128*-8*512 = 2**19 exactly, which a 20-bit signed accumulator cannot hold: 20 bits is tight for the quantiser and one short for the converter. The 32-bit register is unaffected because it is sized by the full-K reduction, not by one tile pass."
+    }
+  },
+  "accumulator_width_table": {
+    "_what": "Accumulator width vs reduction length, computed from norn.digital.mac.",
+    "created_utc": "2026-11-15T11:03:31+00:00",
+    "provenance": "REPOSITORY-DERIVED arithmetic. No hardware was run.",
+    "formula": "bits_needed(k, a, w) = a + w - 2 + ceil(log2 k) + 1",
+    "note": "bits_needed is the analytic bound on the magnitude of the reduction; exact_bits_needed is the same statement from max_abs_accumulator. They agree at every power of two and differ by at most one bit otherwise.",
+    "rows": [
+      {
+        "act_bits": 8,
+        "weight_bits": 8,
+        "k": 1,
+        "bits_needed": 15,
+        "exact_bits_needed": 15,
+        "max_abs_accumulator": 16129,
+        "fits_int32": true
+      },
+      {
+        "act_bits": 8,
+        "weight_bits": 8,
+        "k": 127,
+        "bits_needed": 22,
+        "exact_bits_needed": 22,
+        "max_abs_accumulator": 2048383,
+        "fits_int32": true
+      },
+      {
+        "act_bits": 8,
+        "weight_bits": 8,
+        "k": 128,
+        "bits_needed": 22,
+        "exact_bits_needed": 22,
+        "max_abs_accumulator": 2064512,
+        "fits_int32": true
+      },
+      {
+        "act_bits": 8,
+        "weight_bits": 8,
+        "k": 129,
+        "bits_needed": 23,
+        "exact_bits_needed": 22,
+        "max_abs_accumulator": 2080641,
+        "fits_int32": true
+      },
+      {
+        "act_bits": 8,
+        "weight_bits": 8,
+        "k": 896,
+        "bits_needed": 25,
+        "exact_bits_needed": 25,
+        "max_abs_accumulator": 14451584,
+        "fits_int32": true
+      },
+      {
+        "act_bits": 8,
+        "weight_bits": 8,
+        "k": 1024,
+        "bits_needed": 25,
+        "exact_bits_needed": 25,
+        "max_abs_accumulator": 16516096,
+        "fits_int32": true
+      },
+      {
+        "act_bits": 8,
+        "weight_bits": 8,
+        "k": 4096,
+        "bits_needed": 27,
+        "exact_bits_needed": 27,
+        "max_abs_accumulator": 66064384,
+        "fits_int32": true
+      },
+      {
+        "act_bits": 8,
+        "weight_bits": 8,
+        "k": 4864,
+        "bits_needed": 28,
+        "exact_bits_needed": 28,
+        "max_abs_accumulator": 78451456,
+        "fits_int32": true
+      },
+      {
+        "act_bits": 8,
+        "weight_bits": 8,
+        "k": 14336,
+        "bits_needed": 29,
+        "exact_bits_needed": 29,
+        "max_abs_accumulator": 231225344,
+        "fits_int32": true
+      },
+      {
+        "act_bits": 8,
+        "weight_bits": 8,
+        "k": 151936,
+        "bits_needed": 33,
+        "exact_bits_needed": 33,
+        "max_abs_accumulator": 2450575744,
+        "fits_int32": false
+      },
+      {
+        "act_bits": 8,
+        "weight_bits": 4,
+        "k": 1,
+        "bits_needed": 11,
+        "exact_bits_needed": 11,
+        "max_abs_accumulator": 889,
+        "fits_int32": true
+      },
+      {
+        "act_bits": 8,
+        "weight_bits": 4,
+        "k": 127,
+        "bits_needed": 18,
+        "exact_bits_needed": 18,
+        "max_abs_accumulator": 112903,
+        "fits_int32": true
+      },
+      {
+        "act_bits": 8,
+        "weight_bits": 4,
+        "k": 128,
+        "bits_needed": 18,
+        "exact_bits_needed": 18,
+        "max_abs_accumulator": 113792,
+        "fits_int32": true
+      },
+      {
+        "act_bits": 8,
+        "weight_bits": 4,
+        "k": 129,
+        "bits_needed": 19,
+        "exact_bits_needed": 18,
+        "max_abs_accumulator": 114681,
+        "fits_int32": true
+      },
+      {
+        "act_bits": 8,
+        "weight_bits": 4,
+        "k": 896,
+        "bits_needed": 21,
+        "exact_bits_needed": 21,
+        "max_abs_accumulator": 796544,
+        "fits_int32": true
+      },
+      {
+        "act_bits": 8,
+        "weight_bits": 4,
+        "k": 1024,
+        "bits_needed": 21,
+        "exact_bits_needed": 21,
+        "max_abs_accumulator": 910336,
+        "fits_int32": true
+      },
+      {
+        "act_bits": 8,
+        "weight_bits": 4,
+        "k": 4096,
+        "bits_needed": 23,
+        "exact_bits_needed": 23,
+        "max_abs_accumulator": 3641344,
+        "fits_int32": true
+      },
+      {
+        "act_bits": 8,
+        "weight_bits": 4,
+        "k": 4864,
+        "bits_needed": 24,
+        "exact_bits_needed": 24,
+        "max_abs_accumulator": 4324096,
+        "fits_int32": true
+      },
+      {
+        "act_bits": 8,
+        "weight_bits": 4,
+        "k": 14336,
+        "bits_needed": 25,
+        "exact_bits_needed": 25,
+        "max_abs_accumulator": 12744704,
+        "fits_int32": true
+      },
+      {
+        "act_bits": 8,
+        "weight_bits": 4,
+        "k": 151936,
+        "bits_needed": 29,
+        "exact_bits_needed": 29,
+        "max_abs_accumulator": 135071104,
+        "fits_int32": true
+      },
+      {
+        "act_bits": 4,
+        "weight_bits": 4,
+        "k": 1,
+        "bits_needed": 7,
+        "exact_bits_needed": 7,
+        "max_abs_accumulator": 49,
+        "fits_int32": true
+      },
+      {
+        "act_bits": 4,
+        "weight_bits": 4,
+        "k": 127,
+        "bits_needed": 14,
+        "exact_bits_needed": 14,
+        "max_abs_accumulator": 6223,
+        "fits_int32": true
+      },
+      {
+        "act_bits": 4,
+        "weight_bits": 4,
+        "k": 128,
+        "bits_needed": 14,
+        "exact_bits_needed": 14,
+        "max_abs_accumulator": 6272,
+        "fits_int32": true
+      },
+      {
+        "act_bits": 4,
+        "weight_bits": 4,
+        "k": 129,
+        "bits_needed": 15,
+        "exact_bits_needed": 14,
+        "max_abs_accumulator": 6321,
+        "fits_int32": true
+      },
+      {
+        "act_bits": 4,
+        "weight_bits": 4,
+        "k": 896,
+        "bits_needed": 17,
+        "exact_bits_needed": 17,
+        "max_abs_accumulator": 43904,
+        "fits_int32": true
+      },
+      {
+        "act_bits": 4,
+        "weight_bits": 4,
+        "k": 1024,
+        "bits_needed": 17,
+        "exact_bits_needed": 17,
+        "max_abs_accumulator": 50176,
+        "fits_int32": true
+      },
+      {
+        "act_bits": 4,
+        "weight_bits": 4,
+        "k": 4096,
+        "bits_needed": 19,
+        "exact_bits_needed": 19,
+        "max_abs_accumulator": 200704,
+        "fits_int32": true
+      },
+      {
+        "act_bits": 4,
+        "weight_bits": 4,
+        "k": 4864,
+        "bits_needed": 20,
+        "exact_bits_needed": 19,
+        "max_abs_accumulator": 238336,
+        "fits_int32": true
+      },
+      {
+        "act_bits": 4,
+        "weight_bits": 4,
+        "k": 14336,
+        "bits_needed": 21,
+        "exact_bits_needed": 21,
+        "max_abs_accumulator": 702464,
+        "fits_int32": true
+      },
+      {
+        "act_bits": 4,
+        "weight_bits": 4,
+        "k": 151936,
+        "bits_needed": 25,
+        "exact_bits_needed": 24,
+        "max_abs_accumulator": 7444864,
+        "fits_int32": true
+      }
+    ]
+  },
+  "cycle_model": [
+    {
+      "batch": 1,
+      "compute_cycles": 255,
+      "load_cycles": 256,
+      "requant_cycles": 128,
+      "total_cycles": 388,
+      "macs": 16384,
+      "macs_per_cycle": 42.23,
+      "peak_macs_per_cycle": 16384,
+      "fraction_of_peak": 0.0026
+    },
+    {
+      "batch": 2,
+      "compute_cycles": 256,
+      "load_cycles": 256,
+      "requant_cycles": 256,
+      "total_cycles": 516,
+      "macs": 32768,
+      "macs_per_cycle": 63.5,
+      "peak_macs_per_cycle": 16384,
+      "fraction_of_peak": 0.0039
+    },
+    {
+      "batch": 4,
+      "compute_cycles": 258,
+      "load_cycles": 256,
+      "requant_cycles": 512,
+      "total_cycles": 774,
+      "macs": 65536,
+      "macs_per_cycle": 84.67,
+      "peak_macs_per_cycle": 16384,
+      "fraction_of_peak": 0.0052
+    },
+    {
+      "batch": 8,
+      "compute_cycles": 262,
+      "load_cycles": 256,
+      "requant_cycles": 1024,
+      "total_cycles": 1290,
+      "macs": 131072,
+      "macs_per_cycle": 101.61,
+      "peak_macs_per_cycle": 16384,
+      "fraction_of_peak": 0.0062
+    },
+    {
+      "batch": 16,
+      "compute_cycles": 270,
+      "load_cycles": 256,
+      "requant_cycles": 2048,
+      "total_cycles": 2322,
+      "macs": 262144,
+      "macs_per_cycle": 112.9,
+      "peak_macs_per_cycle": 16384,
+      "fraction_of_peak": 0.0069
+    },
+    {
+      "batch": 32,
+      "compute_cycles": 286,
+      "load_cycles": 256,
+      "requant_cycles": 4096,
+      "total_cycles": 4386,
+      "macs": 524288,
+      "macs_per_cycle": 119.54,
+      "peak_macs_per_cycle": 16384,
+      "fraction_of_peak": 0.0073
+    }
+  ]
+}

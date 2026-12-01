@@ -1,0 +1,33 @@
+{
+  "experiment": "agent_d_dram_constant_direction",
+  "provenance": "SIMULATED arithmetic; no measurement",
+  "method": "Independent chain (audit_energy_chain, does not import agent4_energy) at llama-7b/batch1/ctx2048/INT4/R32, run twice with dram_bit_j swapped.",
+  "rows": [
+    {
+      "label": "5pJ",
+      "dram_bit_j": 5e-12,
+      "baseline_total_j": 0.045501647303229836,
+      "hybrid_total_j": 0.032903344047336115,
+      "ratio": 1.3828882328121201,
+      "baseline_kv_read_j": 0.01073741824,
+      "hybrid_kv_read_j": 0.01073741824
+    },
+    {
+      "label": "20pJ",
+      "dram_bit_j": 2e-11,
+      "baseline_total_j": 0.07772963066322984,
+      "hybrid_total_j": 0.06513132740733611,
+      "ratio": 1.193429241463221,
+      "baseline_kv_read_j": 0.04294967296,
+      "hybrid_kv_read_j": 0.04294967296
+    }
+  ],
+  "delta_baseline_j": 0.032227983360000004,
+  "delta_hybrid_j": 0.03222798336,
+  "delta_shared_j": 0.032227983360000004,
+  "deltas_are_identical": true,
+  "ratio_moves_down": true,
+  "ratio_change": -0.1894589913488991,
+  "ratio_change_frac": -0.13700238880739618,
+  "conclusion": "Correcting dram_bit_j from 5 pJ to 20 pJ adds an identical 32.2280 mJ to both arms and moves the Gate-3 ratio from 1.382888 to 1.193429 (-13.70%). A shared cost cannot favour either arm; the Phase-4 constant is therefore optimistic for the architecture, not pessimistic."
+}

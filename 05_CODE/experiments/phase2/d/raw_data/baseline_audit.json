@@ -1,0 +1,4208 @@
+{
+  "experiment": "phase2-d-baseline-audit",
+  "provenance": {
+    "provenance": "estimated",
+    "measured_energy_j": 0.0,
+    "note": "No power meter and no silicon: every joule in this directory is ESTIMATED from published per-operation energies (Horowitz ISSCC 2014, Walden/Murmann ADC FoM) and Norn's own tile cost model; crossbar conduction is SIMULATED by that model, never measured. Leakage is estimated from a declared power-density band. Latency is a cycle-level roofline lower bound on an ideal machine, not host wall-clock.",
+    "constants": {
+      "seq_len": 2048,
+      "weight_bits": 4,
+      "kv_bits": 4,
+      "e_sram_j_per_bit": 1.5625e-13,
+      "e_dram_j_per_bit": 2e-11,
+      "e_dram_hbm3_j_per_bit": 5e-12,
+      "e_mac_int4_j": 1.6e-13,
+      "peak_macs_per_s": 50000000000000.0,
+      "dram_bw_bytes_per_s": 1000000000000.0,
+      "sram_bw_bytes_per_s": 20000000000000.0,
+      "tile_rows": 512,
+      "tile_cols": 512,
+      "tile_read_latency_s": 6.4071680000000005e-09,
+      "tile_energy_per_matvec_j": 2.6859656634695682e-09
+    },
+    "model_presets": {
+      "tiny-20m": {
+        "params": 20185088,
+        "layers": 6,
+        "d_model": 256,
+        "d_ff": 3584,
+        "n_heads": 8,
+        "n_kv_heads": 8,
+        "head_dim": 32,
+        "tie_embeddings": true
+      },
+      "gpt2-125m": {
+        "params": 123532032,
+        "layers": 12,
+        "d_model": 768,
+        "d_ff": 2048,
+        "n_heads": 12,
+        "n_kv_heads": 12,
+        "head_dim": 64,
+        "tie_embeddings": true
+      },
+      "llama-1.3b": {
+        "params": 1364197376,
+        "layers": 24,
+        "d_model": 2048,
+        "d_ff": 5632,
+        "n_heads": 16,
+        "n_kv_heads": 16,
+        "head_dim": 128,
+        "tie_embeddings": false
+      },
+      "llama-7b": {
+        "params": 7241465856,
+        "layers": 32,
+        "d_model": 4096,
+        "d_ff": 14336,
+        "n_heads": 32,
+        "n_kv_heads": 8,
+        "head_dim": 128,
+        "tie_embeddings": false
+      }
+    }
+  },
+  "schema": {
+    "j_per_step": "J per decode step; at batch=1 this equals J per token",
+    "fair_baseline_variant": "D1+D2+D3",
+    "macs_identical_across_archs": "true when the three architectures are charged the same integer MAC count for a (model, batch)"
+  },
+  "reproduction_of_a1": {
+    "n_checks": 48,
+    "max_relative_error_energy": 2.0967114507496154e-16,
+    "reproduces_a1": true,
+    "checks": [
+      {
+        "model": "gpt2-125m",
+        "batch": 1,
+        "arch": "dram-fed-digital",
+        "a1_energy_j": 0.012932230471679998,
+        "reproduced_energy_j": 0.012932230471679998,
+        "rel_error": 0.0,
+        "a1_latency_s": 8.0714112e-05,
+        "reproduced_latency_s": 8.0714112e-05,
+        "latency_rel_error": 0.0
+      },
+      {
+        "model": "gpt2-125m",
+        "batch": 1,
+        "arch": "dram-fed-digital-hbm3",
+        "a1_energy_j": 0.0032553843916799997,
+        "reproduced_energy_j": 0.0032553843916799993,
+        "rel_error": 1.332195577587054e-16,
+        "a1_latency_s": 8.0714112e-05,
+        "reproduced_latency_s": 8.0714112e-05,
+        "latency_rel_error": 0.0
+      },
+      {
+        "model": "gpt2-125m",
+        "batch": 1,
+        "arch": "nvm-resident-digital",
+        "a1_energy_j": 0.00020777703167999999,
+        "reproduced_energy_j": 0.00020777703167999999,
+        "rel_error": 0.0,
+        "a1_latency_s": 3.22561536e-06,
+        "reproduced_latency_s": 3.22561536e-06,
+        "latency_rel_error": 0.0
+      },
+      {
+        "model": "gpt2-125m",
+        "batch": 1,
+        "arch": "norn-hybrid",
+        "a1_energy_j": 9.792541219107924e-05,
+        "reproduced_energy_j": 9.792541219107924e-05,
+        "rel_error": 0.0,
+        "a1_latency_s": 1.6509941759999998e-06,
+        "reproduced_latency_s": 1.6509941759999998e-06,
+        "latency_rel_error": 0.0
+      },
+      {
+        "model": "gpt2-125m",
+        "batch": 8,
+        "arch": "dram-fed-digital",
+        "a1_energy_j": 0.03427990585344,
+        "reproduced_energy_j": 0.034279905853440006,
+        "rel_error": 2.0241869781013148e-16,
+        "a1_latency_s": 0.000213350784,
+        "reproduced_latency_s": 0.000213350784,
+        "latency_rel_error": 0.0
+      },
+      {
+        "model": "gpt2-125m",
+        "batch": 8,
+        "arch": "dram-fed-digital-hbm3",
+        "a1_energy_j": 0.008748590653439999,
+        "reproduced_energy_j": 0.00874859065344,
+        "rel_error": 1.9828604911291665e-16,
+        "a1_latency_s": 0.000213350784,
+        "reproduced_latency_s": 0.000213350784,
+        "latency_rel_error": 0.0
+      },
+      {
+        "model": "gpt2-125m",
+        "batch": 8,
+        "arch": "nvm-resident-digital",
+        "a1_energy_j": 0.00058131097344,
+        "reproduced_energy_j": 0.00058131097344,
+        "rel_error": 0.0,
+        "a1_latency_s": 2.580492288e-05,
+        "reproduced_latency_s": 2.580492288e-05,
+        "latency_rel_error": 0.0
+      },
+      {
+        "model": "gpt2-125m",
+        "batch": 8,
+        "arch": "norn-hybrid",
+        "a1_energy_j": 0.0007834032975286339,
+        "reproduced_energy_j": 0.0007834032975286339,
+        "rel_error": 0.0,
+        "a1_latency_s": 1.2669751295999998e-05,
+        "reproduced_latency_s": 1.2669751295999998e-05,
+        "latency_rel_error": 0.0
+      },
+      {
+        "model": "gpt2-125m",
+        "batch": 32,
+        "arch": "dram-fed-digital",
+        "a1_energy_j": 0.10747193573376,
+        "reproduced_energy_j": 0.10747193573375999,
+        "rel_error": 1.291294114418286e-16,
+        "a1_latency_s": 0.000668105088,
+        "reproduced_latency_s": 0.000668105088,
+        "latency_rel_error": 0.0
+      },
+      {
+        "model": "gpt2-125m",
+        "batch": 32,
+        "arch": "dram-fed-digital-hbm3",
+        "a1_energy_j": 0.02758244069376,
+        "reproduced_energy_j": 0.02758244069376,
+        "rel_error": 0.0,
+        "a1_latency_s": 0.000668105088,
+        "reproduced_latency_s": 0.000668105088,
+        "latency_rel_error": 0.0
+      },
+      {
+        "model": "gpt2-125m",
+        "batch": 32,
+        "arch": "nvm-resident-digital",
+        "a1_energy_j": 0.00186199877376,
+        "reproduced_energy_j": 0.0018619987737600002,
+        "rel_error": 1.1645573431781984e-16,
+        "a1_latency_s": 0.00010321969152,
+        "reproduced_latency_s": 0.00010321969152,
+        "latency_rel_error": 0.0
+      },
+      {
+        "model": "gpt2-125m",
+        "batch": 32,
+        "arch": "norn-hybrid",
+        "a1_energy_j": 0.0031336131901145356,
+        "reproduced_energy_j": 0.0031336131901145356,
+        "rel_error": 0.0,
+        "a1_latency_s": 5.0448347135999994e-05,
+        "reproduced_latency_s": 5.0448347135999994e-05,
+        "latency_rel_error": 0.0
+      },
+      {
+        "model": "gpt2-125m",
+        "batch": 128,
+        "arch": "dram-fed-digital",
+        "a1_energy_j": 0.40024005525504,
+        "reproduced_energy_j": 0.4002400552550399,
+        "rel_error": 1.3869464213391923e-16,
+        "a1_latency_s": 0.002487122304,
+        "reproduced_latency_s": 0.002487122304,
+        "latency_rel_error": 0.0
+      },
+      {
+        "model": "gpt2-125m",
+        "batch": 128,
+        "arch": "dram-fed-digital-hbm3",
+        "a1_energy_j": 0.10291784085504,
+        "reproduced_energy_j": 0.10291784085504,
+        "rel_error": 0.0,
+        "a1_latency_s": 0.002487122304,
+        "reproduced_latency_s": 0.002487122304,
+        "latency_rel_error": 0.0
+      },
+      {
+        "model": "gpt2-125m",
+        "batch": 128,
+        "arch": "nvm-resident-digital",
+        "a1_energy_j": 0.00698474997504,
+        "reproduced_energy_j": 0.00698474997504,
+        "rel_error": 0.0,
+        "a1_latency_s": 0.00041287876608,
+        "reproduced_latency_s": 0.00041287876608,
+        "latency_rel_error": 0.0
+      },
+      {
+        "model": "gpt2-125m",
+        "batch": 128,
+        "arch": "norn-hybrid",
+        "a1_energy_j": 0.012534452760458142,
+        "reproduced_energy_j": 0.012534452760458142,
+        "rel_error": 0.0,
+        "a1_latency_s": 0.00020179338854399998,
+        "reproduced_latency_s": 0.00020179338854399998,
+        "latency_rel_error": 0.0
+      },
+      {
+        "model": "llama-1.3b",
+        "batch": 1,
+        "arch": "dram-fed-digital",
+        "a1_energy_j": 0.12550635511807998,
+        "reproduced_energy_j": 0.12550635511807998,
+        "rel_error": 0.0,
+        "a1_latency_s": 0.0007831552,
+        "reproduced_latency_s": 0.0007831552,
+        "latency_rel_error": 0.0
+      },
+      {
+        "model": "llama-1.3b",
+        "batch": 1,
+        "arch": "dram-fed-digital-hbm3",
+        "a1_energy_j": 0.03157491703808,
+        "reproduced_energy_j": 0.03157491703808,
+        "rel_error": 0.0,
+        "a1_latency_s": 0.0007831552,
+        "reproduced_latency_s": 0.0007831552,
+        "latency_rel_error": 0.0
+      },
+      {
+        "model": "llama-1.3b",
+        "batch": 1,
+        "arch": "nvm-resident-digital",
+        "a1_energy_j": 0.0020955135180799997,
+        "reproduced_energy_j": 0.0020955135180799997,
+        "rel_error": 0.0,
+        "a1_latency_s": 3.41049344e-05,
+        "reproduced_latency_s": 3.41049344e-05,
+        "latency_rel_error": 0.0
+      },
+      {
+        "model": "llama-1.3b",
+        "batch": 1,
+        "arch": "norn-hybrid",
+        "a1_energy_j": 0.0003275317517018716,
+        "reproduced_energy_j": 0.0003275317517018716,
+        "rel_error": 0.0,
+        "a1_latency_s": 5.826568192000001e-06,
+        "reproduced_latency_s": 5.826568192000001e-06,
+        "latency_rel_error": 0.0
+      },
+      {
+        "model": "llama-1.3b",
+        "batch": 8,
+        "arch": "dram-fed-digital",
+        "a1_energy_j": 0.24010031038464,
+        "reproduced_energy_j": 0.24010031038464,
+        "rel_error": 0.0,
+        "a1_latency_s": 0.001490550784,
+        "reproduced_latency_s": 0.001490550784,
+        "latency_rel_error": 0.0
+      },
+      {
+        "model": "llama-1.3b",
+        "batch": 8,
+        "arch": "dram-fed-digital-hbm3",
+        "a1_energy_j": 0.06161170366464,
+        "reproduced_energy_j": 0.06161170366464,
+        "rel_error": 0.0,
+        "a1_latency_s": 0.001490550784,
+        "reproduced_latency_s": 0.001490550784,
+        "latency_rel_error": 0.0
+      },
+      {
+        "model": "llama-1.3b",
+        "batch": 8,
+        "arch": "nvm-resident-digital",
+        "a1_energy_j": 0.00482738110464,
+        "reproduced_energy_j": 0.00482738110464,
+        "rel_error": 0.0,
+        "a1_latency_s": 0.00025048383488,
+        "reproduced_latency_s": 0.00025048383488,
+        "latency_rel_error": 0.0
+      },
+      {
+        "model": "llama-1.3b",
+        "batch": 8,
+        "arch": "norn-hybrid",
+        "a1_energy_j": 0.0026202540136149727,
+        "reproduced_energy_j": 0.0026202540136149727,
+        "rel_error": 0.0,
+        "a1_latency_s": 4.5536141312000003e-05,
+        "reproduced_latency_s": 4.5536141312000003e-05,
+        "latency_rel_error": 0.0
+      },
+      {
+        "model": "llama-1.3b",
+        "batch": 32,
+        "arch": "dram-fed-digital",
+        "a1_energy_j": 0.63299387129856,
+        "reproduced_energy_j": 0.63299387129856,
+        "rel_error": 0.0,
+        "a1_latency_s": 0.003915907072,
+        "reproduced_latency_s": 0.003915907072,
+        "latency_rel_error": 0.0
+      },
+      {
+        "model": "llama-1.3b",
+        "batch": 32,
+        "arch": "dram-fed-digital-hbm3",
+        "a1_energy_j": 0.16459497209856,
+        "reproduced_energy_j": 0.16459497209856,
+        "rel_error": 0.0,
+        "a1_latency_s": 0.003915907072,
+        "reproduced_latency_s": 0.003915907072,
+        "latency_rel_error": 0.0
+      },
+      {
+        "model": "llama-1.3b",
+        "batch": 32,
+        "arch": "nvm-resident-digital",
+        "a1_energy_j": 0.01419378425856,
+        "reproduced_energy_j": 0.01419378425856,
+        "rel_error": 0.0,
+        "a1_latency_s": 0.00100193533952,
+        "reproduced_latency_s": 0.00100193533952,
+        "latency_rel_error": 0.0
+      },
+      {
+        "model": "llama-1.3b",
+        "batch": 32,
+        "arch": "norn-hybrid",
+        "a1_energy_j": 0.01048101605445989,
+        "reproduced_energy_j": 0.01048101605445989,
+        "rel_error": 0.0,
+        "a1_latency_s": 0.00018168324915200003,
+        "reproduced_latency_s": 0.00018168324915200003,
+        "latency_rel_error": 0.0
+      },
+      {
+        "model": "llama-1.3b",
+        "batch": 128,
+        "arch": "dram-fed-digital",
+        "a1_energy_j": 2.20456811495424,
+        "reproduced_energy_j": 2.20456811495424,
+        "rel_error": 0.0,
+        "a1_latency_s": 0.013617332224,
+        "reproduced_latency_s": 0.013617332224,
+        "latency_rel_error": 0.0
+      },
+      {
+        "model": "llama-1.3b",
+        "batch": 128,
+        "arch": "dram-fed-digital-hbm3",
+        "a1_energy_j": 0.57652804583424,
+        "reproduced_energy_j": 0.57652804583424,
+        "rel_error": 0.0,
+        "a1_latency_s": 0.013617332224,
+        "reproduced_latency_s": 0.013617332224,
+        "latency_rel_error": 0.0
+      },
+      {
+        "model": "llama-1.3b",
+        "batch": 128,
+        "arch": "nvm-resident-digital",
+        "a1_energy_j": 0.05165939687424,
+        "reproduced_energy_j": 0.05165939687424,
+        "rel_error": 0.0,
+        "a1_latency_s": 0.00400774135808,
+        "reproduced_latency_s": 0.00400774135808,
+        "latency_rel_error": 0.0
+      },
+      {
+        "model": "llama-1.3b",
+        "batch": 128,
+        "arch": "norn-hybrid",
+        "a1_energy_j": 0.04192406421783956,
+        "reproduced_energy_j": 0.04192406421783956,
+        "rel_error": 0.0,
+        "a1_latency_s": 0.0007267329966080001,
+        "reproduced_latency_s": 0.0007267329966080001,
+        "latency_rel_error": 0.0
+      },
+      {
+        "model": "llama-7b",
+        "batch": 1,
+        "arch": "dram-fed-digital",
+        "a1_energy_j": 0.59133844062208,
+        "reproduced_energy_j": 0.59133844062208,
+        "rel_error": 0.0,
+        "a1_latency_s": 0.003688890368,
+        "reproduced_latency_s": 0.003688890368,
+        "latency_rel_error": 0.0
+      },
+      {
+        "model": "llama-7b",
+        "batch": 1,
+        "arch": "dram-fed-digital-hbm3",
+        "a1_energy_j": 0.14879742558208,
+        "reproduced_energy_j": 0.14879742558208,
+        "rel_error": 0.0,
+        "a1_latency_s": 0.003688890368,
+        "reproduced_latency_s": 0.003688890368,
+        "latency_rel_error": 0.0
+      },
+      {
+        "model": "llama-7b",
+        "batch": 1,
+        "arch": "nvm-resident-digital",
+        "a1_energy_j": 0.010419472302079999,
+        "reproduced_energy_j": 0.010419472302079999,
+        "rel_error": 0.0,
+        "a1_latency_s": 0.0001810366464,
+        "reproduced_latency_s": 0.0001810366464,
+        "latency_rel_error": 0.0
+      },
+      {
+        "model": "llama-7b",
+        "batch": 1,
+        "arch": "norn-hybrid",
+        "a1_energy_j": 0.0005932910171472496,
+        "reproduced_energy_j": 0.0005932910171472496,
+        "rel_error": 0.0,
+        "a1_latency_s": 1.4402748416e-05,
+        "reproduced_latency_s": 1.4402748416e-05,
+        "latency_rel_error": 0.0
+      },
+      {
+        "model": "llama-7b",
+        "batch": 8,
+        "arch": "dram-fed-digital",
+        "a1_energy_j": 0.67548664561664,
+        "reproduced_energy_j": 0.67548664561664,
+        "rel_error": 0.0,
+        "a1_latency_s": 0.004165992448,
+        "reproduced_latency_s": 0.004165992448,
+        "latency_rel_error": 0.0
+      },
+      {
+        "model": "llama-7b",
+        "batch": 8,
+        "arch": "dram-fed-digital-hbm3",
+        "a1_energy_j": 0.17657418481664,
+        "reproduced_energy_j": 0.17657418481664003,
+        "rel_error": 1.5718931759164653e-16,
+        "a1_latency_s": 0.004165992448,
+        "reproduced_latency_s": 0.004165992448,
+        "latency_rel_error": 0.0
+      },
+      {
+        "model": "llama-7b",
+        "batch": 8,
+        "arch": "nvm-resident-digital",
+        "a1_energy_j": 0.01999295217664,
+        "reproduced_energy_j": 0.019992952176640003,
+        "rel_error": 1.7353349927017566e-16,
+        "a1_latency_s": 0.00124453388288,
+        "reproduced_latency_s": 0.00124453388288,
+        "latency_rel_error": 0.0
+      },
+      {
+        "model": "llama-7b",
+        "batch": 8,
+        "arch": "norn-hybrid",
+        "a1_energy_j": 0.004746328137177997,
+        "reproduced_energy_j": 0.004746328137177997,
+        "rel_error": 0.0,
+        "a1_latency_s": 0.00011378678169599999,
+        "reproduced_latency_s": 0.00011378678169599999,
+        "latency_rel_error": 0.0
+      },
+      {
+        "model": "llama-7b",
+        "batch": 32,
+        "arch": "dram-fed-digital",
+        "a1_energy_j": 0.96399477702656,
+        "reproduced_energy_j": 0.9639947770265601,
+        "rel_error": 1.1516898753846337e-16,
+        "a1_latency_s": 0.005801771008,
+        "reproduced_latency_s": 0.005801771008,
+        "latency_rel_error": 0.0
+      },
+      {
+        "model": "llama-7b",
+        "batch": 32,
+        "arch": "dram-fed-digital-hbm3",
+        "a1_energy_j": 0.27180878790656,
+        "reproduced_energy_j": 0.27180878790656,
+        "rel_error": 0.0,
+        "a1_latency_s": 0.005801771008,
+        "reproduced_latency_s": 0.005801771008,
+        "latency_rel_error": 0.0
+      },
+      {
+        "model": "llama-7b",
+        "batch": 32,
+        "arch": "nvm-resident-digital",
+        "a1_energy_j": 0.05281631174656,
+        "reproduced_energy_j": 0.05281631174656,
+        "rel_error": 0.0,
+        "a1_latency_s": 0.00497813553152,
+        "reproduced_latency_s": 0.00497813553152,
+        "latency_rel_error": 0.0
+      },
+      {
+        "model": "llama-7b",
+        "batch": 32,
+        "arch": "norn-hybrid",
+        "a1_energy_j": 0.018985312548711986,
+        "reproduced_energy_j": 0.018985312548711986,
+        "rel_error": 0.0,
+        "a1_latency_s": 0.00045453203865599996,
+        "reproduced_latency_s": 0.00045453203865599996,
+        "latency_rel_error": 0.0
+      },
+      {
+        "model": "llama-7b",
+        "batch": 128,
+        "arch": "dram-fed-digital",
+        "a1_energy_j": 2.1180273026662397,
+        "reproduced_energy_j": 2.11802730266624,
+        "rel_error": 2.0967114507496154e-16,
+        "a1_latency_s": 0.01991254212608,
+        "reproduced_latency_s": 0.01991254212608,
+        "latency_rel_error": 0.0
+      },
+      {
+        "model": "llama-7b",
+        "batch": 128,
+        "arch": "dram-fed-digital-hbm3",
+        "a1_energy_j": 0.65274720026624,
+        "reproduced_energy_j": 0.6527472002662399,
+        "rel_error": 1.700846857975527e-16,
+        "a1_latency_s": 0.01991254212608,
+        "reproduced_latency_s": 0.01991254212608,
+        "latency_rel_error": 0.0
+      },
+      {
+        "model": "llama-7b",
+        "batch": 128,
+        "arch": "nvm-resident-digital",
+        "a1_energy_j": 0.18410975002624,
+        "reproduced_energy_j": 0.18410975002624,
+        "rel_error": 0.0,
+        "a1_latency_s": 0.01991254212608,
+        "reproduced_latency_s": 0.01991254212608,
+        "latency_rel_error": 0.0
+      },
+      {
+        "model": "llama-7b",
+        "batch": 128,
+        "arch": "norn-hybrid",
+        "a1_energy_j": 0.07594125019484795,
+        "reproduced_energy_j": 0.07594125019484795,
+        "rel_error": 0.0,
+        "a1_latency_s": 0.0018181281546239998,
+        "reproduced_latency_s": 0.0018181281546239998,
+        "latency_rel_error": 0.0
+      }
+    ]
+  },
+  "variants": [
+    {
+      "id": "a1_as_published",
+      "attention_layers": false,
+      "embedding_is_lookup": false,
+      "weight_read_per_step": false,
+      "description": "A1 exactly: attention charged for one layer, embedding streamed, hybrid NVM read repeated per token."
+    },
+    {
+      "id": "D1_attention_layers",
+      "attention_layers": true,
+      "embedding_is_lookup": false,
+      "weight_read_per_step": false,
+      "description": "charge the attention projections for all layers."
+    },
+    {
+      "id": "D1+D2",
+      "attention_layers": true,
+      "embedding_is_lookup": true,
+      "weight_read_per_step": false,
+      "description": "plus the embedding matrix is a lookup, not a streamed matmul."
+    },
+    {
+      "id": "D1+D2+D3",
+      "attention_layers": true,
+      "embedding_is_lookup": true,
+      "weight_read_per_step": true,
+      "description": "plus one NVM weight read per decode step for both machines (equal dataflow). This is this audit's fair baseline."
+    }
+  ],
+  "ablation": [
+    {
+      "variant": "a1_as_published",
+      "variant_description": "A1 exactly: attention charged for one layer, embedding streamed, hybrid NVM read repeated per token.",
+      "model": "gpt2-125m",
+      "batch": 1,
+      "dram_fed_j_per_step": 0.012932230471679998,
+      "dram_fed_hbm3_j_per_step": 0.0032553843916799993,
+      "nvm_resident_j_per_step": 0.00020777703167999999,
+      "norn_hybrid_j_per_step": 9.792541219107924e-05,
+      "norn_vs_dram": 132.06204786195522,
+      "norn_vs_dram_hbm3": 33.24350971663877,
+      "norn_vs_nvm_digital": 2.121788686215282,
+      "nvm_vs_dram": 62.24090491193988,
+      "macs_charged": {
+        "dram_fed": 161280768,
+        "nvm_resident": 161280768,
+        "norn_hybrid": 135328512
+      },
+      "macs_identical_across_archs": false,
+      "hybrid_digital_weight_macs_charged": 40956672,
+      "hybrid_digital_weight_macs_owed": 66908928,
+      "components_j": {
+        "dram-fed-digital": {
+          "dram_weight_stream": 0.009882562559999999,
+          "dram_kv_stream": 0.00301989888,
+          "digital_mac": 2.580492288e-05,
+          "digital_sram_activation": 9.216e-08,
+          "controller": 3.8719488e-06
+        },
+        "dram-fed-digital-hbm3": {
+          "dram_weight_stream": 0.0024706406399999997,
+          "dram_kv_stream": 0.00075497472,
+          "digital_mac": 2.580492288e-05,
+          "digital_sram_activation": 9.216e-08,
+          "controller": 3.8719488e-06
+        },
+        "nvm-resident-digital": {
+          "lora_memory_nvm_read": 0.00015441503999999998,
+          "digital_mac": 2.580492288e-05,
+          "digital_sram_kv": 2.359296e-05,
+          "digital_sram_activation": 9.216e-08,
+          "controller": 3.8719488e-06
+        },
+        "norn-hybrid": {
+          "dac": 1.179648e-08,
+          "adc": 4.718592e-07,
+          "crossbar": 1.9542489461843567e-07,
+          "tia": 9.447753646080001e-08,
+          "digital_mac_offcrossbar": 6.55306752e-06,
+          "digital_mac_attention_scores": 6.03979776e-06,
+          "digital_sram_nvm_read": 5.119584e-05,
+          "digital_sram_kv": 2.359296e-05,
+          "controller": 3.8719488e-06,
+          "serdes": 5.89824e-06
+        }
+      },
+      "latency_s_per_step": {
+        "dram-fed-digital": 8.0714112e-05,
+        "dram-fed-digital-hbm3": 8.0714112e-05,
+        "nvm-resident-digital": 3.22561536e-06,
+        "norn-hybrid": 1.6509941759999998e-06
+      },
+      "provenance": "estimated"
+    },
+    {
+      "variant": "a1_as_published",
+      "variant_description": "A1 exactly: attention charged for one layer, embedding streamed, hybrid NVM read repeated per token.",
+      "model": "gpt2-125m",
+      "batch": 8,
+      "dram_fed_j_per_step": 0.034279905853440006,
+      "dram_fed_hbm3_j_per_step": 0.00874859065344,
+      "nvm_resident_j_per_step": 0.00058131097344,
+      "norn_hybrid_j_per_step": 0.0007834032975286339,
+      "norn_vs_dram": 43.75767368044178,
+      "norn_vs_dram_hbm3": 11.167416171260415,
+      "norn_vs_nvm_digital": 0.7420328396291346,
+      "nvm_vs_dram": 58.96999612889332,
+      "macs_charged": {
+        "dram_fed": 1290246144,
+        "nvm_resident": 1290246144,
+        "norn_hybrid": 1082628096
+      },
+      "macs_identical_across_archs": false,
+      "hybrid_digital_weight_macs_charged": 327653376,
+      "hybrid_digital_weight_macs_owed": 535271424,
+      "components_j": {
+        "dram-fed-digital": {
+          "dram_weight_stream": 0.009882562559999999,
+          "dram_kv_stream": 0.02415919104,
+          "digital_mac": 0.00020643938304,
+          "digital_sram_activation": 7.3728e-07,
+          "controller": 3.09755904e-05
+        },
+        "dram-fed-digital-hbm3": {
+          "dram_weight_stream": 0.0024706406399999997,
+          "dram_kv_stream": 0.00603979776,
+          "digital_mac": 0.00020643938304,
+          "digital_sram_activation": 7.3728e-07,
+          "controller": 3.09755904e-05
+        },
+        "nvm-resident-digital": {
+          "lora_memory_nvm_read": 0.00015441503999999998,
+          "digital_mac": 0.00020643938304,
+          "digital_sram_kv": 0.00018874368,
+          "digital_sram_activation": 7.3728e-07,
+          "controller": 3.09755904e-05
+        },
+        "norn-hybrid": {
+          "dac": 9.437184e-08,
+          "adc": 3.7748736e-06,
+          "crossbar": 1.5633991569474854e-06,
+          "tia": 7.558202916864001e-07,
+          "digital_mac_offcrossbar": 5.242454016e-05,
+          "digital_mac_attention_scores": 4.831838208e-05,
+          "digital_sram_nvm_read": 0.00040956672,
+          "digital_sram_kv": 0.00018874368,
+          "controller": 3.09755904e-05,
+          "serdes": 4.718592e-05
+        }
+      },
+      "latency_s_per_step": {
+        "dram-fed-digital": 0.000213350784,
+        "dram-fed-digital-hbm3": 0.000213350784,
+        "nvm-resident-digital": 2.580492288e-05,
+        "norn-hybrid": 1.2669751295999998e-05
+      },
+      "provenance": "estimated"
+    },
+    {
+      "variant": "a1_as_published",
+      "variant_description": "A1 exactly: attention charged for one layer, embedding streamed, hybrid NVM read repeated per token.",
+      "model": "gpt2-125m",
+      "batch": 32,
+      "dram_fed_j_per_step": 0.10747193573375999,
+      "dram_fed_hbm3_j_per_step": 0.02758244069376,
+      "nvm_resident_j_per_step": 0.0018619987737600002,
+      "norn_hybrid_j_per_step": 0.0031336131901145356,
+      "norn_vs_dram": 34.29649073242247,
+      "norn_vs_dram_hbm3": 8.80212043425559,
+      "norn_vs_nvm_digital": 0.5942018560663331,
+      "nvm_vs_dram": 57.718585666272,
+      "macs_charged": {
+        "dram_fed": 5160984576,
+        "nvm_resident": 5160984576,
+        "norn_hybrid": 4330512384
+      },
+      "macs_identical_across_archs": false,
+      "hybrid_digital_weight_macs_charged": 1310613504,
+      "hybrid_digital_weight_macs_owed": 2141085696,
+      "components_j": {
+        "dram-fed-digital": {
+          "dram_weight_stream": 0.009882562559999999,
+          "dram_kv_stream": 0.09663676416,
+          "digital_mac": 0.00082575753216,
+          "digital_sram_activation": 2.94912e-06,
+          "controller": 0.0001239023616
+        },
+        "dram-fed-digital-hbm3": {
+          "dram_weight_stream": 0.0024706406399999997,
+          "dram_kv_stream": 0.02415919104,
+          "digital_mac": 0.00082575753216,
+          "digital_sram_activation": 2.94912e-06,
+          "controller": 0.0001239023616
+        },
+        "nvm-resident-digital": {
+          "lora_memory_nvm_read": 0.00015441503999999998,
+          "digital_mac": 0.00082575753216,
+          "digital_sram_kv": 0.00075497472,
+          "digital_sram_activation": 2.94912e-06,
+          "controller": 0.0001239023616
+        },
+        "norn-hybrid": {
+          "dac": 3.7748736e-07,
+          "adc": 1.50994944e-05,
+          "crossbar": 6.2535966277899415e-06,
+          "tia": 3.0232811667456003e-06,
+          "digital_mac_offcrossbar": 0.00020969816064,
+          "digital_mac_attention_scores": 0.00019327352832,
+          "digital_sram_nvm_read": 0.00163826688,
+          "digital_sram_kv": 0.00075497472,
+          "controller": 0.0001239023616,
+          "serdes": 0.00018874368
+        }
+      },
+      "latency_s_per_step": {
+        "dram-fed-digital": 0.000668105088,
+        "dram-fed-digital-hbm3": 0.000668105088,
+        "nvm-resident-digital": 0.00010321969152,
+        "norn-hybrid": 5.0448347135999994e-05
+      },
+      "provenance": "estimated"
+    },
+    {
+      "variant": "a1_as_published",
+      "variant_description": "A1 exactly: attention charged for one layer, embedding streamed, hybrid NVM read repeated per token.",
+      "model": "gpt2-125m",
+      "batch": 128,
+      "dram_fed_j_per_step": 0.4002400552550399,
+      "dram_fed_hbm3_j_per_step": 0.10291784085504,
+      "nvm_resident_j_per_step": 0.00698474997504,
+      "norn_hybrid_j_per_step": 0.012534452760458142,
+      "norn_vs_dram": 31.931194995417645,
+      "norn_vs_dram_hbm3": 8.210796500004383,
+      "norn_vs_nvm_digital": 0.5572441101756327,
+      "nvm_vs_dram": 57.30198742765275,
+      "macs_charged": {
+        "dram_fed": 20643938304,
+        "nvm_resident": 20643938304,
+        "norn_hybrid": 17322049536
+      },
+      "macs_identical_across_archs": false,
+      "hybrid_digital_weight_macs_charged": 5242454016,
+      "hybrid_digital_weight_macs_owed": 8564342784,
+      "components_j": {
+        "dram-fed-digital": {
+          "dram_weight_stream": 0.009882562559999999,
+          "dram_kv_stream": 0.38654705664,
+          "digital_mac": 0.00330303012864,
+          "digital_sram_activation": 1.179648e-05,
+          "controller": 0.0004956094464
+        },
+        "dram-fed-digital-hbm3": {
+          "dram_weight_stream": 0.0024706406399999997,
+          "dram_kv_stream": 0.09663676416,
+          "digital_mac": 0.00330303012864,
+          "digital_sram_activation": 1.179648e-05,
+          "controller": 0.0004956094464
+        },
+        "nvm-resident-digital": {
+          "lora_memory_nvm_read": 0.00015441503999999998,
+          "digital_mac": 0.00330303012864,
+          "digital_sram_kv": 0.00301989888,
+          "digital_sram_activation": 1.179648e-05,
+          "controller": 0.0004956094464
+        },
+        "norn-hybrid": {
+          "dac": 1.50994944e-06,
+          "adc": 6.03979776e-05,
+          "crossbar": 2.5014386511159766e-05,
+          "tia": 1.2093124666982401e-05,
+          "digital_mac_offcrossbar": 0.00083879264256,
+          "digital_mac_attention_scores": 0.00077309411328,
+          "digital_sram_nvm_read": 0.00655306752,
+          "digital_sram_kv": 0.00301989888,
+          "controller": 0.0004956094464,
+          "serdes": 0.00075497472
+        }
+      },
+      "latency_s_per_step": {
+        "dram-fed-digital": 0.002487122304,
+        "dram-fed-digital-hbm3": 0.002487122304,
+        "nvm-resident-digital": 0.00041287876608,
+        "norn-hybrid": 0.00020179338854399998
+      },
+      "provenance": "estimated"
+    },
+    {
+      "variant": "a1_as_published",
+      "variant_description": "A1 exactly: attention charged for one layer, embedding streamed, hybrid NVM read repeated per token.",
+      "model": "llama-1.3b",
+      "batch": 1,
+      "dram_fed_j_per_step": 0.12550635511807998,
+      "dram_fed_hbm3_j_per_step": 0.03157491703808,
+      "nvm_resident_j_per_step": 0.0020955135180799997,
+      "norn_hybrid_j_per_step": 0.0003275317517018716,
+      "norn_vs_dram": 383.1883610243666,
+      "norn_vs_dram_hbm3": 96.40261401838181,
+      "norn_vs_nvm_digital": 6.397894271903732,
+      "nvm_vs_dram": 59.892887368760256,
+      "macs_charged": {
+        "dram_fed": 1565523968,
+        "nvm_resident": 1565523968,
+        "norn_hybrid": 1114112000
+      },
+      "macs_identical_across_archs": false,
+      "hybrid_digital_weight_macs_charged": 82313216,
+      "hybrid_digital_weight_macs_owed": 468189184,
+      "components_j": {
+        "dram-fed-digital": {
+          "dram_weight_stream": 0.10913579007999999,
+          "dram_kv_stream": 0.01610612736,
+          "digital_mac": 0.00025048383488,
+          "digital_sram_activation": 4.9152e-07,
+          "controller": 1.3462323200000001e-05
+        },
+        "dram-fed-digital-hbm3": {
+          "dram_weight_stream": 0.027283947519999997,
+          "dram_kv_stream": 0.00402653184,
+          "digital_mac": 0.00025048383488,
+          "digital_sram_activation": 4.9152e-07,
+          "controller": 1.3462323200000001e-05
+        },
+        "nvm-resident-digital": {
+          "lora_memory_nvm_read": 0.0017052467199999998,
+          "digital_mac": 0.00025048383488,
+          "digital_sram_kv": 0.00012582912,
+          "digital_sram_activation": 4.9152e-07,
+          "controller": 1.3462323200000001e-05
+        },
+        "norn-hybrid": {
+          "dac": 1.2976128e-07,
+          "adc": 5.1904512000000005e-06,
+          "crossbar": 2.1496738408027923e-06,
+          "tia": 1.0392529010688001e-06,
+          "digital_mac_offcrossbar": 1.317011456e-05,
+          "digital_mac_attention_scores": 3.221225472e-05,
+          "digital_sram_nvm_read": 0.00010289152,
+          "digital_sram_kv": 0.00012582912,
+          "controller": 1.3462323200000001e-05,
+          "serdes": 3.145728e-05
+        }
+      },
+      "latency_s_per_step": {
+        "dram-fed-digital": 0.0007831552,
+        "dram-fed-digital-hbm3": 0.0007831552,
+        "nvm-resident-digital": 3.41049344e-05,
+        "norn-hybrid": 5.826568192000001e-06
+      },
+      "provenance": "estimated"
+    },
+    {
+      "variant": "a1_as_published",
+      "variant_description": "A1 exactly: attention charged for one layer, embedding streamed, hybrid NVM read repeated per token.",
+      "model": "llama-1.3b",
+      "batch": 8,
+      "dram_fed_j_per_step": 0.24010031038464,
+      "dram_fed_hbm3_j_per_step": 0.06161170366464,
+      "nvm_resident_j_per_step": 0.00482738110464,
+      "norn_hybrid_j_per_step": 0.0026202540136149727,
+      "norn_vs_dram": 91.63245591345976,
+      "norn_vs_dram_hbm3": 23.513637740655092,
+      "norn_vs_nvm_digital": 1.8423332545458124,
+      "nvm_vs_dram": 49.73717740119161,
+      "macs_charged": {
+        "dram_fed": 12524191744,
+        "nvm_resident": 12524191744,
+        "norn_hybrid": 8912896000
+      },
+      "macs_identical_across_archs": false,
+      "hybrid_digital_weight_macs_charged": 658505728,
+      "hybrid_digital_weight_macs_owed": 3745513472,
+      "components_j": {
+        "dram-fed-digital": {
+          "dram_weight_stream": 0.10913579007999999,
+          "dram_kv_stream": 0.12884901888,
+          "digital_mac": 0.00200387067904,
+          "digital_sram_activation": 3.93216e-06,
+          "controller": 0.00010769858560000001
+        },
+        "dram-fed-digital-hbm3": {
+          "dram_weight_stream": 0.027283947519999997,
+          "dram_kv_stream": 0.03221225472,
+          "digital_mac": 0.00200387067904,
+          "digital_sram_activation": 3.93216e-06,
+          "controller": 0.00010769858560000001
+        },
+        "nvm-resident-digital": {
+          "lora_memory_nvm_read": 0.0017052467199999998,
+          "digital_mac": 0.00200387067904,
+          "digital_sram_kv": 0.00100663296,
+          "digital_sram_activation": 3.93216e-06,
+          "controller": 0.00010769858560000001
+        },
+        "norn-hybrid": {
+          "dac": 1.03809024e-06,
+          "adc": 4.1523609600000004e-05,
+          "crossbar": 1.719739072642234e-05,
+          "tia": 8.314023208550401e-06,
+          "digital_mac_offcrossbar": 0.00010536091648,
+          "digital_mac_attention_scores": 0.00025769803776,
+          "digital_sram_nvm_read": 0.00082313216,
+          "digital_sram_kv": 0.00100663296,
+          "controller": 0.00010769858560000001,
+          "serdes": 0.00025165824
+        }
+      },
+      "latency_s_per_step": {
+        "dram-fed-digital": 0.001490550784,
+        "dram-fed-digital-hbm3": 0.001490550784,
+        "nvm-resident-digital": 0.00025048383488,
+        "norn-hybrid": 4.5536141312000003e-05
+      },
+      "provenance": "estimated"
+    },
+    {
+      "variant": "a1_as_published",
+      "variant_description": "A1 exactly: attention charged for one layer, embedding streamed, hybrid NVM read repeated per token.",
+      "model": "llama-1.3b",
+      "batch": 32,
+      "dram_fed_j_per_step": 0.63299387129856,
+      "dram_fed_hbm3_j_per_step": 0.16459497209856,
+      "nvm_resident_j_per_step": 0.01419378425856,
+      "norn_hybrid_j_per_step": 0.01048101605445989,
+      "norn_vs_dram": 60.39432322300546,
+      "norn_vs_dram_hbm3": 15.704104568041512,
+      "norn_vs_nvm_digital": 1.3542374312574639,
+      "nvm_vs_dram": 44.5965543626474,
+      "macs_charged": {
+        "dram_fed": 50096766976,
+        "nvm_resident": 50096766976,
+        "norn_hybrid": 35651584000
+      },
+      "macs_identical_across_archs": false,
+      "hybrid_digital_weight_macs_charged": 2634022912,
+      "hybrid_digital_weight_macs_owed": 14982053888,
+      "components_j": {
+        "dram-fed-digital": {
+          "dram_weight_stream": 0.10913579007999999,
+          "dram_kv_stream": 0.51539607552,
+          "digital_mac": 0.00801548271616,
+          "digital_sram_activation": 1.572864e-05,
+          "controller": 0.00043079434240000003
+        },
+        "dram-fed-digital-hbm3": {
+          "dram_weight_stream": 0.027283947519999997,
+          "dram_kv_stream": 0.12884901888,
+          "digital_mac": 0.00801548271616,
+          "digital_sram_activation": 1.572864e-05,
+          "controller": 0.00043079434240000003
+        },
+        "nvm-resident-digital": {
+          "lora_memory_nvm_read": 0.0017052467199999998,
+          "digital_mac": 0.00801548271616,
+          "digital_sram_kv": 0.00402653184,
+          "digital_sram_activation": 1.572864e-05,
+          "controller": 0.00043079434240000003
+        },
+        "norn-hybrid": {
+          "dac": 4.15236096e-06,
+          "adc": 0.00016609443840000002,
+          "crossbar": 6.878956290568935e-05,
+          "tia": 3.3256092834201604e-05,
+          "digital_mac_offcrossbar": 0.00042144366592,
+          "digital_mac_attention_scores": 0.00103079215104,
+          "digital_sram_nvm_read": 0.00329252864,
+          "digital_sram_kv": 0.00402653184,
+          "controller": 0.00043079434240000003,
+          "serdes": 0.00100663296
+        }
+      },
+      "latency_s_per_step": {
+        "dram-fed-digital": 0.003915907072,
+        "dram-fed-digital-hbm3": 0.003915907072,
+        "nvm-resident-digital": 0.00100193533952,
+        "norn-hybrid": 0.00018168324915200003
+      },
+      "provenance": "estimated"
+    },
+    {
+      "variant": "a1_as_published",
+      "variant_description": "A1 exactly: attention charged for one layer, embedding streamed, hybrid NVM read repeated per token.",
+      "model": "llama-1.3b",
+      "batch": 128,
+      "dram_fed_j_per_step": 2.20456811495424,
+      "dram_fed_hbm3_j_per_step": 0.57652804583424,
+      "nvm_resident_j_per_step": 0.05165939687424,
+      "norn_hybrid_j_per_step": 0.04192406421783956,
+      "norn_vs_dram": 52.58479005039188,
+      "norn_vs_dram_hbm3": 13.751721274888117,
+      "norn_vs_nvm_digital": 1.2322134754353766,
+      "nvm_vs_dram": 42.675064912605464,
+      "macs_charged": {
+        "dram_fed": 200387067904,
+        "nvm_resident": 200387067904,
+        "norn_hybrid": 142606336000
+      },
+      "macs_identical_across_archs": false,
+      "hybrid_digital_weight_macs_charged": 10536091648,
+      "hybrid_digital_weight_macs_owed": 59928215552,
+      "components_j": {
+        "dram-fed-digital": {
+          "dram_weight_stream": 0.10913579007999999,
+          "dram_kv_stream": 2.06158430208,
+          "digital_mac": 0.03206193086464,
+          "digital_sram_activation": 6.291456e-05,
+          "controller": 0.0017231773696000001
+        },
+        "dram-fed-digital-hbm3": {
+          "dram_weight_stream": 0.027283947519999997,
+          "dram_kv_stream": 0.51539607552,
+          "digital_mac": 0.03206193086464,
+          "digital_sram_activation": 6.291456e-05,
+          "controller": 0.0017231773696000001
+        },
+        "nvm-resident-digital": {
+          "lora_memory_nvm_read": 0.0017052467199999998,
+          "digital_mac": 0.03206193086464,
+          "digital_sram_kv": 0.01610612736,
+          "digital_sram_activation": 6.291456e-05,
+          "controller": 0.0017231773696000001
+        },
+        "norn-hybrid": {
+          "dac": 1.660944384e-05,
+          "adc": 0.0006643777536000001,
+          "crossbar": 0.0002751582516227574,
+          "tia": 0.00013302437133680642,
+          "digital_mac_offcrossbar": 0.00168577466368,
+          "digital_mac_attention_scores": 0.00412316860416,
+          "digital_sram_nvm_read": 0.01317011456,
+          "digital_sram_kv": 0.01610612736,
+          "controller": 0.0017231773696000001,
+          "serdes": 0.00402653184
+        }
+      },
+      "latency_s_per_step": {
+        "dram-fed-digital": 0.013617332224,
+        "dram-fed-digital-hbm3": 0.013617332224,
+        "nvm-resident-digital": 0.00400774135808,
+        "norn-hybrid": 0.0007267329966080001
+      },
+      "provenance": "estimated"
+    },
+    {
+      "variant": "a1_as_published",
+      "variant_description": "A1 exactly: attention charged for one layer, embedding streamed, hybrid NVM read repeated per token.",
+      "model": "llama-7b",
+      "batch": 1,
+      "dram_fed_j_per_step": 0.59133844062208,
+      "dram_fed_hbm3_j_per_step": 0.14879742558208,
+      "nvm_resident_j_per_step": 0.010419472302079999,
+      "norn_hybrid_j_per_step": 0.0005932910171472496,
+      "norn_vs_dram": 996.7089059690162,
+      "norn_vs_dram_hbm3": 250.80006486117048,
+      "norn_vs_nvm_digital": 17.56216089732904,
+      "nvm_vs_dram": 56.753204334929066,
+      "macs_charged": {
+        "dram_fed": 7778336768,
+        "nvm_resident": 7778336768,
+        "norn_hybrid": 6347030528
+      },
+      "macs_identical_across_archs": false,
+      "hybrid_digital_weight_macs_charged": 173015040,
+      "hybrid_digital_weight_macs_owed": 1473249280,
+      "components_j": {
+        "dram-fed-digital": {
+          "dram_weight_stream": 0.57931726848,
+          "dram_kv_stream": 0.01073741824,
+          "digital_mac": 0.00124453388288,
+          "digital_sram_activation": 1.31072e-06,
+          "controller": 3.79092992e-05
+        },
+        "dram-fed-digital-hbm3": {
+          "dram_weight_stream": 0.14482931712,
+          "dram_kv_stream": 0.00268435456,
+          "digital_mac": 0.00124453388288,
+          "digital_sram_activation": 1.31072e-06,
+          "controller": 3.79092992e-05
+        },
+        "nvm-resident-digital": {
+          "lora_memory_nvm_read": 0.00905183232,
+          "digital_mac": 0.00124453388288,
+          "digital_sram_kv": 8.388608e-05,
+          "digital_sram_activation": 1.31072e-06,
+          "controller": 3.79092992e-05
+        },
+        "norn-hybrid": {
+          "dac": 8.8080384e-07,
+          "adc": 3.52321536e-05,
+          "crossbar": 1.4591725464843197e-05,
+          "tia": 7.054322722406401e-06,
+          "digital_mac_offcrossbar": 2.76824064e-05,
+          "digital_mac_attention_scores": 8.589934592e-05,
+          "digital_sram_nvm_read": 0.00021626879999999999,
+          "digital_sram_kv": 8.388608e-05,
+          "controller": 3.79092992e-05,
+          "serdes": 8.388608e-05
+        }
+      },
+      "latency_s_per_step": {
+        "dram-fed-digital": 0.003688890368,
+        "dram-fed-digital-hbm3": 0.003688890368,
+        "nvm-resident-digital": 0.0001810366464,
+        "norn-hybrid": 1.4402748416e-05
+      },
+      "provenance": "estimated"
+    },
+    {
+      "variant": "a1_as_published",
+      "variant_description": "A1 exactly: attention charged for one layer, embedding streamed, hybrid NVM read repeated per token.",
+      "model": "llama-7b",
+      "batch": 8,
+      "dram_fed_j_per_step": 0.67548664561664,
+      "dram_fed_hbm3_j_per_step": 0.17657418481664003,
+      "nvm_resident_j_per_step": 0.019992952176640003,
+      "norn_hybrid_j_per_step": 0.004746328137177997,
+      "norn_vs_dram": 142.3177298521676,
+      "norn_vs_dram_hbm3": 37.202270831958316,
+      "norn_vs_nvm_digital": 4.212298770503281,
+      "nvm_vs_dram": 33.786238252792224,
+      "macs_charged": {
+        "dram_fed": 62226694144,
+        "nvm_resident": 62226694144,
+        "norn_hybrid": 50776244224
+      },
+      "macs_identical_across_archs": false,
+      "hybrid_digital_weight_macs_charged": 1384120320,
+      "hybrid_digital_weight_macs_owed": 11785994240,
+      "components_j": {
+        "dram-fed-digital": {
+          "dram_weight_stream": 0.57931726848,
+          "dram_kv_stream": 0.08589934592,
+          "digital_mac": 0.00995627106304,
+          "digital_sram_activation": 1.048576e-05,
+          "controller": 0.0003032743936
+        },
+        "dram-fed-digital-hbm3": {
+          "dram_weight_stream": 0.14482931712,
+          "dram_kv_stream": 0.02147483648,
+          "digital_mac": 0.00995627106304,
+          "digital_sram_activation": 1.048576e-05,
+          "controller": 0.0003032743936
+        },
+        "nvm-resident-digital": {
+          "lora_memory_nvm_read": 0.00905183232,
+          "digital_mac": 0.00995627106304,
+          "digital_sram_kv": 0.00067108864,
+          "digital_sram_activation": 1.048576e-05,
+          "controller": 0.0003032743936
+        },
+        "norn-hybrid": {
+          "dac": 7.04643072e-06,
+          "adc": 0.0002818572288,
+          "crossbar": 0.00011673380371874558,
+          "tia": 5.643458177925121e-05,
+          "digital_mac_offcrossbar": 0.0002214592512,
+          "digital_mac_attention_scores": 0.00068719476736,
+          "digital_sram_nvm_read": 0.0017301503999999999,
+          "digital_sram_kv": 0.00067108864,
+          "controller": 0.0003032743936,
+          "serdes": 0.00067108864
+        }
+      },
+      "latency_s_per_step": {
+        "dram-fed-digital": 0.004165992448,
+        "dram-fed-digital-hbm3": 0.004165992448,
+        "nvm-resident-digital": 0.00124453388288,
+        "norn-hybrid": 0.00011378678169599999
+      },
+      "provenance": "estimated"
+    },
+    {
+      "variant": "a1_as_published",
+      "variant_description": "A1 exactly: attention charged for one layer, embedding streamed, hybrid NVM read repeated per token.",
+      "model": "llama-7b",
+      "batch": 32,
+      "dram_fed_j_per_step": 0.9639947770265601,
+      "dram_fed_hbm3_j_per_step": 0.27180878790656,
+      "nvm_resident_j_per_step": 0.05281631174656,
+      "norn_hybrid_j_per_step": 0.018985312548711986,
+      "norn_vs_dram": 50.77581812536239,
+      "norn_vs_dram_hbm3": 14.316792900257004,
+      "norn_vs_nvm_digital": 2.781956399771949,
+      "nvm_vs_dram": 18.251838213397143,
+      "macs_charged": {
+        "dram_fed": 248906776576,
+        "nvm_resident": 248906776576,
+        "norn_hybrid": 203104976896
+      },
+      "macs_identical_across_archs": false,
+      "hybrid_digital_weight_macs_charged": 5536481280,
+      "hybrid_digital_weight_macs_owed": 47143976960,
+      "components_j": {
+        "dram-fed-digital": {
+          "dram_weight_stream": 0.57931726848,
+          "dram_kv_stream": 0.34359738368,
+          "digital_mac": 0.03982508425216,
+          "digital_sram_activation": 4.194304e-05,
+          "controller": 0.0012130975744
+        },
+        "dram-fed-digital-hbm3": {
+          "dram_weight_stream": 0.14482931712,
+          "dram_kv_stream": 0.08589934592,
+          "digital_mac": 0.03982508425216,
+          "digital_sram_activation": 4.194304e-05,
+          "controller": 0.0012130975744
+        },
+        "nvm-resident-digital": {
+          "lora_memory_nvm_read": 0.00905183232,
+          "digital_mac": 0.03982508425216,
+          "digital_sram_kv": 0.00268435456,
+          "digital_sram_activation": 4.194304e-05,
+          "controller": 0.0012130975744
+        },
+        "norn-hybrid": {
+          "dac": 2.818572288e-05,
+          "adc": 0.0011274289152,
+          "crossbar": 0.0004669352148749823,
+          "tia": 0.00022573832711700483,
+          "digital_mac_offcrossbar": 0.0008858370048,
+          "digital_mac_attention_scores": 0.00274877906944,
+          "digital_sram_nvm_read": 0.0069206015999999995,
+          "digital_sram_kv": 0.00268435456,
+          "controller": 0.0012130975744,
+          "serdes": 0.00268435456
+        }
+      },
+      "latency_s_per_step": {
+        "dram-fed-digital": 0.005801771008,
+        "dram-fed-digital-hbm3": 0.005801771008,
+        "nvm-resident-digital": 0.00497813553152,
+        "norn-hybrid": 0.00045453203865599996
+      },
+      "provenance": "estimated"
+    },
+    {
+      "variant": "a1_as_published",
+      "variant_description": "A1 exactly: attention charged for one layer, embedding streamed, hybrid NVM read repeated per token.",
+      "model": "llama-7b",
+      "batch": 128,
+      "dram_fed_j_per_step": 2.11802730266624,
+      "dram_fed_hbm3_j_per_step": 0.6527472002662399,
+      "nvm_resident_j_per_step": 0.18410975002624,
+      "norn_hybrid_j_per_step": 0.07594125019484795,
+      "norn_vs_dram": 27.890340193661082,
+      "norn_vs_dram_hbm3": 8.595423417331679,
+      "norn_vs_nvm_digital": 2.424370807089116,
+      "nvm_vs_dram": 11.504156093658109,
+      "macs_charged": {
+        "dram_fed": 995627106304,
+        "nvm_resident": 995627106304,
+        "norn_hybrid": 812419907584
+      },
+      "macs_identical_across_archs": false,
+      "hybrid_digital_weight_macs_charged": 22145925120,
+      "hybrid_digital_weight_macs_owed": 188575907840,
+      "components_j": {
+        "dram-fed-digital": {
+          "dram_weight_stream": 0.57931726848,
+          "dram_kv_stream": 1.37438953472,
+          "digital_mac": 0.15930033700864,
+          "digital_sram_activation": 0.00016777216,
+          "controller": 0.0048523902976
+        },
+        "dram-fed-digital-hbm3": {
+          "dram_weight_stream": 0.14482931712,
+          "dram_kv_stream": 0.34359738368,
+          "digital_mac": 0.15930033700864,
+          "digital_sram_activation": 0.00016777216,
+          "controller": 0.0048523902976
+        },
+        "nvm-resident-digital": {
+          "lora_memory_nvm_read": 0.00905183232,
+          "digital_mac": 0.15930033700864,
+          "digital_sram_kv": 0.01073741824,
+          "digital_sram_activation": 0.00016777216,
+          "controller": 0.0048523902976
+        },
+        "norn-hybrid": {
+          "dac": 0.00011274289152,
+          "adc": 0.0045097156608,
+          "crossbar": 0.0018677408594999292,
+          "tia": 0.0009029533084680193,
+          "digital_mac_offcrossbar": 0.0035433480192,
+          "digital_mac_attention_scores": 0.01099511627776,
+          "digital_sram_nvm_read": 0.027682406399999998,
+          "digital_sram_kv": 0.01073741824,
+          "controller": 0.0048523902976,
+          "serdes": 0.01073741824
+        }
+      },
+      "latency_s_per_step": {
+        "dram-fed-digital": 0.01991254212608,
+        "dram-fed-digital-hbm3": 0.01991254212608,
+        "nvm-resident-digital": 0.01991254212608,
+        "norn-hybrid": 0.0018181281546239998
+      },
+      "provenance": "estimated"
+    },
+    {
+      "variant": "D1_attention_layers",
+      "variant_description": "charge the attention projections for all layers.",
+      "model": "gpt2-125m",
+      "batch": 1,
+      "dram_fed_j_per_step": 0.012932230471679998,
+      "dram_fed_hbm3_j_per_step": 0.0032553843916799993,
+      "nvm_resident_j_per_step": 0.00020777703167999999,
+      "norn_hybrid_j_per_step": 0.00013451809315107922,
+      "norn_vs_dram": 96.13747986418171,
+      "norn_vs_dram_hbm3": 24.200345956612914,
+      "norn_vs_nvm_digital": 1.5446028620599208,
+      "nvm_vs_dram": 62.24090491193988,
+      "macs_charged": {
+        "dram_fed": 161280768,
+        "nvm_resident": 161280768,
+        "norn_hybrid": 161280768
+      },
+      "macs_identical_across_archs": true,
+      "hybrid_digital_weight_macs_charged": 66908928,
+      "hybrid_digital_weight_macs_owed": 66908928,
+      "components_j": {
+        "dram-fed-digital": {
+          "dram_weight_stream": 0.009882562559999999,
+          "dram_kv_stream": 0.00301989888,
+          "digital_mac": 2.580492288e-05,
+          "digital_sram_activation": 9.216e-08,
+          "controller": 3.8719488e-06
+        },
+        "dram-fed-digital-hbm3": {
+          "dram_weight_stream": 0.0024706406399999997,
+          "dram_kv_stream": 0.00075497472,
+          "digital_mac": 2.580492288e-05,
+          "digital_sram_activation": 9.216e-08,
+          "controller": 3.8719488e-06
+        },
+        "nvm-resident-digital": {
+          "lora_memory_nvm_read": 0.00015441503999999998,
+          "digital_mac": 2.580492288e-05,
+          "digital_sram_kv": 2.359296e-05,
+          "digital_sram_activation": 9.216e-08,
+          "controller": 3.8719488e-06
+        },
+        "norn-hybrid": {
+          "dac": 1.179648e-08,
+          "adc": 4.718592e-07,
+          "crossbar": 1.9542489461843567e-07,
+          "tia": 9.447753646080001e-08,
+          "digital_mac_offcrossbar": 1.070542848e-05,
+          "digital_mac_attention_scores": 6.03979776e-06,
+          "digital_sram_nvm_read": 8.363616e-05,
+          "digital_sram_kv": 2.359296e-05,
+          "controller": 3.8719488e-06,
+          "serdes": 5.89824e-06
+        }
+      },
+      "latency_s_per_step": {
+        "dram-fed-digital": 8.0714112e-05,
+        "dram-fed-digital-hbm3": 8.0714112e-05,
+        "nvm-resident-digital": 3.22561536e-06,
+        "norn-hybrid": 2.170039296e-06
+      },
+      "provenance": "estimated"
+    },
+    {
+      "variant": "D1_attention_layers",
+      "variant_description": "charge the attention projections for all layers.",
+      "model": "gpt2-125m",
+      "batch": 8,
+      "dram_fed_j_per_step": 0.034279905853440006,
+      "dram_fed_hbm3_j_per_step": 0.00874859065344,
+      "nvm_resident_j_per_step": 0.00058131097344,
+      "norn_hybrid_j_per_step": 0.0010761447452086337,
+      "norn_vs_dram": 31.854363463712414,
+      "norn_vs_dram_hbm3": 8.12956685649559,
+      "norn_vs_nvm_digital": 0.5401791683025877,
+      "nvm_vs_dram": 58.96999612889332,
+      "macs_charged": {
+        "dram_fed": 1290246144,
+        "nvm_resident": 1290246144,
+        "norn_hybrid": 1290246144
+      },
+      "macs_identical_across_archs": true,
+      "hybrid_digital_weight_macs_charged": 535271424,
+      "hybrid_digital_weight_macs_owed": 535271424,
+      "components_j": {
+        "dram-fed-digital": {
+          "dram_weight_stream": 0.009882562559999999,
+          "dram_kv_stream": 0.02415919104,
+          "digital_mac": 0.00020643938304,
+          "digital_sram_activation": 7.3728e-07,
+          "controller": 3.09755904e-05
+        },
+        "dram-fed-digital-hbm3": {
+          "dram_weight_stream": 0.0024706406399999997,
+          "dram_kv_stream": 0.00603979776,
+          "digital_mac": 0.00020643938304,
+          "digital_sram_activation": 7.3728e-07,
+          "controller": 3.09755904e-05
+        },
+        "nvm-resident-digital": {
+          "lora_memory_nvm_read": 0.00015441503999999998,
+          "digital_mac": 0.00020643938304,
+          "digital_sram_kv": 0.00018874368,
+          "digital_sram_activation": 7.3728e-07,
+          "controller": 3.09755904e-05
+        },
+        "norn-hybrid": {
+          "dac": 9.437184e-08,
+          "adc": 3.7748736e-06,
+          "crossbar": 1.5633991569474854e-06,
+          "tia": 7.558202916864001e-07,
+          "digital_mac_offcrossbar": 8.564342784e-05,
+          "digital_mac_attention_scores": 4.831838208e-05,
+          "digital_sram_nvm_read": 0.00066908928,
+          "digital_sram_kv": 0.00018874368,
+          "controller": 3.09755904e-05,
+          "serdes": 4.718592e-05
+        }
+      },
+      "latency_s_per_step": {
+        "dram-fed-digital": 0.000213350784,
+        "dram-fed-digital-hbm3": 0.000213350784,
+        "nvm-resident-digital": 2.580492288e-05,
+        "norn-hybrid": 1.6822112255999996e-05
+      },
+      "provenance": "estimated"
+    },
+    {
+      "variant": "D1_attention_layers",
+      "variant_description": "charge the attention projections for all layers.",
+      "model": "gpt2-125m",
+      "batch": 32,
+      "dram_fed_j_per_step": 0.10747193573375999,
+      "dram_fed_hbm3_j_per_step": 0.02758244069376,
+      "nvm_resident_j_per_step": 0.0018619987737600002,
+      "norn_hybrid_j_per_step": 0.004304578980834535,
+      "norn_vs_dram": 24.96688670651926,
+      "norn_vs_dram_hbm3": 6.407697667197304,
+      "norn_vs_nvm_digital": 0.432562343971445,
+      "nvm_vs_dram": 57.718585666272,
+      "macs_charged": {
+        "dram_fed": 5160984576,
+        "nvm_resident": 5160984576,
+        "norn_hybrid": 5160984576
+      },
+      "macs_identical_across_archs": true,
+      "hybrid_digital_weight_macs_charged": 2141085696,
+      "hybrid_digital_weight_macs_owed": 2141085696,
+      "components_j": {
+        "dram-fed-digital": {
+          "dram_weight_stream": 0.009882562559999999,
+          "dram_kv_stream": 0.09663676416,
+          "digital_mac": 0.00082575753216,
+          "digital_sram_activation": 2.94912e-06,
+          "controller": 0.0001239023616
+        },
+        "dram-fed-digital-hbm3": {
+          "dram_weight_stream": 0.0024706406399999997,
+          "dram_kv_stream": 0.02415919104,
+          "digital_mac": 0.00082575753216,
+          "digital_sram_activation": 2.94912e-06,
+          "controller": 0.0001239023616
+        },
+        "nvm-resident-digital": {
+          "lora_memory_nvm_read": 0.00015441503999999998,
+          "digital_mac": 0.00082575753216,
+          "digital_sram_kv": 0.00075497472,
+          "digital_sram_activation": 2.94912e-06,
+          "controller": 0.0001239023616
+        },
+        "norn-hybrid": {
+          "dac": 3.7748736e-07,
+          "adc": 1.50994944e-05,
+          "crossbar": 6.2535966277899415e-06,
+          "tia": 3.0232811667456003e-06,
+          "digital_mac_offcrossbar": 0.00034257371136,
+          "digital_mac_attention_scores": 0.00019327352832,
+          "digital_sram_nvm_read": 0.00267635712,
+          "digital_sram_kv": 0.00075497472,
+          "controller": 0.0001239023616,
+          "serdes": 0.00018874368
+        }
+      },
+      "latency_s_per_step": {
+        "dram-fed-digital": 0.000668105088,
+        "dram-fed-digital-hbm3": 0.000668105088,
+        "nvm-resident-digital": 0.00010321969152,
+        "norn-hybrid": 6.7057790976e-05
+      },
+      "provenance": "estimated"
+    },
+    {
+      "variant": "D1_attention_layers",
+      "variant_description": "charge the attention projections for all layers.",
+      "model": "gpt2-125m",
+      "batch": 128,
+      "dram_fed_j_per_step": 0.4002400552550399,
+      "dram_fed_hbm3_j_per_step": 0.10291784085504,
+      "nvm_resident_j_per_step": 0.00698474997504,
+      "norn_hybrid_j_per_step": 0.01721831592333814,
+      "norn_vs_dram": 23.245017517220976,
+      "norn_vs_dram_hbm3": 5.977230369872733,
+      "norn_vs_nvm_digital": 0.40565813788865923,
+      "nvm_vs_dram": 57.30198742765275,
+      "macs_charged": {
+        "dram_fed": 20643938304,
+        "nvm_resident": 20643938304,
+        "norn_hybrid": 20643938304
+      },
+      "macs_identical_across_archs": true,
+      "hybrid_digital_weight_macs_charged": 8564342784,
+      "hybrid_digital_weight_macs_owed": 8564342784,
+      "components_j": {
+        "dram-fed-digital": {
+          "dram_weight_stream": 0.009882562559999999,
+          "dram_kv_stream": 0.38654705664,
+          "digital_mac": 0.00330303012864,
+          "digital_sram_activation": 1.179648e-05,
+          "controller": 0.0004956094464
+        },
+        "dram-fed-digital-hbm3": {
+          "dram_weight_stream": 0.0024706406399999997,
+          "dram_kv_stream": 0.09663676416,
+          "digital_mac": 0.00330303012864,
+          "digital_sram_activation": 1.179648e-05,
+          "controller": 0.0004956094464
+        },
+        "nvm-resident-digital": {
+          "lora_memory_nvm_read": 0.00015441503999999998,
+          "digital_mac": 0.00330303012864,
+          "digital_sram_kv": 0.00301989888,
+          "digital_sram_activation": 1.179648e-05,
+          "controller": 0.0004956094464
+        },
+        "norn-hybrid": {
+          "dac": 1.50994944e-06,
+          "adc": 6.03979776e-05,
+          "crossbar": 2.5014386511159766e-05,
+          "tia": 1.2093124666982401e-05,
+          "digital_mac_offcrossbar": 0.00137029484544,
+          "digital_mac_attention_scores": 0.00077309411328,
+          "digital_sram_nvm_read": 0.01070542848,
+          "digital_sram_kv": 0.00301989888,
+          "controller": 0.0004956094464,
+          "serdes": 0.00075497472
+        }
+      },
+      "latency_s_per_step": {
+        "dram-fed-digital": 0.002487122304,
+        "dram-fed-digital-hbm3": 0.002487122304,
+        "nvm-resident-digital": 0.00041287876608,
+        "norn-hybrid": 0.000268231163904
+      },
+      "provenance": "estimated"
+    },
+    {
+      "variant": "D1_attention_layers",
+      "variant_description": "charge the attention projections for all layers.",
+      "model": "llama-1.3b",
+      "batch": 1,
+      "dram_fed_j_per_step": 0.12550635511807998,
+      "dram_fed_hbm3_j_per_step": 0.03157491703808,
+      "nvm_resident_j_per_step": 0.0020955135180799997,
+      "norn_hybrid_j_per_step": 0.0008716168665818716,
+      "norn_vs_dram": 143.9925728035359,
+      "norn_vs_dram_hbm3": 36.22568383962559,
+      "norn_vs_nvm_digital": 2.4041681596843754,
+      "nvm_vs_dram": 59.892887368760256,
+      "macs_charged": {
+        "dram_fed": 1565523968,
+        "nvm_resident": 1565523968,
+        "norn_hybrid": 1499987968
+      },
+      "macs_identical_across_archs": false,
+      "hybrid_digital_weight_macs_charged": 468189184,
+      "hybrid_digital_weight_macs_owed": 468189184,
+      "components_j": {
+        "dram-fed-digital": {
+          "dram_weight_stream": 0.10913579007999999,
+          "dram_kv_stream": 0.01610612736,
+          "digital_mac": 0.00025048383488,
+          "digital_sram_activation": 4.9152e-07,
+          "controller": 1.3462323200000001e-05
+        },
+        "dram-fed-digital-hbm3": {
+          "dram_weight_stream": 0.027283947519999997,
+          "dram_kv_stream": 0.00402653184,
+          "digital_mac": 0.00025048383488,
+          "digital_sram_activation": 4.9152e-07,
+          "controller": 1.3462323200000001e-05
+        },
+        "nvm-resident-digital": {
+          "lora_memory_nvm_read": 0.0017052467199999998,
+          "digital_mac": 0.00025048383488,
+          "digital_sram_kv": 0.00012582912,
+          "digital_sram_activation": 4.9152e-07,
+          "controller": 1.3462323200000001e-05
+        },
+        "norn-hybrid": {
+          "dac": 1.2976128e-07,
+          "adc": 5.1904512000000005e-06,
+          "crossbar": 2.1496738408027923e-06,
+          "tia": 1.0392529010688001e-06,
+          "digital_mac_offcrossbar": 7.491026944e-05,
+          "digital_mac_attention_scores": 3.221225472e-05,
+          "digital_sram_nvm_read": 0.00058523648,
+          "digital_sram_kv": 0.00012582912,
+          "controller": 1.3462323200000001e-05,
+          "serdes": 3.145728e-05
+        }
+      },
+      "latency_s_per_step": {
+        "dram-fed-digital": 0.0007831552,
+        "dram-fed-digital-hbm3": 0.0007831552,
+        "nvm-resident-digital": 3.41049344e-05,
+        "norn-hybrid": 1.3544087552e-05
+      },
+      "provenance": "estimated"
+    },
+    {
+      "variant": "D1_attention_layers",
+      "variant_description": "charge the attention projections for all layers.",
+      "model": "llama-1.3b",
+      "batch": 8,
+      "dram_fed_j_per_step": 0.24010031038464,
+      "dram_fed_hbm3_j_per_step": 0.06161170366464,
+      "nvm_resident_j_per_step": 0.00482738110464,
+      "norn_hybrid_j_per_step": 0.006972934932654972,
+      "norn_vs_dram": 34.4331780955284,
+      "norn_vs_dram_hbm3": 8.835835162623711,
+      "norn_vs_nvm_digital": 0.6923026173717579,
+      "nvm_vs_dram": 49.73717740119161,
+      "macs_charged": {
+        "dram_fed": 12524191744,
+        "nvm_resident": 12524191744,
+        "norn_hybrid": 11999903744
+      },
+      "macs_identical_across_archs": false,
+      "hybrid_digital_weight_macs_charged": 3745513472,
+      "hybrid_digital_weight_macs_owed": 3745513472,
+      "components_j": {
+        "dram-fed-digital": {
+          "dram_weight_stream": 0.10913579007999999,
+          "dram_kv_stream": 0.12884901888,
+          "digital_mac": 0.00200387067904,
+          "digital_sram_activation": 3.93216e-06,
+          "controller": 0.00010769858560000001
+        },
+        "dram-fed-digital-hbm3": {
+          "dram_weight_stream": 0.027283947519999997,
+          "dram_kv_stream": 0.03221225472,
+          "digital_mac": 0.00200387067904,
+          "digital_sram_activation": 3.93216e-06,
+          "controller": 0.00010769858560000001
+        },
+        "nvm-resident-digital": {
+          "lora_memory_nvm_read": 0.0017052467199999998,
+          "digital_mac": 0.00200387067904,
+          "digital_sram_kv": 0.00100663296,
+          "digital_sram_activation": 3.93216e-06,
+          "controller": 0.00010769858560000001
+        },
+        "norn-hybrid": {
+          "dac": 1.03809024e-06,
+          "adc": 4.1523609600000004e-05,
+          "crossbar": 1.719739072642234e-05,
+          "tia": 8.314023208550401e-06,
+          "digital_mac_offcrossbar": 0.00059928215552,
+          "digital_mac_attention_scores": 0.00025769803776,
+          "digital_sram_nvm_read": 0.00468189184,
+          "digital_sram_kv": 0.00100663296,
+          "controller": 0.00010769858560000001,
+          "serdes": 0.00025165824
+        }
+      },
+      "latency_s_per_step": {
+        "dram-fed-digital": 0.001490550784,
+        "dram-fed-digital-hbm3": 0.001490550784,
+        "nvm-resident-digital": 0.00025048383488,
+        "norn-hybrid": 0.000107276296192
+      },
+      "provenance": "estimated"
+    },
+    {
+      "variant": "D1_attention_layers",
+      "variant_description": "charge the attention projections for all layers.",
+      "model": "llama-1.3b",
+      "batch": 32,
+      "dram_fed_j_per_step": 0.63299387129856,
+      "dram_fed_hbm3_j_per_step": 0.16459497209856,
+      "nvm_resident_j_per_step": 0.01419378425856,
+      "norn_hybrid_j_per_step": 0.02789173973061989,
+      "norn_vs_dram": 22.69467151967045,
+      "norn_vs_dram_hbm3": 5.901208518659224,
+      "norn_vs_nvm_digital": 0.5088884521239775,
+      "nvm_vs_dram": 44.5965543626474,
+      "macs_charged": {
+        "dram_fed": 50096766976,
+        "nvm_resident": 50096766976,
+        "norn_hybrid": 47999614976
+      },
+      "macs_identical_across_archs": false,
+      "hybrid_digital_weight_macs_charged": 14982053888,
+      "hybrid_digital_weight_macs_owed": 14982053888,
+      "components_j": {
+        "dram-fed-digital": {
+          "dram_weight_stream": 0.10913579007999999,
+          "dram_kv_stream": 0.51539607552,
+          "digital_mac": 0.00801548271616,
+          "digital_sram_activation": 1.572864e-05,
+          "controller": 0.00043079434240000003
+        },
+        "dram-fed-digital-hbm3": {
+          "dram_weight_stream": 0.027283947519999997,
+          "dram_kv_stream": 0.12884901888,
+          "digital_mac": 0.00801548271616,
+          "digital_sram_activation": 1.572864e-05,
+          "controller": 0.00043079434240000003
+        },
+        "nvm-resident-digital": {
+          "lora_memory_nvm_read": 0.0017052467199999998,
+          "digital_mac": 0.00801548271616,
+          "digital_sram_kv": 0.00402653184,
+          "digital_sram_activation": 1.572864e-05,
+          "controller": 0.00043079434240000003
+        },
+        "norn-hybrid": {
+          "dac": 4.15236096e-06,
+          "adc": 0.00016609443840000002,
+          "crossbar": 6.878956290568935e-05,
+          "tia": 3.3256092834201604e-05,
+          "digital_mac_offcrossbar": 0.00239712862208,
+          "digital_mac_attention_scores": 0.00103079215104,
+          "digital_sram_nvm_read": 0.01872756736,
+          "digital_sram_kv": 0.00402653184,
+          "controller": 0.00043079434240000003,
+          "serdes": 0.00100663296
+        }
+      },
+      "latency_s_per_step": {
+        "dram-fed-digital": 0.003915907072,
+        "dram-fed-digital-hbm3": 0.003915907072,
+        "nvm-resident-digital": 0.00100193533952,
+        "norn-hybrid": 0.000428643868672
+      },
+      "provenance": "estimated"
+    },
+    {
+      "variant": "D1_attention_layers",
+      "variant_description": "charge the attention projections for all layers.",
+      "model": "llama-1.3b",
+      "batch": 128,
+      "dram_fed_j_per_step": 2.20456811495424,
+      "dram_fed_hbm3_j_per_step": 0.57652804583424,
+      "nvm_resident_j_per_step": 0.05165939687424,
+      "norn_hybrid_j_per_step": 0.11156695892247956,
+      "norn_vs_dram": 19.760044875705965,
+      "norn_vs_dram_hbm3": 5.167551857668101,
+      "norn_vs_nvm_digital": 0.4630349108120324,
+      "nvm_vs_dram": 42.675064912605464,
+      "macs_charged": {
+        "dram_fed": 200387067904,
+        "nvm_resident": 200387067904,
+        "norn_hybrid": 191998459904
+      },
+      "macs_identical_across_archs": false,
+      "hybrid_digital_weight_macs_charged": 59928215552,
+      "hybrid_digital_weight_macs_owed": 59928215552,
+      "components_j": {
+        "dram-fed-digital": {
+          "dram_weight_stream": 0.10913579007999999,
+          "dram_kv_stream": 2.06158430208,
+          "digital_mac": 0.03206193086464,
+          "digital_sram_activation": 6.291456e-05,
+          "controller": 0.0017231773696000001
+        },
+        "dram-fed-digital-hbm3": {
+          "dram_weight_stream": 0.027283947519999997,
+          "dram_kv_stream": 0.51539607552,
+          "digital_mac": 0.03206193086464,
+          "digital_sram_activation": 6.291456e-05,
+          "controller": 0.0017231773696000001
+        },
+        "nvm-resident-digital": {
+          "lora_memory_nvm_read": 0.0017052467199999998,
+          "digital_mac": 0.03206193086464,
+          "digital_sram_kv": 0.01610612736,
+          "digital_sram_activation": 6.291456e-05,
+          "controller": 0.0017231773696000001
+        },
+        "norn-hybrid": {
+          "dac": 1.660944384e-05,
+          "adc": 0.0006643777536000001,
+          "crossbar": 0.0002751582516227574,
+          "tia": 0.00013302437133680642,
+          "digital_mac_offcrossbar": 0.00958851448832,
+          "digital_mac_attention_scores": 0.00412316860416,
+          "digital_sram_nvm_read": 0.07491026944,
+          "digital_sram_kv": 0.01610612736,
+          "controller": 0.0017231773696000001,
+          "serdes": 0.00402653184
+        }
+      },
+      "latency_s_per_step": {
+        "dram-fed-digital": 0.013617332224,
+        "dram-fed-digital-hbm3": 0.013617332224,
+        "nvm-resident-digital": 0.00400774135808,
+        "norn-hybrid": 0.001714575474688
+      },
+      "provenance": "estimated"
+    },
+    {
+      "variant": "D1_attention_layers",
+      "variant_description": "charge the attention projections for all layers.",
+      "model": "llama-7b",
+      "batch": 1,
+      "dram_fed_j_per_step": 0.59133844062208,
+      "dram_fed_hbm3_j_per_step": 0.14879742558208,
+      "nvm_resident_j_per_step": 0.010419472302079999,
+      "norn_hybrid_j_per_step": 0.0024266212955472493,
+      "norn_vs_dram": 243.68797954059076,
+      "norn_vs_dram_hbm3": 61.31876690240755,
+      "norn_vs_nvm_digital": 4.293818867080456,
+      "nvm_vs_dram": 56.753204334929066,
+      "macs_charged": {
+        "dram_fed": 7778336768,
+        "nvm_resident": 7778336768,
+        "norn_hybrid": 7647264768
+      },
+      "macs_identical_across_archs": false,
+      "hybrid_digital_weight_macs_charged": 1473249280,
+      "hybrid_digital_weight_macs_owed": 1473249280,
+      "components_j": {
+        "dram-fed-digital": {
+          "dram_weight_stream": 0.57931726848,
+          "dram_kv_stream": 0.01073741824,
+          "digital_mac": 0.00124453388288,
+          "digital_sram_activation": 1.31072e-06,
+          "controller": 3.79092992e-05
+        },
+        "dram-fed-digital-hbm3": {
+          "dram_weight_stream": 0.14482931712,
+          "dram_kv_stream": 0.00268435456,
+          "digital_mac": 0.00124453388288,
+          "digital_sram_activation": 1.31072e-06,
+          "controller": 3.79092992e-05
+        },
+        "nvm-resident-digital": {
+          "lora_memory_nvm_read": 0.00905183232,
+          "digital_mac": 0.00124453388288,
+          "digital_sram_kv": 8.388608e-05,
+          "digital_sram_activation": 1.31072e-06,
+          "controller": 3.79092992e-05
+        },
+        "norn-hybrid": {
+          "dac": 8.8080384e-07,
+          "adc": 3.52321536e-05,
+          "crossbar": 1.4591725464843197e-05,
+          "tia": 7.054322722406401e-06,
+          "digital_mac_offcrossbar": 0.0002357198848,
+          "digital_mac_attention_scores": 8.589934592e-05,
+          "digital_sram_nvm_read": 0.0018415615999999998,
+          "digital_sram_kv": 8.388608e-05,
+          "controller": 3.79092992e-05,
+          "serdes": 8.388608e-05
+        }
+      },
+      "latency_s_per_step": {
+        "dram-fed-digital": 0.003688890368,
+        "dram-fed-digital-hbm3": 0.003688890368,
+        "nvm-resident-digital": 0.0001810366464,
+        "norn-hybrid": 4.0407433216e-05
+      },
+      "provenance": "estimated"
+    },
+    {
+      "variant": "D1_attention_layers",
+      "variant_description": "charge the attention projections for all layers.",
+      "model": "llama-7b",
+      "batch": 8,
+      "dram_fed_j_per_step": 0.67548664561664,
+      "dram_fed_hbm3_j_per_step": 0.17657418481664003,
+      "nvm_resident_j_per_step": 0.019992952176640003,
+      "norn_hybrid_j_per_step": 0.019412970364377995,
+      "norn_vs_dram": 34.79563574959813,
+      "norn_vs_dram_hbm3": 9.095680954659388,
+      "norn_vs_nvm_digital": 1.0298759953461964,
+      "nvm_vs_dram": 33.786238252792224,
+      "macs_charged": {
+        "dram_fed": 62226694144,
+        "nvm_resident": 62226694144,
+        "norn_hybrid": 61178118144
+      },
+      "macs_identical_across_archs": false,
+      "hybrid_digital_weight_macs_charged": 11785994240,
+      "hybrid_digital_weight_macs_owed": 11785994240,
+      "components_j": {
+        "dram-fed-digital": {
+          "dram_weight_stream": 0.57931726848,
+          "dram_kv_stream": 0.08589934592,
+          "digital_mac": 0.00995627106304,
+          "digital_sram_activation": 1.048576e-05,
+          "controller": 0.0003032743936
+        },
+        "dram-fed-digital-hbm3": {
+          "dram_weight_stream": 0.14482931712,
+          "dram_kv_stream": 0.02147483648,
+          "digital_mac": 0.00995627106304,
+          "digital_sram_activation": 1.048576e-05,
+          "controller": 0.0003032743936
+        },
+        "nvm-resident-digital": {
+          "lora_memory_nvm_read": 0.00905183232,
+          "digital_mac": 0.00995627106304,
+          "digital_sram_kv": 0.00067108864,
+          "digital_sram_activation": 1.048576e-05,
+          "controller": 0.0003032743936
+        },
+        "norn-hybrid": {
+          "dac": 7.04643072e-06,
+          "adc": 0.0002818572288,
+          "crossbar": 0.00011673380371874558,
+          "tia": 5.643458177925121e-05,
+          "digital_mac_offcrossbar": 0.0018857590784,
+          "digital_mac_attention_scores": 0.00068719476736,
+          "digital_sram_nvm_read": 0.014732492799999998,
+          "digital_sram_kv": 0.00067108864,
+          "controller": 0.0003032743936,
+          "serdes": 0.00067108864
+        }
+      },
+      "latency_s_per_step": {
+        "dram-fed-digital": 0.004165992448,
+        "dram-fed-digital-hbm3": 0.004165992448,
+        "nvm-resident-digital": 0.00124453388288,
+        "norn-hybrid": 0.000321824260096
+      },
+      "provenance": "estimated"
+    },
+    {
+      "variant": "D1_attention_layers",
+      "variant_description": "charge the attention projections for all layers.",
+      "model": "llama-7b",
+      "batch": 32,
+      "dram_fed_j_per_step": 0.9639947770265601,
+      "dram_fed_hbm3_j_per_step": 0.27180878790656,
+      "nvm_resident_j_per_step": 0.05281631174656,
+      "norn_hybrid_j_per_step": 0.07765188145751198,
+      "norn_vs_dram": 12.414313200563205,
+      "norn_vs_dram_hbm3": 3.500350317400654,
+      "norn_vs_nvm_digital": 0.6801678305175256,
+      "nvm_vs_dram": 18.251838213397143,
+      "macs_charged": {
+        "dram_fed": 248906776576,
+        "nvm_resident": 248906776576,
+        "norn_hybrid": 244712472576
+      },
+      "macs_identical_across_archs": false,
+      "hybrid_digital_weight_macs_charged": 47143976960,
+      "hybrid_digital_weight_macs_owed": 47143976960,
+      "components_j": {
+        "dram-fed-digital": {
+          "dram_weight_stream": 0.57931726848,
+          "dram_kv_stream": 0.34359738368,
+          "digital_mac": 0.03982508425216,
+          "digital_sram_activation": 4.194304e-05,
+          "controller": 0.0012130975744
+        },
+        "dram-fed-digital-hbm3": {
+          "dram_weight_stream": 0.14482931712,
+          "dram_kv_stream": 0.08589934592,
+          "digital_mac": 0.03982508425216,
+          "digital_sram_activation": 4.194304e-05,
+          "controller": 0.0012130975744
+        },
+        "nvm-resident-digital": {
+          "lora_memory_nvm_read": 0.00905183232,
+          "digital_mac": 0.03982508425216,
+          "digital_sram_kv": 0.00268435456,
+          "digital_sram_activation": 4.194304e-05,
+          "controller": 0.0012130975744
+        },
+        "norn-hybrid": {
+          "dac": 2.818572288e-05,
+          "adc": 0.0011274289152,
+          "crossbar": 0.0004669352148749823,
+          "tia": 0.00022573832711700483,
+          "digital_mac_offcrossbar": 0.0075430363136,
+          "digital_mac_attention_scores": 0.00274877906944,
+          "digital_sram_nvm_read": 0.05892997119999999,
+          "digital_sram_kv": 0.00268435456,
+          "controller": 0.0012130975744,
+          "serdes": 0.00268435456
+        }
+      },
+      "latency_s_per_step": {
+        "dram-fed-digital": 0.005801771008,
+        "dram-fed-digital-hbm3": 0.005801771008,
+        "nvm-resident-digital": 0.00497813553152,
+        "norn-hybrid": 0.001286681952256
+      },
+      "provenance": "estimated"
+    },
+    {
+      "variant": "D1_attention_layers",
+      "variant_description": "charge the attention projections for all layers.",
+      "model": "llama-7b",
+      "batch": 128,
+      "dram_fed_j_per_step": 2.11802730266624,
+      "dram_fed_hbm3_j_per_step": 0.6527472002662399,
+      "nvm_resident_j_per_step": 0.18410975002624,
+      "norn_hybrid_j_per_step": 0.3106075258300479,
+      "norn_vs_dram": 6.8189825633044725,
+      "norn_vs_dram_hbm3": 2.1015176580859705,
+      "norn_vs_nvm_digital": 0.592740789310358,
+      "nvm_vs_dram": 11.504156093658109,
+      "macs_charged": {
+        "dram_fed": 995627106304,
+        "nvm_resident": 995627106304,
+        "norn_hybrid": 978849890304
+      },
+      "macs_identical_across_archs": false,
+      "hybrid_digital_weight_macs_charged": 188575907840,
+      "hybrid_digital_weight_macs_owed": 188575907840,
+      "components_j": {
+        "dram-fed-digital": {
+          "dram_weight_stream": 0.57931726848,
+          "dram_kv_stream": 1.37438953472,
+          "digital_mac": 0.15930033700864,
+          "digital_sram_activation": 0.00016777216,
+          "controller": 0.0048523902976
+        },
+        "dram-fed-digital-hbm3": {
+          "dram_weight_stream": 0.14482931712,
+          "dram_kv_stream": 0.34359738368,
+          "digital_mac": 0.15930033700864,
+          "digital_sram_activation": 0.00016777216,
+          "controller": 0.0048523902976
+        },
+        "nvm-resident-digital": {
+          "lora_memory_nvm_read": 0.00905183232,
+          "digital_mac": 0.15930033700864,
+          "digital_sram_kv": 0.01073741824,
+          "digital_sram_activation": 0.00016777216,
+          "controller": 0.0048523902976
+        },
+        "norn-hybrid": {
+          "dac": 0.00011274289152,
+          "adc": 0.0045097156608,
+          "crossbar": 0.0018677408594999292,
+          "tia": 0.0009029533084680193,
+          "digital_mac_offcrossbar": 0.0301721452544,
+          "digital_mac_attention_scores": 0.01099511627776,
+          "digital_sram_nvm_read": 0.23571988479999997,
+          "digital_sram_kv": 0.01073741824,
+          "controller": 0.0048523902976,
+          "serdes": 0.01073741824
+        }
+      },
+      "latency_s_per_step": {
+        "dram-fed-digital": 0.01991254212608,
+        "dram-fed-digital-hbm3": 0.01991254212608,
+        "nvm-resident-digital": 0.01991254212608,
+        "norn-hybrid": 0.005146727809024
+      },
+      "provenance": "estimated"
+    },
+    {
+      "variant": "D1+D2",
+      "variant_description": "plus the embedding matrix is a lookup, not a streamed matmul.",
+      "model": "gpt2-125m",
+      "batch": 1,
+      "dram_fed_j_per_step": 0.012932230471679998,
+      "dram_fed_hbm3_j_per_step": 0.0032553843916799993,
+      "nvm_resident_j_per_step": 0.00020777703167999999,
+      "norn_hybrid_j_per_step": 0.00013451809315107922,
+      "norn_vs_dram": 96.13747986418171,
+      "norn_vs_dram_hbm3": 24.200345956612914,
+      "norn_vs_nvm_digital": 1.5446028620599208,
+      "nvm_vs_dram": 62.24090491193988,
+      "macs_charged": {
+        "dram_fed": 161280768,
+        "nvm_resident": 161280768,
+        "norn_hybrid": 161280768
+      },
+      "macs_identical_across_archs": true,
+      "hybrid_digital_weight_macs_charged": 66908928,
+      "hybrid_digital_weight_macs_owed": 66908928,
+      "components_j": {
+        "dram-fed-digital": {
+          "dram_weight_stream": 0.009882562559999999,
+          "dram_kv_stream": 0.00301989888,
+          "digital_mac": 2.580492288e-05,
+          "digital_sram_activation": 9.216e-08,
+          "controller": 3.8719488e-06
+        },
+        "dram-fed-digital-hbm3": {
+          "dram_weight_stream": 0.0024706406399999997,
+          "dram_kv_stream": 0.00075497472,
+          "digital_mac": 2.580492288e-05,
+          "digital_sram_activation": 9.216e-08,
+          "controller": 3.8719488e-06
+        },
+        "nvm-resident-digital": {
+          "lora_memory_nvm_read": 0.00015441503999999998,
+          "digital_mac": 2.580492288e-05,
+          "digital_sram_kv": 2.359296e-05,
+          "digital_sram_activation": 9.216e-08,
+          "controller": 3.8719488e-06
+        },
+        "norn-hybrid": {
+          "dac": 1.179648e-08,
+          "adc": 4.718592e-07,
+          "crossbar": 1.9542489461843567e-07,
+          "tia": 9.447753646080001e-08,
+          "digital_mac_offcrossbar": 1.070542848e-05,
+          "digital_mac_attention_scores": 6.03979776e-06,
+          "digital_sram_nvm_read": 8.363616e-05,
+          "digital_sram_kv": 2.359296e-05,
+          "controller": 3.8719488e-06,
+          "serdes": 5.89824e-06
+        }
+      },
+      "latency_s_per_step": {
+        "dram-fed-digital": 8.0714112e-05,
+        "dram-fed-digital-hbm3": 8.0714112e-05,
+        "nvm-resident-digital": 3.22561536e-06,
+        "norn-hybrid": 2.170039296e-06
+      },
+      "provenance": "estimated"
+    },
+    {
+      "variant": "D1+D2",
+      "variant_description": "plus the embedding matrix is a lookup, not a streamed matmul.",
+      "model": "gpt2-125m",
+      "batch": 8,
+      "dram_fed_j_per_step": 0.034279905853440006,
+      "dram_fed_hbm3_j_per_step": 0.00874859065344,
+      "nvm_resident_j_per_step": 0.00058131097344,
+      "norn_hybrid_j_per_step": 0.0010761447452086337,
+      "norn_vs_dram": 31.854363463712414,
+      "norn_vs_dram_hbm3": 8.12956685649559,
+      "norn_vs_nvm_digital": 0.5401791683025877,
+      "nvm_vs_dram": 58.96999612889332,
+      "macs_charged": {
+        "dram_fed": 1290246144,
+        "nvm_resident": 1290246144,
+        "norn_hybrid": 1290246144
+      },
+      "macs_identical_across_archs": true,
+      "hybrid_digital_weight_macs_charged": 535271424,
+      "hybrid_digital_weight_macs_owed": 535271424,
+      "components_j": {
+        "dram-fed-digital": {
+          "dram_weight_stream": 0.009882562559999999,
+          "dram_kv_stream": 0.02415919104,
+          "digital_mac": 0.00020643938304,
+          "digital_sram_activation": 7.3728e-07,
+          "controller": 3.09755904e-05
+        },
+        "dram-fed-digital-hbm3": {
+          "dram_weight_stream": 0.0024706406399999997,
+          "dram_kv_stream": 0.00603979776,
+          "digital_mac": 0.00020643938304,
+          "digital_sram_activation": 7.3728e-07,
+          "controller": 3.09755904e-05
+        },
+        "nvm-resident-digital": {
+          "lora_memory_nvm_read": 0.00015441503999999998,
+          "digital_mac": 0.00020643938304,
+          "digital_sram_kv": 0.00018874368,
+          "digital_sram_activation": 7.3728e-07,
+          "controller": 3.09755904e-05
+        },
+        "norn-hybrid": {
+          "dac": 9.437184e-08,
+          "adc": 3.7748736e-06,
+          "crossbar": 1.5633991569474854e-06,
+          "tia": 7.558202916864001e-07,
+          "digital_mac_offcrossbar": 8.564342784e-05,
+          "digital_mac_attention_scores": 4.831838208e-05,
+          "digital_sram_nvm_read": 0.00066908928,
+          "digital_sram_kv": 0.00018874368,
+          "controller": 3.09755904e-05,
+          "serdes": 4.718592e-05
+        }
+      },
+      "latency_s_per_step": {
+        "dram-fed-digital": 0.000213350784,
+        "dram-fed-digital-hbm3": 0.000213350784,
+        "nvm-resident-digital": 2.580492288e-05,
+        "norn-hybrid": 1.6822112255999996e-05
+      },
+      "provenance": "estimated"
+    },
+    {
+      "variant": "D1+D2",
+      "variant_description": "plus the embedding matrix is a lookup, not a streamed matmul.",
+      "model": "gpt2-125m",
+      "batch": 32,
+      "dram_fed_j_per_step": 0.10747193573375999,
+      "dram_fed_hbm3_j_per_step": 0.02758244069376,
+      "nvm_resident_j_per_step": 0.0018619987737600002,
+      "norn_hybrid_j_per_step": 0.004304578980834535,
+      "norn_vs_dram": 24.96688670651926,
+      "norn_vs_dram_hbm3": 6.407697667197304,
+      "norn_vs_nvm_digital": 0.432562343971445,
+      "nvm_vs_dram": 57.718585666272,
+      "macs_charged": {
+        "dram_fed": 5160984576,
+        "nvm_resident": 5160984576,
+        "norn_hybrid": 5160984576
+      },
+      "macs_identical_across_archs": true,
+      "hybrid_digital_weight_macs_charged": 2141085696,
+      "hybrid_digital_weight_macs_owed": 2141085696,
+      "components_j": {
+        "dram-fed-digital": {
+          "dram_weight_stream": 0.009882562559999999,
+          "dram_kv_stream": 0.09663676416,
+          "digital_mac": 0.00082575753216,
+          "digital_sram_activation": 2.94912e-06,
+          "controller": 0.0001239023616
+        },
+        "dram-fed-digital-hbm3": {
+          "dram_weight_stream": 0.0024706406399999997,
+          "dram_kv_stream": 0.02415919104,
+          "digital_mac": 0.00082575753216,
+          "digital_sram_activation": 2.94912e-06,
+          "controller": 0.0001239023616
+        },
+        "nvm-resident-digital": {
+          "lora_memory_nvm_read": 0.00015441503999999998,
+          "digital_mac": 0.00082575753216,
+          "digital_sram_kv": 0.00075497472,
+          "digital_sram_activation": 2.94912e-06,
+          "controller": 0.0001239023616
+        },
+        "norn-hybrid": {
+          "dac": 3.7748736e-07,
+          "adc": 1.50994944e-05,
+          "crossbar": 6.2535966277899415e-06,
+          "tia": 3.0232811667456003e-06,
+          "digital_mac_offcrossbar": 0.00034257371136,
+          "digital_mac_attention_scores": 0.00019327352832,
+          "digital_sram_nvm_read": 0.00267635712,
+          "digital_sram_kv": 0.00075497472,
+          "controller": 0.0001239023616,
+          "serdes": 0.00018874368
+        }
+      },
+      "latency_s_per_step": {
+        "dram-fed-digital": 0.000668105088,
+        "dram-fed-digital-hbm3": 0.000668105088,
+        "nvm-resident-digital": 0.00010321969152,
+        "norn-hybrid": 6.7057790976e-05
+      },
+      "provenance": "estimated"
+    },
+    {
+      "variant": "D1+D2",
+      "variant_description": "plus the embedding matrix is a lookup, not a streamed matmul.",
+      "model": "gpt2-125m",
+      "batch": 128,
+      "dram_fed_j_per_step": 0.4002400552550399,
+      "dram_fed_hbm3_j_per_step": 0.10291784085504,
+      "nvm_resident_j_per_step": 0.00698474997504,
+      "norn_hybrid_j_per_step": 0.01721831592333814,
+      "norn_vs_dram": 23.245017517220976,
+      "norn_vs_dram_hbm3": 5.977230369872733,
+      "norn_vs_nvm_digital": 0.40565813788865923,
+      "nvm_vs_dram": 57.30198742765275,
+      "macs_charged": {
+        "dram_fed": 20643938304,
+        "nvm_resident": 20643938304,
+        "norn_hybrid": 20643938304
+      },
+      "macs_identical_across_archs": true,
+      "hybrid_digital_weight_macs_charged": 8564342784,
+      "hybrid_digital_weight_macs_owed": 8564342784,
+      "components_j": {
+        "dram-fed-digital": {
+          "dram_weight_stream": 0.009882562559999999,
+          "dram_kv_stream": 0.38654705664,
+          "digital_mac": 0.00330303012864,
+          "digital_sram_activation": 1.179648e-05,
+          "controller": 0.0004956094464
+        },
+        "dram-fed-digital-hbm3": {
+          "dram_weight_stream": 0.0024706406399999997,
+          "dram_kv_stream": 0.09663676416,
+          "digital_mac": 0.00330303012864,
+          "digital_sram_activation": 1.179648e-05,
+          "controller": 0.0004956094464
+        },
+        "nvm-resident-digital": {
+          "lora_memory_nvm_read": 0.00015441503999999998,
+          "digital_mac": 0.00330303012864,
+          "digital_sram_kv": 0.00301989888,
+          "digital_sram_activation": 1.179648e-05,
+          "controller": 0.0004956094464
+        },
+        "norn-hybrid": {
+          "dac": 1.50994944e-06,
+          "adc": 6.03979776e-05,
+          "crossbar": 2.5014386511159766e-05,
+          "tia": 1.2093124666982401e-05,
+          "digital_mac_offcrossbar": 0.00137029484544,
+          "digital_mac_attention_scores": 0.00077309411328,
+          "digital_sram_nvm_read": 0.01070542848,
+          "digital_sram_kv": 0.00301989888,
+          "controller": 0.0004956094464,
+          "serdes": 0.00075497472
+        }
+      },
+      "latency_s_per_step": {
+        "dram-fed-digital": 0.002487122304,
+        "dram-fed-digital-hbm3": 0.002487122304,
+        "nvm-resident-digital": 0.00041287876608,
+        "norn-hybrid": 0.000268231163904
+      },
+      "provenance": "estimated"
+    },
+    {
+      "variant": "D1+D2",
+      "variant_description": "plus the embedding matrix is a lookup, not a streamed matmul.",
+      "model": "llama-1.3b",
+      "batch": 1,
+      "dram_fed_j_per_step": 0.12025298935808,
+      "dram_fed_hbm3_j_per_step": 0.03025371127808,
+      "nvm_resident_j_per_step": 0.00200310775808,
+      "norn_hybrid_j_per_step": 0.0008716168665818716,
+      "norn_vs_dram": 137.9654226170078,
+      "norn_vs_dram_hbm3": 34.709873613073604,
+      "norn_vs_nvm_digital": 2.298151670624936,
+      "nvm_vs_dram": 60.033210331801506,
+      "macs_charged": {
+        "dram_fed": 1499987968,
+        "nvm_resident": 1499987968,
+        "norn_hybrid": 1499987968
+      },
+      "macs_identical_across_archs": true,
+      "hybrid_digital_weight_macs_charged": 468189184,
+      "hybrid_digital_weight_macs_owed": 468189184,
+      "components_j": {
+        "dram-fed-digital": {
+          "dram_weight_stream": 0.10389291008,
+          "dram_kv_stream": 0.01610612736,
+          "digital_mac": 0.00023999807488,
+          "digital_sram_activation": 4.9152e-07,
+          "controller": 1.3462323200000001e-05
+        },
+        "dram-fed-digital-hbm3": {
+          "dram_weight_stream": 0.02597322752,
+          "dram_kv_stream": 0.00402653184,
+          "digital_mac": 0.00023999807488,
+          "digital_sram_activation": 4.9152e-07,
+          "controller": 1.3462323200000001e-05
+        },
+        "nvm-resident-digital": {
+          "lora_memory_nvm_read": 0.00162332672,
+          "digital_mac": 0.00023999807488,
+          "digital_sram_kv": 0.00012582912,
+          "digital_sram_activation": 4.9152e-07,
+          "controller": 1.3462323200000001e-05
+        },
+        "norn-hybrid": {
+          "dac": 1.2976128e-07,
+          "adc": 5.1904512000000005e-06,
+          "crossbar": 2.1496738408027923e-06,
+          "tia": 1.0392529010688001e-06,
+          "digital_mac_offcrossbar": 7.491026944e-05,
+          "digital_mac_attention_scores": 3.221225472e-05,
+          "digital_sram_nvm_read": 0.00058523648,
+          "digital_sram_kv": 0.00012582912,
+          "controller": 1.3462323200000001e-05,
+          "serdes": 3.145728e-05
+        }
+      },
+      "latency_s_per_step": {
+        "dram-fed-digital": 0.0007503872,
+        "dram-fed-digital-hbm3": 0.0007503872,
+        "nvm-resident-digital": 3.24665344e-05,
+        "norn-hybrid": 1.3544087552e-05
+      },
+      "provenance": "estimated"
+    },
+    {
+      "variant": "D1+D2",
+      "variant_description": "plus the embedding matrix is a lookup, not a streamed matmul.",
+      "model": "llama-1.3b",
+      "batch": 8,
+      "dram_fed_j_per_step": 0.23477354430464,
+      "dram_fed_hbm3_j_per_step": 0.06021709758464,
+      "nvm_resident_j_per_step": 0.0046615750246399995,
+      "norn_hybrid_j_per_step": 0.006972934932654972,
+      "norn_vs_dram": 33.66925786230577,
+      "norn_vs_dram_hbm3": 8.635832424398101,
+      "norn_vs_nvm_digital": 0.6685240963327169,
+      "nvm_vs_dram": 50.36356661936829,
+      "macs_charged": {
+        "dram_fed": 11999903744,
+        "nvm_resident": 11999903744,
+        "norn_hybrid": 11999903744
+      },
+      "macs_identical_across_archs": true,
+      "hybrid_digital_weight_macs_charged": 3745513472,
+      "hybrid_digital_weight_macs_owed": 3745513472,
+      "components_j": {
+        "dram-fed-digital": {
+          "dram_weight_stream": 0.10389291008,
+          "dram_kv_stream": 0.12884901888,
+          "digital_mac": 0.00191998459904,
+          "digital_sram_activation": 3.93216e-06,
+          "controller": 0.00010769858560000001
+        },
+        "dram-fed-digital-hbm3": {
+          "dram_weight_stream": 0.02597322752,
+          "dram_kv_stream": 0.03221225472,
+          "digital_mac": 0.00191998459904,
+          "digital_sram_activation": 3.93216e-06,
+          "controller": 0.00010769858560000001
+        },
+        "nvm-resident-digital": {
+          "lora_memory_nvm_read": 0.00162332672,
+          "digital_mac": 0.00191998459904,
+          "digital_sram_kv": 0.00100663296,
+          "digital_sram_activation": 3.93216e-06,
+          "controller": 0.00010769858560000001
+        },
+        "norn-hybrid": {
+          "dac": 1.03809024e-06,
+          "adc": 4.1523609600000004e-05,
+          "crossbar": 1.719739072642234e-05,
+          "tia": 8.314023208550401e-06,
+          "digital_mac_offcrossbar": 0.00059928215552,
+          "digital_mac_attention_scores": 0.00025769803776,
+          "digital_sram_nvm_read": 0.00468189184,
+          "digital_sram_kv": 0.00100663296,
+          "controller": 0.00010769858560000001,
+          "serdes": 0.00025165824
+        }
+      },
+      "latency_s_per_step": {
+        "dram-fed-digital": 0.001457782784,
+        "dram-fed-digital-hbm3": 0.001457782784,
+        "nvm-resident-digital": 0.00023999807488,
+        "norn-hybrid": 0.000107276296192
+      },
+      "provenance": "estimated"
+    },
+    {
+      "variant": "D1+D2",
+      "variant_description": "plus the embedding matrix is a lookup, not a streamed matmul.",
+      "model": "llama-1.3b",
+      "batch": 32,
+      "dram_fed_j_per_step": 0.62741544697856,
+      "dram_fed_hbm3_j_per_step": 0.16294870777856,
+      "nvm_resident_j_per_step": 0.013776319938560001,
+      "norn_hybrid_j_per_step": 0.02789173973061989,
+      "norn_vs_dram": 22.49466878144484,
+      "norn_vs_dram_hbm3": 5.842185154182868,
+      "norn_vs_nvm_digital": 0.49392114194426495,
+      "nvm_vs_dram": 45.54303687608332,
+      "macs_charged": {
+        "dram_fed": 47999614976,
+        "nvm_resident": 47999614976,
+        "norn_hybrid": 47999614976
+      },
+      "macs_identical_across_archs": true,
+      "hybrid_digital_weight_macs_charged": 14982053888,
+      "hybrid_digital_weight_macs_owed": 14982053888,
+      "components_j": {
+        "dram-fed-digital": {
+          "dram_weight_stream": 0.10389291008,
+          "dram_kv_stream": 0.51539607552,
+          "digital_mac": 0.00767993839616,
+          "digital_sram_activation": 1.572864e-05,
+          "controller": 0.00043079434240000003
+        },
+        "dram-fed-digital-hbm3": {
+          "dram_weight_stream": 0.02597322752,
+          "dram_kv_stream": 0.12884901888,
+          "digital_mac": 0.00767993839616,
+          "digital_sram_activation": 1.572864e-05,
+          "controller": 0.00043079434240000003
+        },
+        "nvm-resident-digital": {
+          "lora_memory_nvm_read": 0.00162332672,
+          "digital_mac": 0.00767993839616,
+          "digital_sram_kv": 0.00402653184,
+          "digital_sram_activation": 1.572864e-05,
+          "controller": 0.00043079434240000003
+        },
+        "norn-hybrid": {
+          "dac": 4.15236096e-06,
+          "adc": 0.00016609443840000002,
+          "crossbar": 6.878956290568935e-05,
+          "tia": 3.3256092834201604e-05,
+          "digital_mac_offcrossbar": 0.00239712862208,
+          "digital_mac_attention_scores": 0.00103079215104,
+          "digital_sram_nvm_read": 0.01872756736,
+          "digital_sram_kv": 0.00402653184,
+          "controller": 0.00043079434240000003,
+          "serdes": 0.00100663296
+        }
+      },
+      "latency_s_per_step": {
+        "dram-fed-digital": 0.003883139072,
+        "dram-fed-digital-hbm3": 0.003883139072,
+        "nvm-resident-digital": 0.00095999229952,
+        "norn-hybrid": 0.000428643868672
+      },
+      "provenance": "estimated"
+    },
+    {
+      "variant": "D1+D2",
+      "variant_description": "plus the embedding matrix is a lookup, not a streamed matmul.",
+      "model": "llama-1.3b",
+      "batch": 128,
+      "dram_fed_j_per_step": 2.19798305767424,
+      "dram_fed_hbm3_j_per_step": 0.5738751485542399,
+      "nvm_resident_j_per_step": 0.05023529959424,
+      "norn_hybrid_j_per_step": 0.11156695892247956,
+      "norn_vs_dram": 19.70102151122961,
+      "norn_vs_dram_hbm3": 5.14377333662906,
+      "norn_vs_nvm_digital": 0.4502704033471519,
+      "nvm_vs_dram": 43.75375633126037,
+      "macs_charged": {
+        "dram_fed": 191998459904,
+        "nvm_resident": 191998459904,
+        "norn_hybrid": 191998459904
+      },
+      "macs_identical_across_archs": true,
+      "hybrid_digital_weight_macs_charged": 59928215552,
+      "hybrid_digital_weight_macs_owed": 59928215552,
+      "components_j": {
+        "dram-fed-digital": {
+          "dram_weight_stream": 0.10389291008,
+          "dram_kv_stream": 2.06158430208,
+          "digital_mac": 0.03071975358464,
+          "digital_sram_activation": 6.291456e-05,
+          "controller": 0.0017231773696000001
+        },
+        "dram-fed-digital-hbm3": {
+          "dram_weight_stream": 0.02597322752,
+          "dram_kv_stream": 0.51539607552,
+          "digital_mac": 0.03071975358464,
+          "digital_sram_activation": 6.291456e-05,
+          "controller": 0.0017231773696000001
+        },
+        "nvm-resident-digital": {
+          "lora_memory_nvm_read": 0.00162332672,
+          "digital_mac": 0.03071975358464,
+          "digital_sram_kv": 0.01610612736,
+          "digital_sram_activation": 6.291456e-05,
+          "controller": 0.0017231773696000001
+        },
+        "norn-hybrid": {
+          "dac": 1.660944384e-05,
+          "adc": 0.0006643777536000001,
+          "crossbar": 0.0002751582516227574,
+          "tia": 0.00013302437133680642,
+          "digital_mac_offcrossbar": 0.00958851448832,
+          "digital_mac_attention_scores": 0.00412316860416,
+          "digital_sram_nvm_read": 0.07491026944,
+          "digital_sram_kv": 0.01610612736,
+          "controller": 0.0017231773696000001,
+          "serdes": 0.00402653184
+        }
+      },
+      "latency_s_per_step": {
+        "dram-fed-digital": 0.013584564224,
+        "dram-fed-digital-hbm3": 0.013584564224,
+        "nvm-resident-digital": 0.00383996919808,
+        "norn-hybrid": 0.001714575474688
+      },
+      "provenance": "estimated"
+    },
+    {
+      "variant": "D1+D2",
+      "variant_description": "plus the embedding matrix is a lookup, not a streamed matmul.",
+      "model": "llama-7b",
+      "batch": 1,
+      "dram_fed_j_per_step": 0.5808317091020799,
+      "dram_fed_hbm3_j_per_step": 0.14615501406207998,
+      "nvm_resident_j_per_step": 0.01023466078208,
+      "norn_hybrid_j_per_step": 0.0024266212955472493,
+      "norn_vs_dram": 239.3582015322631,
+      "norn_vs_dram_hbm3": 60.22984069672035,
+      "norn_vs_nvm_digital": 4.217658849718406,
+      "nvm_vs_dram": 56.751437245391244,
+      "macs_charged": {
+        "dram_fed": 7647264768,
+        "nvm_resident": 7647264768,
+        "norn_hybrid": 7647264768
+      },
+      "macs_identical_across_archs": true,
+      "hybrid_digital_weight_macs_charged": 1473249280,
+      "hybrid_digital_weight_macs_owed": 1473249280,
+      "components_j": {
+        "dram-fed-digital": {
+          "dram_weight_stream": 0.56883150848,
+          "dram_kv_stream": 0.01073741824,
+          "digital_mac": 0.00122356236288,
+          "digital_sram_activation": 1.31072e-06,
+          "controller": 3.79092992e-05
+        },
+        "dram-fed-digital-hbm3": {
+          "dram_weight_stream": 0.14220787712,
+          "dram_kv_stream": 0.00268435456,
+          "digital_mac": 0.00122356236288,
+          "digital_sram_activation": 1.31072e-06,
+          "controller": 3.79092992e-05
+        },
+        "nvm-resident-digital": {
+          "lora_memory_nvm_read": 0.00888799232,
+          "digital_mac": 0.00122356236288,
+          "digital_sram_kv": 8.388608e-05,
+          "digital_sram_activation": 1.31072e-06,
+          "controller": 3.79092992e-05
+        },
+        "norn-hybrid": {
+          "dac": 8.8080384e-07,
+          "adc": 3.52321536e-05,
+          "crossbar": 1.4591725464843197e-05,
+          "tia": 7.054322722406401e-06,
+          "digital_mac_offcrossbar": 0.0002357198848,
+          "digital_mac_attention_scores": 8.589934592e-05,
+          "digital_sram_nvm_read": 0.0018415615999999998,
+          "digital_sram_kv": 8.388608e-05,
+          "controller": 3.79092992e-05,
+          "serdes": 8.388608e-05
+        }
+      },
+      "latency_s_per_step": {
+        "dram-fed-digital": 0.003623354368,
+        "dram-fed-digital-hbm3": 0.003623354368,
+        "nvm-resident-digital": 0.0001777598464,
+        "norn-hybrid": 4.0407433216e-05
+      },
+      "provenance": "estimated"
+    },
+    {
+      "variant": "D1+D2",
+      "variant_description": "plus the embedding matrix is a lookup, not a streamed matmul.",
+      "model": "llama-7b",
+      "batch": 8,
+      "dram_fed_j_per_step": 0.66483311345664,
+      "dram_fed_hbm3_j_per_step": 0.17378497265664003,
+      "nvm_resident_j_per_step": 0.01966134001664,
+      "norn_hybrid_j_per_step": 0.019412970364377995,
+      "norn_vs_dram": 34.24685151101768,
+      "norn_vs_dram_hbm3": 8.952003191408995,
+      "norn_vs_nvm_digital": 1.0127940056364457,
+      "nvm_vs_dram": 33.81423203576008,
+      "macs_charged": {
+        "dram_fed": 61178118144,
+        "nvm_resident": 61178118144,
+        "norn_hybrid": 61178118144
+      },
+      "macs_identical_across_archs": true,
+      "hybrid_digital_weight_macs_charged": 11785994240,
+      "hybrid_digital_weight_macs_owed": 11785994240,
+      "components_j": {
+        "dram-fed-digital": {
+          "dram_weight_stream": 0.56883150848,
+          "dram_kv_stream": 0.08589934592,
+          "digital_mac": 0.00978849890304,
+          "digital_sram_activation": 1.048576e-05,
+          "controller": 0.0003032743936
+        },
+        "dram-fed-digital-hbm3": {
+          "dram_weight_stream": 0.14220787712,
+          "dram_kv_stream": 0.02147483648,
+          "digital_mac": 0.00978849890304,
+          "digital_sram_activation": 1.048576e-05,
+          "controller": 0.0003032743936
+        },
+        "nvm-resident-digital": {
+          "lora_memory_nvm_read": 0.00888799232,
+          "digital_mac": 0.00978849890304,
+          "digital_sram_kv": 0.00067108864,
+          "digital_sram_activation": 1.048576e-05,
+          "controller": 0.0003032743936
+        },
+        "norn-hybrid": {
+          "dac": 7.04643072e-06,
+          "adc": 0.0002818572288,
+          "crossbar": 0.00011673380371874558,
+          "tia": 5.643458177925121e-05,
+          "digital_mac_offcrossbar": 0.0018857590784,
+          "digital_mac_attention_scores": 0.00068719476736,
+          "digital_sram_nvm_read": 0.014732492799999998,
+          "digital_sram_kv": 0.00067108864,
+          "controller": 0.0003032743936,
+          "serdes": 0.00067108864
+        }
+      },
+      "latency_s_per_step": {
+        "dram-fed-digital": 0.004100456448,
+        "dram-fed-digital-hbm3": 0.004100456448,
+        "nvm-resident-digital": 0.00122356236288,
+        "norn-hybrid": 0.000321824260096
+      },
+      "provenance": "estimated"
+    },
+    {
+      "variant": "D1+D2",
+      "variant_description": "plus the embedding matrix is a lookup, not a streamed matmul.",
+      "model": "llama-7b",
+      "batch": 32,
+      "dram_fed_j_per_step": 0.95283792838656,
+      "dram_fed_hbm3_j_per_step": 0.26851625926656,
+      "nvm_resident_j_per_step": 0.051981383106559996,
+      "norn_hybrid_j_per_step": 0.07765188145751198,
+      "norn_vs_dram": 12.27063543731281,
+      "norn_vs_dram_hbm3": 3.4579491729827745,
+      "norn_vs_nvm_digital": 0.669415629484807,
+      "nvm_vs_dram": 18.33036890213706,
+      "macs_charged": {
+        "dram_fed": 244712472576,
+        "nvm_resident": 244712472576,
+        "norn_hybrid": 244712472576
+      },
+      "macs_identical_across_archs": true,
+      "hybrid_digital_weight_macs_charged": 47143976960,
+      "hybrid_digital_weight_macs_owed": 47143976960,
+      "components_j": {
+        "dram-fed-digital": {
+          "dram_weight_stream": 0.56883150848,
+          "dram_kv_stream": 0.34359738368,
+          "digital_mac": 0.03915399561216,
+          "digital_sram_activation": 4.194304e-05,
+          "controller": 0.0012130975744
+        },
+        "dram-fed-digital-hbm3": {
+          "dram_weight_stream": 0.14220787712,
+          "dram_kv_stream": 0.08589934592,
+          "digital_mac": 0.03915399561216,
+          "digital_sram_activation": 4.194304e-05,
+          "controller": 0.0012130975744
+        },
+        "nvm-resident-digital": {
+          "lora_memory_nvm_read": 0.00888799232,
+          "digital_mac": 0.03915399561216,
+          "digital_sram_kv": 0.00268435456,
+          "digital_sram_activation": 4.194304e-05,
+          "controller": 0.0012130975744
+        },
+        "norn-hybrid": {
+          "dac": 2.818572288e-05,
+          "adc": 0.0011274289152,
+          "crossbar": 0.0004669352148749823,
+          "tia": 0.00022573832711700483,
+          "digital_mac_offcrossbar": 0.0075430363136,
+          "digital_mac_attention_scores": 0.00274877906944,
+          "digital_sram_nvm_read": 0.05892997119999999,
+          "digital_sram_kv": 0.00268435456,
+          "controller": 0.0012130975744,
+          "serdes": 0.00268435456
+        }
+      },
+      "latency_s_per_step": {
+        "dram-fed-digital": 0.005736235008,
+        "dram-fed-digital-hbm3": 0.005736235008,
+        "nvm-resident-digital": 0.00489424945152,
+        "norn-hybrid": 0.001286681952256
+      },
+      "provenance": "estimated"
+    },
+    {
+      "variant": "D1+D2",
+      "variant_description": "plus the embedding matrix is a lookup, not a streamed matmul.",
+      "model": "llama-7b",
+      "batch": 128,
+      "dram_fed_j_per_step": 2.1048571881062403,
+      "dram_fed_hbm3_j_per_step": 0.64744140570624,
+      "nvm_resident_j_per_step": 0.18126155546624,
+      "norn_hybrid_j_per_step": 0.3106075258300479,
+      "norn_vs_dram": 6.776581418886593,
+      "norn_vs_dram_hbm3": 2.08443566837622,
+      "norn_vs_nvm_digital": 0.5835710354468975,
+      "nvm_vs_dram": 11.612264843982707,
+      "macs_charged": {
+        "dram_fed": 978849890304,
+        "nvm_resident": 978849890304,
+        "norn_hybrid": 978849890304
+      },
+      "macs_identical_across_archs": true,
+      "hybrid_digital_weight_macs_charged": 188575907840,
+      "hybrid_digital_weight_macs_owed": 188575907840,
+      "components_j": {
+        "dram-fed-digital": {
+          "dram_weight_stream": 0.56883150848,
+          "dram_kv_stream": 1.37438953472,
+          "digital_mac": 0.15661598244864,
+          "digital_sram_activation": 0.00016777216,
+          "controller": 0.0048523902976
+        },
+        "dram-fed-digital-hbm3": {
+          "dram_weight_stream": 0.14220787712,
+          "dram_kv_stream": 0.34359738368,
+          "digital_mac": 0.15661598244864,
+          "digital_sram_activation": 0.00016777216,
+          "controller": 0.0048523902976
+        },
+        "nvm-resident-digital": {
+          "lora_memory_nvm_read": 0.00888799232,
+          "digital_mac": 0.15661598244864,
+          "digital_sram_kv": 0.01073741824,
+          "digital_sram_activation": 0.00016777216,
+          "controller": 0.0048523902976
+        },
+        "norn-hybrid": {
+          "dac": 0.00011274289152,
+          "adc": 0.0045097156608,
+          "crossbar": 0.0018677408594999292,
+          "tia": 0.0009029533084680193,
+          "digital_mac_offcrossbar": 0.0301721452544,
+          "digital_mac_attention_scores": 0.01099511627776,
+          "digital_sram_nvm_read": 0.23571988479999997,
+          "digital_sram_kv": 0.01073741824,
+          "controller": 0.0048523902976,
+          "serdes": 0.01073741824
+        }
+      },
+      "latency_s_per_step": {
+        "dram-fed-digital": 0.01957699780608,
+        "dram-fed-digital-hbm3": 0.01957699780608,
+        "nvm-resident-digital": 0.01957699780608,
+        "norn-hybrid": 0.005146727809024
+      },
+      "provenance": "estimated"
+    },
+    {
+      "variant": "D1+D2+D3",
+      "variant_description": "plus one NVM weight read per decode step for both machines (equal dataflow). This is this audit's fair baseline.",
+      "model": "gpt2-125m",
+      "batch": 1,
+      "dram_fed_j_per_step": 0.012932230471679998,
+      "dram_fed_hbm3_j_per_step": 0.0032553843916799993,
+      "nvm_resident_j_per_step": 0.00020777703167999999,
+      "norn_hybrid_j_per_step": 0.00013451809315107922,
+      "norn_vs_dram": 96.13747986418171,
+      "norn_vs_dram_hbm3": 24.200345956612914,
+      "norn_vs_nvm_digital": 1.5446028620599208,
+      "nvm_vs_dram": 62.24090491193988,
+      "macs_charged": {
+        "dram_fed": 161280768,
+        "nvm_resident": 161280768,
+        "norn_hybrid": 161280768
+      },
+      "macs_identical_across_archs": true,
+      "hybrid_digital_weight_macs_charged": 66908928,
+      "hybrid_digital_weight_macs_owed": 66908928,
+      "components_j": {
+        "dram-fed-digital": {
+          "dram_weight_stream": 0.009882562559999999,
+          "dram_kv_stream": 0.00301989888,
+          "digital_mac": 2.580492288e-05,
+          "digital_sram_activation": 9.216e-08,
+          "controller": 3.8719488e-06
+        },
+        "dram-fed-digital-hbm3": {
+          "dram_weight_stream": 0.0024706406399999997,
+          "dram_kv_stream": 0.00075497472,
+          "digital_mac": 2.580492288e-05,
+          "digital_sram_activation": 9.216e-08,
+          "controller": 3.8719488e-06
+        },
+        "nvm-resident-digital": {
+          "lora_memory_nvm_read": 0.00015441503999999998,
+          "digital_mac": 2.580492288e-05,
+          "digital_sram_kv": 2.359296e-05,
+          "digital_sram_activation": 9.216e-08,
+          "controller": 3.8719488e-06
+        },
+        "norn-hybrid": {
+          "dac": 1.179648e-08,
+          "adc": 4.718592e-07,
+          "crossbar": 1.9542489461843567e-07,
+          "tia": 9.447753646080001e-08,
+          "digital_mac_offcrossbar": 1.070542848e-05,
+          "digital_mac_attention_scores": 6.03979776e-06,
+          "digital_sram_nvm_read": 8.363616e-05,
+          "digital_sram_kv": 2.359296e-05,
+          "controller": 3.8719488e-06,
+          "serdes": 5.89824e-06
+        }
+      },
+      "latency_s_per_step": {
+        "dram-fed-digital": 8.0714112e-05,
+        "dram-fed-digital-hbm3": 8.0714112e-05,
+        "nvm-resident-digital": 3.22561536e-06,
+        "norn-hybrid": 2.170039296e-06
+      },
+      "provenance": "estimated"
+    },
+    {
+      "variant": "D1+D2+D3",
+      "variant_description": "plus one NVM weight read per decode step for both machines (equal dataflow). This is this audit's fair baseline.",
+      "model": "gpt2-125m",
+      "batch": 8,
+      "dram_fed_j_per_step": 0.034279905853440006,
+      "dram_fed_hbm3_j_per_step": 0.00874859065344,
+      "nvm_resident_j_per_step": 0.00058131097344,
+      "norn_hybrid_j_per_step": 0.0004906916252086339,
+      "norn_vs_dram": 69.86038500018165,
+      "norn_vs_dram_hbm3": 17.829101219569917,
+      "norn_vs_nvm_digital": 1.1846767777885678,
+      "nvm_vs_dram": 58.96999612889332,
+      "macs_charged": {
+        "dram_fed": 1290246144,
+        "nvm_resident": 1290246144,
+        "norn_hybrid": 1290246144
+      },
+      "macs_identical_across_archs": true,
+      "hybrid_digital_weight_macs_charged": 535271424,
+      "hybrid_digital_weight_macs_owed": 535271424,
+      "components_j": {
+        "dram-fed-digital": {
+          "dram_weight_stream": 0.009882562559999999,
+          "dram_kv_stream": 0.02415919104,
+          "digital_mac": 0.00020643938304,
+          "digital_sram_activation": 7.3728e-07,
+          "controller": 3.09755904e-05
+        },
+        "dram-fed-digital-hbm3": {
+          "dram_weight_stream": 0.0024706406399999997,
+          "dram_kv_stream": 0.00603979776,
+          "digital_mac": 0.00020643938304,
+          "digital_sram_activation": 7.3728e-07,
+          "controller": 3.09755904e-05
+        },
+        "nvm-resident-digital": {
+          "lora_memory_nvm_read": 0.00015441503999999998,
+          "digital_mac": 0.00020643938304,
+          "digital_sram_kv": 0.00018874368,
+          "digital_sram_activation": 7.3728e-07,
+          "controller": 3.09755904e-05
+        },
+        "norn-hybrid": {
+          "dac": 9.437184e-08,
+          "adc": 3.7748736e-06,
+          "crossbar": 1.5633991569474854e-06,
+          "tia": 7.558202916864001e-07,
+          "digital_mac_offcrossbar": 8.564342784e-05,
+          "digital_mac_attention_scores": 4.831838208e-05,
+          "digital_sram_nvm_read": 8.363616e-05,
+          "digital_sram_kv": 0.00018874368,
+          "controller": 3.09755904e-05,
+          "serdes": 4.718592e-05
+        }
+      },
+      "latency_s_per_step": {
+        "dram-fed-digital": 0.000213350784,
+        "dram-fed-digital-hbm3": 0.000213350784,
+        "nvm-resident-digital": 2.580492288e-05,
+        "norn-hybrid": 1.6822112255999996e-05
+      },
+      "provenance": "estimated"
+    },
+    {
+      "variant": "D1+D2+D3",
+      "variant_description": "plus one NVM weight read per decode step for both machines (equal dataflow). This is this audit's fair baseline.",
+      "model": "gpt2-125m",
+      "batch": 32,
+      "dram_fed_j_per_step": 0.10747193573375999,
+      "dram_fed_hbm3_j_per_step": 0.02758244069376,
+      "nvm_resident_j_per_step": 0.0018619987737600002,
+      "norn_hybrid_j_per_step": 0.0017118580208345354,
+      "norn_vs_dram": 62.78086992364421,
+      "norn_vs_dram_hbm3": 16.11257496711876,
+      "norn_vs_nvm_digital": 1.0877063115621415,
+      "nvm_vs_dram": 57.718585666272,
+      "macs_charged": {
+        "dram_fed": 5160984576,
+        "nvm_resident": 5160984576,
+        "norn_hybrid": 5160984576
+      },
+      "macs_identical_across_archs": true,
+      "hybrid_digital_weight_macs_charged": 2141085696,
+      "hybrid_digital_weight_macs_owed": 2141085696,
+      "components_j": {
+        "dram-fed-digital": {
+          "dram_weight_stream": 0.009882562559999999,
+          "dram_kv_stream": 0.09663676416,
+          "digital_mac": 0.00082575753216,
+          "digital_sram_activation": 2.94912e-06,
+          "controller": 0.0001239023616
+        },
+        "dram-fed-digital-hbm3": {
+          "dram_weight_stream": 0.0024706406399999997,
+          "dram_kv_stream": 0.02415919104,
+          "digital_mac": 0.00082575753216,
+          "digital_sram_activation": 2.94912e-06,
+          "controller": 0.0001239023616
+        },
+        "nvm-resident-digital": {
+          "lora_memory_nvm_read": 0.00015441503999999998,
+          "digital_mac": 0.00082575753216,
+          "digital_sram_kv": 0.00075497472,
+          "digital_sram_activation": 2.94912e-06,
+          "controller": 0.0001239023616
+        },
+        "norn-hybrid": {
+          "dac": 3.7748736e-07,
+          "adc": 1.50994944e-05,
+          "crossbar": 6.2535966277899415e-06,
+          "tia": 3.0232811667456003e-06,
+          "digital_mac_offcrossbar": 0.00034257371136,
+          "digital_mac_attention_scores": 0.00019327352832,
+          "digital_sram_nvm_read": 8.363616e-05,
+          "digital_sram_kv": 0.00075497472,
+          "controller": 0.0001239023616,
+          "serdes": 0.00018874368
+        }
+      },
+      "latency_s_per_step": {
+        "dram-fed-digital": 0.000668105088,
+        "dram-fed-digital-hbm3": 0.000668105088,
+        "nvm-resident-digital": 0.00010321969152,
+        "norn-hybrid": 6.7057790976e-05
+      },
+      "provenance": "estimated"
+    },
+    {
+      "variant": "D1+D2+D3",
+      "variant_description": "plus one NVM weight read per decode step for both machines (equal dataflow). This is this audit's fair baseline.",
+      "model": "gpt2-125m",
+      "batch": 128,
+      "dram_fed_j_per_step": 0.4002400552550399,
+      "dram_fed_hbm3_j_per_step": 0.10291784085504,
+      "nvm_resident_j_per_step": 0.00698474997504,
+      "norn_hybrid_j_per_step": 0.0065965236033381424,
+      "norn_vs_dram": 60.674391440439955,
+      "norn_vs_dram_hbm3": 15.60183015231824,
+      "norn_vs_nvm_digital": 1.0588531770742695,
+      "nvm_vs_dram": 57.30198742765275,
+      "macs_charged": {
+        "dram_fed": 20643938304,
+        "nvm_resident": 20643938304,
+        "norn_hybrid": 20643938304
+      },
+      "macs_identical_across_archs": true,
+      "hybrid_digital_weight_macs_charged": 8564342784,
+      "hybrid_digital_weight_macs_owed": 8564342784,
+      "components_j": {
+        "dram-fed-digital": {
+          "dram_weight_stream": 0.009882562559999999,
+          "dram_kv_stream": 0.38654705664,
+          "digital_mac": 0.00330303012864,
+          "digital_sram_activation": 1.179648e-05,
+          "controller": 0.0004956094464
+        },
+        "dram-fed-digital-hbm3": {
+          "dram_weight_stream": 0.0024706406399999997,
+          "dram_kv_stream": 0.09663676416,
+          "digital_mac": 0.00330303012864,
+          "digital_sram_activation": 1.179648e-05,
+          "controller": 0.0004956094464
+        },
+        "nvm-resident-digital": {
+          "lora_memory_nvm_read": 0.00015441503999999998,
+          "digital_mac": 0.00330303012864,
+          "digital_sram_kv": 0.00301989888,
+          "digital_sram_activation": 1.179648e-05,
+          "controller": 0.0004956094464
+        },
+        "norn-hybrid": {
+          "dac": 1.50994944e-06,
+          "adc": 6.03979776e-05,
+          "crossbar": 2.5014386511159766e-05,
+          "tia": 1.2093124666982401e-05,
+          "digital_mac_offcrossbar": 0.00137029484544,
+          "digital_mac_attention_scores": 0.00077309411328,
+          "digital_sram_nvm_read": 8.363616e-05,
+          "digital_sram_kv": 0.00301989888,
+          "controller": 0.0004956094464,
+          "serdes": 0.00075497472
+        }
+      },
+      "latency_s_per_step": {
+        "dram-fed-digital": 0.002487122304,
+        "dram-fed-digital-hbm3": 0.002487122304,
+        "nvm-resident-digital": 0.00041287876608,
+        "norn-hybrid": 0.000268231163904
+      },
+      "provenance": "estimated"
+    },
+    {
+      "variant": "D1+D2+D3",
+      "variant_description": "plus one NVM weight read per decode step for both machines (equal dataflow). This is this audit's fair baseline.",
+      "model": "llama-1.3b",
+      "batch": 1,
+      "dram_fed_j_per_step": 0.12025298935808,
+      "dram_fed_hbm3_j_per_step": 0.03025371127808,
+      "nvm_resident_j_per_step": 0.00200310775808,
+      "norn_hybrid_j_per_step": 0.0008716168665818716,
+      "norn_vs_dram": 137.9654226170078,
+      "norn_vs_dram_hbm3": 34.709873613073604,
+      "norn_vs_nvm_digital": 2.298151670624936,
+      "nvm_vs_dram": 60.033210331801506,
+      "macs_charged": {
+        "dram_fed": 1499987968,
+        "nvm_resident": 1499987968,
+        "norn_hybrid": 1499987968
+      },
+      "macs_identical_across_archs": true,
+      "hybrid_digital_weight_macs_charged": 468189184,
+      "hybrid_digital_weight_macs_owed": 468189184,
+      "components_j": {
+        "dram-fed-digital": {
+          "dram_weight_stream": 0.10389291008,
+          "dram_kv_stream": 0.01610612736,
+          "digital_mac": 0.00023999807488,
+          "digital_sram_activation": 4.9152e-07,
+          "controller": 1.3462323200000001e-05
+        },
+        "dram-fed-digital-hbm3": {
+          "dram_weight_stream": 0.02597322752,
+          "dram_kv_stream": 0.00402653184,
+          "digital_mac": 0.00023999807488,
+          "digital_sram_activation": 4.9152e-07,
+          "controller": 1.3462323200000001e-05
+        },
+        "nvm-resident-digital": {
+          "lora_memory_nvm_read": 0.00162332672,
+          "digital_mac": 0.00023999807488,
+          "digital_sram_kv": 0.00012582912,
+          "digital_sram_activation": 4.9152e-07,
+          "controller": 1.3462323200000001e-05
+        },
+        "norn-hybrid": {
+          "dac": 1.2976128e-07,
+          "adc": 5.1904512000000005e-06,
+          "crossbar": 2.1496738408027923e-06,
+          "tia": 1.0392529010688001e-06,
+          "digital_mac_offcrossbar": 7.491026944e-05,
+          "digital_mac_attention_scores": 3.221225472e-05,
+          "digital_sram_nvm_read": 0.00058523648,
+          "digital_sram_kv": 0.00012582912,
+          "controller": 1.3462323200000001e-05,
+          "serdes": 3.145728e-05
+        }
+      },
+      "latency_s_per_step": {
+        "dram-fed-digital": 0.0007503872,
+        "dram-fed-digital-hbm3": 0.0007503872,
+        "nvm-resident-digital": 3.24665344e-05,
+        "norn-hybrid": 1.3544087552e-05
+      },
+      "provenance": "estimated"
+    },
+    {
+      "variant": "D1+D2+D3",
+      "variant_description": "plus one NVM weight read per decode step for both machines (equal dataflow). This is this audit's fair baseline.",
+      "model": "llama-1.3b",
+      "batch": 8,
+      "dram_fed_j_per_step": 0.23477354430464,
+      "dram_fed_hbm3_j_per_step": 0.06021709758464,
+      "nvm_resident_j_per_step": 0.0046615750246399995,
+      "norn_hybrid_j_per_step": 0.0028762795726549727,
+      "norn_vs_dram": 81.62403492923687,
+      "norn_vs_dram_hbm3": 20.935759568412234,
+      "norn_vs_nvm_digital": 1.6206960786976266,
+      "nvm_vs_dram": 50.36356661936829,
+      "macs_charged": {
+        "dram_fed": 11999903744,
+        "nvm_resident": 11999903744,
+        "norn_hybrid": 11999903744
+      },
+      "macs_identical_across_archs": true,
+      "hybrid_digital_weight_macs_charged": 3745513472,
+      "hybrid_digital_weight_macs_owed": 3745513472,
+      "components_j": {
+        "dram-fed-digital": {
+          "dram_weight_stream": 0.10389291008,
+          "dram_kv_stream": 0.12884901888,
+          "digital_mac": 0.00191998459904,
+          "digital_sram_activation": 3.93216e-06,
+          "controller": 0.00010769858560000001
+        },
+        "dram-fed-digital-hbm3": {
+          "dram_weight_stream": 0.02597322752,
+          "dram_kv_stream": 0.03221225472,
+          "digital_mac": 0.00191998459904,
+          "digital_sram_activation": 3.93216e-06,
+          "controller": 0.00010769858560000001
+        },
+        "nvm-resident-digital": {
+          "lora_memory_nvm_read": 0.00162332672,
+          "digital_mac": 0.00191998459904,
+          "digital_sram_kv": 0.00100663296,
+          "digital_sram_activation": 3.93216e-06,
+          "controller": 0.00010769858560000001
+        },
+        "norn-hybrid": {
+          "dac": 1.03809024e-06,
+          "adc": 4.1523609600000004e-05,
+          "crossbar": 1.719739072642234e-05,
+          "tia": 8.314023208550401e-06,
+          "digital_mac_offcrossbar": 0.00059928215552,
+          "digital_mac_attention_scores": 0.00025769803776,
+          "digital_sram_nvm_read": 0.00058523648,
+          "digital_sram_kv": 0.00100663296,
+          "controller": 0.00010769858560000001,
+          "serdes": 0.00025165824
+        }
+      },
+      "latency_s_per_step": {
+        "dram-fed-digital": 0.001457782784,
+        "dram-fed-digital-hbm3": 0.001457782784,
+        "nvm-resident-digital": 0.00023999807488,
+        "norn-hybrid": 0.000107276296192
+      },
+      "provenance": "estimated"
+    },
+    {
+      "variant": "D1+D2+D3",
+      "variant_description": "plus one NVM weight read per decode step for both machines (equal dataflow). This is this audit's fair baseline.",
+      "model": "llama-1.3b",
+      "batch": 32,
+      "dram_fed_j_per_step": 0.62741544697856,
+      "dram_fed_hbm3_j_per_step": 0.16294870777856,
+      "nvm_resident_j_per_step": 0.013776319938560001,
+      "norn_hybrid_j_per_step": 0.009749408850619892,
+      "norn_vs_dram": 64.35420409501725,
+      "norn_vs_dram_hbm3": 16.713701340794557,
+      "norn_vs_nvm_digital": 1.4130415648415513,
+      "nvm_vs_dram": 45.54303687608332,
+      "macs_charged": {
+        "dram_fed": 47999614976,
+        "nvm_resident": 47999614976,
+        "norn_hybrid": 47999614976
+      },
+      "macs_identical_across_archs": true,
+      "hybrid_digital_weight_macs_charged": 14982053888,
+      "hybrid_digital_weight_macs_owed": 14982053888,
+      "components_j": {
+        "dram-fed-digital": {
+          "dram_weight_stream": 0.10389291008,
+          "dram_kv_stream": 0.51539607552,
+          "digital_mac": 0.00767993839616,
+          "digital_sram_activation": 1.572864e-05,
+          "controller": 0.00043079434240000003
+        },
+        "dram-fed-digital-hbm3": {
+          "dram_weight_stream": 0.02597322752,
+          "dram_kv_stream": 0.12884901888,
+          "digital_mac": 0.00767993839616,
+          "digital_sram_activation": 1.572864e-05,
+          "controller": 0.00043079434240000003
+        },
+        "nvm-resident-digital": {
+          "lora_memory_nvm_read": 0.00162332672,
+          "digital_mac": 0.00767993839616,
+          "digital_sram_kv": 0.00402653184,
+          "digital_sram_activation": 1.572864e-05,
+          "controller": 0.00043079434240000003
+        },
+        "norn-hybrid": {
+          "dac": 4.15236096e-06,
+          "adc": 0.00016609443840000002,
+          "crossbar": 6.878956290568935e-05,
+          "tia": 3.3256092834201604e-05,
+          "digital_mac_offcrossbar": 0.00239712862208,
+          "digital_mac_attention_scores": 0.00103079215104,
+          "digital_sram_nvm_read": 0.00058523648,
+          "digital_sram_kv": 0.00402653184,
+          "controller": 0.00043079434240000003,
+          "serdes": 0.00100663296
+        }
+      },
+      "latency_s_per_step": {
+        "dram-fed-digital": 0.003883139072,
+        "dram-fed-digital-hbm3": 0.003883139072,
+        "nvm-resident-digital": 0.00095999229952,
+        "norn-hybrid": 0.000428643868672
+      },
+      "provenance": "estimated"
+    },
+    {
+      "variant": "D1+D2+D3",
+      "variant_description": "plus one NVM weight read per decode step for both machines (equal dataflow). This is this audit's fair baseline.",
+      "model": "llama-1.3b",
+      "batch": 128,
+      "dram_fed_j_per_step": 2.19798305767424,
+      "dram_fed_hbm3_j_per_step": 0.5738751485542399,
+      "nvm_resident_j_per_step": 0.05023529959424,
+      "norn_hybrid_j_per_step": 0.03724192596247956,
+      "norn_vs_dram": 59.019049119228164,
+      "norn_vs_dram_hbm3": 15.409384281908695,
+      "norn_vs_nvm_digital": 1.3488910225763024,
+      "nvm_vs_dram": 43.75375633126037,
+      "macs_charged": {
+        "dram_fed": 191998459904,
+        "nvm_resident": 191998459904,
+        "norn_hybrid": 191998459904
+      },
+      "macs_identical_across_archs": true,
+      "hybrid_digital_weight_macs_charged": 59928215552,
+      "hybrid_digital_weight_macs_owed": 59928215552,
+      "components_j": {
+        "dram-fed-digital": {
+          "dram_weight_stream": 0.10389291008,
+          "dram_kv_stream": 2.06158430208,
+          "digital_mac": 0.03071975358464,
+          "digital_sram_activation": 6.291456e-05,
+          "controller": 0.0017231773696000001
+        },
+        "dram-fed-digital-hbm3": {
+          "dram_weight_stream": 0.02597322752,
+          "dram_kv_stream": 0.51539607552,
+          "digital_mac": 0.03071975358464,
+          "digital_sram_activation": 6.291456e-05,
+          "controller": 0.0017231773696000001
+        },
+        "nvm-resident-digital": {
+          "lora_memory_nvm_read": 0.00162332672,
+          "digital_mac": 0.03071975358464,
+          "digital_sram_kv": 0.01610612736,
+          "digital_sram_activation": 6.291456e-05,
+          "controller": 0.0017231773696000001
+        },
+        "norn-hybrid": {
+          "dac": 1.660944384e-05,
+          "adc": 0.0006643777536000001,
+          "crossbar": 0.0002751582516227574,
+          "tia": 0.00013302437133680642,
+          "digital_mac_offcrossbar": 0.00958851448832,
+          "digital_mac_attention_scores": 0.00412316860416,
+          "digital_sram_nvm_read": 0.00058523648,
+          "digital_sram_kv": 0.01610612736,
+          "controller": 0.0017231773696000001,
+          "serdes": 0.00402653184
+        }
+      },
+      "latency_s_per_step": {
+        "dram-fed-digital": 0.013584564224,
+        "dram-fed-digital-hbm3": 0.013584564224,
+        "nvm-resident-digital": 0.00383996919808,
+        "norn-hybrid": 0.001714575474688
+      },
+      "provenance": "estimated"
+    },
+    {
+      "variant": "D1+D2+D3",
+      "variant_description": "plus one NVM weight read per decode step for both machines (equal dataflow). This is this audit's fair baseline.",
+      "model": "llama-7b",
+      "batch": 1,
+      "dram_fed_j_per_step": 0.5808317091020799,
+      "dram_fed_hbm3_j_per_step": 0.14615501406207998,
+      "nvm_resident_j_per_step": 0.01023466078208,
+      "norn_hybrid_j_per_step": 0.0024266212955472493,
+      "norn_vs_dram": 239.3582015322631,
+      "norn_vs_dram_hbm3": 60.22984069672035,
+      "norn_vs_nvm_digital": 4.217658849718406,
+      "nvm_vs_dram": 56.751437245391244,
+      "macs_charged": {
+        "dram_fed": 7647264768,
+        "nvm_resident": 7647264768,
+        "norn_hybrid": 7647264768
+      },
+      "macs_identical_across_archs": true,
+      "hybrid_digital_weight_macs_charged": 1473249280,
+      "hybrid_digital_weight_macs_owed": 1473249280,
+      "components_j": {
+        "dram-fed-digital": {
+          "dram_weight_stream": 0.56883150848,
+          "dram_kv_stream": 0.01073741824,
+          "digital_mac": 0.00122356236288,
+          "digital_sram_activation": 1.31072e-06,
+          "controller": 3.79092992e-05
+        },
+        "dram-fed-digital-hbm3": {
+          "dram_weight_stream": 0.14220787712,
+          "dram_kv_stream": 0.00268435456,
+          "digital_mac": 0.00122356236288,
+          "digital_sram_activation": 1.31072e-06,
+          "controller": 3.79092992e-05
+        },
+        "nvm-resident-digital": {
+          "lora_memory_nvm_read": 0.00888799232,
+          "digital_mac": 0.00122356236288,
+          "digital_sram_kv": 8.388608e-05,
+          "digital_sram_activation": 1.31072e-06,
+          "controller": 3.79092992e-05
+        },
+        "norn-hybrid": {
+          "dac": 8.8080384e-07,
+          "adc": 3.52321536e-05,
+          "crossbar": 1.4591725464843197e-05,
+          "tia": 7.054322722406401e-06,
+          "digital_mac_offcrossbar": 0.0002357198848,
+          "digital_mac_attention_scores": 8.589934592e-05,
+          "digital_sram_nvm_read": 0.0018415615999999998,
+          "digital_sram_kv": 8.388608e-05,
+          "controller": 3.79092992e-05,
+          "serdes": 8.388608e-05
+        }
+      },
+      "latency_s_per_step": {
+        "dram-fed-digital": 0.003623354368,
+        "dram-fed-digital-hbm3": 0.003623354368,
+        "nvm-resident-digital": 0.0001777598464,
+        "norn-hybrid": 4.0407433216e-05
+      },
+      "provenance": "estimated"
+    },
+    {
+      "variant": "D1+D2+D3",
+      "variant_description": "plus one NVM weight read per decode step for both machines (equal dataflow). This is this audit's fair baseline.",
+      "model": "llama-7b",
+      "batch": 8,
+      "dram_fed_j_per_step": 0.66483311345664,
+      "dram_fed_hbm3_j_per_step": 0.17378497265664003,
+      "nvm_resident_j_per_step": 0.01966134001664,
+      "norn_hybrid_j_per_step": 0.006522039164377997,
+      "norn_vs_dram": 101.93638779230555,
+      "norn_vs_dram_hbm3": 26.64580329505179,
+      "norn_vs_nvm_digital": 3.0146001152562985,
+      "nvm_vs_dram": 33.81423203576008,
+      "macs_charged": {
+        "dram_fed": 61178118144,
+        "nvm_resident": 61178118144,
+        "norn_hybrid": 61178118144
+      },
+      "macs_identical_across_archs": true,
+      "hybrid_digital_weight_macs_charged": 11785994240,
+      "hybrid_digital_weight_macs_owed": 11785994240,
+      "components_j": {
+        "dram-fed-digital": {
+          "dram_weight_stream": 0.56883150848,
+          "dram_kv_stream": 0.08589934592,
+          "digital_mac": 0.00978849890304,
+          "digital_sram_activation": 1.048576e-05,
+          "controller": 0.0003032743936
+        },
+        "dram-fed-digital-hbm3": {
+          "dram_weight_stream": 0.14220787712,
+          "dram_kv_stream": 0.02147483648,
+          "digital_mac": 0.00978849890304,
+          "digital_sram_activation": 1.048576e-05,
+          "controller": 0.0003032743936
+        },
+        "nvm-resident-digital": {
+          "lora_memory_nvm_read": 0.00888799232,
+          "digital_mac": 0.00978849890304,
+          "digital_sram_kv": 0.00067108864,
+          "digital_sram_activation": 1.048576e-05,
+          "controller": 0.0003032743936
+        },
+        "norn-hybrid": {
+          "dac": 7.04643072e-06,
+          "adc": 0.0002818572288,
+          "crossbar": 0.00011673380371874558,
+          "tia": 5.643458177925121e-05,
+          "digital_mac_offcrossbar": 0.0018857590784,
+          "digital_mac_attention_scores": 0.00068719476736,
+          "digital_sram_nvm_read": 0.0018415615999999998,
+          "digital_sram_kv": 0.00067108864,
+          "controller": 0.0003032743936,
+          "serdes": 0.00067108864
+        }
+      },
+      "latency_s_per_step": {
+        "dram-fed-digital": 0.004100456448,
+        "dram-fed-digital-hbm3": 0.004100456448,
+        "nvm-resident-digital": 0.00122356236288,
+        "norn-hybrid": 0.000321824260096
+      },
+      "provenance": "estimated"
+    },
+    {
+      "variant": "D1+D2+D3",
+      "variant_description": "plus one NVM weight read per decode step for both machines (equal dataflow). This is this audit's fair baseline.",
+      "model": "llama-7b",
+      "batch": 32,
+      "dram_fed_j_per_step": 0.95283792838656,
+      "dram_fed_hbm3_j_per_step": 0.26851625926656,
+      "nvm_resident_j_per_step": 0.051981383106559996,
+      "norn_hybrid_j_per_step": 0.020563471857511985,
+      "norn_vs_dram": 46.33643263107253,
+      "norn_vs_dram_hbm3": 13.057924319743169,
+      "norn_vs_nvm_digital": 2.527850523819538,
+      "nvm_vs_dram": 18.33036890213706,
+      "macs_charged": {
+        "dram_fed": 244712472576,
+        "nvm_resident": 244712472576,
+        "norn_hybrid": 244712472576
+      },
+      "macs_identical_across_archs": true,
+      "hybrid_digital_weight_macs_charged": 47143976960,
+      "hybrid_digital_weight_macs_owed": 47143976960,
+      "components_j": {
+        "dram-fed-digital": {
+          "dram_weight_stream": 0.56883150848,
+          "dram_kv_stream": 0.34359738368,
+          "digital_mac": 0.03915399561216,
+          "digital_sram_activation": 4.194304e-05,
+          "controller": 0.0012130975744
+        },
+        "dram-fed-digital-hbm3": {
+          "dram_weight_stream": 0.14220787712,
+          "dram_kv_stream": 0.08589934592,
+          "digital_mac": 0.03915399561216,
+          "digital_sram_activation": 4.194304e-05,
+          "controller": 0.0012130975744
+        },
+        "nvm-resident-digital": {
+          "lora_memory_nvm_read": 0.00888799232,
+          "digital_mac": 0.03915399561216,
+          "digital_sram_kv": 0.00268435456,
+          "digital_sram_activation": 4.194304e-05,
+          "controller": 0.0012130975744
+        },
+        "norn-hybrid": {
+          "dac": 2.818572288e-05,
+          "adc": 0.0011274289152,
+          "crossbar": 0.0004669352148749823,
+          "tia": 0.00022573832711700483,
+          "digital_mac_offcrossbar": 0.0075430363136,
+          "digital_mac_attention_scores": 0.00274877906944,
+          "digital_sram_nvm_read": 0.0018415615999999998,
+          "digital_sram_kv": 0.00268435456,
+          "controller": 0.0012130975744,
+          "serdes": 0.00268435456
+        }
+      },
+      "latency_s_per_step": {
+        "dram-fed-digital": 0.005736235008,
+        "dram-fed-digital-hbm3": 0.005736235008,
+        "nvm-resident-digital": 0.00489424945152,
+        "norn-hybrid": 0.001286681952256
+      },
+      "provenance": "estimated"
+    },
+    {
+      "variant": "D1+D2+D3",
+      "variant_description": "plus one NVM weight read per decode step for both machines (equal dataflow). This is this audit's fair baseline.",
+      "model": "llama-7b",
+      "batch": 128,
+      "dram_fed_j_per_step": 2.1048571881062403,
+      "dram_fed_hbm3_j_per_step": 0.64744140570624,
+      "nvm_resident_j_per_step": 0.18126155546624,
+      "norn_hybrid_j_per_step": 0.07672920263004794,
+      "norn_vs_dram": 27.43228283310684,
+      "norn_vs_dram_hbm3": 8.438005133819745,
+      "norn_vs_nvm_digital": 2.362354217861455,
+      "nvm_vs_dram": 11.612264843982707,
+      "macs_charged": {
+        "dram_fed": 978849890304,
+        "nvm_resident": 978849890304,
+        "norn_hybrid": 978849890304
+      },
+      "macs_identical_across_archs": true,
+      "hybrid_digital_weight_macs_charged": 188575907840,
+      "hybrid_digital_weight_macs_owed": 188575907840,
+      "components_j": {
+        "dram-fed-digital": {
+          "dram_weight_stream": 0.56883150848,
+          "dram_kv_stream": 1.37438953472,
+          "digital_mac": 0.15661598244864,
+          "digital_sram_activation": 0.00016777216,
+          "controller": 0.0048523902976
+        },
+        "dram-fed-digital-hbm3": {
+          "dram_weight_stream": 0.14220787712,
+          "dram_kv_stream": 0.34359738368,
+          "digital_mac": 0.15661598244864,
+          "digital_sram_activation": 0.00016777216,
+          "controller": 0.0048523902976
+        },
+        "nvm-resident-digital": {
+          "lora_memory_nvm_read": 0.00888799232,
+          "digital_mac": 0.15661598244864,
+          "digital_sram_kv": 0.01073741824,
+          "digital_sram_activation": 0.00016777216,
+          "controller": 0.0048523902976
+        },
+        "norn-hybrid": {
+          "dac": 0.00011274289152,
+          "adc": 0.0045097156608,
+          "crossbar": 0.0018677408594999292,
+          "tia": 0.0009029533084680193,
+          "digital_mac_offcrossbar": 0.0301721452544,
+          "digital_mac_attention_scores": 0.01099511627776,
+          "digital_sram_nvm_read": 0.0018415615999999998,
+          "digital_sram_kv": 0.01073741824,
+          "controller": 0.0048523902976,
+          "serdes": 0.01073741824
+        }
+      },
+      "latency_s_per_step": {
+        "dram-fed-digital": 0.01957699780608,
+        "dram-fed-digital-hbm3": 0.01957699780608,
+        "nvm-resident-digital": 0.01957699780608,
+        "norn-hybrid": 0.005146727809024
+      },
+      "provenance": "estimated"
+    }
+  ],
+  "verdict_change_table": [
+    {
+      "model": "gpt2-125m",
+      "batch": 1,
+      "norn_vs_nvm_digital_a1": 2.121788686215282,
+      "norn_vs_nvm_digital_fair": 1.5446028620599208,
+      "change_factor": 0.7279720511730552,
+      "a1_says_crossbar_loses": false,
+      "fair_says_crossbar_loses": false,
+      "verdict_changed": false
+    },
+    {
+      "model": "gpt2-125m",
+      "batch": 8,
+      "norn_vs_nvm_digital_a1": 0.7420328396291346,
+      "norn_vs_nvm_digital_fair": 1.1846767777885678,
+      "change_factor": 1.5965287713959737,
+      "a1_says_crossbar_loses": true,
+      "fair_says_crossbar_loses": false,
+      "verdict_changed": true
+    },
+    {
+      "model": "gpt2-125m",
+      "batch": 32,
+      "norn_vs_nvm_digital_a1": 0.5942018560663331,
+      "norn_vs_nvm_digital_fair": 1.0877063115621415,
+      "change_factor": 1.8305333456257606,
+      "a1_says_crossbar_loses": true,
+      "fair_says_crossbar_loses": false,
+      "verdict_changed": true
+    },
+    {
+      "model": "gpt2-125m",
+      "batch": 128,
+      "norn_vs_nvm_digital_a1": 0.5572441101756327,
+      "norn_vs_nvm_digital_fair": 1.0588531770742695,
+      "change_factor": 1.9001603744910633,
+      "a1_says_crossbar_loses": true,
+      "fair_says_crossbar_loses": false,
+      "verdict_changed": true
+    },
+    {
+      "model": "llama-1.3b",
+      "batch": 1,
+      "norn_vs_nvm_digital_a1": 6.397894271903732,
+      "norn_vs_nvm_digital_fair": 2.298151670624936,
+      "change_factor": 0.35920438396696214,
+      "a1_says_crossbar_loses": false,
+      "fair_says_crossbar_loses": false,
+      "verdict_changed": false
+    },
+    {
+      "model": "llama-1.3b",
+      "batch": 8,
+      "norn_vs_nvm_digital_a1": 1.8423332545458124,
+      "norn_vs_nvm_digital_fair": 1.6206960786976266,
+      "change_factor": 0.879697565409888,
+      "a1_says_crossbar_loses": false,
+      "fair_says_crossbar_loses": false,
+      "verdict_changed": false
+    },
+    {
+      "model": "llama-1.3b",
+      "batch": 32,
+      "norn_vs_nvm_digital_a1": 1.3542374312574639,
+      "norn_vs_nvm_digital_fair": 1.4130415648415513,
+      "change_factor": 1.0434223218372316,
+      "a1_says_crossbar_loses": false,
+      "fair_says_crossbar_loses": false,
+      "verdict_changed": false
+    },
+    {
+      "model": "llama-1.3b",
+      "batch": 128,
+      "norn_vs_nvm_digital_a1": 1.2322134754353766,
+      "norn_vs_nvm_digital_fair": 1.3488910225763024,
+      "change_factor": 1.09468939389719,
+      "a1_says_crossbar_loses": false,
+      "fair_says_crossbar_loses": false,
+      "verdict_changed": false
+    },
+    {
+      "model": "llama-7b",
+      "batch": 1,
+      "norn_vs_nvm_digital_a1": 17.56216089732904,
+      "norn_vs_nvm_digital_fair": 4.217658849718406,
+      "change_factor": 0.24015603059187626,
+      "a1_says_crossbar_loses": false,
+      "fair_says_crossbar_loses": false,
+      "verdict_changed": false
+    },
+    {
+      "model": "llama-7b",
+      "batch": 8,
+      "norn_vs_nvm_digital_a1": 4.212298770503281,
+      "norn_vs_nvm_digital_fair": 3.0146001152562985,
+      "change_factor": 0.7156662619389927,
+      "a1_says_crossbar_loses": false,
+      "fair_says_crossbar_loses": false,
+      "verdict_changed": false
+    },
+    {
+      "model": "llama-7b",
+      "batch": 32,
+      "norn_vs_nvm_digital_a1": 2.781956399771949,
+      "norn_vs_nvm_digital_fair": 2.527850523819538,
+      "change_factor": 0.9086592888467837,
+      "a1_says_crossbar_loses": false,
+      "fair_says_crossbar_loses": false,
+      "verdict_changed": false
+    },
+    {
+      "model": "llama-7b",
+      "batch": 128,
+      "norn_vs_nvm_digital_a1": 2.424370807089116,
+      "norn_vs_nvm_digital_fair": 2.362354217861455,
+      "change_factor": 0.9744195116331552,
+      "a1_says_crossbar_loses": false,
+      "fair_says_crossbar_loses": false,
+      "verdict_changed": false
+    }
+  ],
+  "mac_arithmetic": [
+    {
+      "model": "gpt2-125m",
+      "layers": 12,
+      "total_params": 123532032,
+      "embedding_params": 38597376,
+      "lm_head_params": 38597376,
+      "tie_embeddings": true,
+      "ffn_macs_per_token": 56623104,
+      "attention_projection_macs_per_token": 28311552,
+      "lm_head_macs_per_token": 38597376,
+      "attention_score_macs_per_token": 37748736,
+      "linear_layer_macs_per_token": 123532032,
+      "sum_check_layers_x_layers_plus_head": 123532032,
+      "embedding_is_a_lookup": true,
+      "embedding_share_of_streamed_bytes_if_naive": 0.0
+    },
+    {
+      "model": "llama-1.3b",
+      "layers": 24,
+      "total_params": 1364197376,
+      "embedding_params": 65536000,
+      "lm_head_params": 65536000,
+      "tie_embeddings": false,
+      "ffn_macs_per_token": 830472192,
+      "attention_projection_macs_per_token": 402653184,
+      "lm_head_macs_per_token": 65536000,
+      "attention_score_macs_per_token": 201326592,
+      "linear_layer_macs_per_token": 1298661376,
+      "sum_check_layers_x_layers_plus_head": 1298661376,
+      "embedding_is_a_lookup": true,
+      "embedding_share_of_streamed_bytes_if_naive": 0.05314625850340136
+    },
+    {
+      "model": "llama-7b",
+      "layers": 32,
+      "total_params": 7241465856,
+      "embedding_params": 131072000,
+      "lm_head_params": 131072000,
+      "tie_embeddings": false,
+      "ffn_macs_per_token": 5637144576,
+      "attention_projection_macs_per_token": 1342177280,
+      "lm_head_macs_per_token": 131072000,
+      "attention_score_macs_per_token": 536870912,
+      "linear_layer_macs_per_token": 7110393856,
+      "sum_check_layers_x_layers_plus_head": 7110393856,
+      "embedding_is_a_lookup": true,
+      "embedding_share_of_streamed_bytes_if_naive": 0.018780048076923076
+    }
+  ],
+  "findings": [
+    {
+      "id": "B1",
+      "severity": "HIGH",
+      "finding": "A1's hybrid charges the digital attention projections for one layer instead of all layers.",
+      "evidence": [
+        {
+          "model": "gpt2-125m",
+          "layers": 12,
+          "charged": 40956672,
+          "owed": 66908928,
+          "undercount_factor": 1.6336514841830898
+        },
+        {
+          "model": "llama-1.3b",
+          "layers": 24,
+          "charged": 82313216,
+          "owed": 468189184,
+          "undercount_factor": 5.687898089171974
+        },
+        {
+          "model": "llama-7b",
+          "layers": 32,
+          "charged": 173015040,
+          "owed": 1473249280,
+          "undercount_factor": 8.515151515151516
+        }
+      ],
+      "effect": "understates the hybrid's digital MAC and NVM-read energy; flatters Norn"
+    },
+    {
+      "id": "B2",
+      "severity": "MEDIUM",
+      "finding": "A1 streams the token-embedding matrix and charges a matmul on it for the untied presets. It is a lookup, not a matmul.",
+      "evidence": [
+        {
+          "model": "gpt2-125m",
+          "tie_embeddings": true,
+          "embedding_params": 38597376,
+          "embedding_as_share_of_streamed_weights": 0.0
+        },
+        {
+          "model": "llama-1.3b",
+          "tie_embeddings": false,
+          "embedding_params": 65536000,
+          "embedding_as_share_of_streamed_weights": 0.05314625850340136
+        },
+        {
+          "model": "llama-7b",
+          "tie_embeddings": false,
+          "embedding_params": 131072000,
+          "embedding_as_share_of_streamed_weights": 0.018780048076923076
+        }
+      ],
+      "effect": "overstates both digital baselines; flatters Norn, most at 125M"
+    },
+    {
+      "id": "B3",
+      "severity": "HIGH",
+      "finding": "A1 applies two different dataflow conventions to the two NVM machines: the hybrid re-reads its residual weights once per token in the batch, the digital control reads once per step.",
+      "evidence": [
+        {
+          "model": "gpt2-125m",
+          "batch": 1,
+          "a1_hybrid_vs_control": 2.121788686215282,
+          "equal_dataflow_hybrid_vs_control": 1.5446028620599208
+        },
+        {
+          "model": "gpt2-125m",
+          "batch": 8,
+          "a1_hybrid_vs_control": 0.7420328396291346,
+          "equal_dataflow_hybrid_vs_control": 1.1846767777885678
+        },
+        {
+          "model": "gpt2-125m",
+          "batch": 32,
+          "a1_hybrid_vs_control": 0.5942018560663331,
+          "equal_dataflow_hybrid_vs_control": 1.0877063115621415
+        },
+        {
+          "model": "gpt2-125m",
+          "batch": 128,
+          "a1_hybrid_vs_control": 0.5572441101756327,
+          "equal_dataflow_hybrid_vs_control": 1.0588531770742695
+        },
+        {
+          "model": "llama-1.3b",
+          "batch": 1,
+          "a1_hybrid_vs_control": 6.397894271903732,
+          "equal_dataflow_hybrid_vs_control": 2.298151670624936
+        },
+        {
+          "model": "llama-1.3b",
+          "batch": 8,
+          "a1_hybrid_vs_control": 1.8423332545458124,
+          "equal_dataflow_hybrid_vs_control": 1.6206960786976266
+        },
+        {
+          "model": "llama-1.3b",
+          "batch": 32,
+          "a1_hybrid_vs_control": 1.3542374312574639,
+          "equal_dataflow_hybrid_vs_control": 1.4130415648415513
+        },
+        {
+          "model": "llama-1.3b",
+          "batch": 128,
+          "a1_hybrid_vs_control": 1.2322134754353766,
+          "equal_dataflow_hybrid_vs_control": 1.3488910225763024
+        },
+        {
+          "model": "llama-7b",
+          "batch": 1,
+          "a1_hybrid_vs_control": 17.56216089732904,
+          "equal_dataflow_hybrid_vs_control": 4.217658849718406
+        },
+        {
+          "model": "llama-7b",
+          "batch": 8,
+          "a1_hybrid_vs_control": 4.212298770503281,
+          "equal_dataflow_hybrid_vs_control": 3.0146001152562985
+        },
+        {
+          "model": "llama-7b",
+          "batch": 32,
+          "a1_hybrid_vs_control": 2.781956399771949,
+          "equal_dataflow_hybrid_vs_control": 2.527850523819538
+        },
+        {
+          "model": "llama-7b",
+          "batch": 128,
+          "a1_hybrid_vs_control": 2.424370807089116,
+          "equal_dataflow_hybrid_vs_control": 2.362354217861455
+        }
+      ],
+      "effect": "creates the 'crossbar loses at high batch' result; removing the mismatch removes the inversion"
+    },
+    {
+      "id": "B4",
+      "severity": "INFO",
+      "finding": "MAC counts are NOT identical across architectures in A1: the hybrid omits attention projections for layers 2..L and reports a padded-tile-derived figure in some rows.",
+      "evidence": [
+        {
+          "model": "gpt2-125m",
+          "batch": 1,
+          "identical_in_fair_variant": true,
+          "macs_fair": {
+            "dram_fed": 161280768,
+            "nvm_resident": 161280768,
+            "norn_hybrid": 161280768
+          }
+        },
+        {
+          "model": "gpt2-125m",
+          "batch": 8,
+          "identical_in_fair_variant": true,
+          "macs_fair": {
+            "dram_fed": 1290246144,
+            "nvm_resident": 1290246144,
+            "norn_hybrid": 1290246144
+          }
+        },
+        {
+          "model": "gpt2-125m",
+          "batch": 32,
+          "identical_in_fair_variant": true,
+          "macs_fair": {
+            "dram_fed": 5160984576,
+            "nvm_resident": 5160984576,
+            "norn_hybrid": 5160984576
+          }
+        },
+        {
+          "model": "gpt2-125m",
+          "batch": 128,
+          "identical_in_fair_variant": true,
+          "macs_fair": {
+            "dram_fed": 20643938304,
+            "nvm_resident": 20643938304,
+            "norn_hybrid": 20643938304
+          }
+        },
+        {
+          "model": "llama-1.3b",
+          "batch": 1,
+          "identical_in_fair_variant": true,
+          "macs_fair": {
+            "dram_fed": 1499987968,
+            "nvm_resident": 1499987968,
+            "norn_hybrid": 1499987968
+          }
+        },
+        {
+          "model": "llama-1.3b",
+          "batch": 8,
+          "identical_in_fair_variant": true,
+          "macs_fair": {
+            "dram_fed": 11999903744,
+            "nvm_resident": 11999903744,
+            "norn_hybrid": 11999903744
+          }
+        },
+        {
+          "model": "llama-1.3b",
+          "batch": 32,
+          "identical_in_fair_variant": true,
+          "macs_fair": {
+            "dram_fed": 47999614976,
+            "nvm_resident": 47999614976,
+            "norn_hybrid": 47999614976
+          }
+        },
+        {
+          "model": "llama-1.3b",
+          "batch": 128,
+          "identical_in_fair_variant": true,
+          "macs_fair": {
+            "dram_fed": 191998459904,
+            "nvm_resident": 191998459904,
+            "norn_hybrid": 191998459904
+          }
+        },
+        {
+          "model": "llama-7b",
+          "batch": 1,
+          "identical_in_fair_variant": true,
+          "macs_fair": {
+            "dram_fed": 7647264768,
+            "nvm_resident": 7647264768,
+            "norn_hybrid": 7647264768
+          }
+        },
+        {
+          "model": "llama-7b",
+          "batch": 8,
+          "identical_in_fair_variant": true,
+          "macs_fair": {
+            "dram_fed": 61178118144,
+            "nvm_resident": 61178118144,
+            "norn_hybrid": 61178118144
+          }
+        },
+        {
+          "model": "llama-7b",
+          "batch": 32,
+          "identical_in_fair_variant": true,
+          "macs_fair": {
+            "dram_fed": 244712472576,
+            "nvm_resident": 244712472576,
+            "norn_hybrid": 244712472576
+          }
+        },
+        {
+          "model": "llama-7b",
+          "batch": 128,
+          "identical_in_fair_variant": true,
+          "macs_fair": {
+            "dram_fed": 978849890304,
+            "nvm_resident": 978849890304,
+            "norn_hybrid": 978849890304
+          }
+        }
+      ],
+      "effect": "the comparison protocol requires equal MACs; the fair variant enforces it by construction"
+    },
+    {
+      "id": "B5",
+      "severity": "INFO",
+      "finding": "DRAM-fed baseline is given both a 20 pJ/bit and a 5 pJ/bit (HBM3-class) variant, so the DRAM constant is bracketed rather than assumed.",
+      "evidence": [
+        {
+          "model": "gpt2-125m",
+          "batch": 1,
+          "dram_20pj_j_per_step": 0.012932230471679998,
+          "dram_5pj_j_per_step": 0.0032553843916799993,
+          "ratio": 3.972566344156393
+        },
+        {
+          "model": "gpt2-125m",
+          "batch": 128,
+          "dram_20pj_j_per_step": 0.4002400552550399,
+          "dram_5pj_j_per_step": 0.10291784085504,
+          "ratio": 3.8889278275744137
+        },
+        {
+          "model": "llama-1.3b",
+          "batch": 1,
+          "dram_20pj_j_per_step": 0.12025298935808,
+          "dram_5pj_j_per_step": 0.03025371127808,
+          "ratio": 3.97481777533879
+        },
+        {
+          "model": "llama-1.3b",
+          "batch": 128,
+          "dram_20pj_j_per_step": 2.19798305767424,
+          "dram_5pj_j_per_step": 0.5738751485542399,
+          "ratio": 3.830071860075497
+        },
+        {
+          "model": "llama-7b",
+          "batch": 1,
+          "dram_20pj_j_per_step": 0.5808317091020799,
+          "dram_5pj_j_per_step": 0.14615501406207998,
+          "ratio": 3.974079937177996
+        },
+        {
+          "model": "llama-7b",
+          "batch": 128,
+          "dram_20pj_j_per_step": 2.1048571881062403,
+          "dram_5pj_j_per_step": 0.64744140570624,
+          "ratio": 3.2510388887010193
+        }
+      ],
+      "effect": "fair: the conservative 20 pJ/bit flatters Norn by ~4x, and the HBM3 variant is reported so the reader sees both"
+    },
+    {
+      "id": "B6",
+      "severity": "HIGH",
+      "finding": "The NVM-resident digital control is given the SAME NVM read energy as the hybrid's residual digital weights, but applied under a different dataflow (see B3). After correction the constant is genuinely shared.",
+      "evidence": {
+        "nvm_bit_energy_j": 3.125e-13,
+        "multiple_of_sram": 2.0,
+        "shared_by_both_nvm_architectures": true
+      },
+      "effect": "fair after D3; this is the constant swept in run_nvm_sensitivity.py"
+    }
+  ]
+}

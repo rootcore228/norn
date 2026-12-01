@@ -1,0 +1,23 @@
+$ /home/meth/norn/py /home/meth/norn/experiments/a4/run_lora.py
+
+--- stdout ---
+target corpus shakespeare.txt: 412,426 tokens
+base: loss 4.4594 ppl 86.44
+  step    0 loss 4.2852
+  step   45 loss 4.2431
+  step   90 loss 3.9928
+  step  135 loss 4.1637
+  step  180 loss 4.7101
+  step  219 loss 3.9042
+adapted: loss 4.3801 ppl 79.85 (delta ppl -6.59); explicit-forward check 4.3801
+
+results -> /home/meth/norn/experiments/a4/raw_data/lora.json
+  adapter: 155.6 kB over 28 layers, 3x smaller than INT4 base
+  perplexity 86.44 -> 79.85
+  cold swap 25.3 uJ / 21.5 us
+  reprogram 100%: 2.2 uJ / 44.6 ms
+  residual cost/token 0.05 uJ (155,648 MACs)
+figure -> /home/meth/norn/experiments/a4/raw_data/lora.png
+
+--- stderr ---
+

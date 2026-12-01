@@ -1,0 +1,7 @@
+{
+  "experiment": "spice_ill_conditioned",
+  "provenance": "simulated",
+  "outcome": "converged",
+  "residual": 2.74293091122584e-16,
+  "solver_kind": "direct"
+}

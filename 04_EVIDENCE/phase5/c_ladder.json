@@ -1,0 +1,572 @@
+{
+  "1.00x": {
+    "target": 1.0,
+    "shape": "llama-7b",
+    "ctx": 2048,
+    "mode": "own",
+    "knobs": [
+      {
+        "knob": "converter_static_w",
+        "unit": "uW per 6-bit converter",
+        "plausible": [
+          5e-06,
+          5e-05
+        ],
+        "required": null,
+        "plausible_band_reaches_target": false,
+        "current": 5e-05,
+        "verdict": "The dominant static assumption. A 5 uW figure would require a converter that is essentially a comparator plus a small preamplifier with duty-cycled bias; at 1 GS/s that is a real research result, not a catalogue part.",
+        "source": "assumed; no resource in the list reports static bias for a 6-bit column converter at 1 GS/s"
+      },
+      {
+        "knob": "adc_share",
+        "unit": "columns per converter",
+        "plausible": [
+          1,
+          256
+        ],
+        "required": 15.499999999999998,
+        "plausible_band_reaches_target": true,
+        "current": 32,
+        "verdict": "Free to choose, and the single most powerful knob. The cost is latency, not energy -- but at batch 1 latency is already not the binding constraint, so high sharing is nearly free here.",
+        "source": "design choice; bounded below by conversion time and above by the number of columns a converter can service in a token"
+      },
+      {
+        "knob": "adc_bits",
+        "unit": "bit",
+        "plausible": [
+          4,
+          6
+        ],
+        "required": null,
+        "plausible_band_reaches_target": false,
+        "current": 6,
+        "verdict": "Cannot be used. Dropping below 6 bits is exactly the asymmetry Agent 5 caught: it 'wins' by giving the hybrid a worse converter than the control.",
+        "source": "precision requirement; Gate 1 demands equal model quality"
+      },
+      {
+        "knob": "tile_side",
+        "unit": "cells",
+        "plausible": [
+          128,
+          1024
+        ],
+        "required": 268.5,
+        "plausible_band_reaches_target": true,
+        "current": null,
+        "verdict": "Modest help, and it trades against settling time (rows^2) and padding, so the gain saturates.",
+        "source": "array design; 1024 rows is at the edge of IR-drop and settling"
+      },
+      {
+        "knob": "leakage_density",
+        "unit": "W/mm^2",
+        "plausible": [
+          0.005,
+          0.2
+        ],
+        "required": null,
+        "plausible_band_reaches_target": false,
+        "current": 0.05,
+        "verdict": "A process property, not a design choice. 45 nm Horowitz is already 0.05; a modern node would help both arms.",
+        "source": "norn.energy.leakage LEAKAGE_DENSITY_BAND_W_PER_MM2"
+      },
+      {
+        "knob": "nvm_read_multiple",
+        "unit": "x SRAM read energy per bit",
+        "plausible": [
+          1.0,
+          10.0
+        ],
+        "required": null,
+        "plausible_band_reaches_target": false,
+        "current": 2.0,
+        "verdict": "Helps the CONTROL more than the hybrid, because the control streams every weight bit and the hybrid streams only the residual. Tightening this HURTS the hybrid's ratio.",
+        "source": "assumed; Phase 4 used 2.0 as a mid-range NVM read cost"
+      },
+      {
+        "knob": "dram_bit",
+        "unit": "pJ/bit",
+        "plausible": [
+          5e-12,
+          4e-11
+        ],
+        "required": null,
+        "plausible_band_reaches_target": false,
+        "current": 2e-11,
+        "verdict": "Helps the hybrid (the control is the arm that must stream the KV cache), but at ctx 2048 it is a shared term and cannot supply 1.5x on its own.",
+        "source": "norn.core.energy HOROWITZ_45NM.e_dram_bit = 20 pJ/bit"
+      },
+      {
+        "knob": "fom_adc",
+        "unit": "fJ/step",
+        "plausible": [
+          1e-15,
+          1e-13
+        ],
+        "required": null,
+        "plausible_band_reaches_target": false,
+        "current": 5e-14,
+        "verdict": "Irrelevant. The converter's DYNAMIC energy is 0.05% of the token. Only its static bias matters.",
+        "source": "Walden FoM band"
+      }
+    ]
+  },
+  "1.25x": {
+    "target": 1.25,
+    "shape": "llama-7b",
+    "ctx": 2048,
+    "mode": "own",
+    "knobs": [
+      {
+        "knob": "converter_static_w",
+        "unit": "uW per 6-bit converter",
+        "plausible": [
+          5e-06,
+          5e-05
+        ],
+        "required": 3.538456399217515e-05,
+        "plausible_band_reaches_target": true,
+        "current": 5e-05,
+        "verdict": "The dominant static assumption. A 5 uW figure would require a converter that is essentially a comparator plus a small preamplifier with duty-cycled bias; at 1 GS/s that is a real research result, not a catalogue part.",
+        "source": "assumed; no resource in the list reports static bias for a 6-bit column converter at 1 GS/s"
+      },
+      {
+        "knob": "adc_share",
+        "unit": "columns per converter",
+        "plausible": [
+          1,
+          256
+        ],
+        "required": 46.50000000000001,
+        "plausible_band_reaches_target": true,
+        "current": 32,
+        "verdict": "Free to choose, and the single most powerful knob. The cost is latency, not energy -- but at batch 1 latency is already not the binding constraint, so high sharing is nearly free here.",
+        "source": "design choice; bounded below by conversion time and above by the number of columns a converter can service in a token"
+      },
+      {
+        "knob": "adc_bits",
+        "unit": "bit",
+        "plausible": [
+          4,
+          6
+        ],
+        "required": 5.5,
+        "plausible_band_reaches_target": true,
+        "current": 6,
+        "verdict": "Cannot be used. Dropping below 6 bits is exactly the asymmetry Agent 5 caught: it 'wins' by giving the hybrid a worse converter than the control.",
+        "source": "precision requirement; Gate 1 demands equal model quality"
+      },
+      {
+        "knob": "tile_side",
+        "unit": "cells",
+        "plausible": [
+          128,
+          1024
+        ],
+        "required": 917.4999999999999,
+        "plausible_band_reaches_target": true,
+        "current": null,
+        "verdict": "Modest help, and it trades against settling time (rows^2) and padding, so the gain saturates.",
+        "source": "array design; 1024 rows is at the edge of IR-drop and settling"
+      },
+      {
+        "knob": "leakage_density",
+        "unit": "W/mm^2",
+        "plausible": [
+          0.005,
+          0.2
+        ],
+        "required": null,
+        "plausible_band_reaches_target": false,
+        "current": 0.05,
+        "verdict": "A process property, not a design choice. 45 nm Horowitz is already 0.05; a modern node would help both arms.",
+        "source": "norn.energy.leakage LEAKAGE_DENSITY_BAND_W_PER_MM2"
+      },
+      {
+        "knob": "nvm_read_multiple",
+        "unit": "x SRAM read energy per bit",
+        "plausible": [
+          1.0,
+          10.0
+        ],
+        "required": null,
+        "plausible_band_reaches_target": false,
+        "current": 2.0,
+        "verdict": "Helps the CONTROL more than the hybrid, because the control streams every weight bit and the hybrid streams only the residual. Tightening this HURTS the hybrid's ratio.",
+        "source": "assumed; Phase 4 used 2.0 as a mid-range NVM read cost"
+      },
+      {
+        "knob": "dram_bit",
+        "unit": "pJ/bit",
+        "plausible": [
+          5e-12,
+          4e-11
+        ],
+        "required": 1.266099723905362e-11,
+        "plausible_band_reaches_target": true,
+        "current": 2e-11,
+        "verdict": "Helps the hybrid (the control is the arm that must stream the KV cache), but at ctx 2048 it is a shared term and cannot supply 1.5x on its own.",
+        "source": "norn.core.energy HOROWITZ_45NM.e_dram_bit = 20 pJ/bit"
+      },
+      {
+        "knob": "fom_adc",
+        "unit": "fJ/step",
+        "plausible": [
+          1e-15,
+          1e-13
+        ],
+        "required": null,
+        "plausible_band_reaches_target": false,
+        "current": 5e-14,
+        "verdict": "Irrelevant. The converter's DYNAMIC energy is 0.05% of the token. Only its static bias matters.",
+        "source": "Walden FoM band"
+      }
+    ]
+  },
+  "1.50x": {
+    "target": 1.5,
+    "shape": "llama-7b",
+    "ctx": 2048,
+    "mode": "own",
+    "knobs": [
+      {
+        "knob": "converter_static_w",
+        "unit": "uW per 6-bit converter",
+        "plausible": [
+          5e-06,
+          5e-05
+        ],
+        "required": null,
+        "plausible_band_reaches_target": false,
+        "current": 5e-05,
+        "verdict": "The dominant static assumption. A 5 uW figure would require a converter that is essentially a comparator plus a small preamplifier with duty-cycled bias; at 1 GS/s that is a real research result, not a catalogue part.",
+        "source": "assumed; no resource in the list reports static bias for a 6-bit column converter at 1 GS/s"
+      },
+      {
+        "knob": "adc_share",
+        "unit": "columns per converter",
+        "plausible": [
+          1,
+          256
+        ],
+        "required": null,
+        "plausible_band_reaches_target": false,
+        "current": 32,
+        "verdict": "Free to choose, and the single most powerful knob. The cost is latency, not energy -- but at batch 1 latency is already not the binding constraint, so high sharing is nearly free here.",
+        "source": "design choice; bounded below by conversion time and above by the number of columns a converter can service in a token"
+      },
+      {
+        "knob": "adc_bits",
+        "unit": "bit",
+        "plausible": [
+          4,
+          6
+        ],
+        "required": null,
+        "plausible_band_reaches_target": false,
+        "current": 6,
+        "verdict": "Cannot be used. Dropping below 6 bits is exactly the asymmetry Agent 5 caught: it 'wins' by giving the hybrid a worse converter than the control.",
+        "source": "precision requirement; Gate 1 demands equal model quality"
+      },
+      {
+        "knob": "tile_side",
+        "unit": "cells",
+        "plausible": [
+          128,
+          1024
+        ],
+        "required": null,
+        "plausible_band_reaches_target": false,
+        "current": null,
+        "verdict": "Modest help, and it trades against settling time (rows^2) and padding, so the gain saturates.",
+        "source": "array design; 1024 rows is at the edge of IR-drop and settling"
+      },
+      {
+        "knob": "leakage_density",
+        "unit": "W/mm^2",
+        "plausible": [
+          0.005,
+          0.2
+        ],
+        "required": null,
+        "plausible_band_reaches_target": false,
+        "current": 0.05,
+        "verdict": "A process property, not a design choice. 45 nm Horowitz is already 0.05; a modern node would help both arms.",
+        "source": "norn.energy.leakage LEAKAGE_DENSITY_BAND_W_PER_MM2"
+      },
+      {
+        "knob": "nvm_read_multiple",
+        "unit": "x SRAM read energy per bit",
+        "plausible": [
+          1.0,
+          10.0
+        ],
+        "required": null,
+        "plausible_band_reaches_target": false,
+        "current": 2.0,
+        "verdict": "Helps the CONTROL more than the hybrid, because the control streams every weight bit and the hybrid streams only the residual. Tightening this HURTS the hybrid's ratio.",
+        "source": "assumed; Phase 4 used 2.0 as a mid-range NVM read cost"
+      },
+      {
+        "knob": "dram_bit",
+        "unit": "pJ/bit",
+        "plausible": [
+          5e-12,
+          4e-11
+        ],
+        "required": null,
+        "plausible_band_reaches_target": false,
+        "current": 2e-11,
+        "verdict": "Helps the hybrid (the control is the arm that must stream the KV cache), but at ctx 2048 it is a shared term and cannot supply 1.5x on its own.",
+        "source": "norn.core.energy HOROWITZ_45NM.e_dram_bit = 20 pJ/bit"
+      },
+      {
+        "knob": "fom_adc",
+        "unit": "fJ/step",
+        "plausible": [
+          1e-15,
+          1e-13
+        ],
+        "required": null,
+        "plausible_band_reaches_target": false,
+        "current": 5e-14,
+        "verdict": "Irrelevant. The converter's DYNAMIC energy is 0.05% of the token. Only its static bias matters.",
+        "source": "Walden FoM band"
+      }
+    ]
+  },
+  "2.00x": {
+    "target": 2.0,
+    "shape": "llama-7b",
+    "ctx": 2048,
+    "mode": "own",
+    "knobs": [
+      {
+        "knob": "converter_static_w",
+        "unit": "uW per 6-bit converter",
+        "plausible": [
+          5e-06,
+          5e-05
+        ],
+        "required": null,
+        "plausible_band_reaches_target": false,
+        "current": 5e-05,
+        "verdict": "The dominant static assumption. A 5 uW figure would require a converter that is essentially a comparator plus a small preamplifier with duty-cycled bias; at 1 GS/s that is a real research result, not a catalogue part.",
+        "source": "assumed; no resource in the list reports static bias for a 6-bit column converter at 1 GS/s"
+      },
+      {
+        "knob": "adc_share",
+        "unit": "columns per converter",
+        "plausible": [
+          1,
+          256
+        ],
+        "required": null,
+        "plausible_band_reaches_target": false,
+        "current": 32,
+        "verdict": "Free to choose, and the single most powerful knob. The cost is latency, not energy -- but at batch 1 latency is already not the binding constraint, so high sharing is nearly free here.",
+        "source": "design choice; bounded below by conversion time and above by the number of columns a converter can service in a token"
+      },
+      {
+        "knob": "adc_bits",
+        "unit": "bit",
+        "plausible": [
+          4,
+          6
+        ],
+        "required": null,
+        "plausible_band_reaches_target": false,
+        "current": 6,
+        "verdict": "Cannot be used. Dropping below 6 bits is exactly the asymmetry Agent 5 caught: it 'wins' by giving the hybrid a worse converter than the control.",
+        "source": "precision requirement; Gate 1 demands equal model quality"
+      },
+      {
+        "knob": "tile_side",
+        "unit": "cells",
+        "plausible": [
+          128,
+          1024
+        ],
+        "required": null,
+        "plausible_band_reaches_target": false,
+        "current": null,
+        "verdict": "Modest help, and it trades against settling time (rows^2) and padding, so the gain saturates.",
+        "source": "array design; 1024 rows is at the edge of IR-drop and settling"
+      },
+      {
+        "knob": "leakage_density",
+        "unit": "W/mm^2",
+        "plausible": [
+          0.005,
+          0.2
+        ],
+        "required": null,
+        "plausible_band_reaches_target": false,
+        "current": 0.05,
+        "verdict": "A process property, not a design choice. 45 nm Horowitz is already 0.05; a modern node would help both arms.",
+        "source": "norn.energy.leakage LEAKAGE_DENSITY_BAND_W_PER_MM2"
+      },
+      {
+        "knob": "nvm_read_multiple",
+        "unit": "x SRAM read energy per bit",
+        "plausible": [
+          1.0,
+          10.0
+        ],
+        "required": null,
+        "plausible_band_reaches_target": false,
+        "current": 2.0,
+        "verdict": "Helps the CONTROL more than the hybrid, because the control streams every weight bit and the hybrid streams only the residual. Tightening this HURTS the hybrid's ratio.",
+        "source": "assumed; Phase 4 used 2.0 as a mid-range NVM read cost"
+      },
+      {
+        "knob": "dram_bit",
+        "unit": "pJ/bit",
+        "plausible": [
+          5e-12,
+          4e-11
+        ],
+        "required": null,
+        "plausible_band_reaches_target": false,
+        "current": 2e-11,
+        "verdict": "Helps the hybrid (the control is the arm that must stream the KV cache), but at ctx 2048 it is a shared term and cannot supply 1.5x on its own.",
+        "source": "norn.core.energy HOROWITZ_45NM.e_dram_bit = 20 pJ/bit"
+      },
+      {
+        "knob": "fom_adc",
+        "unit": "fJ/step",
+        "plausible": [
+          1e-15,
+          1e-13
+        ],
+        "required": null,
+        "plausible_band_reaches_target": false,
+        "current": 5e-14,
+        "verdict": "Irrelevant. The converter's DYNAMIC energy is 0.05% of the token. Only its static bias matters.",
+        "source": "Walden FoM band"
+      }
+    ]
+  },
+  "joint_bias_share": [
+    {
+      "converter_bias_uw": 1,
+      "adc_share": 32,
+      "ratio": 1.4231013156266583
+    },
+    {
+      "converter_bias_uw": 1,
+      "adc_share": 64,
+      "ratio": 1.4259728107503995
+    },
+    {
+      "converter_bias_uw": 1,
+      "adc_share": 128,
+      "ratio": 1.4274129082193954
+    },
+    {
+      "converter_bias_uw": 1,
+      "adc_share": 256,
+      "ratio": 1.4281340482764864
+    },
+    {
+      "converter_bias_uw": 2,
+      "adc_share": 32,
+      "ratio": 1.417392880355408
+    },
+    {
+      "converter_bias_uw": 2,
+      "adc_share": 64,
+      "ratio": 1.4231013156266583
+    },
+    {
+      "converter_bias_uw": 2,
+      "adc_share": 128,
+      "ratio": 1.4259728107503995
+    },
+    {
+      "converter_bias_uw": 2,
+      "adc_share": 256,
+      "ratio": 1.4274129082193954
+    },
+    {
+      "converter_bias_uw": 5,
+      "adc_share": 32,
+      "ratio": 1.4005390837563392
+    },
+    {
+      "converter_bias_uw": 5,
+      "adc_share": 64,
+      "ratio": 1.4145558018762039
+    },
+    {
+      "converter_bias_uw": 5,
+      "adc_share": 128,
+      "ratio": 1.4216699004706348
+    },
+    {
+      "converter_bias_uw": 5,
+      "adc_share": 256,
+      "ratio": 1.4252538511375639
+    },
+    {
+      "converter_bias_uw": 10,
+      "adc_share": 32,
+      "ratio": 1.3733227964942698
+    },
+    {
+      "converter_bias_uw": 10,
+      "adc_share": 64,
+      "ratio": 1.4005390837563392
+    },
+    {
+      "converter_bias_uw": 10,
+      "adc_share": 128,
+      "ratio": 1.4145558018762039
+    },
+    {
+      "converter_bias_uw": 10,
+      "adc_share": 256,
+      "ratio": 1.4216699004706348
+    },
+    {
+      "converter_bias_uw": 20,
+      "adc_share": 32,
+      "ratio": 1.3219448228819053
+    },
+    {
+      "converter_bias_uw": 20,
+      "adc_share": 64,
+      "ratio": 1.3733227964942698
+    },
+    {
+      "converter_bias_uw": 20,
+      "adc_share": 128,
+      "ratio": 1.4005390837563392
+    },
+    {
+      "converter_bias_uw": 20,
+      "adc_share": 256,
+      "ratio": 1.4145558018762039
+    },
+    {
+      "converter_bias_uw": 50,
+      "adc_share": 32,
+      "ratio": 1.1885488736748662
+    },
+    {
+      "converter_bias_uw": 50,
+      "adc_share": 64,
+      "ratio": 1.2976709579160224
+    },
+    {
+      "converter_bias_uw": 50,
+      "adc_share": 128,
+      "ratio": 1.360107500728358
+    },
+    {
+      "converter_bias_uw": 50,
+      "adc_share": 256,
+      "ratio": 1.393634379033079
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "norn"
+version = "0.1.0"
+description = "Norn: a from-scratch research platform for a hybrid analog/digital compute-in-memory LLM accelerator"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Norn R&D" }]
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+]
+
+[project.optional-dependencies]
+plot = ["matplotlib>=3.8"]
+dev = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+include = ["norn*", "simulator*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --strict-markers"
+markers = [
+    "slow: long-running numerical or electrical experiments",
+    "physical: electrical network solvers",
+    "numerical: floating point accuracy / stability",
+    "stress: resource intensive",
+]
+
+[tool.norn]
+# Physical constants and technology-node energy tables live in code, not config.
+# This section exists only for experiment sweep defaults.
+default_seed = 20261113

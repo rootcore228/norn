@@ -1,0 +1,21 @@
+$ /home/meth/norn/py /home/meth/norn/experiments/a4/run_kv_cache.py
+
+--- stdout ---
+results -> /home/meth/norn/experiments/a4/raw_data/kv_cache.json
+
+ context   small_5_8m KV MB   vs INT4 weights   KV share of decode energy (SRAM)
+     128             0.39             0.14x        51.8%
+     512             1.57             0.55x        81.0%
+    1024             3.15             1.09x        89.5%
+    2048             6.29             2.18x        94.4%
+    4096            12.58             4.36x        97.1%
+    8192            25.17             8.72x        98.5%
+   16384            50.33            17.45x        99.3%
+   32768           100.66            34.89x        99.6%
+
+ crossover (KV bytes == INT4 weight bytes) at 939 tokens for small_5_8m
+ GQA reduction: 2.0x fewer KV bytes than MHA at the same d_model
+figure -> /home/meth/norn/experiments/a4/raw_data/kv_cache.png
+
+--- stderr ---
+

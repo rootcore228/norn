@@ -1,0 +1,332 @@
+{
+  "schema_version": 1,
+  "benchmark": "arithmetic.acc_width",
+  "status": "OK",
+  "config": {
+    "seed": 20261113,
+    "quick": false
+  },
+  "fingerprint": {
+    "timestamp_utc": "2026-11-12T20:43:36+00:00",
+    "seed": 20261113,
+    "hostname": "meth",
+    "platform": "Linux-7.3.0-x86_64-with-glibc2.42",
+    "python": "3.13.15",
+    "python_impl": "CPython",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "cpu_model": "AMD Ryzen 7 PRO 3700U w/ Radeon Vega Mobile Gfx",
+    "cpu_count_logical": 8,
+    "mem_total_gib": 13.528,
+    "omp_num_threads": "4",
+    "openblas_num_threads": "4",
+    "git": {
+      "commit": "no-commits-yet",
+      "dirty": true,
+      "branch": "unknown"
+    },
+    "source_tree_sha256": "7e28bf7e10f8995281603a8a308310dbe77d7639e7f5eaebaebdd46867448ffd",
+    "norn_env": ""
+  },
+  "results": {
+    "formula": "acc_bits = w_bits + a_bits - 2 + ceil(log2 K) + 1",
+    "rows": [
+      {
+        "w_bits": 4,
+        "a_bits": 4,
+        "K": 1,
+        "worst_abs_acc": 49,
+        "claimed_bits": 7,
+        "true_min_bits": 7,
+        "slack_bits": 0,
+        "sufficient": true
+      },
+      {
+        "w_bits": 4,
+        "a_bits": 4,
+        "K": 2,
+        "worst_abs_acc": 98,
+        "claimed_bits": 8,
+        "true_min_bits": 8,
+        "slack_bits": 0,
+        "sufficient": true
+      },
+      {
+        "w_bits": 4,
+        "a_bits": 4,
+        "K": 4,
+        "worst_abs_acc": 196,
+        "claimed_bits": 9,
+        "true_min_bits": 9,
+        "slack_bits": 0,
+        "sufficient": true
+      },
+      {
+        "w_bits": 4,
+        "a_bits": 4,
+        "K": 16,
+        "worst_abs_acc": 784,
+        "claimed_bits": 11,
+        "true_min_bits": 11,
+        "slack_bits": 0,
+        "sufficient": true
+      },
+      {
+        "w_bits": 4,
+        "a_bits": 4,
+        "K": 64,
+        "worst_abs_acc": 3136,
+        "claimed_bits": 13,
+        "true_min_bits": 13,
+        "slack_bits": 0,
+        "sufficient": true
+      },
+      {
+        "w_bits": 4,
+        "a_bits": 4,
+        "K": 256,
+        "worst_abs_acc": 12544,
+        "claimed_bits": 15,
+        "true_min_bits": 15,
+        "slack_bits": 0,
+        "sufficient": true
+      },
+      {
+        "w_bits": 4,
+        "a_bits": 4,
+        "K": 1024,
+        "worst_abs_acc": 50176,
+        "claimed_bits": 17,
+        "true_min_bits": 17,
+        "slack_bits": 0,
+        "sufficient": true
+      },
+      {
+        "w_bits": 4,
+        "a_bits": 4,
+        "K": 4096,
+        "worst_abs_acc": 200704,
+        "claimed_bits": 19,
+        "true_min_bits": 19,
+        "slack_bits": 0,
+        "sufficient": true
+      },
+      {
+        "w_bits": 4,
+        "a_bits": 4,
+        "K": 16384,
+        "worst_abs_acc": 802816,
+        "claimed_bits": 21,
+        "true_min_bits": 21,
+        "slack_bits": 0,
+        "sufficient": true
+      },
+      {
+        "w_bits": 8,
+        "a_bits": 8,
+        "K": 1,
+        "worst_abs_acc": 16129,
+        "claimed_bits": 15,
+        "true_min_bits": 15,
+        "slack_bits": 0,
+        "sufficient": true
+      },
+      {
+        "w_bits": 8,
+        "a_bits": 8,
+        "K": 2,
+        "worst_abs_acc": 32258,
+        "claimed_bits": 16,
+        "true_min_bits": 16,
+        "slack_bits": 0,
+        "sufficient": true
+      },
+      {
+        "w_bits": 8,
+        "a_bits": 8,
+        "K": 4,
+        "worst_abs_acc": 64516,
+        "claimed_bits": 17,
+        "true_min_bits": 17,
+        "slack_bits": 0,
+        "sufficient": true
+      },
+      {
+        "w_bits": 8,
+        "a_bits": 8,
+        "K": 16,
+        "worst_abs_acc": 258064,
+        "claimed_bits": 19,
+        "true_min_bits": 19,
+        "slack_bits": 0,
+        "sufficient": true
+      },
+      {
+        "w_bits": 8,
+        "a_bits": 8,
+        "K": 64,
+        "worst_abs_acc": 1032256,
+        "claimed_bits": 21,
+        "true_min_bits": 21,
+        "slack_bits": 0,
+        "sufficient": true
+      },
+      {
+        "w_bits": 8,
+        "a_bits": 8,
+        "K": 256,
+        "worst_abs_acc": 4129024,
+        "claimed_bits": 23,
+        "true_min_bits": 23,
+        "slack_bits": 0,
+        "sufficient": true
+      },
+      {
+        "w_bits": 8,
+        "a_bits": 8,
+        "K": 1024,
+        "worst_abs_acc": 16516096,
+        "claimed_bits": 25,
+        "true_min_bits": 25,
+        "slack_bits": 0,
+        "sufficient": true
+      },
+      {
+        "w_bits": 8,
+        "a_bits": 8,
+        "K": 4096,
+        "worst_abs_acc": 66064384,
+        "claimed_bits": 27,
+        "true_min_bits": 27,
+        "slack_bits": 0,
+        "sufficient": true
+      },
+      {
+        "w_bits": 8,
+        "a_bits": 8,
+        "K": 16384,
+        "worst_abs_acc": 264257536,
+        "claimed_bits": 29,
+        "true_min_bits": 29,
+        "slack_bits": 0,
+        "sufficient": true
+      },
+      {
+        "w_bits": 4,
+        "a_bits": 8,
+        "K": 1,
+        "worst_abs_acc": 889,
+        "claimed_bits": 11,
+        "true_min_bits": 11,
+        "slack_bits": 0,
+        "sufficient": true
+      },
+      {
+        "w_bits": 4,
+        "a_bits": 8,
+        "K": 2,
+        "worst_abs_acc": 1778,
+        "claimed_bits": 12,
+        "true_min_bits": 12,
+        "slack_bits": 0,
+        "sufficient": true
+      },
+      {
+        "w_bits": 4,
+        "a_bits": 8,
+        "K": 4,
+        "worst_abs_acc": 3556,
+        "claimed_bits": 13,
+        "true_min_bits": 13,
+        "slack_bits": 0,
+        "sufficient": true
+      },
+      {
+        "w_bits": 4,
+        "a_bits": 8,
+        "K": 16,
+        "worst_abs_acc": 14224,
+        "claimed_bits": 15,
+        "true_min_bits": 15,
+        "slack_bits": 0,
+        "sufficient": true
+      },
+      {
+        "w_bits": 4,
+        "a_bits": 8,
+        "K": 64,
+        "worst_abs_acc": 56896,
+        "claimed_bits": 17,
+        "true_min_bits": 17,
+        "slack_bits": 0,
+        "sufficient": true
+      },
+      {
+        "w_bits": 4,
+        "a_bits": 8,
+        "K": 256,
+        "worst_abs_acc": 227584,
+        "claimed_bits": 19,
+        "true_min_bits": 19,
+        "slack_bits": 0,
+        "sufficient": true
+      },
+      {
+        "w_bits": 4,
+        "a_bits": 8,
+        "K": 1024,
+        "worst_abs_acc": 910336,
+        "claimed_bits": 21,
+        "true_min_bits": 21,
+        "slack_bits": 0,
+        "sufficient": true
+      },
+      {
+        "w_bits": 4,
+        "a_bits": 8,
+        "K": 4096,
+        "worst_abs_acc": 3641344,
+        "claimed_bits": 23,
+        "true_min_bits": 23,
+        "slack_bits": 0,
+        "sufficient": true
+      },
+      {
+        "w_bits": 4,
+        "a_bits": 8,
+        "K": 16384,
+        "worst_abs_acc": 14565376,
+        "claimed_bits": 25,
+        "true_min_bits": 25,
+        "slack_bits": 0,
+        "sufficient": true
+      }
+    ],
+    "all_max_checks": [
+      {
+        "w_bits": 8,
+        "a_bits": 8,
+        "K": 4096,
+        "measured_acc": 66064384,
+        "expected_acc": 66064384,
+        "claimed_bits": 27,
+        "fits": true
+      },
+      {
+        "w_bits": 4,
+        "a_bits": 8,
+        "K": 4096,
+        "measured_acc": 3641344,
+        "expected_acc": 3641344,
+        "claimed_bits": 23,
+        "fits": true
+      }
+    ],
+    "min_slack_bits": 0,
+    "max_slack_bits": 0,
+    "all_sufficient": true,
+    "note": "positive slack means the formula is safe but over-provisioned"
+  },
+  "error": null,
+  "wall_seconds": 0.00023965300351846963
+}

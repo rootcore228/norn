@@ -1,0 +1,107 @@
+{
+  "experiment": "agent_d_block_level_int4_error_sweep",
+  "provenance": "SIMULATED arithmetic over the frozen checkpoint; no measurement",
+  "method": "Per-block symmetric INT4 NRMSE recomputed from the docstring rule (scale=amax/7, round-half-to-even, 32-weight blocks), not by importing agent_a_quant. Checks whether derive_tau's tau is affordable.",
+  "checkpoint": "/home/meth/norn_chip/phase4/models/Qwen2.5-0.5B/model.safetensors",
+  "n_blocks": 9805824,
+  "n_weights": 313786368,
+  "min_block_nrmse": 0.042855666588925825,
+  "max_block_nrmse": 0.26663088145826375,
+  "mean_block_nrmse": 0.09968194931482875,
+  "rms_block_nrmse": 0.10147691799727462,
+  "global_nrmse_sqnr_db": 19.804801184987536,
+  "global_nrmse": 0.10227275163704247,
+  "tau_shipped": 0.03263520521559636,
+  "fraction_promoted_at_tau": 1.0,
+  "tau_lies_below_every_block": true,
+  "promotion_sweep": [
+    {
+      "tau": 0.033,
+      "fraction_promoted": 1.0,
+      "implied_bits_per_weight": 8.5
+    },
+    {
+      "tau": 0.05,
+      "fraction_promoted": 0.9999903118799603,
+      "implied_bits_per_weight": 8.499961247519842
+    },
+    {
+      "tau": 0.06527041043119272,
+      "fraction_promoted": 0.9942922695736738,
+      "implied_bits_per_weight": 8.477169078294695
+    },
+    {
+      "tau": 0.08,
+      "fraction_promoted": 0.8806854987403404,
+      "implied_bits_per_weight": 8.022741994961361
+    },
+    {
+      "tau": 0.1,
+      "fraction_promoted": 0.4289846523861738,
+      "implied_bits_per_weight": 6.215938609544695
+    },
+    {
+      "tau": 0.12,
+      "fraction_promoted": 0.12705490125052213,
+      "implied_bits_per_weight": 5.008219605002089
+    },
+    {
+      "tau": 0.15,
+      "fraction_promoted": 0.01784633295478279,
+      "implied_bits_per_weight": 4.5713853318191315
+    },
+    {
+      "tau": 0.2,
+      "fraction_promoted": 0.0012611892687447786,
+      "implied_bits_per_weight": 4.505044757074979
+    },
+    {
+      "tau": 0.25,
+      "fraction_promoted": 4.793069914369256e-06,
+      "implied_bits_per_weight": 4.500019172279657
+    }
+  ],
+  "per_tensor": [
+    {
+      "name": "model.layers.0.mlp.down_proj.weight",
+      "shape": [
+        896,
+        4864
+      ],
+      "blocks": 136192,
+      "mean_nrmse": 0.09997822641293679,
+      "max_nrmse": 0.23719743515059744
+    },
+    {
+      "name": "model.layers.0.mlp.gate_proj.weight",
+      "shape": [
+        4864,
+        896
+      ],
+      "blocks": 136192,
+      "mean_nrmse": 0.0969576515292567,
+      "max_nrmse": 0.23500122772659107
+    },
+    {
+      "name": "model.layers.0.mlp.up_proj.weight",
+      "shape": [
+        4864,
+        896
+      ],
+      "blocks": 136192,
+      "mean_nrmse": 0.0977290401489385,
+      "max_nrmse": 0.2550199346768502
+    },
+    {
+      "name": "model.layers.1.mlp.down_proj.weight",
+      "shape": [
+        896,
+        4864
+      ],
+      "blocks": 136192,
+      "mean_nrmse": 0.09888361882905705,
+      "max_nrmse": 0.2356114313582648
+    }
+  ],
+  "interpretation": "tau=0.0326 is below the easiest block in the model (min NRMSE 0.042856), so the mixed format promotes 100% of blocks. The rate rule simultaneously reports that 0% of blocks are affordable. Both statements come from derive_tau; neither is checked against the other."
+}

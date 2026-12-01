@@ -1,0 +1,36 @@
+# ---- build artifacts (regenerate, never commit) ----
+build/
+**/build/
+obj_dir/
+*.gch
+*.o
+*.d
+*.so
+*.a
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.vcd
+*.fst
+*.saif
+
+# ---- Verilator / Yosys intermediate ----
+**/verification/formal/*/
+**/FORMAL/work/int6_mac/
+*.il
+
+# ---- Python env ----
+.venv/
+venv/
+*.egg-info/
+
+# ---- large model checkpoints (NOT distributable). The golden .npz test data
+#      under 05_CODE/tests/regression/golden/ is small and MUST be committed ----
+05_CODE/phase4/models/
+05_CODE/phase4/data/
+*.safetensors
+
+# ---- editor / OS ----
+.DS_Store
+*.swp
+*~

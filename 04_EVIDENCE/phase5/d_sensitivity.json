@@ -1,0 +1,250 @@
+{
+  "experiment": "agent_d_robustness_checks",
+  "provenance": "ARITHMETIC over ESTIMATED/ASSUMED constants",
+  "share_quantisation": {
+    "true_first_passing_share": 43,
+    "true_first_passing_ratio": 1.5131242176098278,
+    "coordinator_reported": 45,
+    "smallest_sampled_grid_point_that_passes": 45,
+    "error_abs": 2,
+    "error_frac": 0.046511627906976744,
+    "linear_interpolation_is_invalid_because": "n_converters = n_tiles*ceil(cols/share); ratio is piecewise constant in share, so interpolating between grid points reports a share that is not a step boundary",
+    "steps_near_crossing": [
+      {
+        "share": 38,
+        "ratio": 1.4450778172661534,
+        "n_converters": 236544,
+        "effective_share": 36.57142857142857
+      },
+      {
+        "share": 39,
+        "ratio": 1.4450778172661534,
+        "n_converters": 236544,
+        "effective_share": 36.57142857142857
+      },
+      {
+        "share": 40,
+        "ratio": 1.4783183946581497,
+        "n_converters": 219648,
+        "effective_share": 39.38461538461539
+      },
+      {
+        "share": 41,
+        "ratio": 1.4783183946581497,
+        "n_converters": 219648,
+        "effective_share": 39.38461538461539
+      },
+      {
+        "share": 42,
+        "ratio": 1.4783183946581497,
+        "n_converters": 219648,
+        "effective_share": 39.38461538461539
+      },
+      {
+        "share": 43,
+        "ratio": 1.5131242176098278,
+        "n_converters": 202752,
+        "effective_share": 42.666666666666664
+      },
+      {
+        "share": 44,
+        "ratio": 1.5131242176098278,
+        "n_converters": 202752,
+        "effective_share": 42.666666666666664
+      },
+      {
+        "share": 45,
+        "ratio": 1.5131242176098278,
+        "n_converters": 202752,
+        "effective_share": 42.666666666666664
+      },
+      {
+        "share": 46,
+        "ratio": 1.5131242176098278,
+        "n_converters": 202752,
+        "effective_share": 42.666666666666664
+      },
+      {
+        "share": 47,
+        "ratio": 1.549608509228961,
+        "n_converters": 185856,
+        "effective_share": 46.54545454545455
+      },
+      {
+        "share": 48,
+        "ratio": 1.549608509228961,
+        "n_converters": 185856,
+        "effective_share": 46.54545454545455
+      },
+      {
+        "share": 49,
+        "ratio": 1.549608509228961,
+        "n_converters": 185856,
+        "effective_share": 46.54545454545455
+      },
+      {
+        "share": 50,
+        "ratio": 1.549608509228961,
+        "n_converters": 185856,
+        "effective_share": 46.54545454545455
+      }
+    ]
+  },
+  "sram_density": {
+    "rows": [
+      {
+        "sram_mm2_per_mb": 1.0,
+        "label": "model default (0.125 um^2/bit)",
+        "um2_per_bit": 0.125,
+        "ratio_on_chip": 2.197286786354786,
+        "hybrid_area_mm2": 716.1083453440001,
+        "base_area_mm2": 531.9803920384,
+        "hybrid_leak_w": 35.805417267200006,
+        "base_leak_w": 26.599019601920006,
+        "baseline_total_mj": 54.084296780104665,
+        "hybrid_total_mj": 24.614127348314163,
+        "ratio_spill_for_reference": 1.3828882328121201
+      },
+      {
+        "sram_mm2_per_mb": 0.25,
+        "label": "4x denser",
+        "um2_per_bit": 0.03125,
+        "ratio_on_chip": 1.991050420879492,
+        "hybrid_area_mm2": 514.781753344,
+        "base_area_mm2": 330.65380003840005,
+        "hybrid_leak_w": 25.7390876672,
+        "base_leak_w": 16.532690001920002,
+        "baseline_total_mj": 37.32193415140377,
+        "hybrid_total_mj": 18.74484631831565,
+        "ratio_spill_for_reference": 1.3828882328121201
+      },
+      {
+        "sram_mm2_per_mb": 0.05,
+        "label": "20x denser",
+        "um2_per_bit": 0.00625,
+        "ratio_on_chip": 1.9122546829354572,
+        "hybrid_area_mm2": 461.09466214400004,
+        "base_area_mm2": 276.96670883840005,
+        "hybrid_leak_w": 23.0547331072,
+        "base_leak_w": 13.848335441920003,
+        "baseline_total_mj": 32.85197078375019,
+        "hybrid_total_mj": 17.179704710316045,
+        "ratio_spill_for_reference": 1.3828882328121201
+      },
+      {
+        "sram_mm2_per_mb": 0.0376,
+        "label": "6F^2 28nm 6T bitcell",
+        "um2_per_bit": 0.0047,
+        "ratio_on_chip": 1.9068939934349731,
+        "hybrid_area_mm2": 457.7660624896001,
+        "base_area_mm2": 273.6381091840001,
+        "hybrid_leak_w": 22.888303124480004,
+        "base_leak_w": 13.681905459200005,
+        "baseline_total_mj": 32.57483305495567,
+        "hybrid_total_mj": 17.08266593062007,
+        "ratio_spill_for_reference": 1.3828882328121201
+      },
+      {
+        "sram_mm2_per_mb": 0.0,
+        "label": "free (unphysical, bracket only)",
+        "um2_per_bit": 0.0,
+        "ratio_on_chip": 1.8902601465354827,
+        "hybrid_area_mm2": 447.67288934400005,
+        "base_area_mm2": 263.54493603840007,
+        "hybrid_leak_w": 22.3836444672,
+        "base_leak_w": 13.177246801920004,
+        "baseline_total_mj": 31.7344799418368,
+        "hybrid_total_mj": 16.788419308316143,
+        "ratio_spill_for_reference": 1.3828882328121201
+      }
+    ],
+    "on_chip_ratio_range": [
+      1.9068939934349731,
+      2.197286786354786
+    ],
+    "headline_2p197_robust": false,
+    "note": "sram_mm2_per_mb=1.0 is 0.125 um^2/bit. A 28 nm 6T bitcell is 6*0.028^2 = 0.0047 um^2/bit, i.e. 0.0376 mm^2/MB -- 26x denser. The Phase-4 default is therefore pessimistic by ~26x, and the KV-on-chip ratio and area both move a lot with it."
+  },
+  "int8_device_coherence": {
+    "rows": [
+      {
+        "devices_per_weight": 2,
+        "int8_ratio_kv_spilled": 2.2268032690846136,
+        "int8_area_kv_spilled_mm2": 535.1694262272,
+        "int8_ratio_kv_onchip": 2.3008360932593703,
+        "int8_area_kv_onchip_mm2": 803.6048822272,
+        "fits_reticle_spilled": true,
+        "fits_reticle_onchip": true
+      },
+      {
+        "devices_per_weight": 4,
+        "int8_ratio_kv_spilled": 2.007080789344002,
+        "int8_area_kv_spilled_mm2": 620.209778688,
+        "int8_ratio_kv_onchip": 2.105792792734031,
+        "int8_area_kv_onchip_mm2": 888.6452346880001,
+        "fits_reticle_spilled": true,
+        "fits_reticle_onchip": false
+      },
+      {
+        "devices_per_weight": 8,
+        "int8_ratio_kv_spilled": 1.6762783056520616,
+        "int8_area_kv_spilled_mm2": 790.2904836096,
+        "int8_ratio_kv_onchip": 1.8005288939339752,
+        "int8_area_kv_onchip_mm2": 1058.7259396096,
+        "fits_reticle_spilled": true,
+        "fits_reticle_onchip": false
+      },
+      {
+        "devices_per_weight": 16,
+        "int8_ratio_kv_spilled": 1.2607051903306665,
+        "int8_area_kv_spilled_mm2": 1130.4518934528,
+        "int8_ratio_kv_onchip": 1.3958369941484459,
+        "int8_area_kv_onchip_mm2": 1398.8873494528,
+        "fits_reticle_spilled": false,
+        "fits_reticle_onchip": false
+      }
+    ],
+    "coordinator_device_note": "dev=2 -> 'one differential pair, ~16 levels (4-bit only)'; dev=16 -> 'eight differential pairs = full bit-sliced INT8'",
+    "headline_int8_ratio": 2.2268032690846136,
+    "headline_measured_at_dev": 2,
+    "note": "The +0.844 headline is computed at dev=2, which the coordinator's own DEVICE_NOTE says represents 4 bits, not 8. The combination (weight_bits=8, analog_devices_per_weight=2) has no physical correspondence in the model's own vocabulary."
+  },
+  "device_count_at_both_precisions": {
+    "note": "analog_devices_per_weight degrades BOTH precisions, so the whole 7B Gate-3 number rests on dev=2, not only the INT8 increment.",
+    "rows": [
+      {
+        "devices_per_weight": 2,
+        "int4_ratio": 1.3828882328121201,
+        "int8_ratio": 2.2268032690846136,
+        "int8_minus_int4": 0.8439150362724934,
+        "int4_fits": true,
+        "int8_fits": true
+      },
+      {
+        "devices_per_weight": 4,
+        "int4_ratio": 1.247754,
+        "int8_ratio": 2.007081,
+        "int8_minus_int4": 0.759327,
+        "int4_fits": true,
+        "int8_fits": true
+      },
+      {
+        "devices_per_weight": 8,
+        "int4_ratio": 1.043763,
+        "int8_ratio": 1.676278,
+        "int8_minus_int4": 0.632515,
+        "int4_fits": true,
+        "int8_fits": true
+      },
+      {
+        "devices_per_weight": 16,
+        "int4_ratio": 0.786574,
+        "int8_ratio": 1.260705,
+        "int8_minus_int4": 0.474131,
+        "int4_fits": false,
+        "int8_fits": false
+      }
+    ],
+    "source": "agent D chain, llama-7b/batch1/ctx2048/R=32, KV spilled"
+  }
+}

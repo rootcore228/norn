@@ -1,0 +1,665 @@
+{
+  "experiment": "phase5_independent_energy_audit",
+  "provenance": "ESTIMATED/ASSUMED only; zero measured energy",
+  "source": "phase4/raw_data/a4_energy.json (read-only; never modified)",
+  "constants": {
+    "e_sram_bit_j": {
+      "value": 1.5625e-13,
+      "status": "ESTIMATED",
+      "source": "Horowitz ISSCC-2014, 45nm, 8T SRAM read"
+    },
+    "e_dram_bit_j": {
+      "value": 5e-12,
+      "status": "ESTIMATED",
+      "source": "Horowitz ISSCC-2014, 45nm DRAM read, high end"
+    },
+    "e_mac_int4_j": {
+      "value": 6e-14,
+      "status": "ASSUMED",
+      "source": "phase-4 constant; 4-bit digital MAC + accumulate"
+    },
+    "e_add_int32_j": {
+      "value": 1e-13,
+      "status": "ESTIMATED",
+      "source": "Horowitz 32-bit integer add"
+    },
+    "e_noc_bit_j": {
+      "value": 6e-16,
+      "status": "ASSUMED",
+      "source": "on-die link, 1 mm-class"
+    },
+    "e_serdes_bit_j": {
+      "value": 5e-12,
+      "status": "ASSUMED",
+      "source": "inter-die SerDes, energy per bit"
+    },
+    "adc_fom_j_per_step": {
+      "value": 5e-14,
+      "status": "ASSUMED",
+      "source": "Walden FoM 50 fJ/conversion-step, mid-range"
+    },
+    "leakage_w_per_mm2": {
+      "value": 0.05,
+      "status": "ASSUMED",
+      "source": "28nm logic leakage at nominal Vdd, active mode"
+    }
+  },
+  "decomposition": [
+    {
+      "arch": "nvm_digital",
+      "model": "llama-7b",
+      "batch": 1,
+      "ctx": 2048,
+      "components_uj": {
+        "weight_read_j": 8258.84672,
+        "crossbar_j": 0.0,
+        "dac_j": 0.0,
+        "adc_j": 0.0,
+        "tia_j": 0.0,
+        "digital_mac_j": 428.63689727999997,
+        "accumulate_j": 714.3948288,
+        "sram_j": 2.6214399999999998,
+        "kv_read_j": 10737.418239999999,
+        "kv_write_j": 5.2428799999999995,
+        "controller_j": 35.704831999999996,
+        "interconnect_j": 15.768905318400002,
+        "extension_memory_j": 0.0
+      },
+      "dynamic_total_uj": 20198.634743398397,
+      "static_total_uj": 25303.01255983144,
+      "grand_total_uj": 45501.64730322984,
+      "unattributed_uj": 0.0,
+      "static_split_uj": {
+        "converter_bias": 0.0,
+        "logic_leakage": 25303.01255983144,
+        "total": 25303.01255983144
+      },
+      "duration_us": 1920.2047999999998,
+      "leakage_w": 13.177246801920004,
+      "converter_static_w": 0.0,
+      "logic_leakage_w": 13.177246801920004,
+      "area_mm2": 263.54493603840007,
+      "converter_area_mm2": 0.0,
+      "n_converters": 0,
+      "n_tiles": 0,
+      "weight_bytes_read": 3303538688.0,
+      "e_adc_per_conv_j": 0.0,
+      "adc_bits_physical": 0,
+      "kv_placement": "dram",
+      "tokens_per_s": 520.7777837030717,
+      "static_fraction": 0.5560900332071134
+    },
+    {
+      "arch": "analog_multibit",
+      "model": "llama-7b",
+      "batch": 1,
+      "ctx": 2048,
+      "components_uj": {
+        "weight_read_j": 2848.19456,
+        "crossbar_j": 11.464927150948226,
+        "dac_j": 3.2111591424000006,
+        "adc_j": 27.6824064,
+        "tia_j": 5.542682139033601,
+        "digital_mac_j": 168.92559359999998,
+        "accumulate_j": 282.4077312,
+        "sram_j": 2.6214399999999998,
+        "kv_read_j": 10737.418239999999,
+        "kv_write_j": 5.2428799999999995,
+        "controller_j": 35.704831999999996,
+        "interconnect_j": 15.768905318400002,
+        "extension_memory_j": 0.0
+      },
+      "dynamic_total_uj": 14144.185356950782,
+      "static_total_uj": 18759.158690385335,
+      "grand_total_uj": 32903.34404733612,
+      "unattributed_uj": 0.0,
+      "static_split_uj": {
+        "converter_bias": 11328.083617382397,
+        "logic_leakage": 7431.075073002938,
+        "total": 18759.158690385335
+      },
+      "duration_us": 838.0743679999999,
+      "leakage_w": 22.3836444672,
+      "converter_static_w": 13.5168,
+      "logic_leakage_w": 8.866844467200002,
+      "area_mm2": 447.67288934400005,
+      "converter_area_mm2": 270.336,
+      "n_converters": 270336,
+      "n_tiles": 16896,
+      "weight_bytes_read": 1139277824.0,
+      "e_adc_per_conv_j": 3.2e-12,
+      "adc_bits_physical": 6,
+      "kv_placement": "dram",
+      "tokens_per_s": 1193.2115313184236,
+      "static_fraction": 0.5701292447174254
+    },
+    {
+      "arch": "analog_bitserial",
+      "model": "llama-7b",
+      "batch": 1,
+      "ctx": 2048,
+      "components_uj": {
+        "weight_read_j": 2848.19456,
+        "crossbar_j": 68.78956290568935,
+        "dac_j": 2.6575110144000003,
+        "adc_j": 41.52360960000001,
+        "tia_j": 33.2560928342016,
+        "digital_mac_j": 168.92559359999998,
+        "accumulate_j": 286.7331072,
+        "sram_j": 2.6214399999999998,
+        "kv_read_j": 10737.418239999999,
+        "kv_write_j": 5.2428799999999995,
+        "controller_j": 35.704831999999996,
+        "interconnect_j": 15.768905318400002,
+        "extension_memory_j": 0.0
+      },
+      "dynamic_total_uj": 14246.83633447269,
+      "static_total_uj": 10263.095977348537,
+      "grand_total_uj": 24509.932311821227,
+      "unattributed_uj": 0.0,
+      "static_split_uj": {
+        "converter_bias": 2832.0209043455993,
+        "logic_leakage": 7431.075073002938,
+        "total": 10263.095977348537
+      },
+      "duration_us": 838.0743679999999,
+      "leakage_w": 12.2460444672,
+      "converter_static_w": 3.3792,
+      "logic_leakage_w": 8.866844467200002,
+      "area_mm2": 244.92088934400005,
+      "converter_area_mm2": 67.584,
+      "n_converters": 270336,
+      "n_tiles": 16896,
+      "weight_bytes_read": 1139277824.0,
+      "e_adc_per_conv_j": 8e-13,
+      "adc_bits_physical": 4,
+      "kv_placement": "dram",
+      "tokens_per_s": 1193.2115313184236,
+      "static_fraction": 0.4187321224220032
+    }
+  ],
+  "gate3": [
+    {
+      "model": "qwen-0.5b",
+      "batch": 1,
+      "ctx": 2048,
+      "analog_multibit": {
+        "total_ratio": 2.3666341337755656,
+        "dynamic_ratio": 2.5068932195555536,
+        "non_kv_total_ratio": 2.3940150716270074,
+        "non_kv_dynamic_ratio": 2.5487703076224486,
+        "kv_share_base": 0.010785831359814566,
+        "kv_share_hybrid": 0.027038927503188794
+      },
+      "analog_bitserial": {
+        "total_ratio": 2.56137168178057,
+        "dynamic_ratio": 2.4336891751578653,
+        "non_kv_total_ratio": 2.5952842282221757,
+        "non_kv_dynamic_ratio": 2.4723370827953306,
+        "kv_share_base": 0.010785831359814566,
+        "kv_share_hybrid": 0.02624936102545895
+      }
+    },
+    {
+      "model": "qwen-0.5b",
+      "batch": 8,
+      "ctx": 2048,
+      "analog_multibit": {
+        "total_ratio": 2.073177358123821,
+        "dynamic_ratio": 2.013788816987489,
+        "non_kv_total_ratio": 2.1476229159274243,
+        "non_kv_dynamic_ratio": 2.1065803338395557,
+        "kv_share_base": 0.04164006527965084,
+        "kv_share_hybrid": 0.08385429779878989
+      },
+      "analog_bitserial": {
+        "total_ratio": 1.9028692262004985,
+        "dynamic_ratio": 1.841963609746243,
+        "non_kv_total_ratio": 1.9600298274892225,
+        "non_kv_dynamic_ratio": 1.9119063577073776,
+        "kv_share_base": 0.04164006527965084,
+        "kv_share_hybrid": 0.07669948495257488
+      }
+    },
+    {
+      "model": "qwen-0.5b",
+      "batch": 32,
+      "ctx": 2048,
+      "analog_multibit": {
+        "total_ratio": 1.1753995230206817,
+        "dynamic_ratio": 1.1841771696028334,
+        "non_kv_total_ratio": 1.6691176880319247,
+        "non_kv_dynamic_ratio": 1.8981043276558898,
+        "kv_share_base": 0.6712903900993176,
+        "kv_share_hybrid": 0.7949267541293918
+      },
+      "analog_bitserial": {
+        "total_ratio": 1.1706286777653054,
+        "dynamic_ratio": 1.15233259254624,
+        "non_kv_total_ratio": 1.643564967256196,
+        "non_kv_dynamic_ratio": 1.672697968777378,
+        "kv_share_base": 0.6712903900993176,
+        "kv_share_hybrid": 0.7735497955745235
+      }
+    },
+    {
+      "model": "qwen-0.5b",
+      "batch": 128,
+      "ctx": 2048,
+      "analog_multibit": {
+        "total_ratio": 1.1507792516621334,
+        "dynamic_ratio": 1.1577694573305863,
+        "non_kv_total_ratio": 1.6018261106435632,
+        "non_kv_dynamic_ratio": 1.8234565622340029,
+        "kv_share_base": 0.6982442387372008,
+        "kv_share_hybrid": 0.8084058533669773
+      },
+      "analog_bitserial": {
+        "total_ratio": 1.1460352134948883,
+        "dynamic_ratio": 1.1261215325452416,
+        "non_kv_total_ratio": 1.5757898887483788,
+        "non_kv_dynamic_ratio": 1.590202053084907,
+        "kv_share_base": 0.6982442387372008,
+        "kv_share_hybrid": 0.7863078722176222
+      }
+    },
+    {
+      "model": "llama-1.3b",
+      "batch": 1,
+      "ctx": 2048,
+      "analog_multibit": {
+        "total_ratio": 2.3004715979837296,
+        "dynamic_ratio": 2.3799753269479704,
+        "non_kv_total_ratio": 2.3876839702134682,
+        "non_kv_dynamic_ratio": 2.622461671421231,
+        "kv_share_base": 0.06279721531570508,
+        "kv_share_hybrid": 0.14945582305241728
+      },
+      "analog_bitserial": {
+        "total_ratio": 2.5740642863530576,
+        "dynamic_ratio": 2.3267826485025496,
+        "non_kv_total_ratio": 2.6931281206341326,
+        "non_kv_dynamic_ratio": 2.5538197536042637,
+        "kv_share_base": 0.06279721531570508,
+        "kv_share_hybrid": 0.1461154709708611
+      }
+    },
+    {
+      "model": "llama-1.3b",
+      "batch": 8,
+      "ctx": 2048,
+      "analog_multibit": {
+        "total_ratio": 1.029892050049168,
+        "dynamic_ratio": 1.059893773815988,
+        "non_kv_total_ratio": 1.196764108323796,
+        "non_kv_dynamic_ratio": 2.231462158581373,
+        "kv_share_base": 0.8976028680480328,
+        "kv_share_hybrid": 0.9513636912034839
+      },
+      "analog_bitserial": {
+        "total_ratio": 1.0751611679710864,
+        "dynamic_ratio": 1.0550956480411446,
+        "non_kv_total_ratio": 1.6556243770999226,
+        "non_kv_dynamic_ratio": 2.0406573654438325,
+        "kv_share_base": 0.8976028680480328,
+        "kv_share_hybrid": 0.9470568797467293
+      }
+    },
+    {
+      "model": "llama-1.3b",
+      "batch": 32,
+      "ctx": 2048,
+      "analog_multibit": {
+        "total_ratio": 1.004242504808708,
+        "dynamic_ratio": 1.0373840106928978,
+        "non_kv_total_ratio": 1.0300912556482023,
+        "non_kv_dynamic_ratio": 2.0343805318704336,
+        "kv_share_base": 0.9291241638516724,
+        "kv_share_hybrid": 0.9638585515281329
+      },
+      "analog_bitserial": {
+        "total_ratio": 1.0484275049541827,
+        "dynamic_ratio": 1.0326263907193598,
+        "non_kv_total_ratio": 1.4692912332316692,
+        "non_kv_dynamic_ratio": 1.8043611452345967,
+        "kv_share_base": 0.9291241638516724,
+        "kv_share_hybrid": 0.9594381318482955
+      }
+    },
+    {
+      "model": "llama-1.3b",
+      "batch": 128,
+      "ctx": 2048,
+      "analog_multibit": {
+        "total_ratio": 0.9990491589523253,
+        "dynamic_ratio": 1.0316638796539739,
+        "non_kv_total_ratio": 0.9931330807822972,
+        "non_kv_dynamic_ratio": 1.9604928867722182,
+        "kv_share_base": 0.9373534702240308,
+        "kv_share_hybrid": 0.9670337176984393
+      },
+      "analog_bitserial": {
+        "total_ratio": 1.0431403589401251,
+        "dynamic_ratio": 1.0269169786445365,
+        "non_kv_total_ratio": 1.4294935309006656,
+        "non_kv_dynamic_ratio": 1.7194012693776863,
+        "kv_share_base": 0.9373534702240308,
+        "kv_share_hybrid": 0.9625841935644333
+      }
+    },
+    {
+      "model": "llama-7b",
+      "batch": 1,
+      "ctx": 2048,
+      "analog_multibit": {
+        "total_ratio": 1.3828882328121201,
+        "dynamic_ratio": 1.4280521807127138,
+        "non_kv_total_ratio": 1.5683635037578327,
+        "non_kv_dynamic_ratio": 2.777183229321127,
+        "kv_share_base": 0.5315912870551488,
+        "kv_share_hybrid": 0.7591400967269835
+      },
+      "analog_bitserial": {
+        "total_ratio": 1.856457485249122,
+        "dynamic_ratio": 1.4177628119812327,
+        "non_kv_total_ratio": 2.5241745175892016,
+        "non_kv_dynamic_ratio": 2.6959502255658143,
+        "kv_share_base": 0.5315912870551488,
+        "kv_share_hybrid": 0.7536703579600303
+      }
+    },
+    {
+      "model": "llama-7b",
+      "batch": 8,
+      "ctx": 2048,
+      "analog_multibit": {
+        "total_ratio": 0.9987380740663745,
+        "dynamic_ratio": 1.1132961752278505,
+        "non_kv_total_ratio": 0.9971471558643142,
+        "non_kv_dynamic_ratio": 2.4433995782369826,
+        "kv_share_base": 0.8277288899251419,
+        "kv_share_hybrid": 0.9215074072792551
+      },
+      "analog_bitserial": {
+        "total_ratio": 1.2083829639289054,
+        "dynamic_ratio": 1.103573998541583,
+        "non_kv_total_ratio": 1.6406240081999788,
+        "non_kv_dynamic_ratio": 2.1968349341535953,
+        "kv_share_base": 0.8277288899251419,
+        "kv_share_hybrid": 0.9134600807630747
+      }
+    },
+    {
+      "model": "llama-7b",
+      "batch": 32,
+      "ctx": 2048,
+      "analog_multibit": {
+        "total_ratio": 0.9444577608969356,
+        "dynamic_ratio": 1.0713992384216913,
+        "non_kv_total_ratio": 0.8691242427804291,
+        "non_kv_dynamic_ratio": 2.255260844111818,
+        "kv_share_base": 0.8802694316899474,
+        "kv_share_hybrid": 0.9431199987185046
+      },
+      "analog_bitserial": {
+        "total_ratio": 1.139247609043363,
+        "dynamic_ratio": 1.0618254613932288,
+        "non_kv_total_ratio": 1.4555457220631078,
+        "non_kv_dynamic_ratio": 1.946682342611738,
+        "kv_share_base": 0.8802694316899474,
+        "kv_share_hybrid": 0.9346924954545337
+      }
+    },
+    {
+      "model": "llama-7b",
+      "batch": 128,
+      "ctx": 2048,
+      "analog_multibit": {
+        "total_ratio": 0.9374357304711667,
+        "dynamic_ratio": 1.0606161210579603,
+        "non_kv_total_ratio": 0.8518564024565408,
+        "non_kv_dynamic_ratio": 2.181197497957295,
+        "kv_share_base": 0.8944635722002953,
+        "kv_share_hybrid": 0.948682484374724
+      },
+      "analog_bitserial": {
+        "total_ratio": 1.1316155227820726,
+        "dynamic_ratio": 1.0510833044213854,
+        "non_kv_total_ratio": 1.4348598615973966,
+        "non_kv_dynamic_ratio": 1.8536038954279337,
+        "kv_share_base": 0.8944635722002953,
+        "kv_share_hybrid": 0.9401557271528428
+      }
+    },
+    {
+      "model": "llama-13b",
+      "batch": 1,
+      "ctx": 2048,
+      "analog_multibit": {
+        "total_ratio": 1.4462593558166865,
+        "dynamic_ratio": 1.5109023472951837,
+        "non_kv_total_ratio": 1.551881065858062,
+        "non_kv_dynamic_ratio": 2.8336255098544156,
+        "kv_share_base": 0.47744342882264845,
+        "kv_share_hybrid": 0.7213703973088006
+      },
+      "analog_bitserial": {
+        "total_ratio": 2.1663027586542825,
+        "dynamic_ratio": 1.4982217787782397,
+        "non_kv_total_ratio": 2.6350091247293186,
+        "non_kv_dynamic_ratio": 2.7500879198864974,
+        "kv_share_base": 0.47744342882264845,
+        "kv_share_hybrid": 0.7153161431966503
+      }
+    },
+    {
+      "model": "llama-13b",
+      "batch": 8,
+      "ctx": 2048,
+      "analog_multibit": {
+        "total_ratio": 0.9903440255845655,
+        "dynamic_ratio": 1.1402079607937432,
+        "non_kv_total_ratio": 0.9839731335109326,
+        "non_kv_dynamic_ratio": 2.513022658182823,
+        "kv_share_base": 0.7957605762049489,
+        "kv_share_hybrid": 0.9073325438746989
+      },
+      "analog_bitserial": {
+        "total_ratio": 1.3226774443851468,
+        "dynamic_ratio": 1.1281976024974578,
+        "non_kv_total_ratio": 1.6878770692476899,
+        "non_kv_dynamic_ratio": 2.254075040381528,
+        "kv_share_base": 0.7957605762049489,
+        "kv_share_hybrid": 0.8977751742364188
+      }
+    },
+    {
+      "model": "llama-13b",
+      "batch": 32,
+      "ctx": 2048,
+      "analog_multibit": {
+        "total_ratio": 0.9193726919243864,
+        "dynamic_ratio": 1.0888329943252972,
+        "non_kv_total_ratio": 0.8619110025463143,
+        "non_kv_dynamic_ratio": 2.3279517437288804,
+        "kv_share_base": 0.8569773868606988,
+        "kv_share_hybrid": 0.9331052542046033
+      },
+      "analog_bitserial": {
+        "total_ratio": 1.2217068202069528,
+        "dynamic_ratio": 1.0770415395056252,
+        "non_kv_total_ratio": 1.4959454387016,
+        "non_kv_dynamic_ratio": 2.0005426455067687,
+        "kv_share_base": 0.8569773868606988,
+        "kv_share_hybrid": 0.9230002440659547
+      }
+    },
+    {
+      "model": "llama-13b",
+      "batch": 128,
+      "ctx": 2048,
+      "analog_multibit": {
+        "total_ratio": 0.9129252305483728,
+        "dynamic_ratio": 1.0755299593079148,
+        "non_kv_total_ratio": 0.8505301317852458,
+        "non_kv_dynamic_ratio": 2.2542096471403403,
+        "kv_share_base": 0.8737821129819321,
+        "kv_share_hybrid": 0.9397788404194413
+      },
+      "analog_bitserial": {
+        "total_ratio": 1.2144078251533577,
+        "dynamic_ratio": 1.0638001750935127,
+        "non_kv_total_ratio": 1.4821382944270307,
+        "non_kv_dynamic_ratio": 1.905346687553998,
+        "kv_share_base": 0.8737821129819321,
+        "kv_share_hybrid": 0.9295295647837588
+      }
+    },
+    {
+      "model": "l3-100b",
+      "batch": 1,
+      "ctx": 2048,
+      "analog_multibit": {
+        "total_ratio": 2.800264523696961,
+        "dynamic_ratio": 3.9557765327891565,
+        "non_kv_total_ratio": 2.8101212990597264,
+        "non_kv_dynamic_ratio": 4.949054776524704,
+        "kv_share_base": 0.06358373208368828,
+        "kv_share_hybrid": 0.2515230352438071
+      },
+      "analog_bitserial": {
+        "total_ratio": 5.623025204238801,
+        "dynamic_ratio": 3.771119192012454,
+        "non_kv_total_ratio": 5.6741344358211325,
+        "non_kv_dynamic_ratio": 4.645163072880953,
+        "kv_share_base": 0.06358373208368828,
+        "kv_share_hybrid": 0.2397818323605749
+      }
+    },
+    {
+      "model": "l3-100b",
+      "batch": 8,
+      "ctx": 2048,
+      "analog_multibit": {
+        "total_ratio": 2.2058681194854612,
+        "dynamic_ratio": 2.35887861037287,
+        "non_kv_total_ratio": 2.2445586636274157,
+        "non_kv_dynamic_ratio": 3.8911136696545756,
+        "kv_share_base": 0.22467494073225724,
+        "kv_share_hybrid": 0.5299809119801139
+      },
+      "analog_bitserial": {
+        "total_ratio": 4.225628889101152,
+        "dynamic_ratio": 2.1382613133606787,
+        "non_kv_total_ratio": 4.429887887883999,
+        "non_kv_dynamic_ratio": 3.190707082759447,
+        "kv_share_base": 0.22467494073225724,
+        "kv_share_hybrid": 0.480413733849389
+      }
+    },
+    {
+      "model": "l3-100b",
+      "batch": 32,
+      "ctx": 2048,
+      "analog_multibit": {
+        "total_ratio": 1.8090232526539909,
+        "dynamic_ratio": 1.9498460248911424,
+        "non_kv_total_ratio": 1.8399953854519813,
+        "non_kv_dynamic_ratio": 3.382391558087141,
+        "kv_share_base": 0.30838622866374205,
+        "kv_share_hybrid": 0.6013056620911684
+      },
+      "analog_bitserial": {
+        "total_ratio": 3.448940168321914,
+        "dynamic_ratio": 1.7455136867860812,
+        "non_kv_total_ratio": 3.634109724330489,
+        "non_kv_dynamic_ratio": 2.614687865770204,
+        "kv_share_base": 0.30838622866374205,
+        "kv_share_hybrid": 0.5382923829489039
+      }
+    },
+    {
+      "model": "l3-100b",
+      "batch": 128,
+      "ctx": 2048,
+      "analog_multibit": {
+        "total_ratio": 1.8016031181397185,
+        "dynamic_ratio": 1.829786597985781,
+        "non_kv_total_ratio": 1.832357060495453,
+        "non_kv_dynamic_ratio": 3.1966027393734375,
+        "kv_share_base": 0.3400620243022669,
+        "kv_share_hybrid": 0.6222409345522029
+      },
+      "analog_bitserial": {
+        "total_ratio": 3.4412427738332423,
+        "dynamic_ratio": 1.6320810514635828,
+        "non_kv_total_ratio": 3.6266145730926853,
+        "non_kv_dynamic_ratio": 2.4204349026268517,
+        "kv_share_base": 0.3400620243022669,
+        "kv_share_hybrid": 0.5550087861860782
+      }
+    }
+  ],
+  "dimensions": {
+    "converters_consistent": {
+      "claimed_n_converters": 270336,
+      "tiles_x_cols_over_share": 270336.0,
+      "match": true
+    },
+    "adc_energy_per_conversion_6bit": {
+      "claimed_j": 3.2e-12,
+      "fom_times_2_pow_bits": 3.2e-12,
+      "match": true
+    },
+    "converter_static_w": {
+      "claimed_w": 13.5168,
+      "n_conv_x_50uw_x_2_pow_0": 13.5168,
+      "match": true
+    },
+    "adc_dynamic_j": {
+      "claimed_j": 2.76824064e-05,
+      "columns_x_e_per_conv": 2.76824064e-05,
+      "match": true
+    },
+    "leakage_w": {
+      "claimed_w": 8.866844467200002,
+      "area_x_density_w": 8.866844467200002,
+      "match": true
+    },
+    "energy_is_power_times_duration": {
+      "static_j_per_step": 0.018759158690385334,
+      "power_x_duration": 0.018759158690385334,
+      "note": "static_j = leakage_w * duration_s; if this ever stops holding, the model is mixing power and energy",
+      "match": true
+    },
+    "macs_per_step": {
+      "claimed": 7143948288.0,
+      "preset_ffn_plus_attn": 6476005376,
+      "note": "differs by the LM head and norm MACs; recorded, not asserted"
+    }
+  },
+  "headline_gate3": {
+    "analog_multibit": {
+      "total_ratio": 1.3828882328121201,
+      "dynamic_ratio": 1.4280521807127138,
+      "non_kv_total_ratio": 1.5683635037578327,
+      "non_kv_dynamic_ratio": 2.777183229321127,
+      "kv_share_base": 0.5315912870551488,
+      "kv_share_hybrid": 0.7591400967269835
+    },
+    "analog_bitserial": {
+      "total_ratio": 1.856457485249122,
+      "dynamic_ratio": 1.4177628119812327,
+      "non_kv_total_ratio": 2.5241745175892016,
+      "non_kv_dynamic_ratio": 2.6959502255658143,
+      "kv_share_base": 0.5315912870551488,
+      "kv_share_hybrid": 0.7536703579600303
+    }
+  },
+  "kv_reduction_needed": {
+    "1.0": -0.5683635037578327,
+    "1.25": -1.6288709804638075,
+    "1.5": 0.717745864349294,
+    "2.0": 1.8910542867558446
+  }
+}

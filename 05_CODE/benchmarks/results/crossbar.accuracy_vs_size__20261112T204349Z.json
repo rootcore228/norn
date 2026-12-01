@@ -1,0 +1,194 @@
+{
+  "schema_version": 1,
+  "benchmark": "crossbar.accuracy_vs_size",
+  "status": "OK",
+  "config": {
+    "seed": 20261113,
+    "quick": false
+  },
+  "fingerprint": {
+    "timestamp_utc": "2026-11-12T20:43:36+00:00",
+    "seed": 20261113,
+    "hostname": "meth",
+    "platform": "Linux-7.3.0-x86_64-with-glibc2.42",
+    "python": "3.13.15",
+    "python_impl": "CPython",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "cpu_model": "AMD Ryzen 7 PRO 3700U w/ Radeon Vega Mobile Gfx",
+    "cpu_count_logical": 8,
+    "mem_total_gib": 13.528,
+    "omp_num_threads": "4",
+    "openblas_num_threads": "4",
+    "git": {
+      "commit": "no-commits-yet",
+      "dirty": true,
+      "branch": "unknown"
+    },
+    "source_tree_sha256": "7e28bf7e10f8995281603a8a308310dbe77d7639e7f5eaebaebdd46867448ffd",
+    "norn_env": ""
+  },
+  "results": {
+    "rows": [
+      {
+        "K": 4,
+        "N": 4,
+        "tile_devices": 16,
+        "calibrate": true,
+        "n_seeds": 5,
+        "sqnr_db_mean": 16.37879135009664,
+        "sqnr_db_ci95": [
+          12.801954837486857,
+          19.955627862706425
+        ],
+        "sqnr_db_min": 11.723316516636274,
+        "sqnr_db_max": 18.673459010593522,
+        "max_abs_error_median": 0.03306765962212277,
+        "rel_l2_median": 0.13222485886194735,
+        "conclusive": true,
+        "meets_q1_50db": false
+      },
+      {
+        "K": 4,
+        "N": 4,
+        "tile_devices": 16,
+        "calibrate": false,
+        "n_seeds": 5,
+        "sqnr_db_mean": 15.715826822370719,
+        "sqnr_db_ci95": [
+          12.129318055947532,
+          19.302335588793905
+        ],
+        "sqnr_db_min": 11.587872340020658,
+        "sqnr_db_max": 18.700675871488347,
+        "max_abs_error_median": 0.04168562880436691,
+        "rel_l2_median": 0.14994968182460205,
+        "conclusive": true,
+        "meets_q1_50db": false
+      },
+      {
+        "K": 8,
+        "N": 8,
+        "tile_devices": 64,
+        "calibrate": true,
+        "n_seeds": 5,
+        "sqnr_db_mean": 15.101440139235914,
+        "sqnr_db_ci95": [
+          12.254002881278398,
+          17.948877397193428
+        ],
+        "sqnr_db_min": 11.13745234195946,
+        "sqnr_db_max": 16.739898215192795,
+        "max_abs_error_median": 0.07149596749287582,
+        "rel_l2_median": 0.1626992018402282,
+        "conclusive": true,
+        "meets_q1_50db": false
+      },
+      {
+        "K": 8,
+        "N": 8,
+        "tile_devices": 64,
+        "calibrate": false,
+        "n_seeds": 5,
+        "sqnr_db_mean": 15.099046906846459,
+        "sqnr_db_ci95": [
+          12.547705129100173,
+          17.650388684592745
+        ],
+        "sqnr_db_min": 11.741221702173302,
+        "sqnr_db_max": 17.356707751542892,
+        "max_abs_error_median": 0.06387536420151525,
+        "rel_l2_median": 0.16917031984788267,
+        "conclusive": true,
+        "meets_q1_50db": false
+      },
+      {
+        "K": 16,
+        "N": 16,
+        "tile_devices": 256,
+        "calibrate": true,
+        "n_seeds": 5,
+        "sqnr_db_mean": 13.165619532244907,
+        "sqnr_db_ci95": [
+          9.84049225739546,
+          16.490746807094354
+        ],
+        "sqnr_db_min": 11.18154509699747,
+        "sqnr_db_max": 17.876287179070044,
+        "max_abs_error_median": 0.14205936144048698,
+        "rel_l2_median": 0.24680998529526238,
+        "conclusive": true,
+        "meets_q1_50db": false
+      },
+      {
+        "K": 16,
+        "N": 16,
+        "tile_devices": 256,
+        "calibrate": false,
+        "n_seeds": 5,
+        "sqnr_db_mean": 12.757882835930136,
+        "sqnr_db_ci95": [
+          9.731206763901909,
+          15.784558907958363
+        ],
+        "sqnr_db_min": 11.24587538854213,
+        "sqnr_db_max": 16.92729916543858,
+        "max_abs_error_median": 0.15654285234019416,
+        "rel_l2_median": 0.2692101754794754,
+        "conclusive": true,
+        "meets_q1_50db": false
+      },
+      {
+        "K": 32,
+        "N": 32,
+        "tile_devices": 1024,
+        "calibrate": true,
+        "n_seeds": 5,
+        "sqnr_db_mean": 13.494438185543725,
+        "sqnr_db_ci95": [
+          12.678789892277987,
+          14.310086478809463
+        ],
+        "sqnr_db_min": 12.416157459316457,
+        "sqnr_db_max": 14.106057867903882,
+        "max_abs_error_median": 0.1631833603278403,
+        "rel_l2_median": 0.20640186362500423,
+        "conclusive": true,
+        "meets_q1_50db": false
+      },
+      {
+        "K": 32,
+        "N": 32,
+        "tile_devices": 1024,
+        "calibrate": false,
+        "n_seeds": 5,
+        "sqnr_db_mean": 13.263116072274718,
+        "sqnr_db_ci95": [
+          12.279390489601493,
+          14.246841654947943
+        ],
+        "sqnr_db_min": 12.18161406453357,
+        "sqnr_db_max": 14.10709395337654,
+        "max_abs_error_median": 0.1637687473539034,
+        "rel_l2_median": 0.21554994374337919,
+        "conclusive": true,
+        "meets_q1_50db": false
+      }
+    ],
+    "protocol": "mean over seeds with 95% CI; both the shipped default (calibrate=True) and calibrate=False are reported because calibration was found to collapse (FINDING V-001) and must not be attributed to the crossbar physics",
+    "seed_list": [
+      20261113,
+      20261114,
+      20261115,
+      20261116,
+      20261117
+    ],
+    "q1_threshold_sqnr_db": 50.0,
+    "worst_calibrated_sqnr_db": 13.165619532244907,
+    "worst_uncalibrated_sqnr_db": 12.757882835930136,
+    "any_config_meets_q1": false,
+    "interpretation": "If no row meets 50 dB, Q1 is not satisfied at any tested size and the operating point must be found by a precision ablation, not asserted."
+  },
+  "error": null,
+  "wall_seconds": 12.950165337999351
+}

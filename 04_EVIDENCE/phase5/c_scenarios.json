@@ -1,0 +1,122 @@
+{
+  "bands": {
+    "fom_adc_fj_step": [
+      10.0,
+      50.0,
+      100.0
+    ],
+    "converter_bias_uw": [
+      20.0,
+      50.0,
+      153.0
+    ],
+    "leakage_w_per_mm2": [
+      0.01,
+      0.05,
+      0.2
+    ],
+    "adc_share": [
+      64,
+      32,
+      8
+    ],
+    "tile_side": [
+      512,
+      512,
+      256
+    ],
+    "nvm_read_multiple": [
+      1.0,
+      2.0,
+      5.0
+    ],
+    "nvm_bw_tb_s": [
+      4.0,
+      2.0,
+      0.5
+    ],
+    "dram_bit_pj": [
+      5.0,
+      20.0,
+      40.0
+    ]
+  },
+  "ranges": {
+    "optimistic": {
+      "scenario": "optimistic",
+      "shape": "llama-7b",
+      "ctx": 2048,
+      "multibit_ratio_own_duration": 1.2457976388035328,
+      "bitserial_ratio_own_duration": 1.235978892022082,
+      "multibit_ratio_equal_throughput": 1.1744221030577373,
+      "bitserial_ratio_equal_throughput": 1.1656922760501103,
+      "multibit_range": [
+        0.6510976850501784,
+        1.3410821407052103
+      ],
+      "bitserial_range": [
+        0.6484055899093712,
+        1.3297108413860197
+      ],
+      "hybrid_static_w": 4.476728893440001,
+      "control_static_w": 2.635449360384001,
+      "hybrid_duration_s": 0.000553254912,
+      "control_duration_s": 0.001094320128,
+      "hybrid_area_mm2": 312.50488934400005,
+      "control_area_mm2": 263.54493603840007,
+      "passes_1_5_multibit": false,
+      "passes_1_5_bitserial": false
+    },
+    "realistic": {
+      "scenario": "realistic",
+      "shape": "llama-7b",
+      "ctx": 2048,
+      "multibit_ratio_own_duration": 1.1885488736748662,
+      "bitserial_ratio_own_duration": 1.1843575958712824,
+      "multibit_ratio_equal_throughput": 1.040348540412397,
+      "bitserial_ratio_equal_throughput": 1.0371359076373308,
+      "multibit_range": [
+        0.3918966601452669,
+        1.3733227964942698
+      ],
+      "bitserial_range": [
+        0.39143990524768824,
+        1.367730121352187
+      ],
+      "hybrid_static_w": 22.3836444672,
+      "control_static_w": 13.177246801920004,
+      "hybrid_duration_s": 0.0008380743679999999,
+      "control_duration_s": 0.0019202047999999998,
+      "hybrid_area_mm2": 447.67288934400005,
+      "control_area_mm2": 263.54493603840007,
+      "passes_1_5_multibit": false,
+      "passes_1_5_bitserial": false
+    },
+    "pessimistic": {
+      "scenario": "pessimistic",
+      "shape": "llama-7b",
+      "ctx": 2048,
+      "multibit_ratio_own_duration": 0.46947864012834817,
+      "bitserial_ratio_own_duration": 0.4691933018031662,
+      "multibit_ratio_equal_throughput": 0.40817488337034447,
+      "bitserial_ratio_equal_throughput": 0.4079591807332659,
+      "multibit_range": [
+        0.13062565510537513,
+        1.4741212510853048
+      ],
+      "bitserial_range": [
+        0.13060355593605333,
+        1.4713117424294662
+      ],
+      "hybrid_static_w": 358.45183881216,
+      "control_static_w": 52.70898720768002,
+      "hybrid_duration_s": 0.0025469911039999998,
+      "control_duration_s": 0.006875512832,
+      "hybrid_area_mm2": 2288.9401540608,
+      "control_area_mm2": 263.54493603840007,
+      "passes_1_5_multibit": false,
+      "passes_1_5_bitserial": false
+    }
+  },
+  "note": "Each scenario is a RANGE over its two dominant parameters, not a point. The corner value is one end."
+}

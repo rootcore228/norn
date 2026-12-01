@@ -1,0 +1,32 @@
+{
+  "experiment": "agent_d_cross_phase_fp32_baseline",
+  "provenance": "REPOSITORY-DERIVED arithmetic over two frozen artifacts; no measurement",
+  "method": "Per-window mean NLL compared elementwise between the Phase-4 fp32 reference row and the Phase-5 fp32 baseline artifact, region 1.",
+  "phase4_artifact": "/home/meth/norn_chip/phase4/raw_data/a2_baseline.json",
+  "phase5_artifact": "/home/meth/norn_chip/phase5/raw_data/phase5/a_fp32_baseline.json",
+  "n_windows": 20,
+  "phase4_ppl": 19.319852919607456,
+  "phase5_ppl": 19.31884134083508,
+  "phase4_nll": 2.961133215898637,
+  "phase5_nll": 2.9610808549795133,
+  "ppl_delta": -0.0010115787723776748,
+  "ppl_delta_rel": -5.235954831473056e-05,
+  "max_abs_delta_nll": 5.681547400060438e-05,
+  "mean_delta_nll": -5.236091912372842e-05,
+  "guard_threshold": 0.0001,
+  "guard_passes": true,
+  "phase4_window_counts": [
+    5,
+    20
+  ],
+  "phase4_baselines_per_window_count": {
+    "5": [
+      17.02437527603
+    ],
+    "20": [
+      19.319852919607
+    ]
+  },
+  "one_baseline_per_window_set": true,
+  "verdict": "PASS with drift: the two baselines are not bit-identical, but the offset is a uniform ~5.2e-5 in NLL, 300x below any claimed effect, and each Phase-4 ratio is computed against its own same-window baseline."
+}

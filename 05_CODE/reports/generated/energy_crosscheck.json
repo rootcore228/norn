@@ -1,0 +1,988 @@
+{
+  "n_checks": 140,
+  "n_fail": 0,
+  "n_critical": 0,
+  "files_audited": 1,
+  "findings": [
+    {
+      "id": "E-floor-adc4",
+      "severity": "INFO",
+      "check": "analog converter floor at 4-bit ADC vs tile height",
+      "detail": "K=  32:     65.0 fJ/MAC | K=  64:     32.5 fJ/MAC | K= 128:     16.2 fJ/MAC | K= 512:      4.1 fJ/MAC | K=1024:      2.0 fJ/MAC",
+      "status": "PASS"
+    },
+    {
+      "id": "E-floor-adc6",
+      "severity": "INFO",
+      "check": "analog converter floor at 6-bit ADC vs tile height",
+      "detail": "K=  32:    140.0 fJ/MAC | K=  64:     70.0 fJ/MAC | K= 128:     35.0 fJ/MAC | K= 512:      8.8 fJ/MAC | K=1024:      4.4 fJ/MAC",
+      "status": "PASS"
+    },
+    {
+      "id": "E-floor-adc8",
+      "severity": "INFO",
+      "check": "analog converter floor at 8-bit ADC vs tile height",
+      "detail": "K=  32:    440.0 fJ/MAC | K=  64:    220.0 fJ/MAC | K= 128:    110.0 fJ/MAC | K= 512:     27.5 fJ/MAC | K=1024:     13.8 fJ/MAC",
+      "status": "PASS"
+    },
+    {
+      "id": "E-cmp-adc4",
+      "severity": "INFO",
+      "check": "analog floor (512x512, 4b ADC) vs digital INT8 MAC",
+      "detail": "4.1 fJ/MAC analog floor = 0.01x a digital INT8 MAC (300 fJ)",
+      "status": "PASS"
+    },
+    {
+      "id": "E-cmp-adc6",
+      "severity": "INFO",
+      "check": "analog floor (512x512, 6b ADC) vs digital INT8 MAC",
+      "detail": "8.8 fJ/MAC analog floor = 0.03x a digital INT8 MAC (300 fJ)",
+      "status": "PASS"
+    },
+    {
+      "id": "E-cmp-adc8",
+      "severity": "INFO",
+      "check": "analog floor (512x512, 8b ADC) vs digital INT8 MAC",
+      "detail": "27.5 fJ/MAC analog floor = 0.09x a digital INT8 MAC (300 fJ)",
+      "status": "PASS"
+    },
+    {
+      "id": "E-scale-64",
+      "severity": "INFO",
+      "check": "per-MAC floor halves when the tile doubles (K=N=64)",
+      "detail": "ratio vs half-size = 2.0000 (expected 2.0000); floor = 220.00 fJ/MAC",
+      "status": "PASS"
+    },
+    {
+      "id": "E-scale-128",
+      "severity": "INFO",
+      "check": "per-MAC floor halves when the tile doubles (K=N=128)",
+      "detail": "ratio vs half-size = 2.0000 (expected 2.0000); floor = 110.00 fJ/MAC",
+      "status": "PASS"
+    },
+    {
+      "id": "E-scale-256",
+      "severity": "INFO",
+      "check": "per-MAC floor halves when the tile doubles (K=N=256)",
+      "detail": "ratio vs half-size = 2.0000 (expected 2.0000); floor = 55.00 fJ/MAC",
+      "status": "PASS"
+    },
+    {
+      "id": "E-scale-512",
+      "severity": "INFO",
+      "check": "per-MAC floor halves when the tile doubles (K=N=512)",
+      "detail": "ratio vs half-size = 2.0000 (expected 2.0000); floor = 27.50 fJ/MAC",
+      "status": "PASS"
+    },
+    {
+      "id": "E-current-64",
+      "severity": "INFO",
+      "check": "column current at K=64 (all devices at g_max)",
+      "detail": "G_col=6.40 mS, I_col=1.28 mA at V=0.2 V",
+      "status": "PASS"
+    },
+    {
+      "id": "E-current-512",
+      "severity": "INFO",
+      "check": "column current at K=512 (all devices at g_max)",
+      "detail": "G_col=51.20 mS, I_col=10.24 mA at V=0.2 V",
+      "status": "PASS"
+    },
+    {
+      "id": "E-dram/sram-gpt2-125m-b1",
+      "severity": "INFO",
+      "check": "gpt2-125m batch 1: DRAM-fed vs SRAM-resident energy ratio",
+      "detail": "observed 99.0x, must lie in (1, 128.0]. E_dram=1.2932e-02 J, E_sram=1.3057e-04 J",
+      "status": "PASS"
+    },
+    {
+      "id": "E-dram/sram-gpt2-125m-b8",
+      "severity": "INFO",
+      "check": "gpt2-125m batch 8: DRAM-fed vs SRAM-resident energy ratio",
+      "detail": "observed 68.0x, must lie in (1, 128.0]. E_dram=3.4280e-02 J, E_sram=5.0410e-04 J",
+      "status": "PASS"
+    },
+    {
+      "id": "E-dram/sram-gpt2-125m-b32",
+      "severity": "INFO",
+      "check": "gpt2-125m batch 32: DRAM-fed vs SRAM-resident energy ratio",
+      "detail": "observed 60.2x, must lie in (1, 128.0]. E_dram=1.0747e-01 J, E_sram=1.7848e-03 J",
+      "status": "PASS"
+    },
+    {
+      "id": "E-dram/sram-gpt2-125m-b128",
+      "severity": "INFO",
+      "check": "gpt2-125m batch 128: DRAM-fed vs SRAM-resident energy ratio",
+      "detail": "observed 57.9x, must lie in (1, 128.0]. E_dram=4.0024e-01 J, E_sram=6.9075e-03 J",
+      "status": "PASS"
+    },
+    {
+      "id": "E-dram/sram-tiny-20m-b1",
+      "severity": "INFO",
+      "check": "tiny-20m batch 1: DRAM-fed vs SRAM-resident energy ratio",
+      "detail": "observed 95.4x, must lie in (1, 128.0]. E_dram=2.1238e-03 J, E_sram=2.2260e-05 J",
+      "status": "PASS"
+    },
+    {
+      "id": "E-dram/sram-tiny-20m-b8",
+      "severity": "INFO",
+      "check": "tiny-20m batch 8: DRAM-fed vs SRAM-resident energy ratio",
+      "detail": "observed 63.4x, must lie in (1, 128.0]. E_dram=5.6870e-03 J, E_sram=8.9768e-05 J",
+      "status": "PASS"
+    },
+    {
+      "id": "E-dram/sram-tiny-20m-b32",
+      "severity": "INFO",
+      "check": "tiny-20m batch 32: DRAM-fed vs SRAM-resident energy ratio",
+      "detail": "observed 55.7x, must lie in (1, 128.0]. E_dram=1.7904e-02 J, E_sram=3.2122e-04 J",
+      "status": "PASS"
+    },
+    {
+      "id": "E-dram/sram-tiny-20m-b128",
+      "severity": "INFO",
+      "check": "tiny-20m batch 128: DRAM-fed vs SRAM-resident energy ratio",
+      "detail": "observed 53.5x, must lie in (1, 128.0]. E_dram=6.6770e-02 J, E_sram=1.2470e-03 J",
+      "status": "PASS"
+    },
+    {
+      "id": "E-static-tiny-20m-dram-fed-digital-b1",
+      "severity": "HIGH",
+      "check": "breakeven static power for the claimed throughput",
+      "detail": "160282.69 mW of leakage would consume 50% of the energy budget at 75469 tok/s. Above ~20 W this is implausible for a real die: the dynamic-energy model is missing the dominant term, so the token rate is an upper bound, not a prediction.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-static-tiny-20m-sram-resident-digital-b1",
+      "severity": "HIGH",
+      "check": "breakeven static power for the claimed throughput",
+      "detail": "33598.08 mW of leakage would consume 50% of the energy budget at 1509370 tok/s. Above ~20 W this is implausible for a real die: the dynamic-energy model is missing the dominant term, so the token rate is an upper bound, not a prediction.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-static-tiny-20m-norn-hybrid-b1",
+      "severity": "HIGH",
+      "check": "breakeven static power for the claimed throughput",
+      "detail": "52242.49 mW of leakage would consume 50% of the energy budget at 4729070 tok/s. Above ~20 W this is implausible for a real die: the dynamic-energy model is missing the dominant term, so the token rate is an upper bound, not a prediction.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-static-tiny-20m-norn-hybrid-full-analog-b1",
+      "severity": "HIGH",
+      "check": "breakeven static power for the claimed throughput",
+      "detail": "47652.19 mW of leakage would consume 50% of the energy budget at 6087460 tok/s. Above ~20 W this is implausible for a real die: the dynamic-energy model is missing the dominant term, so the token rate is an upper bound, not a prediction.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-static-tiny-20m-dram-fed-digital-hbm3-b1",
+      "severity": "HIGH",
+      "check": "breakeven static power for the claimed throughput",
+      "detail": "40393.97 mW of leakage would consume 50% of the energy budget at 75469 tok/s. Above ~20 W this is implausible for a real die: the dynamic-energy model is missing the dominant term, so the token rate is an upper bound, not a prediction.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-static-tiny-20m-nvm-resident-digital-b1",
+      "severity": "HIGH",
+      "check": "breakeven static power for the claimed throughput",
+      "detail": "65860.84 mW of leakage would consume 50% of the energy budget at 1888464 tok/s. Above ~20 W this is implausible for a real die: the dynamic-energy model is missing the dominant term, so the token rate is an upper bound, not a prediction.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-static-tiny-20m-dram-fed-digital-b8",
+      "severity": "HIGH",
+      "check": "breakeven static power for the claimed throughput",
+      "detail": "160847.53 mW of leakage would consume 50% of the energy budget at 28283 tok/s. Above ~20 W this is implausible for a real die: the dynamic-energy model is missing the dominant term, so the token rate is an upper bound, not a prediction.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-static-tiny-20m-sram-resident-digital-b8",
+      "severity": "HIGH",
+      "check": "breakeven static power for the claimed throughput",
+      "detail": "21190.36 mW of leakage would consume 50% of the energy budget at 236058 tok/s. Above ~20 W this is implausible for a real die: the dynamic-energy model is missing the dominant term, so the token rate is an upper bound, not a prediction.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-static-tiny-20m-norn-hybrid-b8",
+      "severity": "HIGH",
+      "check": "breakeven static power for the claimed throughput",
+      "detail": "62125.01 mW of leakage would consume 50% of the energy budget at 702956 tok/s. Above ~20 W this is implausible for a real die: the dynamic-energy model is missing the dominant term, so the token rate is an upper bound, not a prediction.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-static-tiny-20m-norn-hybrid-full-analog-b8",
+      "severity": "HIGH",
+      "check": "breakeven static power for the claimed throughput",
+      "detail": "59922.36 mW of leakage would consume 50% of the energy budget at 956868 tok/s. Above ~20 W this is implausible for a real die: the dynamic-energy model is missing the dominant term, so the token rate is an upper bound, not a prediction.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-static-tiny-20m-dram-fed-digital-hbm3-b8",
+      "severity": "HIGH",
+      "check": "breakeven static power for the claimed throughput",
+      "detail": "41181.18 mW of leakage would consume 50% of the energy budget at 28283 tok/s. Above ~20 W this is implausible for a real die: the dynamic-energy model is missing the dominant term, so the token rate is an upper bound, not a prediction.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-static-tiny-20m-nvm-resident-digital-b8",
+      "severity": "HIGH",
+      "check": "breakeven static power for the claimed throughput",
+      "detail": "24168.39 mW of leakage would consume 50% of the energy budget at 236058 tok/s. Above ~20 W this is implausible for a real die: the dynamic-energy model is missing the dominant term, so the token rate is an upper bound, not a prediction.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-static-tiny-20m-dram-fed-digital-b32",
+      "severity": "HIGH",
+      "check": "breakeven static power for the claimed throughput",
+      "detail": "161078.41 mW of leakage would consume 50% of the energy budget at 8997 tok/s. Above ~20 W this is implausible for a real die: the dynamic-energy model is missing the dominant term, so the token rate is an upper bound, not a prediction.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-static-tiny-20m-sram-resident-digital-b32",
+      "severity": "INFO",
+      "check": "breakeven static power for the claimed throughput",
+      "detail": "18956.84 mW of leakage would consume 50% of the energy budget at 59014 tok/s. Plausible for a modest die; leakage is not obviously dominant.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-static-tiny-20m-norn-hybrid-b32",
+      "severity": "HIGH",
+      "check": "breakeven static power for the claimed throughput",
+      "detail": "62975.94 mW of leakage would consume 50% of the energy budget at 178146 tok/s. Above ~20 W this is implausible for a real die: the dynamic-energy model is missing the dominant term, so the token rate is an upper bound, not a prediction.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-static-tiny-20m-norn-hybrid-full-analog-b32",
+      "severity": "HIGH",
+      "check": "breakeven static power for the claimed throughput",
+      "detail": "61045.13 mW of leakage would consume 50% of the energy budget at 243699 tok/s. Above ~20 W this is implausible for a real die: the dynamic-energy model is missing the dominant term, so the token rate is an upper bound, not a prediction.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-static-tiny-20m-dram-fed-digital-hbm3-b32",
+      "severity": "HIGH",
+      "check": "breakeven static power for the claimed throughput",
+      "detail": "41502.94 mW of leakage would consume 50% of the energy budget at 8997 tok/s. Above ~20 W this is implausible for a real die: the dynamic-energy model is missing the dominant term, so the token rate is an upper bound, not a prediction.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-static-tiny-20m-nvm-resident-digital-b32",
+      "severity": "INFO",
+      "check": "breakeven static power for the claimed throughput",
+      "detail": "19701.35 mW of leakage would consume 50% of the energy budget at 59014 tok/s. Plausible for a modest die; leakage is not obviously dominant.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-static-tiny-20m-dram-fed-digital-b128",
+      "severity": "HIGH",
+      "check": "breakeven static power for the claimed throughput",
+      "detail": "161157.22 mW of leakage would consume 50% of the energy budget at 2414 tok/s. Above ~20 W this is implausible for a real die: the dynamic-energy model is missing the dominant term, so the token rate is an upper bound, not a prediction.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-static-tiny-20m-sram-resident-digital-b128",
+      "severity": "INFO",
+      "check": "breakeven static power for the claimed throughput",
+      "detail": "18398.46 mW of leakage would consume 50% of the energy budget at 14754 tok/s. Plausible for a modest die; leakage is not obviously dominant.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-static-tiny-20m-norn-hybrid-b128",
+      "severity": "HIGH",
+      "check": "breakeven static power for the claimed throughput",
+      "detail": "63083.95 mW of leakage would consume 50% of the energy budget at 44613 tok/s. Above ~20 W this is implausible for a real die: the dynamic-energy model is missing the dominant term, so the token rate is an upper bound, not a prediction.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-static-tiny-20m-norn-hybrid-full-analog-b128",
+      "severity": "HIGH",
+      "check": "breakeven static power for the claimed throughput",
+      "detail": "61045.13 mW of leakage would consume 50% of the energy budget at 60925 tok/s. Above ~20 W this is implausible for a real die: the dynamic-energy model is missing the dominant term, so the token rate is an upper bound, not a prediction.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-static-tiny-20m-dram-fed-digital-hbm3-b128",
+      "severity": "HIGH",
+      "check": "breakeven static power for the claimed throughput",
+      "detail": "41612.77 mW of leakage would consume 50% of the energy budget at 2414 tok/s. Above ~20 W this is implausible for a real die: the dynamic-energy model is missing the dominant term, so the token rate is an upper bound, not a prediction.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-static-tiny-20m-nvm-resident-digital-b128",
+      "severity": "INFO",
+      "check": "breakeven static power for the claimed throughput",
+      "detail": "18584.58 mW of leakage would consume 50% of the energy budget at 14754 tok/s. Plausible for a modest die; leakage is not obviously dominant.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-static-gpt2-125m-dram-fed-digital-b1",
+      "severity": "HIGH",
+      "check": "breakeven static power for the claimed throughput",
+      "detail": "160222.67 mW of leakage would consume 50% of the energy budget at 12389 tok/s. Above ~20 W this is implausible for a real die: the dynamic-energy model is missing the dominant term, so the token rate is an upper bound, not a prediction.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-static-gpt2-125m-sram-resident-digital-b1",
+      "severity": "HIGH",
+      "check": "breakeven static power for the claimed throughput",
+      "detail": "32353.58 mW of leakage would consume 50% of the energy budget at 247788 tok/s. Above ~20 W this is implausible for a real die: the dynamic-energy model is missing the dominant term, so the token rate is an upper bound, not a prediction.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-static-gpt2-125m-norn-hybrid-b1",
+      "severity": "HIGH",
+      "check": "breakeven static power for the claimed throughput",
+      "detail": "59313.00 mW of leakage would consume 50% of the energy budget at 605696 tok/s. Above ~20 W this is implausible for a real die: the dynamic-energy model is missing the dominant term, so the token rate is an upper bound, not a prediction.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-static-gpt2-125m-norn-hybrid-full-analog-b1",
+      "severity": "HIGH",
+      "check": "breakeven static power for the claimed throughput",
+      "detail": "49556.41 mW of leakage would consume 50% of the energy budget at 1202124 tok/s. Above ~20 W this is implausible for a real die: the dynamic-energy model is missing the dominant term, so the token rate is an upper bound, not a prediction.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-static-gpt2-125m-dram-fed-digital-hbm3-b1",
+      "severity": "HIGH",
+      "check": "breakeven static power for the claimed throughput",
+      "detail": "40332.28 mW of leakage would consume 50% of the energy budget at 12389 tok/s. Above ~20 W this is implausible for a real die: the dynamic-energy model is missing the dominant term, so the token rate is an upper bound, not a prediction.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-static-gpt2-125m-nvm-resident-digital-b1",
+      "severity": "HIGH",
+      "check": "breakeven static power for the claimed throughput",
+      "detail": "64414.70 mW of leakage would consume 50% of the energy budget at 310018 tok/s. Above ~20 W this is implausible for a real die: the dynamic-energy model is missing the dominant term, so the token rate is an upper bound, not a prediction.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-static-gpt2-125m-dram-fed-digital-b8",
+      "severity": "HIGH",
+      "check": "breakeven static power for the claimed throughput",
+      "detail": "160673.92 mW of leakage would consume 50% of the energy budget at 4687 tok/s. Above ~20 W this is implausible for a real die: the dynamic-energy model is missing the dominant term, so the token rate is an upper bound, not a prediction.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-static-gpt2-125m-sram-resident-digital-b8",
+      "severity": "INFO",
+      "check": "breakeven static power for the claimed throughput",
+      "detail": "19535.17 mW of leakage would consume 50% of the energy budget at 38752 tok/s. Plausible for a modest die; leakage is not obviously dominant.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-static-gpt2-125m-norn-hybrid-b8",
+      "severity": "HIGH",
+      "check": "breakeven static power for the claimed throughput",
+      "detail": "61832.57 mW of leakage would consume 50% of the energy budget at 78928 tok/s. Above ~20 W this is implausible for a real die: the dynamic-energy model is missing the dominant term, so the token rate is an upper bound, not a prediction.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-static-gpt2-125m-norn-hybrid-full-analog-b8",
+      "severity": "HIGH",
+      "check": "breakeven static power for the claimed throughput",
+      "detail": "53916.84 mW of leakage would consume 50% of the energy budget at 163487 tok/s. Above ~20 W this is implausible for a real die: the dynamic-energy model is missing the dominant term, so the token rate is an upper bound, not a prediction.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-static-gpt2-125m-dram-fed-digital-hbm3-b8",
+      "severity": "HIGH",
+      "check": "breakeven static power for the claimed throughput",
+      "detail": "41005.66 mW of leakage would consume 50% of the energy budget at 4687 tok/s. Above ~20 W this is implausible for a real die: the dynamic-energy model is missing the dominant term, so the token rate is an upper bound, not a prediction.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-static-gpt2-125m-nvm-resident-digital-b8",
+      "severity": "HIGH",
+      "check": "breakeven static power for the claimed throughput",
+      "detail": "22527.13 mW of leakage would consume 50% of the energy budget at 38752 tok/s. Above ~20 W this is implausible for a real die: the dynamic-energy model is missing the dominant term, so the token rate is an upper bound, not a prediction.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-static-gpt2-125m-dram-fed-digital-b32",
+      "severity": "HIGH",
+      "check": "breakeven static power for the claimed throughput",
+      "detail": "160860.83 mW of leakage would consume 50% of the energy budget at 1497 tok/s. Above ~20 W this is implausible for a real die: the dynamic-energy model is missing the dominant term, so the token rate is an upper bound, not a prediction.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-static-gpt2-125m-sram-resident-digital-b32",
+      "severity": "INFO",
+      "check": "breakeven static power for the claimed throughput",
+      "detail": "17291.19 mW of leakage would consume 50% of the energy budget at 9688 tok/s. Plausible for a modest die; leakage is not obviously dominant.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-static-gpt2-125m-norn-hybrid-b32",
+      "severity": "HIGH",
+      "check": "breakeven static power for the claimed throughput",
+      "detail": "62115.28 mW of leakage would consume 50% of the energy budget at 19822 tok/s. Above ~20 W this is implausible for a real die: the dynamic-energy model is missing the dominant term, so the token rate is an upper bound, not a prediction.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-static-gpt2-125m-norn-hybrid-full-analog-b32",
+      "severity": "HIGH",
+      "check": "breakeven static power for the claimed throughput",
+      "detail": "54257.85 mW of leakage would consume 50% of the energy budget at 41130 tok/s. Above ~20 W this is implausible for a real die: the dynamic-energy model is missing the dominant term, so the token rate is an upper bound, not a prediction.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-static-gpt2-125m-dram-fed-digital-hbm3-b32",
+      "severity": "HIGH",
+      "check": "breakeven static power for the claimed throughput",
+      "detail": "41284.58 mW of leakage would consume 50% of the energy budget at 1497 tok/s. Above ~20 W this is implausible for a real die: the dynamic-energy model is missing the dominant term, so the token rate is an upper bound, not a prediction.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-static-gpt2-125m-nvm-resident-digital-b32",
+      "severity": "INFO",
+      "check": "breakeven static power for the claimed throughput",
+      "detail": "18039.18 mW of leakage would consume 50% of the energy budget at 9688 tok/s. Plausible for a modest die; leakage is not obviously dominant.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-static-gpt2-125m-dram-fed-digital-b128",
+      "severity": "HIGH",
+      "check": "breakeven static power for the claimed throughput",
+      "detail": "160924.96 mW of leakage would consume 50% of the energy budget at 402 tok/s. Above ~20 W this is implausible for a real die: the dynamic-energy model is missing the dominant term, so the token rate is an upper bound, not a prediction.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-static-gpt2-125m-sram-resident-digital-b128",
+      "severity": "INFO",
+      "check": "breakeven static power for the claimed throughput",
+      "detail": "16730.20 mW of leakage would consume 50% of the energy budget at 2422 tok/s. Plausible for a modest die; leakage is not obviously dominant.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-static-gpt2-125m-norn-hybrid-b128",
+      "severity": "HIGH",
+      "check": "breakeven static power for the claimed throughput",
+      "detail": "62115.28 mW of leakage would consume 50% of the energy budget at 4956 tok/s. Above ~20 W this is implausible for a real die: the dynamic-energy model is missing the dominant term, so the token rate is an upper bound, not a prediction.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-static-gpt2-125m-norn-hybrid-full-analog-b128",
+      "severity": "HIGH",
+      "check": "breakeven static power for the claimed throughput",
+      "detail": "54300.78 mW of leakage would consume 50% of the energy budget at 10291 tok/s. Above ~20 W this is implausible for a real die: the dynamic-energy model is missing the dominant term, so the token rate is an upper bound, not a prediction.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-static-gpt2-125m-dram-fed-digital-hbm3-b128",
+      "severity": "HIGH",
+      "check": "breakeven static power for the claimed throughput",
+      "detail": "41380.29 mW of leakage would consume 50% of the energy budget at 402 tok/s. Above ~20 W this is implausible for a real die: the dynamic-energy model is missing the dominant term, so the token rate is an upper bound, not a prediction.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-static-gpt2-125m-nvm-resident-digital-b128",
+      "severity": "INFO",
+      "check": "breakeven static power for the claimed throughput",
+      "detail": "16917.19 mW of leakage would consume 50% of the energy budget at 2422 tok/s. Plausible for a modest die; leakage is not obviously dominant.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-static-llama-1.3b-dram-fed-digital-b1",
+      "severity": "HIGH",
+      "check": "breakeven static power for the claimed throughput",
+      "detail": "160257.32 mW of leakage would consume 50% of the energy budget at 1277 tok/s. Above ~20 W this is implausible for a real die: the dynamic-energy model is missing the dominant term, so the token rate is an upper bound, not a prediction.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-static-llama-1.3b-norn-hybrid-b1",
+      "severity": "HIGH",
+      "check": "breakeven static power for the claimed throughput",
+      "detail": "56213.49 mW of leakage would consume 50% of the energy budget at 171628 tok/s. Above ~20 W this is implausible for a real die: the dynamic-energy model is missing the dominant term, so the token rate is an upper bound, not a prediction.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-static-llama-1.3b-norn-hybrid-full-analog-b1",
+      "severity": "HIGH",
+      "check": "breakeven static power for the claimed throughput",
+      "detail": "51736.10 mW of leakage would consume 50% of the energy budget at 239217 tok/s. Above ~20 W this is implausible for a real die: the dynamic-energy model is missing the dominant term, so the token rate is an upper bound, not a prediction.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-static-llama-1.3b-dram-fed-digital-hbm3-b1",
+      "severity": "HIGH",
+      "check": "breakeven static power for the claimed throughput",
+      "detail": "40317.57 mW of leakage would consume 50% of the energy budget at 1277 tok/s. Above ~20 W this is implausible for a real die: the dynamic-energy model is missing the dominant term, so the token rate is an upper bound, not a prediction.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-static-llama-1.3b-nvm-resident-digital-b1",
+      "severity": "HIGH",
+      "check": "breakeven static power for the claimed throughput",
+      "detail": "61443.12 mW of leakage would consume 50% of the energy budget at 29321 tok/s. Above ~20 W this is implausible for a real die: the dynamic-energy model is missing the dominant term, so the token rate is an upper bound, not a prediction.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-static-llama-1.3b-dram-fed-digital-b8",
+      "severity": "HIGH",
+      "check": "breakeven static power for the claimed throughput",
+      "detail": "161081.60 mW of leakage would consume 50% of the energy budget at 671 tok/s. Above ~20 W this is implausible for a real die: the dynamic-energy model is missing the dominant term, so the token rate is an upper bound, not a prediction.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-static-llama-1.3b-norn-hybrid-b8",
+      "severity": "HIGH",
+      "check": "breakeven static power for the claimed throughput",
+      "detail": "57542.29 mW of leakage would consume 50% of the energy budget at 21961 tok/s. Above ~20 W this is implausible for a real die: the dynamic-energy model is missing the dominant term, so the token rate is an upper bound, not a prediction.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-static-llama-1.3b-norn-hybrid-full-analog-b8",
+      "severity": "HIGH",
+      "check": "breakeven static power for the claimed throughput",
+      "detail": "53456.70 mW of leakage would consume 50% of the energy budget at 30897 tok/s. Above ~20 W this is implausible for a real die: the dynamic-energy model is missing the dominant term, so the token rate is an upper bound, not a prediction.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-static-llama-1.3b-dram-fed-digital-hbm3-b8",
+      "severity": "HIGH",
+      "check": "breakeven static power for the claimed throughput",
+      "detail": "41334.86 mW of leakage would consume 50% of the energy budget at 671 tok/s. Above ~20 W this is implausible for a real die: the dynamic-energy model is missing the dominant term, so the token rate is an upper bound, not a prediction.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-static-llama-1.3b-nvm-resident-digital-b8",
+      "severity": "INFO",
+      "check": "breakeven static power for the claimed throughput",
+      "detail": "19272.23 mW of leakage would consume 50% of the energy budget at 3992 tok/s. Plausible for a modest die; leakage is not obviously dominant.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-static-llama-1.3b-dram-fed-digital-b32",
+      "severity": "HIGH",
+      "check": "breakeven static power for the claimed throughput",
+      "detail": "161646.81 mW of leakage would consume 50% of the energy budget at 255 tok/s. Above ~20 W this is implausible for a real die: the dynamic-energy model is missing the dominant term, so the token rate is an upper bound, not a prediction.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-static-llama-1.3b-norn-hybrid-b32",
+      "severity": "HIGH",
+      "check": "breakeven static power for the claimed throughput",
+      "detail": "57688.40 mW of leakage would consume 50% of the energy budget at 5504 tok/s. Above ~20 W this is implausible for a real die: the dynamic-energy model is missing the dominant term, so the token rate is an upper bound, not a prediction.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-static-llama-1.3b-norn-hybrid-full-analog-b32",
+      "severity": "HIGH",
+      "check": "breakeven static power for the claimed throughput",
+      "detail": "53583.99 mW of leakage would consume 50% of the energy budget at 7743 tok/s. Above ~20 W this is implausible for a real die: the dynamic-energy model is missing the dominant term, so the token rate is an upper bound, not a prediction.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-static-llama-1.3b-dram-fed-digital-hbm3-b32",
+      "severity": "HIGH",
+      "check": "breakeven static power for the claimed throughput",
+      "detail": "42032.40 mW of leakage would consume 50% of the energy budget at 255 tok/s. Above ~20 W this is implausible for a real die: the dynamic-energy model is missing the dominant term, so the token rate is an upper bound, not a prediction.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-static-llama-1.3b-nvm-resident-digital-b32",
+      "severity": "INFO",
+      "check": "breakeven static power for the claimed throughput",
+      "detail": "14166.37 mW of leakage would consume 50% of the energy budget at 998 tok/s. Plausible for a modest die; leakage is not obviously dominant.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-static-llama-1.3b-dram-fed-digital-b128",
+      "severity": "HIGH",
+      "check": "breakeven static power for the claimed throughput",
+      "detail": "161894.27 mW of leakage would consume 50% of the energy budget at 73 tok/s. Above ~20 W this is implausible for a real die: the dynamic-energy model is missing the dominant term, so the token rate is an upper bound, not a prediction.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-static-llama-1.3b-norn-hybrid-b128",
+      "severity": "HIGH",
+      "check": "breakeven static power for the claimed throughput",
+      "detail": "57688.40 mW of leakage would consume 50% of the energy budget at 1376 tok/s. Above ~20 W this is implausible for a real die: the dynamic-energy model is missing the dominant term, so the token rate is an upper bound, not a prediction.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-static-llama-1.3b-norn-hybrid-full-analog-b128",
+      "severity": "HIGH",
+      "check": "breakeven static power for the claimed throughput",
+      "detail": "53631.88 mW of leakage would consume 50% of the energy budget at 1937 tok/s. Above ~20 W this is implausible for a real die: the dynamic-energy model is missing the dominant term, so the token rate is an upper bound, not a prediction.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-static-llama-1.3b-dram-fed-digital-hbm3-b128",
+      "severity": "HIGH",
+      "check": "breakeven static power for the claimed throughput",
+      "detail": "42337.81 mW of leakage would consume 50% of the energy budget at 73 tok/s. Above ~20 W this is implausible for a real die: the dynamic-energy model is missing the dominant term, so the token rate is an upper bound, not a prediction.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-static-llama-1.3b-nvm-resident-digital-b128",
+      "severity": "INFO",
+      "check": "breakeven static power for the claimed throughput",
+      "detail": "12889.90 mW of leakage would consume 50% of the energy budget at 250 tok/s. Plausible for a modest die; leakage is not obviously dominant.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-static-llama-7b-dram-fed-digital-b1",
+      "severity": "HIGH",
+      "check": "breakeven static power for the claimed throughput",
+      "detail": "160302.53 mW of leakage would consume 50% of the energy budget at 271 tok/s. Above ~20 W this is implausible for a real die: the dynamic-energy model is missing the dominant term, so the token rate is an upper bound, not a prediction.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-static-llama-7b-norn-hybrid-b1",
+      "severity": "HIGH",
+      "check": "breakeven static power for the claimed throughput",
+      "detail": "41192.90 mW of leakage would consume 50% of the energy budget at 69431 tok/s. Above ~20 W this is implausible for a real die: the dynamic-energy model is missing the dominant term, so the token rate is an upper bound, not a prediction.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-static-llama-7b-norn-hybrid-full-analog-b1",
+      "severity": "HIGH",
+      "check": "breakeven static power for the claimed throughput",
+      "detail": "33305.68 mW of leakage would consume 50% of the energy budget at 91387 tok/s. Above ~20 W this is implausible for a real die: the dynamic-energy model is missing the dominant term, so the token rate is an upper bound, not a prediction.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-static-llama-7b-dram-fed-digital-hbm3-b1",
+      "severity": "HIGH",
+      "check": "breakeven static power for the claimed throughput",
+      "detail": "40336.64 mW of leakage would consume 50% of the energy budget at 271 tok/s. Above ~20 W this is implausible for a real die: the dynamic-energy model is missing the dominant term, so the token rate is an upper bound, not a prediction.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-static-llama-7b-nvm-resident-digital-b1",
+      "severity": "HIGH",
+      "check": "breakeven static power for the claimed throughput",
+      "detail": "57554.49 mW of leakage would consume 50% of the energy budget at 5524 tok/s. Above ~20 W this is implausible for a real die: the dynamic-energy model is missing the dominant term, so the token rate is an upper bound, not a prediction.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-static-llama-7b-dram-fed-digital-b8",
+      "severity": "HIGH",
+      "check": "breakeven static power for the claimed throughput",
+      "detail": "162143.03 mW of leakage would consume 50% of the energy budget at 240 tok/s. Above ~20 W this is implausible for a real die: the dynamic-energy model is missing the dominant term, so the token rate is an upper bound, not a prediction.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-static-llama-7b-norn-hybrid-b8",
+      "severity": "HIGH",
+      "check": "breakeven static power for the claimed throughput",
+      "detail": "41712.47 mW of leakage would consume 50% of the energy budget at 8788 tok/s. Above ~20 W this is implausible for a real die: the dynamic-energy model is missing the dominant term, so the token rate is an upper bound, not a prediction.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-static-llama-7b-norn-hybrid-full-analog-b8",
+      "severity": "HIGH",
+      "check": "breakeven static power for the claimed throughput",
+      "detail": "33860.83 mW of leakage would consume 50% of the energy budget at 11614 tok/s. Above ~20 W this is implausible for a real die: the dynamic-energy model is missing the dominant term, so the token rate is an upper bound, not a prediction.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-static-llama-7b-dram-fed-digital-hbm3-b8",
+      "severity": "HIGH",
+      "check": "breakeven static power for the claimed throughput",
+      "detail": "42384.66 mW of leakage would consume 50% of the energy budget at 240 tok/s. Above ~20 W this is implausible for a real die: the dynamic-energy model is missing the dominant term, so the token rate is an upper bound, not a prediction.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-static-llama-7b-nvm-resident-digital-b8",
+      "severity": "INFO",
+      "check": "breakeven static power for the claimed throughput",
+      "detail": "16064.61 mW of leakage would consume 50% of the energy budget at 804 tok/s. Plausible for a modest die; leakage is not obviously dominant.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-static-llama-7b-dram-fed-digital-b32",
+      "severity": "HIGH",
+      "check": "breakeven static power for the claimed throughput",
+      "detail": "166155.26 mW of leakage would consume 50% of the energy budget at 172 tok/s. Above ~20 W this is implausible for a real die: the dynamic-energy model is missing the dominant term, so the token rate is an upper bound, not a prediction.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-static-llama-7b-norn-hybrid-b32",
+      "severity": "HIGH",
+      "check": "breakeven static power for the claimed throughput",
+      "detail": "41768.92 mW of leakage would consume 50% of the energy budget at 2200 tok/s. Above ~20 W this is implausible for a real die: the dynamic-energy model is missing the dominant term, so the token rate is an upper bound, not a prediction.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-static-llama-7b-norn-hybrid-full-analog-b32",
+      "severity": "HIGH",
+      "check": "breakeven static power for the claimed throughput",
+      "detail": "33921.41 mW of leakage would consume 50% of the energy budget at 2909 tok/s. Above ~20 W this is implausible for a real die: the dynamic-energy model is missing the dominant term, so the token rate is an upper bound, not a prediction.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-static-llama-7b-dram-fed-digital-hbm3-b32",
+      "severity": "HIGH",
+      "check": "breakeven static power for the claimed throughput",
+      "detail": "46849.28 mW of leakage would consume 50% of the energy budget at 172 tok/s. Above ~20 W this is implausible for a real die: the dynamic-energy model is missing the dominant term, so the token rate is an upper bound, not a prediction.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-static-llama-7b-nvm-resident-digital-b32",
+      "severity": "INFO",
+      "check": "breakeven static power for the claimed throughput",
+      "detail": "10609.66 mW of leakage would consume 50% of the energy budget at 201 tok/s. Plausible for a modest die; leakage is not obviously dominant.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-static-llama-7b-dram-fed-digital-b128",
+      "severity": "HIGH",
+      "check": "breakeven static power for the claimed throughput",
+      "detail": "106366.49 mW of leakage would consume 50% of the energy budget at 50 tok/s. Above ~20 W this is implausible for a real die: the dynamic-energy model is missing the dominant term, so the token rate is an upper bound, not a prediction.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-static-llama-7b-norn-hybrid-b128",
+      "severity": "HIGH",
+      "check": "breakeven static power for the claimed throughput",
+      "detail": "41768.92 mW of leakage would consume 50% of the energy budget at 550 tok/s. Above ~20 W this is implausible for a real die: the dynamic-energy model is missing the dominant term, so the token rate is an upper bound, not a prediction.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-static-llama-7b-norn-hybrid-full-analog-b128",
+      "severity": "HIGH",
+      "check": "breakeven static power for the claimed throughput",
+      "detail": "33921.41 mW of leakage would consume 50% of the energy budget at 727 tok/s. Above ~20 W this is implausible for a real die: the dynamic-energy model is missing the dominant term, so the token rate is an upper bound, not a prediction.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-static-llama-7b-dram-fed-digital-hbm3-b128",
+      "severity": "HIGH",
+      "check": "breakeven static power for the claimed throughput",
+      "detail": "32780.71 mW of leakage would consume 50% of the energy budget at 50 tok/s. Above ~20 W this is implausible for a real die: the dynamic-energy model is missing the dominant term, so the token rate is an upper bound, not a prediction.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-static-llama-7b-nvm-resident-digital-b128",
+      "severity": "INFO",
+      "check": "breakeven static power for the claimed throughput",
+      "detail": "9245.92 mW of leakage would consume 50% of the energy budget at 50 tok/s. Plausible for a modest die; leakage is not obviously dominant.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-win-gpt2-125m-b1",
+      "severity": "INFO",
+      "check": "gpt2-125m batch 1: Norn hybrid energy advantage over DRAM-fed digital",
+      "detail": "132.1x",
+      "status": "PASS"
+    },
+    {
+      "id": "E-win-gpt2-125m-b8",
+      "severity": "INFO",
+      "check": "gpt2-125m batch 8: Norn hybrid energy advantage over DRAM-fed digital",
+      "detail": "43.8x",
+      "status": "PASS"
+    },
+    {
+      "id": "E-win-gpt2-125m-b32",
+      "severity": "INFO",
+      "check": "gpt2-125m batch 32: Norn hybrid energy advantage over DRAM-fed digital",
+      "detail": "34.3x",
+      "status": "PASS"
+    },
+    {
+      "id": "E-win-gpt2-125m-b128",
+      "severity": "INFO",
+      "check": "gpt2-125m batch 128: Norn hybrid energy advantage over DRAM-fed digital",
+      "detail": "31.9x",
+      "status": "PASS"
+    },
+    {
+      "id": "E-win-llama-1.3b-b1",
+      "severity": "INFO",
+      "check": "llama-1.3b batch 1: Norn hybrid energy advantage over DRAM-fed digital",
+      "detail": "383.2x",
+      "status": "PASS"
+    },
+    {
+      "id": "E-win-llama-1.3b-b8",
+      "severity": "INFO",
+      "check": "llama-1.3b batch 8: Norn hybrid energy advantage over DRAM-fed digital",
+      "detail": "91.6x",
+      "status": "PASS"
+    },
+    {
+      "id": "E-win-llama-1.3b-b32",
+      "severity": "INFO",
+      "check": "llama-1.3b batch 32: Norn hybrid energy advantage over DRAM-fed digital",
+      "detail": "60.4x",
+      "status": "PASS"
+    },
+    {
+      "id": "E-win-llama-1.3b-b128",
+      "severity": "INFO",
+      "check": "llama-1.3b batch 128: Norn hybrid energy advantage over DRAM-fed digital",
+      "detail": "52.6x",
+      "status": "PASS"
+    },
+    {
+      "id": "E-win-llama-7b-b1",
+      "severity": "INFO",
+      "check": "llama-7b batch 1: Norn hybrid energy advantage over DRAM-fed digital",
+      "detail": "996.7x",
+      "status": "PASS"
+    },
+    {
+      "id": "E-win-llama-7b-b8",
+      "severity": "INFO",
+      "check": "llama-7b batch 8: Norn hybrid energy advantage over DRAM-fed digital",
+      "detail": "142.3x",
+      "status": "PASS"
+    },
+    {
+      "id": "E-win-llama-7b-b32",
+      "severity": "INFO",
+      "check": "llama-7b batch 32: Norn hybrid energy advantage over DRAM-fed digital",
+      "detail": "50.8x",
+      "status": "PASS"
+    },
+    {
+      "id": "E-win-llama-7b-b128",
+      "severity": "INFO",
+      "check": "llama-7b batch 128: Norn hybrid energy advantage over DRAM-fed digital",
+      "detail": "27.9x",
+      "status": "PASS"
+    },
+    {
+      "id": "E-win-tiny-20m-b1",
+      "severity": "INFO",
+      "check": "tiny-20m batch 1: Norn hybrid energy advantage over DRAM-fed digital",
+      "detail": "192.3x",
+      "status": "PASS"
+    },
+    {
+      "id": "E-win-tiny-20m-b8",
+      "severity": "INFO",
+      "check": "tiny-20m batch 8: Norn hybrid energy advantage over DRAM-fed digital",
+      "detail": "64.3x",
+      "status": "PASS"
+    },
+    {
+      "id": "E-win-tiny-20m-b32",
+      "severity": "INFO",
+      "check": "tiny-20m batch 32: Norn hybrid energy advantage over DRAM-fed digital",
+      "detail": "50.6x",
+      "status": "PASS"
+    },
+    {
+      "id": "E-win-tiny-20m-b128",
+      "severity": "INFO",
+      "check": "tiny-20m batch 128: Norn hybrid energy advantage over DRAM-fed digital",
+      "detail": "47.2x",
+      "status": "PASS"
+    },
+    {
+      "id": "E-share-gpt2-125m-b1",
+      "severity": "MEDIUM",
+      "check": "gpt2-125m batch 1: fraction of hybrid system energy spent in the crossbar",
+      "detail": "0.8% analog, 99.2% in the digital branch. The digital branch dominates: the win comes from keeping weights out of DRAM, not from the analog array itself.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-share-gpt2-125m-b8",
+      "severity": "MEDIUM",
+      "check": "gpt2-125m batch 8: fraction of hybrid system energy spent in the crossbar",
+      "detail": "0.8% analog, 99.2% in the digital branch. The digital branch dominates: the win comes from keeping weights out of DRAM, not from the analog array itself.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-share-gpt2-125m-b32",
+      "severity": "MEDIUM",
+      "check": "gpt2-125m batch 32: fraction of hybrid system energy spent in the crossbar",
+      "detail": "0.8% analog, 99.2% in the digital branch. The digital branch dominates: the win comes from keeping weights out of DRAM, not from the analog array itself.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-share-gpt2-125m-b128",
+      "severity": "MEDIUM",
+      "check": "gpt2-125m batch 128: fraction of hybrid system energy spent in the crossbar",
+      "detail": "0.8% analog, 99.2% in the digital branch. The digital branch dominates: the win comes from keeping weights out of DRAM, not from the analog array itself.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-share-llama-1.3b-b1",
+      "severity": "MEDIUM",
+      "check": "llama-1.3b batch 1: fraction of hybrid system energy spent in the crossbar",
+      "detail": "2.6% analog, 97.4% in the digital branch. The digital branch dominates: the win comes from keeping weights out of DRAM, not from the analog array itself.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-share-llama-1.3b-b8",
+      "severity": "MEDIUM",
+      "check": "llama-1.3b batch 8: fraction of hybrid system energy spent in the crossbar",
+      "detail": "2.6% analog, 97.4% in the digital branch. The digital branch dominates: the win comes from keeping weights out of DRAM, not from the analog array itself.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-share-llama-1.3b-b32",
+      "severity": "MEDIUM",
+      "check": "llama-1.3b batch 32: fraction of hybrid system energy spent in the crossbar",
+      "detail": "2.6% analog, 97.4% in the digital branch. The digital branch dominates: the win comes from keeping weights out of DRAM, not from the analog array itself.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-share-llama-1.3b-b128",
+      "severity": "MEDIUM",
+      "check": "llama-1.3b batch 128: fraction of hybrid system energy spent in the crossbar",
+      "detail": "2.6% analog, 97.4% in the digital branch. The digital branch dominates: the win comes from keeping weights out of DRAM, not from the analog array itself.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-share-llama-7b-b1",
+      "severity": "MEDIUM",
+      "check": "llama-7b batch 1: fraction of hybrid system energy spent in the crossbar",
+      "detail": "9.7% analog, 90.3% in the digital branch. The digital branch dominates: the win comes from keeping weights out of DRAM, not from the analog array itself.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-share-llama-7b-b8",
+      "severity": "MEDIUM",
+      "check": "llama-7b batch 8: fraction of hybrid system energy spent in the crossbar",
+      "detail": "9.7% analog, 90.3% in the digital branch. The digital branch dominates: the win comes from keeping weights out of DRAM, not from the analog array itself.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-share-llama-7b-b32",
+      "severity": "MEDIUM",
+      "check": "llama-7b batch 32: fraction of hybrid system energy spent in the crossbar",
+      "detail": "9.7% analog, 90.3% in the digital branch. The digital branch dominates: the win comes from keeping weights out of DRAM, not from the analog array itself.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-share-llama-7b-b128",
+      "severity": "MEDIUM",
+      "check": "llama-7b batch 128: fraction of hybrid system energy spent in the crossbar",
+      "detail": "9.7% analog, 90.3% in the digital branch. The digital branch dominates: the win comes from keeping weights out of DRAM, not from the analog array itself.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-share-tiny-20m-b1",
+      "severity": "MEDIUM",
+      "check": "tiny-20m batch 1: fraction of hybrid system energy spent in the crossbar",
+      "detail": "3.1% analog, 96.9% in the digital branch. The digital branch dominates: the win comes from keeping weights out of DRAM, not from the analog array itself.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-share-tiny-20m-b8",
+      "severity": "MEDIUM",
+      "check": "tiny-20m batch 8: fraction of hybrid system energy spent in the crossbar",
+      "detail": "3.1% analog, 96.9% in the digital branch. The digital branch dominates: the win comes from keeping weights out of DRAM, not from the analog array itself.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-share-tiny-20m-b32",
+      "severity": "MEDIUM",
+      "check": "tiny-20m batch 32: fraction of hybrid system energy spent in the crossbar",
+      "detail": "3.1% analog, 96.9% in the digital branch. The digital branch dominates: the win comes from keeping weights out of DRAM, not from the analog array itself.",
+      "status": "PASS"
+    },
+    {
+      "id": "E-share-tiny-20m-b128",
+      "severity": "MEDIUM",
+      "check": "tiny-20m batch 128: fraction of hybrid system energy spent in the crossbar",
+      "detail": "3.1% analog, 96.9% in the digital branch. The digital branch dominates: the win comes from keeping weights out of DRAM, not from the analog array itself.",
+      "status": "PASS"
+    }
+  ]
+}

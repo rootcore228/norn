@@ -1,0 +1,86 @@
+{
+  "experiment": "spice_crossbar_2x2",
+  "provenance": "simulated",
+  "config": {
+    "K": 2,
+    "N": 2,
+    "P": 1,
+    "r_row": 5.0,
+    "r_col": 5.0,
+    "driver_resistance": 2.0,
+    "r_tia": 1.0,
+    "tia_input_conductance": 1000000001.0,
+    "tia_model": "ideal",
+    "mode": "physical",
+    "v_rows": [
+      -0.032573762640092666,
+      0.010978905905924808
+    ],
+    "coalesced_nodes": {},
+    "node_map": {
+      "R|0|0": "r0_0",
+      "R|0|1": "r0_1",
+      "R|1|0": "r1_0",
+      "R|1|1": "r1_1",
+      "C|0|0": "c0_0",
+      "C|0|1": "c0_1",
+      "C|1|0": "c1_0",
+      "C|1|1": "c1_1",
+      "S|0|0": "s0",
+      "S|1|0": "s1",
+      "D|0|0": "drv0",
+      "D|1|0": "drv1"
+    }
+  },
+  "comparison": {
+    "quantities": {
+      "row_tap_voltage": {
+        "n": 4,
+        "max_abs_error": 3.469446951953614e-17,
+        "max_rel_error": 1.0654746561560641e-15,
+        "unit": "V",
+        "tolerance_abs": 1e-12,
+        "tolerance_rel": 1e-09,
+        "passed": true,
+        "reference_scale": 0.0325624540378127,
+        "reference_is_zero": false
+      },
+      "col_tap_voltage": {
+        "n": 4,
+        "max_abs_error": 1.8099518601542505e-15,
+        "max_rel_error": 7.870063608931493e-11,
+        "unit": "V",
+        "tolerance_abs": 1e-12,
+        "tolerance_rel": 1e-09,
+        "passed": true,
+        "reference_scale": 2.29979317823786e-05,
+        "reference_is_zero": false
+      },
+      "sense_voltage": {
+        "n": 2,
+        "max_abs_error": 1.811533816348124e-15,
+        "max_rel_error": null,
+        "unit": "V",
+        "tolerance_abs": 1e-12,
+        "tolerance_rel": 1e-09,
+        "passed": true,
+        "reference_scale": 0.0,
+        "reference_is_zero": true
+      },
+      "col_current": {
+        "n": 2,
+        "max_abs_error": 3.161550475626676e-19,
+        "max_rel_error": 1.7452340353424697e-13,
+        "unit": "A",
+        "tolerance_abs": 1e-12,
+        "tolerance_rel": 1e-09,
+        "passed": true,
+        "reference_scale": 1.81153381815997e-06,
+        "reference_is_zero": false
+      }
+    },
+    "passed": true
+  },
+  "norn_residual": 6.045450922433606e-17,
+  "norn_solver_kind": "direct"
+}

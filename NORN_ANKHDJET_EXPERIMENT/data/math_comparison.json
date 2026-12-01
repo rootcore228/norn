@@ -1,0 +1,66 @@
+{
+  "shape": {
+    "K": 2560,
+    "M": 6912,
+    "weights": 17694720
+  },
+  "rows": [
+    {
+      "name": "Norn 5-bit MSA (B=5, K_tile=64, M_tile=256)",
+      "bits_per_weight": 5.03125,
+      "mults_per_channel": 360,
+      "adders_per_channel": 2520,
+      "cycles_per_layer": 1080,
+      "cycles_basis": "fully-parallel tile, 1 output vector per clock (arithmetic bound)",
+      "j_per_weight_read": 7.545000000000001e-11,
+      "energy_basis": "LPDDR5X DRAM access at 0.12 nJ/B (industry figure), NOT on-die",
+      "weight_MB": 11.12832,
+      "energy_pJ_per_weight": 75.45,
+      "energy_total_J_per_layer_pass": 0.001335066624
+    },
+    {
+      "name": "Ankhdjet ternary CiROM (256-row bitline, 32-col lane)",
+      "bits_per_weight": 1.58,
+      "mults_per_channel": 0,
+      "adders_per_channel": 11,
+      "cycles_per_layer": 442368,
+      "cycles_basis": "row-sequential discharge: k_bits * (K/subcol_rows) * (M/cols) per A8 layer",
+      "j_per_weight_read": 1.2e-12,
+      "energy_basis": "extracted-parasitic SIMULATION at 130nm, per sensed weight (Table VII mid)",
+      "weight_MB": 3.4947072,
+      "energy_pJ_per_weight": 1.2,
+      "energy_total_J_per_layer_pass": 2.1233663999999998e-05
+    },
+    {
+      "name": "plain ternary MAC (SRAM weights, 1 MAC/lane/cycle)",
+      "bits_per_weight": 1.595625,
+      "mults_per_channel": 0,
+      "adders_per_channel": 2560,
+      "cycles_per_layer": 2560,
+      "cycles_basis": "fully parallel across M, K cycles serial along reduction",
+      "j_per_weight_read": 2.37e-11,
+      "energy_basis": "SRAM/DRAM at 0.12 nJ/B, NOT on-die bitline",
+      "weight_MB": 3.5292672,
+      "energy_pJ_per_weight": 23.7,
+      "energy_total_J_per_layer_pass": 0.000419364864
+    },
+    {
+      "name": "hybrid (70% weight in ternary ROM, 30% in 5-bit DRAM)",
+      "bits_per_weight": 2.615,
+      "mults_per_channel": 8,
+      "adders_per_channel": 64,
+      "cycles_per_layer": 40,
+      "cycles_basis": "max(ROM sweep, DRAM fetch) -- optimistic, assumes overlap",
+      "j_per_weight_read": 2.3475000000000005e-11,
+      "energy_basis": "70% simulated bitline + 30% DRAM -- MIXED BOUNDARY, see note",
+      "weight_MB": 5.7839616000000005,
+      "energy_pJ_per_weight": 23.475000000000005,
+      "energy_total_J_per_layer_pass": 0.0004153835520000001
+    }
+  ],
+  "notes": {
+    "energy_boundary_warning": "Norn pJ/weight is a DRAM byte-access cost; Ankhdjet is an on-die bitline discharge from simulation. Not the same quantity.",
+    "cycles_boundary_warning": "Norn cycles are an arithmetic lower bound; Ankhdjet cycles are a physical row sweep. Neither is a token rate.",
+    "precision_regime_warning": "Norn's 4-bit failure was PTQ; BitNet is QAT. Not comparable on bits."
+  }
+}

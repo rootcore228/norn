@@ -1,0 +1,1298 @@
+{
+  "meta": {
+    "agent": "A2",
+    "experiment": "quant_study",
+    "generated_at_utc": "2026-11-12T22:55:54Z",
+    "seed": 20261113,
+    "n": 512,
+    "k": 1024,
+    "batch": 8,
+    "run_seconds": 2.994920209996053,
+    "python": "3.13.15",
+    "numpy": "2.5.4",
+    "provenance": {
+      "accuracy": "float64 oracle + analytic quantiser metrics",
+      "requant": "integer multiplier vs float requantiser, same input"
+    }
+  },
+  "weight_scale": [
+    {
+      "study": "weight_scale",
+      "profile": "gaussian",
+      "bits": 4,
+      "method": "maxabs_per_channel",
+      "sqnr_db": 16.97360193981527,
+      "mse": 1.9603781322798315e-05,
+      "max_abs_error": 0.010442943961188826,
+      "calib_improvement_vs_maxabs": 0.0
+    },
+    {
+      "study": "weight_scale",
+      "profile": "gaussian",
+      "bits": 4,
+      "method": "maxabs_per_tensor",
+      "sqnr_db": 14.26871198051985,
+      "mse": 3.654507397356525e-05,
+      "max_abs_error": 0.010471472731550566,
+      "calib_improvement_vs_maxabs": 0.0
+    },
+    {
+      "study": "weight_scale",
+      "profile": "gaussian",
+      "bits": 4,
+      "method": "mse_per_channel",
+      "sqnr_db": 19.016804197444124,
+      "mse": 1.2246715348534724e-05,
+      "max_abs_error": 0.06333312866455951,
+      "calib_improvement_vs_maxabs": 0.3752881065709326
+    },
+    {
+      "study": "weight_scale",
+      "profile": "gaussian",
+      "bits": 4,
+      "method": "maxabs_group256",
+      "sqnr_db": 18.001847472821503,
+      "mse": 1.5470889922691212e-05,
+      "max_abs_error": 0.010377569667958596,
+      "calib_improvement_vs_maxabs": 0.0
+    },
+    {
+      "study": "weight_scale",
+      "profile": "gaussian",
+      "bits": 4,
+      "method": "maxabs_group128",
+      "sqnr_db": 18.629769328179545,
+      "mse": 1.338822833318057e-05,
+      "max_abs_error": 0.010377569667958596,
+      "calib_improvement_vs_maxabs": 0.0
+    },
+    {
+      "study": "weight_scale",
+      "profile": "gaussian",
+      "bits": 4,
+      "method": "maxabs_group64",
+      "sqnr_db": 19.368776859571835,
+      "mse": 1.12933388062112e-05,
+      "max_abs_error": 0.010312053687457369,
+      "calib_improvement_vs_maxabs": 0.0
+    },
+    {
+      "study": "weight_scale",
+      "profile": "gaussian",
+      "bits": 4,
+      "method": "maxabs_group32",
+      "sqnr_db": 20.260167394758692,
+      "mse": 9.197786064123125e-06,
+      "max_abs_error": 0.010117717527537831,
+      "calib_improvement_vs_maxabs": 0.0
+    },
+    {
+      "study": "weight_scale",
+      "profile": "gaussian",
+      "bits": 8,
+      "method": "maxabs_per_channel",
+      "sqnr_db": 42.15384941570449,
+      "mse": 5.947235029708072e-08,
+      "max_abs_error": 0.0005770225513103515,
+      "calib_improvement_vs_maxabs": 0.0
+    },
+    {
+      "study": "weight_scale",
+      "profile": "gaussian",
+      "bits": 8,
+      "method": "maxabs_per_tensor",
+      "sqnr_db": 39.44555511237034,
+      "mse": 1.1095440073112421e-07,
+      "max_abs_error": 0.0005771686372070123,
+      "calib_improvement_vs_maxabs": 0.0
+    },
+    {
+      "study": "weight_scale",
+      "profile": "gaussian",
+      "bits": 8,
+      "method": "mse_per_channel",
+      "sqnr_db": 42.27686836631463,
+      "mse": 5.7811362735222775e-08,
+      "max_abs_error": 0.0026888882489157218,
+      "calib_improvement_vs_maxabs": 0.0279287358505399
+    },
+    {
+      "study": "weight_scale",
+      "profile": "gaussian",
+      "bits": 8,
+      "method": "maxabs_group256",
+      "sqnr_db": 43.20205659995928,
+      "mse": 4.67190909054758e-08,
+      "max_abs_error": 0.0005770225513103515,
+      "calib_improvement_vs_maxabs": 0.0
+    },
+    {
+      "study": "weight_scale",
+      "profile": "gaussian",
+      "bits": 8,
+      "method": "maxabs_group128",
+      "sqnr_db": 43.82611939129844,
+      "mse": 4.046579753178294e-08,
+      "max_abs_error": 0.0005770225513103515,
+      "calib_improvement_vs_maxabs": 0.0
+    },
+    {
+      "study": "weight_scale",
+      "profile": "gaussian",
+      "bits": 8,
+      "method": "maxabs_group64",
+      "sqnr_db": 44.556175029034776,
+      "mse": 3.4204444408082914e-08,
+      "max_abs_error": 0.0005753765487983772,
+      "calib_improvement_vs_maxabs": 0.0
+    },
+    {
+      "study": "weight_scale",
+      "profile": "gaussian",
+      "bits": 8,
+      "method": "maxabs_group32",
+      "sqnr_db": 45.44624627617115,
+      "mse": 2.7866050238284915e-08,
+      "max_abs_error": 0.0005753765487983772,
+      "calib_improvement_vs_maxabs": 0.0
+    },
+    {
+      "study": "weight_scale",
+      "profile": "heavy",
+      "bits": 4,
+      "method": "maxabs_per_channel",
+      "sqnr_db": 8.323264421001213,
+      "mse": 0.00014367248425646911,
+      "max_abs_error": 0.06293123013713403,
+      "calib_improvement_vs_maxabs": 0.0
+    },
+    {
+      "study": "weight_scale",
+      "profile": "heavy",
+      "bits": 4,
+      "method": "maxabs_per_tensor",
+      "sqnr_db": 2.312384280283916,
+      "mse": 0.0005734051844826123,
+      "max_abs_error": 0.06914158949462468,
+      "calib_improvement_vs_maxabs": 0.0
+    },
+    {
+      "study": "weight_scale",
+      "profile": "heavy",
+      "bits": 4,
+      "method": "mse_per_channel",
+      "sqnr_db": 10.962045091419085,
+      "mse": 7.825201584937624e-05,
+      "max_abs_error": 0.4077876459778079,
+      "calib_improvement_vs_maxabs": 0.455344450579076
+    },
+    {
+      "study": "weight_scale",
+      "profile": "heavy",
+      "bits": 4,
+      "method": "maxabs_group256",
+      "sqnr_db": 11.398872311318568,
+      "mse": 7.07640714334622e-05,
+      "max_abs_error": 0.0603550604200522,
+      "calib_improvement_vs_maxabs": 0.0
+    },
+    {
+      "study": "weight_scale",
+      "profile": "heavy",
+      "bits": 4,
+      "method": "maxabs_group128",
+      "sqnr_db": 13.112343295194883,
+      "mse": 4.769421595759379e-05,
+      "max_abs_error": 0.0603550604200522,
+      "calib_improvement_vs_maxabs": 0.0
+    },
+    {
+      "study": "weight_scale",
+      "profile": "heavy",
+      "bits": 4,
+      "method": "maxabs_group64",
+      "sqnr_db": 14.91676786418811,
+      "mse": 3.147916883957148e-05,
+      "max_abs_error": 0.0603550604200522,
+      "calib_improvement_vs_maxabs": 0.0
+    },
+    {
+      "study": "weight_scale",
+      "profile": "heavy",
+      "bits": 4,
+      "method": "maxabs_group32",
+      "sqnr_db": 16.85708919743484,
+      "mse": 2.0136830925224407e-05,
+      "max_abs_error": 0.05280004081564389,
+      "calib_improvement_vs_maxabs": 0.0
+    },
+    {
+      "study": "weight_scale",
+      "profile": "heavy",
+      "bits": 8,
+      "method": "maxabs_per_channel",
+      "sqnr_db": 32.104617111656694,
+      "mse": 6.015037402432897e-07,
+      "max_abs_error": 0.0038069647587460845,
+      "calib_improvement_vs_maxabs": 0.0
+    },
+    {
+      "study": "weight_scale",
+      "profile": "heavy",
+      "bits": 8,
+      "method": "maxabs_per_tensor",
+      "sqnr_db": 23.04947060575724,
+      "mse": 4.838970592187254e-06,
+      "max_abs_error": 0.003810995017389851,
+      "calib_improvement_vs_maxabs": 0.0
+    },
+    {
+      "study": "weight_scale",
+      "profile": "heavy",
+      "bits": 8,
+      "method": "mse_per_channel",
+      "sqnr_db": 32.145097740630504,
+      "mse": 5.959231669881289e-07,
+      "max_abs_error": 0.006929037115405268,
+      "calib_improvement_vs_maxabs": 0.00927770333215816
+    },
+    {
+      "study": "weight_scale",
+      "profile": "heavy",
+      "bits": 8,
+      "method": "maxabs_group256",
+      "sqnr_db": 35.78945538175807,
+      "mse": 2.574865244511308e-07,
+      "max_abs_error": 0.0038069647587460845,
+      "calib_improvement_vs_maxabs": 0.0
+    },
+    {
+      "study": "weight_scale",
+      "profile": "heavy",
+      "bits": 8,
+      "method": "maxabs_group128",
+      "sqnr_db": 37.69759023261826,
+      "mse": 1.6593615404793602e-07,
+      "max_abs_error": 0.0038069647587460845,
+      "calib_improvement_vs_maxabs": 0.0
+    },
+    {
+      "study": "weight_scale",
+      "profile": "heavy",
+      "bits": 8,
+      "method": "maxabs_group64",
+      "sqnr_db": 39.63021120261849,
+      "mse": 1.0633565807068475e-07,
+      "max_abs_error": 0.0038069647587460845,
+      "calib_improvement_vs_maxabs": 0.0
+    },
+    {
+      "study": "weight_scale",
+      "profile": "heavy",
+      "bits": 8,
+      "method": "maxabs_group32",
+      "sqnr_db": 41.68333034768282,
+      "mse": 6.627763585421767e-08,
+      "max_abs_error": 0.0037749146742150756,
+      "calib_improvement_vs_maxabs": 0.0
+    },
+    {
+      "study": "weight_scale",
+      "profile": "varying_k",
+      "bits": 4,
+      "method": "maxabs_per_channel",
+      "sqnr_db": 13.127008017135644,
+      "mse": 4.7533439592590716e-05,
+      "max_abs_error": 0.025547356115633704,
+      "calib_improvement_vs_maxabs": 0.0
+    },
+    {
+      "study": "weight_scale",
+      "profile": "varying_k",
+      "bits": 4,
+      "method": "maxabs_per_tensor",
+      "sqnr_db": 10.161052218172916,
+      "mse": 9.410112629938756e-05,
+      "max_abs_error": 0.025614390689429056,
+      "calib_improvement_vs_maxabs": 0.0
+    },
+    {
+      "study": "weight_scale",
+      "profile": "varying_k",
+      "bits": 4,
+      "method": "mse_per_channel",
+      "sqnr_db": 14.633152923331284,
+      "mse": 3.360351833667821e-05,
+      "max_abs_error": 0.17250747011659598,
+      "calib_improvement_vs_maxabs": 0.2930551917830043
+    },
+    {
+      "study": "weight_scale",
+      "profile": "varying_k",
+      "bits": 4,
+      "method": "maxabs_group256",
+      "sqnr_db": 15.851791856873195,
+      "mse": 2.5381708826696106e-05,
+      "max_abs_error": 0.025547356115633704,
+      "calib_improvement_vs_maxabs": 0.0
+    },
+    {
+      "study": "weight_scale",
+      "profile": "varying_k",
+      "bits": 4,
+      "method": "maxabs_group128",
+      "sqnr_db": 17.88324145796087,
+      "mse": 1.589922288402882e-05,
+      "max_abs_error": 0.025547356115633704,
+      "calib_improvement_vs_maxabs": 0.0
+    },
+    {
+      "study": "weight_scale",
+      "profile": "varying_k",
+      "bits": 4,
+      "method": "maxabs_group64",
+      "sqnr_db": 19.173542471183396,
+      "mse": 1.181260811016559e-05,
+      "max_abs_error": 0.025547356115633704,
+      "calib_improvement_vs_maxabs": 0.0
+    },
+    {
+      "study": "weight_scale",
+      "profile": "varying_k",
+      "bits": 4,
+      "method": "maxabs_group32",
+      "sqnr_db": 20.23059763441776,
+      "mse": 9.260624609635633e-06,
+      "max_abs_error": 0.024768167891083354,
+      "calib_improvement_vs_maxabs": 0.0
+    },
+    {
+      "study": "weight_scale",
+      "profile": "varying_k",
+      "bits": 8,
+      "method": "maxabs_per_channel",
+      "sqnr_db": 35.4340475801249,
+      "mse": 2.794443192269835e-07,
+      "max_abs_error": 0.0014100727979187262,
+      "calib_improvement_vs_maxabs": 0.0
+    },
+    {
+      "study": "weight_scale",
+      "profile": "varying_k",
+      "bits": 8,
+      "method": "maxabs_per_tensor",
+      "sqnr_db": 31.98053649769129,
+      "mse": 6.189369259430626e-07,
+      "max_abs_error": 0.001411822270324492,
+      "calib_improvement_vs_maxabs": 0.0
+    },
+    {
+      "study": "weight_scale",
+      "profile": "varying_k",
+      "bits": 8,
+      "method": "mse_per_channel",
+      "sqnr_db": 35.48977757333425,
+      "mse": 2.758813141245376e-07,
+      "max_abs_error": 0.005048563928642835,
+      "calib_improvement_vs_maxabs": 0.012750322183331941
+    },
+    {
+      "study": "weight_scale",
+      "profile": "varying_k",
+      "bits": 8,
+      "method": "maxabs_group256",
+      "sqnr_db": 41.04541622590879,
+      "mse": 7.676414564751585e-08,
+      "max_abs_error": 0.0014045099145049058,
+      "calib_improvement_vs_maxabs": 0.0
+    },
+    {
+      "study": "weight_scale",
+      "profile": "varying_k",
+      "bits": 8,
+      "method": "maxabs_group128",
+      "sqnr_db": 43.09263818691059,
+      "mse": 4.79111091176142e-08,
+      "max_abs_error": 0.00139959212259807,
+      "calib_improvement_vs_maxabs": 0.0
+    },
+    {
+      "study": "weight_scale",
+      "profile": "varying_k",
+      "bits": 8,
+      "method": "maxabs_group64",
+      "sqnr_db": 44.39294733890642,
+      "mse": 3.5514467677951595e-08,
+      "max_abs_error": 0.0013764861104786502,
+      "calib_improvement_vs_maxabs": 0.0
+    },
+    {
+      "study": "weight_scale",
+      "profile": "varying_k",
+      "bits": 8,
+      "method": "maxabs_group32",
+      "sqnr_db": 45.41747360864303,
+      "mse": 2.8051279953705025e-08,
+      "max_abs_error": 0.001347792874696857,
+      "calib_improvement_vs_maxabs": 0.0
+    },
+    {
+      "study": "weight_scale",
+      "profile": "spiky",
+      "bits": 4,
+      "method": "maxabs_per_channel",
+      "sqnr_db": 5.596417140316222,
+      "mse": 0.0002691896323512884,
+      "max_abs_error": 0.04814773011007733,
+      "calib_improvement_vs_maxabs": 0.0
+    },
+    {
+      "study": "weight_scale",
+      "profile": "spiky",
+      "bits": 4,
+      "method": "maxabs_per_tensor",
+      "sqnr_db": 3.751227435334674,
+      "mse": 0.0004116966184277397,
+      "max_abs_error": 0.04883342416908093,
+      "calib_improvement_vs_maxabs": 0.0
+    },
+    {
+      "study": "weight_scale",
+      "profile": "spiky",
+      "bits": 4,
+      "method": "mse_per_channel",
+      "sqnr_db": 7.919280743354172,
+      "mse": 0.00015767831454102063,
+      "max_abs_error": 0.4149599767520897,
+      "calib_improvement_vs_maxabs": 0.4142481894129829
+    },
+    {
+      "study": "weight_scale",
+      "profile": "spiky",
+      "bits": 4,
+      "method": "maxabs_group256",
+      "sqnr_db": 8.545922252299626,
+      "mse": 0.00013649219506260538,
+      "max_abs_error": 0.04814773011007733,
+      "calib_improvement_vs_maxabs": 0.0
+    },
+    {
+      "study": "weight_scale",
+      "profile": "spiky",
+      "bits": 4,
+      "method": "maxabs_group128",
+      "sqnr_db": 10.685184822179341,
+      "mse": 8.34029786221799e-05,
+      "max_abs_error": 0.04814773011007733,
+      "calib_improvement_vs_maxabs": 0.0
+    },
+    {
+      "study": "weight_scale",
+      "profile": "spiky",
+      "bits": 4,
+      "method": "maxabs_group64",
+      "sqnr_db": 13.08925250693025,
+      "mse": 4.7948474300639734e-05,
+      "max_abs_error": 0.04814773011007733,
+      "calib_improvement_vs_maxabs": 0.0
+    },
+    {
+      "study": "weight_scale",
+      "profile": "spiky",
+      "bits": 4,
+      "method": "maxabs_group32",
+      "sqnr_db": 15.668344253576223,
+      "mse": 2.6476807506215366e-05,
+      "max_abs_error": 0.04814773011007733,
+      "calib_improvement_vs_maxabs": 0.0
+    },
+    {
+      "study": "weight_scale",
+      "profile": "spiky",
+      "bits": 8,
+      "method": "maxabs_per_channel",
+      "sqnr_db": 29.57487454423738,
+      "mse": 1.0769922767719074e-06,
+      "max_abs_error": 0.002677825829616653,
+      "calib_improvement_vs_maxabs": 0.0
+    },
+    {
+      "study": "weight_scale",
+      "profile": "spiky",
+      "bits": 8,
+      "method": "maxabs_per_tensor",
+      "sqnr_db": 26.07476504258306,
+      "mse": 2.4111461692041847e-06,
+      "max_abs_error": 0.0026916070229953386,
+      "calib_improvement_vs_maxabs": 0.0
+    },
+    {
+      "study": "weight_scale",
+      "profile": "spiky",
+      "bits": 8,
+      "method": "mse_per_channel",
+      "sqnr_db": 29.60890146288242,
+      "mse": 1.0685870261922887e-06,
+      "max_abs_error": 0.007845225817144641,
+      "calib_improvement_vs_maxabs": 0.007804374052534424
+    },
+    {
+      "study": "weight_scale",
+      "profile": "spiky",
+      "bits": 8,
+      "method": "maxabs_group256",
+      "sqnr_db": 32.96605347211326,
+      "mse": 4.932813502255521e-07,
+      "max_abs_error": 0.002677825829616653,
+      "calib_improvement_vs_maxabs": 0.0
+    },
+    {
+      "study": "weight_scale",
+      "profile": "spiky",
+      "bits": 8,
+      "method": "maxabs_group128",
+      "sqnr_db": 35.20355206425625,
+      "mse": 2.946760481239176e-07,
+      "max_abs_error": 0.0026646722151872013,
+      "calib_improvement_vs_maxabs": 0.0
+    },
+    {
+      "study": "weight_scale",
+      "profile": "spiky",
+      "bits": 8,
+      "method": "maxabs_group64",
+      "sqnr_db": 37.68235656919255,
+      "mse": 1.6651922710075932e-07,
+      "max_abs_error": 0.0026646722151872013,
+      "calib_improvement_vs_maxabs": 0.0
+    },
+    {
+      "study": "weight_scale",
+      "profile": "spiky",
+      "bits": 8,
+      "method": "maxabs_group32",
+      "sqnr_db": 40.32052422148532,
+      "mse": 9.070842395559443e-08,
+      "max_abs_error": 0.0026646722151872013,
+      "calib_improvement_vs_maxabs": 0.0
+    }
+  ],
+  "end_to_end_grouped": [
+    {
+      "study": "end_to_end_grouped",
+      "profile": "gaussian",
+      "bits": 4,
+      "x_scale": "per_token",
+      "sqnr_pc_backend": 2.7469557604950627,
+      "cos_pc_backend": 0.6902586033228112,
+      "sqnr_pc_float_path": 18.617049071678476,
+      "group_size": 128,
+      "sqnr_group": 19.540622064443788,
+      "cos_group": 0.9944990235164358,
+      "max_abs_group": 0.682555712189085,
+      "delta_db_vs_per_channel": 0.9235729927653118
+    },
+    {
+      "study": "end_to_end_grouped",
+      "profile": "gaussian",
+      "bits": 4,
+      "x_scale": "per_token",
+      "sqnr_pc_backend": 2.7469557604950627,
+      "cos_pc_backend": 0.6902586033228112,
+      "sqnr_pc_float_path": 18.617049071678476,
+      "group_size": 32,
+      "sqnr_group": 20.166798435074675,
+      "cos_group": 0.9952164328062254,
+      "max_abs_group": 0.672950632742036,
+      "delta_db_vs_per_channel": 1.5497493633961987
+    },
+    {
+      "study": "end_to_end_grouped",
+      "profile": "gaussian",
+      "bits": 8,
+      "x_scale": "per_token",
+      "sqnr_pc_backend": 2.9294576853026246,
+      "cos_pc_backend": 0.7110029605635608,
+      "sqnr_pc_float_path": 43.89688944628147,
+      "group_size": 128,
+      "sqnr_group": 44.86403419357142,
+      "cos_group": 0.999983691059326,
+      "max_abs_group": 0.05011310043112882,
+      "delta_db_vs_per_channel": 0.9671447472899501
+    },
+    {
+      "study": "end_to_end_grouped",
+      "profile": "gaussian",
+      "bits": 8,
+      "x_scale": "per_token",
+      "sqnr_pc_backend": 2.9294576853026246,
+      "cos_pc_backend": 0.7110029605635608,
+      "sqnr_pc_float_path": 43.89688944628147,
+      "group_size": 32,
+      "sqnr_group": 45.4255499322626,
+      "cos_group": 0.9999856680339667,
+      "max_abs_group": 0.038788727108252874,
+      "delta_db_vs_per_channel": 1.5286604859811277
+    },
+    {
+      "study": "end_to_end_grouped",
+      "profile": "varying_k",
+      "bits": 4,
+      "x_scale": "per_token",
+      "sqnr_pc_backend": 4.78541672255335,
+      "cos_pc_backend": 0.8176102359099978,
+      "sqnr_pc_float_path": 13.615961529314776,
+      "group_size": 128,
+      "sqnr_group": 16.49533626020308,
+      "cos_group": 0.9890165188855808,
+      "max_abs_group": 0.7973459223622892,
+      "delta_db_vs_per_channel": 2.879374730888303
+    },
+    {
+      "study": "end_to_end_grouped",
+      "profile": "varying_k",
+      "bits": 4,
+      "x_scale": "per_token",
+      "sqnr_pc_backend": 4.78541672255335,
+      "cos_pc_backend": 0.8176102359099978,
+      "sqnr_pc_float_path": 13.615961529314776,
+      "group_size": 32,
+      "sqnr_group": 17.54380715019232,
+      "cos_group": 0.9913318431812282,
+      "max_abs_group": 0.6643813121028181,
+      "delta_db_vs_per_channel": 3.9278456208775427
+    },
+    {
+      "study": "end_to_end_grouped",
+      "profile": "varying_k",
+      "bits": 8,
+      "x_scale": "per_token",
+      "sqnr_pc_backend": 5.564514870986081,
+      "cos_pc_backend": 0.8551454219425567,
+      "sqnr_pc_float_path": 36.87078510813381,
+      "group_size": 128,
+      "sqnr_group": 42.100978112103235,
+      "cos_group": 0.9999691870086291,
+      "max_abs_group": 0.03645793435212252,
+      "delta_db_vs_per_channel": 5.2301930039694255
+    },
+    {
+      "study": "end_to_end_grouped",
+      "profile": "varying_k",
+      "bits": 8,
+      "x_scale": "per_token",
+      "sqnr_pc_backend": 5.564514870986081,
+      "cos_pc_backend": 0.8551454219425567,
+      "sqnr_pc_float_path": 36.87078510813381,
+      "group_size": 32,
+      "sqnr_group": 43.03744751257401,
+      "cos_group": 0.9999751695454134,
+      "max_abs_group": 0.03486971718825427,
+      "delta_db_vs_per_channel": 6.166662404440203
+    },
+    {
+      "study": "end_to_end_grouped",
+      "profile": "spiky",
+      "bits": 4,
+      "x_scale": "per_token",
+      "sqnr_pc_backend": 2.750680161685937,
+      "cos_pc_backend": 0.6859646605801678,
+      "sqnr_pc_float_path": 7.775302902649792,
+      "group_size": 128,
+      "sqnr_group": 12.924360109725392,
+      "cos_group": 0.9744547709252587,
+      "max_abs_group": 1.6596323907324653,
+      "delta_db_vs_per_channel": 5.149057207075599
+    },
+    {
+      "study": "end_to_end_grouped",
+      "profile": "spiky",
+      "bits": 4,
+      "x_scale": "per_token",
+      "sqnr_pc_backend": 2.750680161685937,
+      "cos_pc_backend": 0.6859646605801678,
+      "sqnr_pc_float_path": 7.775302902649792,
+      "group_size": 32,
+      "sqnr_group": 16.639195005934774,
+      "cos_group": 0.9892234278893984,
+      "max_abs_group": 0.8368805286470113,
+      "delta_db_vs_per_channel": 8.863892103284982
+    },
+    {
+      "study": "end_to_end_grouped",
+      "profile": "spiky",
+      "bits": 8,
+      "x_scale": "per_token",
+      "sqnr_pc_backend": 4.232055966827773,
+      "cos_pc_backend": 0.7959212066731846,
+      "sqnr_pc_float_path": 32.76002614800069,
+      "group_size": 128,
+      "sqnr_group": 37.888313711317096,
+      "cos_group": 0.99991871692607,
+      "max_abs_group": 0.07201003707249182,
+      "delta_db_vs_per_channel": 5.128287563316405
+    },
+    {
+      "study": "end_to_end_grouped",
+      "profile": "spiky",
+      "bits": 8,
+      "x_scale": "per_token",
+      "sqnr_pc_backend": 4.232055966827773,
+      "cos_pc_backend": 0.7959212066731846,
+      "sqnr_pc_float_path": 32.76002614800069,
+      "group_size": 32,
+      "sqnr_group": 41.682420655584366,
+      "cos_group": 0.9999660672889101,
+      "max_abs_group": 0.04467889103321557,
+      "delta_db_vs_per_channel": 8.922394507583675
+    }
+  ],
+  "activation_scale": [
+    {
+      "study": "activation_scale",
+      "bits": 4,
+      "mode": "per_token",
+      "outlier_token_scale": 1.0,
+      "sqnr_all_db": 17.218150730783716,
+      "sqnr_quiet_tokens_db": 17.23826390791825,
+      "max_abs_error": 0.2787268842266266
+    },
+    {
+      "study": "activation_scale",
+      "bits": 4,
+      "mode": "per_tensor",
+      "outlier_token_scale": 1.0,
+      "sqnr_all_db": 15.905381147840085,
+      "sqnr_quiet_tokens_db": 15.86839637789991,
+      "max_abs_error": 0.2790813793848861
+    },
+    {
+      "study": "activation_scale",
+      "bits": 8,
+      "mode": "per_token",
+      "outlier_token_scale": 1.0,
+      "sqnr_all_db": 42.39842686976176,
+      "sqnr_quiet_tokens_db": 42.40760368695991,
+      "max_abs_error": 0.015355831369248896
+    },
+    {
+      "study": "activation_scale",
+      "bits": 8,
+      "mode": "per_tensor",
+      "outlier_token_scale": 1.0,
+      "sqnr_all_db": 41.158158312726314,
+      "sqnr_quiet_tokens_db": 41.16037360905526,
+      "max_abs_error": 0.015377887227279063
+    },
+    {
+      "study": "activation_scale",
+      "bits": 4,
+      "mode": "per_token",
+      "outlier_token_scale": 5.0,
+      "sqnr_all_db": 17.11503680148958,
+      "sqnr_quiet_tokens_db": 17.23826390791825,
+      "max_abs_error": 1.2236433796309039
+    },
+    {
+      "study": "activation_scale",
+      "bits": 4,
+      "mode": "per_tensor",
+      "outlier_token_scale": 5.0,
+      "sqnr_all_db": 9.316387036989587,
+      "sqnr_quiet_tokens_db": 3.284391407954994,
+      "max_abs_error": 1.2237842401809658
+    },
+    {
+      "study": "activation_scale",
+      "bits": 8,
+      "mode": "per_token",
+      "outlier_token_scale": 5.0,
+      "sqnr_all_db": 42.35101702881777,
+      "sqnr_quiet_tokens_db": 42.40760368695991,
+      "max_abs_error": 0.06742723654198063
+    },
+    {
+      "study": "activation_scale",
+      "bits": 8,
+      "mode": "per_tensor",
+      "outlier_token_scale": 5.0,
+      "sqnr_all_db": 34.29551543320646,
+      "sqnr_quiet_tokens_db": 28.22354474429241,
+      "max_abs_error": 0.06745129420686857
+    },
+    {
+      "study": "activation_scale",
+      "bits": 4,
+      "mode": "per_token",
+      "outlier_token_scale": 20.0,
+      "sqnr_all_db": 17.084176912667946,
+      "sqnr_quiet_tokens_db": 17.23826390791825,
+      "max_abs_error": 4.894573518523615
+    },
+    {
+      "study": "activation_scale",
+      "bits": 4,
+      "mode": "per_tensor",
+      "outlier_token_scale": 20.0,
+      "sqnr_all_db": 14.40783855852427,
+      "sqnr_quiet_tokens_db": 0.0,
+      "max_abs_error": 4.894573518523615
+    },
+    {
+      "study": "activation_scale",
+      "bits": 8,
+      "mode": "per_token",
+      "outlier_token_scale": 20.0,
+      "sqnr_all_db": 42.33670994779733,
+      "sqnr_quiet_tokens_db": 42.40760368695991,
+      "max_abs_error": 0.2697089461679225
+    },
+    {
+      "study": "activation_scale",
+      "bits": 8,
+      "mode": "per_tensor",
+      "outlier_token_scale": 20.0,
+      "sqnr_all_db": 33.28610855560476,
+      "sqnr_quiet_tokens_db": 16.155789563167865,
+      "max_abs_error": 0.2697620280604853
+    },
+    {
+      "study": "activation_scale",
+      "bits": 4,
+      "mode": "per_token",
+      "outlier_token_scale": 50.0,
+      "sqnr_all_db": 17.081985189253498,
+      "sqnr_quiet_tokens_db": 17.23826390791825,
+      "max_abs_error": 12.236433796309036
+    },
+    {
+      "study": "activation_scale",
+      "bits": 4,
+      "mode": "per_tensor",
+      "outlier_token_scale": 50.0,
+      "sqnr_all_db": 16.519725402137276,
+      "sqnr_quiet_tokens_db": 0.0,
+      "max_abs_error": 12.236433796309036
+    },
+    {
+      "study": "activation_scale",
+      "bits": 8,
+      "mode": "per_token",
+      "outlier_token_scale": 50.0,
+      "sqnr_all_db": 42.335691759666254,
+      "sqnr_quiet_tokens_db": 42.40760368695991,
+      "max_abs_error": 0.6742723654198066
+    },
+    {
+      "study": "activation_scale",
+      "bits": 8,
+      "mode": "per_tensor",
+      "outlier_token_scale": 50.0,
+      "sqnr_all_db": 33.31305894518325,
+      "sqnr_quiet_tokens_db": 8.298990319241717,
+      "max_abs_error": 0.6744667266576581
+    }
+  ],
+  "requant": [
+    {
+      "study": "requant",
+      "acc_range_bits": 12,
+      "ratio": 1e-05,
+      "out_bits": 4,
+      "frac_differ": 0.0,
+      "max_lsb_diff": 0.0,
+      "mean_abs_lsb_diff": 0.0,
+      "frac_off_by_more_than_1_lsb": 0.0
+    },
+    {
+      "study": "requant",
+      "acc_range_bits": 12,
+      "ratio": 1e-05,
+      "out_bits": 8,
+      "frac_differ": 0.0,
+      "max_lsb_diff": 0.0,
+      "mean_abs_lsb_diff": 0.0,
+      "frac_off_by_more_than_1_lsb": 0.0
+    },
+    {
+      "study": "requant",
+      "acc_range_bits": 12,
+      "ratio": 0.00037,
+      "out_bits": 4,
+      "frac_differ": 0.0,
+      "max_lsb_diff": 0.0,
+      "mean_abs_lsb_diff": 0.0,
+      "frac_off_by_more_than_1_lsb": 0.0
+    },
+    {
+      "study": "requant",
+      "acc_range_bits": 12,
+      "ratio": 0.00037,
+      "out_bits": 8,
+      "frac_differ": 0.0,
+      "max_lsb_diff": 0.0,
+      "mean_abs_lsb_diff": 0.0,
+      "frac_off_by_more_than_1_lsb": 0.0
+    },
+    {
+      "study": "requant",
+      "acc_range_bits": 12,
+      "ratio": 0.005,
+      "out_bits": 4,
+      "frac_differ": 0.0010986328125,
+      "max_lsb_diff": 1.0,
+      "mean_abs_lsb_diff": 0.0010986328125,
+      "frac_off_by_more_than_1_lsb": 0.0
+    },
+    {
+      "study": "requant",
+      "acc_range_bits": 12,
+      "ratio": 0.005,
+      "out_bits": 8,
+      "frac_differ": 0.00244140625,
+      "max_lsb_diff": 1.0,
+      "mean_abs_lsb_diff": 0.00244140625,
+      "frac_off_by_more_than_1_lsb": 0.0
+    },
+    {
+      "study": "requant",
+      "acc_range_bits": 12,
+      "ratio": 0.02,
+      "out_bits": 4,
+      "frac_differ": 0.0008544921875,
+      "max_lsb_diff": 1.0,
+      "mean_abs_lsb_diff": 0.0008544921875,
+      "frac_off_by_more_than_1_lsb": 0.0
+    },
+    {
+      "study": "requant",
+      "acc_range_bits": 12,
+      "ratio": 0.02,
+      "out_bits": 8,
+      "frac_differ": 0.0084228515625,
+      "max_lsb_diff": 1.0,
+      "mean_abs_lsb_diff": 0.0084228515625,
+      "frac_off_by_more_than_1_lsb": 0.0
+    },
+    {
+      "study": "requant",
+      "acc_range_bits": 16,
+      "ratio": 1e-05,
+      "out_bits": 4,
+      "frac_differ": 0.0,
+      "max_lsb_diff": 0.0,
+      "mean_abs_lsb_diff": 0.0,
+      "frac_off_by_more_than_1_lsb": 0.0
+    },
+    {
+      "study": "requant",
+      "acc_range_bits": 16,
+      "ratio": 1e-05,
+      "out_bits": 8,
+      "frac_differ": 0.0,
+      "max_lsb_diff": 0.0,
+      "mean_abs_lsb_diff": 0.0,
+      "frac_off_by_more_than_1_lsb": 0.0
+    },
+    {
+      "study": "requant",
+      "acc_range_bits": 16,
+      "ratio": 0.00037,
+      "out_bits": 4,
+      "frac_differ": 0.0,
+      "max_lsb_diff": 0.0,
+      "mean_abs_lsb_diff": 0.0,
+      "frac_off_by_more_than_1_lsb": 0.0
+    },
+    {
+      "study": "requant",
+      "acc_range_bits": 16,
+      "ratio": 0.00037,
+      "out_bits": 8,
+      "frac_differ": 0.0,
+      "max_lsb_diff": 0.0,
+      "mean_abs_lsb_diff": 0.0,
+      "frac_off_by_more_than_1_lsb": 0.0
+    },
+    {
+      "study": "requant",
+      "acc_range_bits": 16,
+      "ratio": 0.005,
+      "out_bits": 4,
+      "frac_differ": 6.103515625e-05,
+      "max_lsb_diff": 1.0,
+      "mean_abs_lsb_diff": 6.103515625e-05,
+      "frac_off_by_more_than_1_lsb": 0.0
+    },
+    {
+      "study": "requant",
+      "acc_range_bits": 16,
+      "ratio": 0.005,
+      "out_bits": 8,
+      "frac_differ": 0.00115966796875,
+      "max_lsb_diff": 1.0,
+      "mean_abs_lsb_diff": 0.00115966796875,
+      "frac_off_by_more_than_1_lsb": 0.0
+    },
+    {
+      "study": "requant",
+      "acc_range_bits": 16,
+      "ratio": 0.02,
+      "out_bits": 4,
+      "frac_differ": 0.0,
+      "max_lsb_diff": 0.0,
+      "mean_abs_lsb_diff": 0.0,
+      "frac_off_by_more_than_1_lsb": 0.0
+    },
+    {
+      "study": "requant",
+      "acc_range_bits": 16,
+      "ratio": 0.02,
+      "out_bits": 8,
+      "frac_differ": 0.00079345703125,
+      "max_lsb_diff": 1.0,
+      "mean_abs_lsb_diff": 0.00079345703125,
+      "frac_off_by_more_than_1_lsb": 0.0
+    },
+    {
+      "study": "requant",
+      "acc_range_bits": 20,
+      "ratio": 1e-05,
+      "out_bits": 4,
+      "frac_differ": 0.0,
+      "max_lsb_diff": 0.0,
+      "mean_abs_lsb_diff": 0.0,
+      "frac_off_by_more_than_1_lsb": 0.0
+    },
+    {
+      "study": "requant",
+      "acc_range_bits": 20,
+      "ratio": 1e-05,
+      "out_bits": 8,
+      "frac_differ": 0.0,
+      "max_lsb_diff": 0.0,
+      "mean_abs_lsb_diff": 0.0,
+      "frac_off_by_more_than_1_lsb": 0.0
+    },
+    {
+      "study": "requant",
+      "acc_range_bits": 20,
+      "ratio": 0.00037,
+      "out_bits": 4,
+      "frac_differ": 0.0,
+      "max_lsb_diff": 0.0,
+      "mean_abs_lsb_diff": 0.0,
+      "frac_off_by_more_than_1_lsb": 0.0
+    },
+    {
+      "study": "requant",
+      "acc_range_bits": 20,
+      "ratio": 0.00037,
+      "out_bits": 8,
+      "frac_differ": 0.0,
+      "max_lsb_diff": 0.0,
+      "mean_abs_lsb_diff": 0.0,
+      "frac_off_by_more_than_1_lsb": 0.0
+    },
+    {
+      "study": "requant",
+      "acc_range_bits": 20,
+      "ratio": 0.005,
+      "out_bits": 4,
+      "frac_differ": 0.0,
+      "max_lsb_diff": 0.0,
+      "mean_abs_lsb_diff": 0.0,
+      "frac_off_by_more_than_1_lsb": 0.0
+    },
+    {
+      "study": "requant",
+      "acc_range_bits": 20,
+      "ratio": 0.005,
+      "out_bits": 8,
+      "frac_differ": 0.0,
+      "max_lsb_diff": 0.0,
+      "mean_abs_lsb_diff": 0.0,
+      "frac_off_by_more_than_1_lsb": 0.0
+    },
+    {
+      "study": "requant",
+      "acc_range_bits": 20,
+      "ratio": 0.02,
+      "out_bits": 4,
+      "frac_differ": 0.0,
+      "max_lsb_diff": 0.0,
+      "mean_abs_lsb_diff": 0.0,
+      "frac_off_by_more_than_1_lsb": 0.0
+    },
+    {
+      "study": "requant",
+      "acc_range_bits": 20,
+      "ratio": 0.02,
+      "out_bits": 8,
+      "frac_differ": 0.0,
+      "max_lsb_diff": 0.0,
+      "mean_abs_lsb_diff": 0.0,
+      "frac_off_by_more_than_1_lsb": 0.0
+    },
+    {
+      "study": "requant",
+      "acc_range_bits": 24,
+      "ratio": 1e-05,
+      "out_bits": 4,
+      "frac_differ": 0.0,
+      "max_lsb_diff": 0.0,
+      "mean_abs_lsb_diff": 0.0,
+      "frac_off_by_more_than_1_lsb": 0.0
+    },
+    {
+      "study": "requant",
+      "acc_range_bits": 24,
+      "ratio": 1e-05,
+      "out_bits": 8,
+      "frac_differ": 0.0,
+      "max_lsb_diff": 0.0,
+      "mean_abs_lsb_diff": 0.0,
+      "frac_off_by_more_than_1_lsb": 0.0
+    },
+    {
+      "study": "requant",
+      "acc_range_bits": 24,
+      "ratio": 0.00037,
+      "out_bits": 4,
+      "frac_differ": 0.0,
+      "max_lsb_diff": 0.0,
+      "mean_abs_lsb_diff": 0.0,
+      "frac_off_by_more_than_1_lsb": 0.0
+    },
+    {
+      "study": "requant",
+      "acc_range_bits": 24,
+      "ratio": 0.00037,
+      "out_bits": 8,
+      "frac_differ": 0.0,
+      "max_lsb_diff": 0.0,
+      "mean_abs_lsb_diff": 0.0,
+      "frac_off_by_more_than_1_lsb": 0.0
+    },
+    {
+      "study": "requant",
+      "acc_range_bits": 24,
+      "ratio": 0.005,
+      "out_bits": 4,
+      "frac_differ": 0.0,
+      "max_lsb_diff": 0.0,
+      "mean_abs_lsb_diff": 0.0,
+      "frac_off_by_more_than_1_lsb": 0.0
+    },
+    {
+      "study": "requant",
+      "acc_range_bits": 24,
+      "ratio": 0.005,
+      "out_bits": 8,
+      "frac_differ": 0.0,
+      "max_lsb_diff": 0.0,
+      "mean_abs_lsb_diff": 0.0,
+      "frac_off_by_more_than_1_lsb": 0.0
+    },
+    {
+      "study": "requant",
+      "acc_range_bits": 24,
+      "ratio": 0.02,
+      "out_bits": 4,
+      "frac_differ": 0.0,
+      "max_lsb_diff": 0.0,
+      "mean_abs_lsb_diff": 0.0,
+      "frac_off_by_more_than_1_lsb": 0.0
+    },
+    {
+      "study": "requant",
+      "acc_range_bits": 24,
+      "ratio": 0.02,
+      "out_bits": 8,
+      "frac_differ": 0.0,
+      "max_lsb_diff": 0.0,
+      "mean_abs_lsb_diff": 0.0,
+      "frac_off_by_more_than_1_lsb": 0.0
+    },
+    {
+      "study": "requant",
+      "acc_range_bits": 30,
+      "ratio": 1e-05,
+      "out_bits": 4,
+      "frac_differ": 0.0,
+      "max_lsb_diff": 0.0,
+      "mean_abs_lsb_diff": 0.0,
+      "frac_off_by_more_than_1_lsb": 0.0
+    },
+    {
+      "study": "requant",
+      "acc_range_bits": 30,
+      "ratio": 1e-05,
+      "out_bits": 8,
+      "frac_differ": 0.0,
+      "max_lsb_diff": 0.0,
+      "mean_abs_lsb_diff": 0.0,
+      "frac_off_by_more_than_1_lsb": 0.0
+    },
+    {
+      "study": "requant",
+      "acc_range_bits": 30,
+      "ratio": 0.00037,
+      "out_bits": 4,
+      "frac_differ": 0.0,
+      "max_lsb_diff": 0.0,
+      "mean_abs_lsb_diff": 0.0,
+      "frac_off_by_more_than_1_lsb": 0.0
+    },
+    {
+      "study": "requant",
+      "acc_range_bits": 30,
+      "ratio": 0.00037,
+      "out_bits": 8,
+      "frac_differ": 0.0,
+      "max_lsb_diff": 0.0,
+      "mean_abs_lsb_diff": 0.0,
+      "frac_off_by_more_than_1_lsb": 0.0
+    },
+    {
+      "study": "requant",
+      "acc_range_bits": 30,
+      "ratio": 0.005,
+      "out_bits": 4,
+      "frac_differ": 0.0,
+      "max_lsb_diff": 0.0,
+      "mean_abs_lsb_diff": 0.0,
+      "frac_off_by_more_than_1_lsb": 0.0
+    },
+    {
+      "study": "requant",
+      "acc_range_bits": 30,
+      "ratio": 0.005,
+      "out_bits": 8,
+      "frac_differ": 0.0,
+      "max_lsb_diff": 0.0,
+      "mean_abs_lsb_diff": 0.0,
+      "frac_off_by_more_than_1_lsb": 0.0
+    },
+    {
+      "study": "requant",
+      "acc_range_bits": 30,
+      "ratio": 0.02,
+      "out_bits": 4,
+      "frac_differ": 0.0,
+      "max_lsb_diff": 0.0,
+      "mean_abs_lsb_diff": 0.0,
+      "frac_off_by_more_than_1_lsb": 0.0
+    },
+    {
+      "study": "requant",
+      "acc_range_bits": 30,
+      "ratio": 0.02,
+      "out_bits": 8,
+      "frac_differ": 0.0,
+      "max_lsb_diff": 0.0,
+      "mean_abs_lsb_diff": 0.0,
+      "frac_off_by_more_than_1_lsb": 0.0
+    }
+  ]
+}

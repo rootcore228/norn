@@ -1,0 +1,279 @@
+{
+  "_what": "Accumulator width vs reduction length, computed from norn.digital.mac.",
+  "created_utc": "2026-11-15T10:08:56+00:00",
+  "provenance": "REPOSITORY-DERIVED arithmetic. No hardware was run.",
+  "formula": "bits_needed(k, a, w) = a + w - 2 + ceil(log2 k) + 1",
+  "note": "bits_needed is the analytic bound on the magnitude of the reduction; exact_bits_needed is the same statement from max_abs_accumulator. They agree at every power of two and differ by at most one bit otherwise.",
+  "rows": [
+    {
+      "act_bits": 8,
+      "weight_bits": 8,
+      "k": 1,
+      "bits_needed": 15,
+      "exact_bits_needed": 15,
+      "max_abs_accumulator": 16129,
+      "fits_int32": true
+    },
+    {
+      "act_bits": 8,
+      "weight_bits": 8,
+      "k": 127,
+      "bits_needed": 22,
+      "exact_bits_needed": 22,
+      "max_abs_accumulator": 2048383,
+      "fits_int32": true
+    },
+    {
+      "act_bits": 8,
+      "weight_bits": 8,
+      "k": 128,
+      "bits_needed": 22,
+      "exact_bits_needed": 22,
+      "max_abs_accumulator": 2064512,
+      "fits_int32": true
+    },
+    {
+      "act_bits": 8,
+      "weight_bits": 8,
+      "k": 129,
+      "bits_needed": 23,
+      "exact_bits_needed": 22,
+      "max_abs_accumulator": 2080641,
+      "fits_int32": true
+    },
+    {
+      "act_bits": 8,
+      "weight_bits": 8,
+      "k": 896,
+      "bits_needed": 25,
+      "exact_bits_needed": 25,
+      "max_abs_accumulator": 14451584,
+      "fits_int32": true
+    },
+    {
+      "act_bits": 8,
+      "weight_bits": 8,
+      "k": 1024,
+      "bits_needed": 25,
+      "exact_bits_needed": 25,
+      "max_abs_accumulator": 16516096,
+      "fits_int32": true
+    },
+    {
+      "act_bits": 8,
+      "weight_bits": 8,
+      "k": 4096,
+      "bits_needed": 27,
+      "exact_bits_needed": 27,
+      "max_abs_accumulator": 66064384,
+      "fits_int32": true
+    },
+    {
+      "act_bits": 8,
+      "weight_bits": 8,
+      "k": 4864,
+      "bits_needed": 28,
+      "exact_bits_needed": 28,
+      "max_abs_accumulator": 78451456,
+      "fits_int32": true
+    },
+    {
+      "act_bits": 8,
+      "weight_bits": 8,
+      "k": 14336,
+      "bits_needed": 29,
+      "exact_bits_needed": 29,
+      "max_abs_accumulator": 231225344,
+      "fits_int32": true
+    },
+    {
+      "act_bits": 8,
+      "weight_bits": 8,
+      "k": 151936,
+      "bits_needed": 33,
+      "exact_bits_needed": 33,
+      "max_abs_accumulator": 2450575744,
+      "fits_int32": false
+    },
+    {
+      "act_bits": 8,
+      "weight_bits": 4,
+      "k": 1,
+      "bits_needed": 11,
+      "exact_bits_needed": 11,
+      "max_abs_accumulator": 889,
+      "fits_int32": true
+    },
+    {
+      "act_bits": 8,
+      "weight_bits": 4,
+      "k": 127,
+      "bits_needed": 18,
+      "exact_bits_needed": 18,
+      "max_abs_accumulator": 112903,
+      "fits_int32": true
+    },
+    {
+      "act_bits": 8,
+      "weight_bits": 4,
+      "k": 128,
+      "bits_needed": 18,
+      "exact_bits_needed": 18,
+      "max_abs_accumulator": 113792,
+      "fits_int32": true
+    },
+    {
+      "act_bits": 8,
+      "weight_bits": 4,
+      "k": 129,
+      "bits_needed": 19,
+      "exact_bits_needed": 18,
+      "max_abs_accumulator": 114681,
+      "fits_int32": true
+    },
+    {
+      "act_bits": 8,
+      "weight_bits": 4,
+      "k": 896,
+      "bits_needed": 21,
+      "exact_bits_needed": 21,
+      "max_abs_accumulator": 796544,
+      "fits_int32": true
+    },
+    {
+      "act_bits": 8,
+      "weight_bits": 4,
+      "k": 1024,
+      "bits_needed": 21,
+      "exact_bits_needed": 21,
+      "max_abs_accumulator": 910336,
+      "fits_int32": true
+    },
+    {
+      "act_bits": 8,
+      "weight_bits": 4,
+      "k": 4096,
+      "bits_needed": 23,
+      "exact_bits_needed": 23,
+      "max_abs_accumulator": 3641344,
+      "fits_int32": true
+    },
+    {
+      "act_bits": 8,
+      "weight_bits": 4,
+      "k": 4864,
+      "bits_needed": 24,
+      "exact_bits_needed": 24,
+      "max_abs_accumulator": 4324096,
+      "fits_int32": true
+    },
+    {
+      "act_bits": 8,
+      "weight_bits": 4,
+      "k": 14336,
+      "bits_needed": 25,
+      "exact_bits_needed": 25,
+      "max_abs_accumulator": 12744704,
+      "fits_int32": true
+    },
+    {
+      "act_bits": 8,
+      "weight_bits": 4,
+      "k": 151936,
+      "bits_needed": 29,
+      "exact_bits_needed": 29,
+      "max_abs_accumulator": 135071104,
+      "fits_int32": true
+    },
+    {
+      "act_bits": 4,
+      "weight_bits": 4,
+      "k": 1,
+      "bits_needed": 7,
+      "exact_bits_needed": 7,
+      "max_abs_accumulator": 49,
+      "fits_int32": true
+    },
+    {
+      "act_bits": 4,
+      "weight_bits": 4,
+      "k": 127,
+      "bits_needed": 14,
+      "exact_bits_needed": 14,
+      "max_abs_accumulator": 6223,
+      "fits_int32": true
+    },
+    {
+      "act_bits": 4,
+      "weight_bits": 4,
+      "k": 128,
+      "bits_needed": 14,
+      "exact_bits_needed": 14,
+      "max_abs_accumulator": 6272,
+      "fits_int32": true
+    },
+    {
+      "act_bits": 4,
+      "weight_bits": 4,
+      "k": 129,
+      "bits_needed": 15,
+      "exact_bits_needed": 14,
+      "max_abs_accumulator": 6321,
+      "fits_int32": true
+    },
+    {
+      "act_bits": 4,
+      "weight_bits": 4,
+      "k": 896,
+      "bits_needed": 17,
+      "exact_bits_needed": 17,
+      "max_abs_accumulator": 43904,
+      "fits_int32": true
+    },
+    {
+      "act_bits": 4,
+      "weight_bits": 4,
+      "k": 1024,
+      "bits_needed": 17,
+      "exact_bits_needed": 17,
+      "max_abs_accumulator": 50176,
+      "fits_int32": true
+    },
+    {
+      "act_bits": 4,
+      "weight_bits": 4,
+      "k": 4096,
+      "bits_needed": 19,
+      "exact_bits_needed": 19,
+      "max_abs_accumulator": 200704,
+      "fits_int32": true
+    },
+    {
+      "act_bits": 4,
+      "weight_bits": 4,
+      "k": 4864,
+      "bits_needed": 20,
+      "exact_bits_needed": 19,
+      "max_abs_accumulator": 238336,
+      "fits_int32": true
+    },
+    {
+      "act_bits": 4,
+      "weight_bits": 4,
+      "k": 14336,
+      "bits_needed": 21,
+      "exact_bits_needed": 21,
+      "max_abs_accumulator": 702464,
+      "fits_int32": true
+    },
+    {
+      "act_bits": 4,
+      "weight_bits": 4,
+      "k": 151936,
+      "bits_needed": 25,
+      "exact_bits_needed": 24,
+      "max_abs_accumulator": 7444864,
+      "fits_int32": true
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+$ /home/meth/norn/py /home/meth/norn/experiments/a2/run_quant_study.py
+
+--- stdout ---
+[a2] figures: ['fig_weight_schemes.png', 'fig_activation_scales.png', 'fig_grouping_gain.png']
+
+[a2] === INT4 weight quantisation schemes (weight SQNR, dB) ===
+  gaussian     14.27   16.97   19.02   18.63   20.26
+  heavy         2.31    8.32   10.96   13.11   16.86
+  varying_k    10.16   13.13   14.63   17.88   20.23
+  spiky         3.75    5.60    7.92   10.69   15.67
+             maxabs_ maxabs_ mse_per maxabs_ maxabs_
+
+[a2] === end-to-end: group-32 vs per-channel INT4 ===
+  gaussian   INT4: per-channel  18.62 dB -> group32  20.17 dB (+1.55 dB)
+  gaussian   INT8: per-channel  43.90 dB -> group32  45.43 dB (+1.53 dB)
+  varying_k  INT4: per-channel  13.62 dB -> group32  17.54 dB (+3.93 dB)
+  varying_k  INT8: per-channel  36.87 dB -> group32  43.04 dB (+6.17 dB)
+  spiky      INT4: per-channel   7.78 dB -> group32  16.64 dB (+8.86 dB)
+  spiky      INT8: per-channel  32.76 dB -> group32  41.68 dB (+8.92 dB)
+
+[a2] === activation scale mode (SQNR on quiet tokens) ===
+  INT4 outlier x   1: per_token  17.2 dB | per_tensor  15.9 dB
+  INT4 outlier x  20: per_token  17.2 dB | per_tensor   0.0 dB
+  INT4 outlier x  50: per_token  17.2 dB | per_tensor   0.0 dB
+  INT8 outlier x   1: per_token  42.4 dB | per_tensor  41.2 dB
+  INT8 outlier x  20: per_token  42.4 dB | per_tensor  16.2 dB
+  INT8 outlier x  50: per_token  42.4 dB | per_tensor   8.3 dB
+
+[a2] === integer vs float requantisation ===
+  worst case over 40 configurations: max LSB difference 1, max fraction differing 0.0084, fraction off by >1 LSB 0.000000
+
+[a2] run time 3.0 s (host wall-clock, NOT hardware latency)
+
+--- stderr ---
+

@@ -1,0 +1,2676 @@
+{
+  "provenance": "SIMULATED (arithmetic over the frozen checkpoint; no measurement)",
+  "python": "/home/meth/norn/.venv/bin/python",
+  "tau_used": 0.03263537374872711,
+  "packer": {
+    "widths_tested": [
+      {
+        "width": 1,
+        "cases": 9
+      },
+      {
+        "width": 2,
+        "cases": 9
+      },
+      {
+        "width": 3,
+        "cases": 9
+      },
+      {
+        "width": 4,
+        "cases": 9
+      },
+      {
+        "width": 5,
+        "cases": 9
+      },
+      {
+        "width": 6,
+        "cases": 9
+      },
+      {
+        "width": 7,
+        "cases": 9
+      },
+      {
+        "width": 8,
+        "cases": 9
+      },
+      {
+        "width": 9,
+        "cases": 9
+      },
+      {
+        "width": 10,
+        "cases": 9
+      },
+      {
+        "width": 11,
+        "cases": 9
+      },
+      {
+        "width": 12,
+        "cases": 9
+      },
+      {
+        "width": 13,
+        "cases": 9
+      },
+      {
+        "width": 14,
+        "cases": 9
+      },
+      {
+        "width": 15,
+        "cases": 9
+      },
+      {
+        "width": 16,
+        "cases": 9
+      }
+    ],
+    "mismatches": [
+      {
+        "width": 16,
+        "n": 1,
+        "bytes_match": false,
+        "value_match": true
+      },
+      {
+        "width": 16,
+        "n": 1,
+        "bytes_match": false,
+        "value_match": true
+      },
+      {
+        "width": 16,
+        "n": 1,
+        "bytes_match": false,
+        "value_match": true
+      },
+      {
+        "width": 16,
+        "n": 3,
+        "bytes_match": false,
+        "value_match": true
+      },
+      {
+        "width": 16,
+        "n": 7,
+        "bytes_match": false,
+        "value_match": true
+      },
+      {
+        "width": 16,
+        "n": 8,
+        "bytes_match": false,
+        "value_match": true
+      },
+      {
+        "width": 16,
+        "n": 9,
+        "bytes_match": false,
+        "value_match": true
+      }
+    ],
+    "tail_byte_padding_matches_reference": false,
+    "overflow_rejected": [
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "roundtrip": {
+    "n_cases": 120,
+    "failures": [
+      {
+        "format": "A_uniform_g128",
+        "tensor": "random",
+        "stage": "encode/decode",
+        "error": "ValueError: 64 not divisible by group 128"
+      },
+      {
+        "format": "A_uniform_g128",
+        "tensor": "negatives",
+        "stage": "encode/decode",
+        "error": "ValueError: 64 not divisible by group 128"
+      },
+      {
+        "format": "A_uniform_g128",
+        "tensor": "positives",
+        "stage": "encode/decode",
+        "error": "ValueError: 64 not divisible by group 128"
+      },
+      {
+        "format": "A_uniform_g128",
+        "tensor": "zeros",
+        "stage": "encode/decode",
+        "error": "ValueError: 64 not divisible by group 128"
+      },
+      {
+        "format": "A_uniform_g128",
+        "tensor": "constant_rows",
+        "stage": "encode/decode",
+        "error": "ValueError: 64 not divisible by group 128"
+      },
+      {
+        "format": "A_uniform_g128",
+        "tensor": "extremes",
+        "stage": "encode/decode",
+        "error": "ValueError: 64 not divisible by group 128"
+      },
+      {
+        "format": "A_uniform_g128",
+        "tensor": "outlier_and_tiny",
+        "stage": "encode/decode",
+        "error": "ValueError: 64 not divisible by group 128"
+      },
+      {
+        "format": "A_uniform_g128",
+        "tensor": "exact_pow2",
+        "stage": "encode/decode",
+        "error": "ValueError: 64 not divisible by group 128"
+      },
+      {
+        "format": "G_outlier_k2",
+        "tensor": "outlier_and_tiny",
+        "stage": "fixed point",
+        "error": "not idempotent",
+        "detail": {
+          "format": "G_outlier_k2",
+          "tensor": "outlier_and_tiny",
+          "kind": "outlier_aware_int4_int8",
+          "bytes": 302,
+          "bits_per_weight_reported": 9.4375,
+          "ref_decode_max_abs_diff": 0.0,
+          "fixed_point_max_abs_diff": 0.020921707153320312,
+          "n_nonfinite": 0,
+          "max_abs_reconstruction": 119.99267578125
+        }
+      },
+      {
+        "format": "G_outlier_k2",
+        "tensor": "exact_pow2",
+        "stage": "fixed point",
+        "error": "not idempotent",
+        "detail": {
+          "format": "G_outlier_k2",
+          "tensor": "exact_pow2",
+          "kind": "outlier_aware_int4_int8",
+          "bytes": 178,
+          "bits_per_weight_reported": 22.25,
+          "ref_decode_max_abs_diff": 0.0,
+          "fixed_point_max_abs_diff": 0.24609375,
+          "n_nonfinite": 0,
+          "max_abs_reconstruction": 7.99951171875
+        }
+      },
+      {
+        "format": "G_outlier_k4",
+        "tensor": "positives",
+        "stage": "fixed point",
+        "error": "not idempotent",
+        "detail": {
+          "format": "G_outlier_k4",
+          "tensor": "positives",
+          "kind": "outlier_aware_int4_int8",
+          "bytes": 497,
+          "bits_per_weight_reported": 7.765625,
+          "ref_decode_max_abs_diff": 0.0,
+          "fixed_point_max_abs_diff": 0.00537109375,
+          "n_nonfinite": 0,
+          "max_abs_reconstruction": 3.158721923828125
+        }
+      },
+      {
+        "format": "G_outlier_k4",
+        "tensor": "outlier_and_tiny",
+        "stage": "fixed point",
+        "error": "not idempotent",
+        "detail": {
+          "format": "G_outlier_k4",
+          "tensor": "outlier_and_tiny",
+          "kind": "outlier_aware_int4_int8",
+          "bytes": 316,
+          "bits_per_weight_reported": 9.875,
+          "ref_decode_max_abs_diff": 0.0,
+          "fixed_point_max_abs_diff": 0.020267486572265625,
+          "n_nonfinite": 0,
+          "max_abs_reconstruction": 119.99267578125
+        }
+      },
+      {
+        "format": "G_outlier_k4",
+        "tensor": "exact_pow2",
+        "stage": "fixed point",
+        "error": "not idempotent",
+        "detail": {
+          "format": "G_outlier_k4",
+          "tensor": "exact_pow2",
+          "kind": "outlier_aware_int4_int8",
+          "bytes": 181,
+          "bits_per_weight_reported": 22.625,
+          "ref_decode_max_abs_diff": 0.0,
+          "fixed_point_max_abs_diff": 0.2392578125,
+          "n_nonfinite": 0,
+          "max_abs_reconstruction": 7.99951171875
+        }
+      },
+      {
+        "format": "G_outlier_k8",
+        "tensor": "negatives",
+        "stage": "fixed point",
+        "error": "not idempotent",
+        "detail": {
+          "format": "G_outlier_k8",
+          "tensor": "negatives",
+          "kind": "outlier_aware_int4_int8",
+          "bytes": 553,
+          "bits_per_weight_reported": 8.640625,
+          "ref_decode_max_abs_diff": 0.0,
+          "fixed_point_max_abs_diff": 0.0145263671875,
+          "n_nonfinite": 0,
+          "max_abs_reconstruction": 3.2846832275390625
+        }
+      },
+      {
+        "format": "G_outlier_k8",
+        "tensor": "outlier_and_tiny",
+        "stage": "fixed point",
+        "error": "not idempotent",
+        "detail": {
+          "format": "G_outlier_k8",
+          "tensor": "outlier_and_tiny",
+          "kind": "outlier_aware_int4_int8",
+          "bytes": 344,
+          "bits_per_weight_reported": 10.75,
+          "ref_decode_max_abs_diff": 0.0,
+          "fixed_point_max_abs_diff": 0.0157012939453125,
+          "n_nonfinite": 0,
+          "max_abs_reconstruction": 119.99267578125
+        }
+      },
+      {
+        "format": "G_outlier_k8",
+        "tensor": "exact_pow2",
+        "stage": "fixed point",
+        "error": "not idempotent",
+        "detail": {
+          "format": "G_outlier_k8",
+          "tensor": "exact_pow2",
+          "kind": "outlier_aware_int4_int8",
+          "bytes": 188,
+          "bits_per_weight_reported": 23.5,
+          "ref_decode_max_abs_diff": 0.0,
+          "fixed_point_max_abs_diff": 0.24267578125,
+          "n_nonfinite": 0,
+          "max_abs_reconstruction": 7.99951171875
+        }
+      },
+      {
+        "format": "P_lloyd_g32",
+        "tensor": "zeros",
+        "stage": "fixed point",
+        "error": "not idempotent",
+        "detail": {
+          "format": "P_lloyd_g32",
+          "tensor": "zeros",
+          "kind": "lloyd_global_codebook",
+          "bytes": 310,
+          "bits_per_weight_reported": 9.6875,
+          "ref_decode_max_abs_diff": 0.0,
+          "fixed_point_max_abs_diff": 6.270408630371094e-05,
+          "n_nonfinite": 0,
+          "max_abs_reconstruction": 0.1314697265625
+        }
+      },
+      {
+        "format": "P_lloyd_g32",
+        "tensor": "constant_rows",
+        "stage": "fixed point",
+        "error": "not idempotent",
+        "detail": {
+          "format": "P_lloyd_g32",
+          "tensor": "constant_rows",
+          "kind": "lloyd_global_codebook",
+          "bytes": 310,
+          "bits_per_weight_reported": 9.6875,
+          "ref_decode_max_abs_diff": 0.0,
+          "fixed_point_max_abs_diff": 6.270408630371094e-05,
+          "n_nonfinite": 0,
+          "max_abs_reconstruction": 1.0001144409179688
+        }
+      },
+      {
+        "format": "P_lloyd_g32",
+        "tensor": "outlier_and_tiny",
+        "stage": "fixed point",
+        "error": "not idempotent",
+        "detail": {
+          "format": "P_lloyd_g32",
+          "tensor": "outlier_and_tiny",
+          "kind": "lloyd_global_codebook",
+          "bytes": 310,
+          "bits_per_weight_reported": 9.6875,
+          "ref_decode_max_abs_diff": 0.0,
+          "fixed_point_max_abs_diff": 0.1314697265625,
+          "n_nonfinite": 0,
+          "max_abs_reconstruction": 120.0565185546875
+        }
+      }
+    ],
+    "rows": [
+      {
+        "format": "B_uniform_g64",
+        "tensor": "random",
+        "kind": "uniform_symmetric",
+        "bytes": 400,
+        "bits_per_weight_reported": 6.25,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 3.623046875
+      },
+      {
+        "format": "B_uniform_g64",
+        "tensor": "negatives",
+        "kind": "uniform_symmetric",
+        "bytes": 400,
+        "bits_per_weight_reported": 6.25,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 3.28466796875
+      },
+      {
+        "format": "B_uniform_g64",
+        "tensor": "positives",
+        "kind": "uniform_symmetric",
+        "bytes": 400,
+        "bits_per_weight_reported": 6.25,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 3.158203125
+      },
+      {
+        "format": "B_uniform_g64",
+        "tensor": "zeros",
+        "kind": "uniform_symmetric",
+        "bytes": 264,
+        "bits_per_weight_reported": 8.25,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 0.0
+      },
+      {
+        "format": "B_uniform_g64",
+        "tensor": "constant_rows",
+        "kind": "uniform_symmetric",
+        "bytes": 264,
+        "bits_per_weight_reported": 8.25,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 0.999755859375
+      },
+      {
+        "format": "B_uniform_g64",
+        "tensor": "extremes",
+        "kind": "uniform_symmetric",
+        "bytes": 264,
+        "bits_per_weight_reported": 8.25,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 2.999267578125
+      },
+      {
+        "format": "B_uniform_g64",
+        "tensor": "outlier_and_tiny",
+        "kind": "uniform_symmetric",
+        "bytes": 264,
+        "bits_per_weight_reported": 8.25,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 119.984375
+      },
+      {
+        "format": "B_uniform_g64",
+        "tensor": "exact_pow2",
+        "kind": "uniform_symmetric",
+        "bytes": 162,
+        "bits_per_weight_reported": 20.25,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 7.998046875
+      },
+      {
+        "format": "C_uniform_g32",
+        "tensor": "random",
+        "kind": "uniform_symmetric",
+        "bytes": 417,
+        "bits_per_weight_reported": 6.515625,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 3.623046875
+      },
+      {
+        "format": "C_uniform_g32",
+        "tensor": "negatives",
+        "kind": "uniform_symmetric",
+        "bytes": 417,
+        "bits_per_weight_reported": 6.515625,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 3.28466796875
+      },
+      {
+        "format": "C_uniform_g32",
+        "tensor": "positives",
+        "kind": "uniform_symmetric",
+        "bytes": 417,
+        "bits_per_weight_reported": 6.515625,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 3.158203125
+      },
+      {
+        "format": "C_uniform_g32",
+        "tensor": "zeros",
+        "kind": "uniform_symmetric",
+        "bytes": 272,
+        "bits_per_weight_reported": 8.5,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 0.0
+      },
+      {
+        "format": "C_uniform_g32",
+        "tensor": "constant_rows",
+        "kind": "uniform_symmetric",
+        "bytes": 272,
+        "bits_per_weight_reported": 8.5,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 0.999755859375
+      },
+      {
+        "format": "C_uniform_g32",
+        "tensor": "extremes",
+        "kind": "uniform_symmetric",
+        "bytes": 272,
+        "bits_per_weight_reported": 8.5,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 2.999267578125
+      },
+      {
+        "format": "C_uniform_g32",
+        "tensor": "outlier_and_tiny",
+        "kind": "uniform_symmetric",
+        "bytes": 272,
+        "bits_per_weight_reported": 8.5,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 119.984375
+      },
+      {
+        "format": "C_uniform_g32",
+        "tensor": "exact_pow2",
+        "kind": "uniform_symmetric",
+        "bytes": 164,
+        "bits_per_weight_reported": 20.5,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 7.998046875
+      },
+      {
+        "format": "D_asym_g32",
+        "tensor": "random",
+        "kind": "asymmetric_zp",
+        "bytes": 431,
+        "bits_per_weight_reported": 6.734375,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 3.623046875
+      },
+      {
+        "format": "D_asym_g32",
+        "tensor": "negatives",
+        "kind": "asymmetric_zp",
+        "bytes": 431,
+        "bits_per_weight_reported": 6.734375,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 3.2171630859375
+      },
+      {
+        "format": "D_asym_g32",
+        "tensor": "positives",
+        "kind": "asymmetric_zp",
+        "bytes": 431,
+        "bits_per_weight_reported": 6.734375,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 3.1402587890625
+      },
+      {
+        "format": "D_asym_g32",
+        "tensor": "zeros",
+        "kind": "asymmetric_zp",
+        "bytes": 282,
+        "bits_per_weight_reported": 8.8125,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 0.0
+      },
+      {
+        "format": "D_asym_g32",
+        "tensor": "constant_rows",
+        "kind": "asymmetric_zp",
+        "bytes": 282,
+        "bits_per_weight_reported": 8.8125,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 1.0
+      },
+      {
+        "format": "D_asym_g32",
+        "tensor": "extremes",
+        "kind": "asymmetric_zp",
+        "bytes": 282,
+        "bits_per_weight_reported": 8.8125,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 2.95166015625
+      },
+      {
+        "format": "D_asym_g32",
+        "tensor": "outlier_and_tiny",
+        "kind": "asymmetric_zp",
+        "bytes": 282,
+        "bits_per_weight_reported": 8.8125,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 120.0
+      },
+      {
+        "format": "D_asym_g32",
+        "tensor": "exact_pow2",
+        "kind": "asymmetric_zp",
+        "bytes": 171,
+        "bits_per_weight_reported": 21.375,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 7.7490234375
+      },
+      {
+        "format": "E_superblock",
+        "tensor": "random",
+        "kind": "superblock_asym",
+        "bytes": 470,
+        "bits_per_weight_reported": 7.34375,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 3.6244888305664062
+      },
+      {
+        "format": "E_superblock",
+        "tensor": "negatives",
+        "kind": "superblock_asym",
+        "bytes": 470,
+        "bits_per_weight_reported": 7.34375,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 3.284912109375
+      },
+      {
+        "format": "E_superblock",
+        "tensor": "positives",
+        "kind": "superblock_asym",
+        "bytes": 470,
+        "bits_per_weight_reported": 7.34375,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 3.1578826904296875
+      },
+      {
+        "format": "E_superblock",
+        "tensor": "zeros",
+        "kind": "superblock_asym",
+        "bytes": 315,
+        "bits_per_weight_reported": 9.84375,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 0.0
+      },
+      {
+        "format": "E_superblock",
+        "tensor": "constant_rows",
+        "kind": "superblock_asym",
+        "bytes": 315,
+        "bits_per_weight_reported": 9.84375,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 1.000356674194336
+      },
+      {
+        "format": "E_superblock",
+        "tensor": "extremes",
+        "kind": "superblock_asym",
+        "bytes": 315,
+        "bits_per_weight_reported": 9.84375,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 2.999267578125
+      },
+      {
+        "format": "E_superblock",
+        "tensor": "outlier_and_tiny",
+        "kind": "superblock_asym",
+        "bytes": 315,
+        "bits_per_weight_reported": 9.84375,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 119.9522933959961
+      },
+      {
+        "format": "E_superblock",
+        "tensor": "exact_pow2",
+        "kind": "superblock_asym",
+        "bytes": 200,
+        "bits_per_weight_reported": 25.0,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 7.998046875
+      },
+      {
+        "format": "E2_superblock_fp16scale",
+        "tensor": "random",
+        "kind": "superblock_asym_fp16scales",
+        "bytes": 496,
+        "bits_per_weight_reported": 7.75,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 3.622314453125
+      },
+      {
+        "format": "E2_superblock_fp16scale",
+        "tensor": "negatives",
+        "kind": "superblock_asym_fp16scales",
+        "bytes": 496,
+        "bits_per_weight_reported": 7.75,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 3.284912109375
+      },
+      {
+        "format": "E2_superblock_fp16scale",
+        "tensor": "positives",
+        "kind": "superblock_asym_fp16scales",
+        "bytes": 496,
+        "bits_per_weight_reported": 7.75,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 3.1585693359375
+      },
+      {
+        "format": "E2_superblock_fp16scale",
+        "tensor": "zeros",
+        "kind": "superblock_asym_fp16scales",
+        "bytes": 339,
+        "bits_per_weight_reported": 10.59375,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 0.0
+      },
+      {
+        "format": "E2_superblock_fp16scale",
+        "tensor": "constant_rows",
+        "kind": "superblock_asym_fp16scales",
+        "bytes": 339,
+        "bits_per_weight_reported": 10.59375,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 0.999755859375
+      },
+      {
+        "format": "E2_superblock_fp16scale",
+        "tensor": "extremes",
+        "kind": "superblock_asym_fp16scales",
+        "bytes": 339,
+        "bits_per_weight_reported": 10.59375,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 2.999267578125
+      },
+      {
+        "format": "E2_superblock_fp16scale",
+        "tensor": "outlier_and_tiny",
+        "kind": "superblock_asym_fp16scales",
+        "bytes": 339,
+        "bits_per_weight_reported": 10.59375,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 119.9815902709961
+      },
+      {
+        "format": "E2_superblock_fp16scale",
+        "tensor": "exact_pow2",
+        "kind": "superblock_asym_fp16scales",
+        "bytes": 222,
+        "bits_per_weight_reported": 27.75,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 7.998046875
+      },
+      {
+        "format": "F_mixed_block",
+        "tensor": "random",
+        "kind": "mixed_int4_int8",
+        "bytes": 715,
+        "bits_per_weight_reported": 11.171875,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 3.623809814453125
+      },
+      {
+        "format": "F_mixed_block",
+        "tensor": "negatives",
+        "kind": "mixed_int4_int8",
+        "bytes": 715,
+        "bits_per_weight_reported": 11.171875,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 3.2846832275390625
+      },
+      {
+        "format": "F_mixed_block",
+        "tensor": "positives",
+        "kind": "mixed_int4_int8",
+        "bytes": 715,
+        "bits_per_weight_reported": 11.171875,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 3.158721923828125
+      },
+      {
+        "format": "F_mixed_block",
+        "tensor": "zeros",
+        "kind": "mixed_int4_int8",
+        "bytes": 312,
+        "bits_per_weight_reported": 9.75,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 0.0
+      },
+      {
+        "format": "F_mixed_block",
+        "tensor": "constant_rows",
+        "kind": "mixed_int4_int8",
+        "bytes": 312,
+        "bits_per_weight_reported": 9.75,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 0.999755859375
+      },
+      {
+        "format": "F_mixed_block",
+        "tensor": "extremes",
+        "kind": "mixed_int4_int8",
+        "bytes": 440,
+        "bits_per_weight_reported": 13.75,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 2.99981689453125
+      },
+      {
+        "format": "F_mixed_block",
+        "tensor": "outlier_and_tiny",
+        "kind": "mixed_int4_int8",
+        "bytes": 392,
+        "bits_per_weight_reported": 12.25,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 119.984375
+      },
+      {
+        "format": "F_mixed_block",
+        "tensor": "exact_pow2",
+        "kind": "mixed_int4_int8",
+        "bytes": 236,
+        "bits_per_weight_reported": 29.5,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 7.99951171875
+      },
+      {
+        "format": "F_mixed_int46",
+        "tensor": "random",
+        "kind": "mixed_int4_int8",
+        "bytes": 587,
+        "bits_per_weight_reported": 9.171875,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 3.62335205078125
+      },
+      {
+        "format": "F_mixed_int46",
+        "tensor": "negatives",
+        "kind": "mixed_int4_int8",
+        "bytes": 587,
+        "bits_per_weight_reported": 9.171875,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 3.28466796875
+      },
+      {
+        "format": "F_mixed_int46",
+        "tensor": "positives",
+        "kind": "mixed_int4_int8",
+        "bytes": 587,
+        "bits_per_weight_reported": 9.171875,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 3.15789794921875
+      },
+      {
+        "format": "F_mixed_int46",
+        "tensor": "zeros",
+        "kind": "mixed_int4_int8",
+        "bytes": 312,
+        "bits_per_weight_reported": 9.75,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 0.0
+      },
+      {
+        "format": "F_mixed_int46",
+        "tensor": "constant_rows",
+        "kind": "mixed_int4_int8",
+        "bytes": 312,
+        "bits_per_weight_reported": 9.75,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 0.999755859375
+      },
+      {
+        "format": "F_mixed_int46",
+        "tensor": "extremes",
+        "kind": "mixed_int4_int8",
+        "bytes": 376,
+        "bits_per_weight_reported": 11.75,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 3.0008544921875
+      },
+      {
+        "format": "F_mixed_int46",
+        "tensor": "outlier_and_tiny",
+        "kind": "mixed_int4_int8",
+        "bytes": 352,
+        "bits_per_weight_reported": 11.0,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 119.984375
+      },
+      {
+        "format": "F_mixed_int46",
+        "tensor": "exact_pow2",
+        "kind": "mixed_int4_int8",
+        "bytes": 220,
+        "bits_per_weight_reported": 27.5,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 7.999755859375
+      },
+      {
+        "format": "G_outlier_k1",
+        "tensor": "random",
+        "kind": "outlier_aware_int4_int8",
+        "bytes": 455,
+        "bits_per_weight_reported": 7.109375,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 3.623809814453125
+      },
+      {
+        "format": "G_outlier_k1",
+        "tensor": "negatives",
+        "kind": "outlier_aware_int4_int8",
+        "bytes": 455,
+        "bits_per_weight_reported": 7.109375,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 3.2846832275390625
+      },
+      {
+        "format": "G_outlier_k1",
+        "tensor": "positives",
+        "kind": "outlier_aware_int4_int8",
+        "bytes": 455,
+        "bits_per_weight_reported": 7.109375,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 3.158721923828125
+      },
+      {
+        "format": "G_outlier_k1",
+        "tensor": "zeros",
+        "kind": "outlier_aware_int4_int8",
+        "bytes": 295,
+        "bits_per_weight_reported": 9.21875,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 0.0
+      },
+      {
+        "format": "G_outlier_k1",
+        "tensor": "constant_rows",
+        "kind": "outlier_aware_int4_int8",
+        "bytes": 295,
+        "bits_per_weight_reported": 9.21875,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 0.99993896484375
+      },
+      {
+        "format": "G_outlier_k1",
+        "tensor": "extremes",
+        "kind": "outlier_aware_int4_int8",
+        "bytes": 295,
+        "bits_per_weight_reported": 9.21875,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 2.99981689453125
+      },
+      {
+        "format": "G_outlier_k1",
+        "tensor": "outlier_and_tiny",
+        "kind": "outlier_aware_int4_int8",
+        "bytes": 295,
+        "bits_per_weight_reported": 9.21875,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 119.99267578125
+      },
+      {
+        "format": "G_outlier_k1",
+        "tensor": "exact_pow2",
+        "kind": "outlier_aware_int4_int8",
+        "bytes": 176,
+        "bits_per_weight_reported": 22.0,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 7.99951171875
+      },
+      {
+        "format": "G_outlier_k2",
+        "tensor": "random",
+        "kind": "outlier_aware_int4_int8",
+        "bytes": 469,
+        "bits_per_weight_reported": 7.328125,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 3.623809814453125
+      },
+      {
+        "format": "G_outlier_k2",
+        "tensor": "negatives",
+        "kind": "outlier_aware_int4_int8",
+        "bytes": 469,
+        "bits_per_weight_reported": 7.328125,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 3.2846832275390625
+      },
+      {
+        "format": "G_outlier_k2",
+        "tensor": "positives",
+        "kind": "outlier_aware_int4_int8",
+        "bytes": 469,
+        "bits_per_weight_reported": 7.328125,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 3.158721923828125
+      },
+      {
+        "format": "G_outlier_k2",
+        "tensor": "zeros",
+        "kind": "outlier_aware_int4_int8",
+        "bytes": 302,
+        "bits_per_weight_reported": 9.4375,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 0.0
+      },
+      {
+        "format": "G_outlier_k2",
+        "tensor": "constant_rows",
+        "kind": "outlier_aware_int4_int8",
+        "bytes": 302,
+        "bits_per_weight_reported": 9.4375,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 0.99993896484375
+      },
+      {
+        "format": "G_outlier_k2",
+        "tensor": "extremes",
+        "kind": "outlier_aware_int4_int8",
+        "bytes": 302,
+        "bits_per_weight_reported": 9.4375,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 2.99981689453125
+      },
+      {
+        "format": "G_outlier_k2",
+        "tensor": "outlier_and_tiny",
+        "kind": "outlier_aware_int4_int8",
+        "bytes": 302,
+        "bits_per_weight_reported": 9.4375,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.020921707153320312,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 119.99267578125
+      },
+      {
+        "format": "G_outlier_k2",
+        "tensor": "exact_pow2",
+        "kind": "outlier_aware_int4_int8",
+        "bytes": 178,
+        "bits_per_weight_reported": 22.25,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.24609375,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 7.99951171875
+      },
+      {
+        "format": "G_outlier_k4",
+        "tensor": "random",
+        "kind": "outlier_aware_int4_int8",
+        "bytes": 497,
+        "bits_per_weight_reported": 7.765625,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 3.623809814453125
+      },
+      {
+        "format": "G_outlier_k4",
+        "tensor": "negatives",
+        "kind": "outlier_aware_int4_int8",
+        "bytes": 497,
+        "bits_per_weight_reported": 7.765625,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 3.2846832275390625
+      },
+      {
+        "format": "G_outlier_k4",
+        "tensor": "positives",
+        "kind": "outlier_aware_int4_int8",
+        "bytes": 497,
+        "bits_per_weight_reported": 7.765625,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.00537109375,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 3.158721923828125
+      },
+      {
+        "format": "G_outlier_k4",
+        "tensor": "zeros",
+        "kind": "outlier_aware_int4_int8",
+        "bytes": 316,
+        "bits_per_weight_reported": 9.875,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 0.0
+      },
+      {
+        "format": "G_outlier_k4",
+        "tensor": "constant_rows",
+        "kind": "outlier_aware_int4_int8",
+        "bytes": 316,
+        "bits_per_weight_reported": 9.875,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 0.99993896484375
+      },
+      {
+        "format": "G_outlier_k4",
+        "tensor": "extremes",
+        "kind": "outlier_aware_int4_int8",
+        "bytes": 316,
+        "bits_per_weight_reported": 9.875,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 2.99981689453125
+      },
+      {
+        "format": "G_outlier_k4",
+        "tensor": "outlier_and_tiny",
+        "kind": "outlier_aware_int4_int8",
+        "bytes": 316,
+        "bits_per_weight_reported": 9.875,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.020267486572265625,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 119.99267578125
+      },
+      {
+        "format": "G_outlier_k4",
+        "tensor": "exact_pow2",
+        "kind": "outlier_aware_int4_int8",
+        "bytes": 181,
+        "bits_per_weight_reported": 22.625,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.2392578125,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 7.99951171875
+      },
+      {
+        "format": "G_outlier_k8",
+        "tensor": "random",
+        "kind": "outlier_aware_int4_int8",
+        "bytes": 553,
+        "bits_per_weight_reported": 8.640625,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 3.623809814453125
+      },
+      {
+        "format": "G_outlier_k8",
+        "tensor": "negatives",
+        "kind": "outlier_aware_int4_int8",
+        "bytes": 553,
+        "bits_per_weight_reported": 8.640625,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0145263671875,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 3.2846832275390625
+      },
+      {
+        "format": "G_outlier_k8",
+        "tensor": "positives",
+        "kind": "outlier_aware_int4_int8",
+        "bytes": 553,
+        "bits_per_weight_reported": 8.640625,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 3.158721923828125
+      },
+      {
+        "format": "G_outlier_k8",
+        "tensor": "zeros",
+        "kind": "outlier_aware_int4_int8",
+        "bytes": 344,
+        "bits_per_weight_reported": 10.75,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 0.0
+      },
+      {
+        "format": "G_outlier_k8",
+        "tensor": "constant_rows",
+        "kind": "outlier_aware_int4_int8",
+        "bytes": 344,
+        "bits_per_weight_reported": 10.75,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 0.99993896484375
+      },
+      {
+        "format": "G_outlier_k8",
+        "tensor": "extremes",
+        "kind": "outlier_aware_int4_int8",
+        "bytes": 344,
+        "bits_per_weight_reported": 10.75,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 2.99981689453125
+      },
+      {
+        "format": "G_outlier_k8",
+        "tensor": "outlier_and_tiny",
+        "kind": "outlier_aware_int4_int8",
+        "bytes": 344,
+        "bits_per_weight_reported": 10.75,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0157012939453125,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 119.99267578125
+      },
+      {
+        "format": "G_outlier_k8",
+        "tensor": "exact_pow2",
+        "kind": "outlier_aware_int4_int8",
+        "bytes": 188,
+        "bits_per_weight_reported": 23.5,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.24267578125,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 7.99951171875
+      },
+      {
+        "format": "P_uniform_g16",
+        "tensor": "random",
+        "kind": "uniform_symmetric",
+        "bytes": 449,
+        "bits_per_weight_reported": 7.015625,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 3.623046875
+      },
+      {
+        "format": "P_uniform_g16",
+        "tensor": "negatives",
+        "kind": "uniform_symmetric",
+        "bytes": 449,
+        "bits_per_weight_reported": 7.015625,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 3.28466796875
+      },
+      {
+        "format": "P_uniform_g16",
+        "tensor": "positives",
+        "kind": "uniform_symmetric",
+        "bytes": 449,
+        "bits_per_weight_reported": 7.015625,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 3.158203125
+      },
+      {
+        "format": "P_uniform_g16",
+        "tensor": "zeros",
+        "kind": "uniform_symmetric",
+        "bytes": 289,
+        "bits_per_weight_reported": 9.03125,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 0.0
+      },
+      {
+        "format": "P_uniform_g16",
+        "tensor": "constant_rows",
+        "kind": "uniform_symmetric",
+        "bytes": 289,
+        "bits_per_weight_reported": 9.03125,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 0.999755859375
+      },
+      {
+        "format": "P_uniform_g16",
+        "tensor": "extremes",
+        "kind": "uniform_symmetric",
+        "bytes": 289,
+        "bits_per_weight_reported": 9.03125,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 2.999267578125
+      },
+      {
+        "format": "P_uniform_g16",
+        "tensor": "outlier_and_tiny",
+        "kind": "uniform_symmetric",
+        "bytes": 289,
+        "bits_per_weight_reported": 9.03125,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 119.984375
+      },
+      {
+        "format": "P_uniform_g16",
+        "tensor": "exact_pow2",
+        "kind": "uniform_symmetric",
+        "bytes": 168,
+        "bits_per_weight_reported": 21.0,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 7.998046875
+      },
+      {
+        "format": "P_uniform_g8",
+        "tensor": "random",
+        "kind": "uniform_symmetric",
+        "bytes": 511,
+        "bits_per_weight_reported": 7.984375,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 3.623046875
+      },
+      {
+        "format": "P_uniform_g8",
+        "tensor": "negatives",
+        "kind": "uniform_symmetric",
+        "bytes": 511,
+        "bits_per_weight_reported": 7.984375,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 3.28466796875
+      },
+      {
+        "format": "P_uniform_g8",
+        "tensor": "positives",
+        "kind": "uniform_symmetric",
+        "bytes": 511,
+        "bits_per_weight_reported": 7.984375,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 3.158203125
+      },
+      {
+        "format": "P_uniform_g8",
+        "tensor": "zeros",
+        "kind": "uniform_symmetric",
+        "bytes": 319,
+        "bits_per_weight_reported": 9.96875,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 0.0
+      },
+      {
+        "format": "P_uniform_g8",
+        "tensor": "constant_rows",
+        "kind": "uniform_symmetric",
+        "bytes": 319,
+        "bits_per_weight_reported": 9.96875,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 0.999755859375
+      },
+      {
+        "format": "P_uniform_g8",
+        "tensor": "extremes",
+        "kind": "uniform_symmetric",
+        "bytes": 319,
+        "bits_per_weight_reported": 9.96875,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 2.999267578125
+      },
+      {
+        "format": "P_uniform_g8",
+        "tensor": "outlier_and_tiny",
+        "kind": "uniform_symmetric",
+        "bytes": 319,
+        "bits_per_weight_reported": 9.96875,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 119.984375
+      },
+      {
+        "format": "P_uniform_g8",
+        "tensor": "exact_pow2",
+        "kind": "uniform_symmetric",
+        "bytes": 174,
+        "bits_per_weight_reported": 21.75,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 7.998046875
+      },
+      {
+        "format": "P_int8_g32",
+        "tensor": "random",
+        "kind": "uniform_symmetric",
+        "bytes": 672,
+        "bits_per_weight_reported": 10.5,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 3.623809814453125
+      },
+      {
+        "format": "P_int8_g32",
+        "tensor": "negatives",
+        "kind": "uniform_symmetric",
+        "bytes": 672,
+        "bits_per_weight_reported": 10.5,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 3.2846832275390625
+      },
+      {
+        "format": "P_int8_g32",
+        "tensor": "positives",
+        "kind": "uniform_symmetric",
+        "bytes": 672,
+        "bits_per_weight_reported": 10.5,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 3.158721923828125
+      },
+      {
+        "format": "P_int8_g32",
+        "tensor": "zeros",
+        "kind": "uniform_symmetric",
+        "bytes": 399,
+        "bits_per_weight_reported": 12.46875,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 0.0
+      },
+      {
+        "format": "P_int8_g32",
+        "tensor": "constant_rows",
+        "kind": "uniform_symmetric",
+        "bytes": 399,
+        "bits_per_weight_reported": 12.46875,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 0.99993896484375
+      },
+      {
+        "format": "P_int8_g32",
+        "tensor": "extremes",
+        "kind": "uniform_symmetric",
+        "bytes": 399,
+        "bits_per_weight_reported": 12.46875,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 2.99981689453125
+      },
+      {
+        "format": "P_int8_g32",
+        "tensor": "outlier_and_tiny",
+        "kind": "uniform_symmetric",
+        "bytes": 399,
+        "bits_per_weight_reported": 12.46875,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 119.99267578125
+      },
+      {
+        "format": "P_int8_g32",
+        "tensor": "exact_pow2",
+        "kind": "uniform_symmetric",
+        "bytes": 195,
+        "bits_per_weight_reported": 24.375,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 7.99951171875
+      },
+      {
+        "format": "P_lloyd_g32",
+        "tensor": "random",
+        "kind": "lloyd_global_codebook",
+        "bytes": 455,
+        "bits_per_weight_reported": 7.109375,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 3.6234092712402344
+      },
+      {
+        "format": "P_lloyd_g32",
+        "tensor": "negatives",
+        "kind": "lloyd_global_codebook",
+        "bytes": 455,
+        "bits_per_weight_reported": 7.109375,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 3.2864723205566406
+      },
+      {
+        "format": "P_lloyd_g32",
+        "tensor": "positives",
+        "kind": "lloyd_global_codebook",
+        "bytes": 455,
+        "bits_per_weight_reported": 7.109375,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 3.1581153869628906
+      },
+      {
+        "format": "P_lloyd_g32",
+        "tensor": "zeros",
+        "kind": "lloyd_global_codebook",
+        "bytes": 310,
+        "bits_per_weight_reported": 9.6875,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 6.270408630371094e-05,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 0.1314697265625
+      },
+      {
+        "format": "P_lloyd_g32",
+        "tensor": "constant_rows",
+        "kind": "lloyd_global_codebook",
+        "bytes": 310,
+        "bits_per_weight_reported": 9.6875,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 6.270408630371094e-05,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 1.0001144409179688
+      },
+      {
+        "format": "P_lloyd_g32",
+        "tensor": "extremes",
+        "kind": "lloyd_global_codebook",
+        "bytes": 310,
+        "bits_per_weight_reported": 9.6875,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 3.0003433227539062
+      },
+      {
+        "format": "P_lloyd_g32",
+        "tensor": "outlier_and_tiny",
+        "kind": "lloyd_global_codebook",
+        "bytes": 310,
+        "bits_per_weight_reported": 9.6875,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.1314697265625,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 120.0565185546875
+      },
+      {
+        "format": "P_lloyd_g32",
+        "tensor": "exact_pow2",
+        "kind": "lloyd_global_codebook",
+        "bytes": 202,
+        "bits_per_weight_reported": 25.25,
+        "ref_decode_max_abs_diff": 0.0,
+        "fixed_point_max_abs_diff": 0.0,
+        "n_nonfinite": 0,
+        "max_abs_reconstruction": 8.00091552734375
+      }
+    ]
+  },
+  "rate": {
+    "n_tensors": 72,
+    "formats": {
+      "C_uniform_g32": {
+        "packed_bytes_measured": 176514696,
+        "n_weights": 313786368,
+        "bits_per_weight_measured": 4.500251483200188,
+        "header_bytes_total": 9864,
+        "header_bits_per_weight": 0.0002514832001879699,
+        "payload_bits_per_weight": 4.5,
+        "sqnr_db_ffn": 19.80484053983323,
+        "nrmse": 0.10227228825109022,
+        "theoretical_bits_per_weight": 4.5,
+        "excess_over_theory": 0.0002514832001878631
+      },
+      "P_int8_g32": {
+        "packed_bytes_measured": 333407808,
+        "n_weights": 313786368,
+        "bits_per_weight_measured": 8.500249647556391,
+        "header_bytes_total": 9792,
+        "header_bits_per_weight": 0.00024964755639097743,
+        "payload_bits_per_weight": 8.5,
+        "sqnr_db_ffn": 44.96150430367348,
+        "nrmse": 0.005648391422108295,
+        "theoretical_bits_per_weight": 8.5,
+        "excess_over_theory": 0.0002496475563908973
+      },
+      "F_mixed_block": {
+        "packed_bytes_measured": 334637856,
+        "n_weights": 313786368,
+        "bits_per_weight_measured": 8.53160978618421,
+        "header_bytes_total": 14112,
+        "header_bits_per_weight": 0.0003597861842105263,
+        "payload_bits_per_weight": 8.53125,
+        "sqnr_db_ffn": 44.96150430367348,
+        "nrmse": 0.005648391422108295,
+        "int8_block_frac_measured": 1.0,
+        "blocks_measured": 9805824,
+        "theoretical_bits_per_weight_from_frac": 8.53125,
+        "excess_over_own_theory": 0.0003597861842106198
+      },
+      "F_mixed_int46": {
+        "packed_bytes_measured": 256191264,
+        "n_weights": 313786368,
+        "bits_per_weight_measured": 6.531609786184211,
+        "header_bytes_total": 14112,
+        "header_bits_per_weight": 0.0003597861842105263,
+        "payload_bits_per_weight": 6.53125,
+        "sqnr_db_ffn": 32.71714373657899,
+        "nrmse": 0.023128252133777505,
+        "int8_block_frac_measured": 1.0,
+        "blocks_measured": 9805824,
+        "theoretical_bits_per_weight_from_frac": 6.53125,
+        "excess_over_own_theory": 0.0003597861842106198
+      },
+      "B_uniform_g64": {
+        "packed_bytes_measured": 166708800,
+        "n_weights": 313786368,
+        "bits_per_weight_measured": 4.250249647556391,
+        "header_bytes_total": 9792,
+        "header_bits_per_weight": 0.00024964755639097743,
+        "payload_bits_per_weight": 4.25,
+        "sqnr_db_ffn": 18.74604013674188,
+        "nrmse": 0.11553085653227992,
+        "theoretical_bits_per_weight": 4.25,
+        "excess_over_theory": 0.0002496475563908973
+      }
+    },
+    "F_mixed_identical_to_P_int8_g32_tensors": 0,
+    "F_mixed_vs_int8_bitwise_equal_everywhere": true,
+    "per_module": [
+      {
+        "module": "model.layers.0.mlp.down_proj.weight",
+        "shape": [
+          896,
+          4864
+        ],
+        "n_weights": 4358144,
+        "sqnr_4bit": 19.66542198163135,
+        "sqnr_int8": 44.83163792474036,
+        "sqnr_F_mixed": 44.83163792474036,
+        "F_equals_int8": true
+      },
+      {
+        "module": "model.layers.0.mlp.gate_proj.weight",
+        "shape": [
+          4864,
+          896
+        ],
+        "n_weights": 4358144,
+        "sqnr_4bit": 20.082214592653038,
+        "sqnr_int8": 45.2452747507911,
+        "sqnr_F_mixed": 45.2452747507911,
+        "F_equals_int8": true
+      },
+      {
+        "module": "model.layers.0.mlp.up_proj.weight",
+        "shape": [
+          4864,
+          896
+        ],
+        "n_weights": 4358144,
+        "sqnr_4bit": 20.01714664709057,
+        "sqnr_int8": 45.18634847367075,
+        "sqnr_F_mixed": 45.18634847367075,
+        "F_equals_int8": true
+      },
+      {
+        "module": "model.layers.1.mlp.down_proj.weight",
+        "shape": [
+          896,
+          4864
+        ],
+        "n_weights": 4358144,
+        "sqnr_4bit": 19.928248847693574,
+        "sqnr_int8": 45.09270361139449,
+        "sqnr_F_mixed": 45.09270361139449,
+        "F_equals_int8": true
+      },
+      {
+        "module": "model.layers.1.mlp.gate_proj.weight",
+        "shape": [
+          4864,
+          896
+        ],
+        "n_weights": 4358144,
+        "sqnr_4bit": 19.950229113028477,
+        "sqnr_int8": 45.11914890120636,
+        "sqnr_F_mixed": 45.11914890120636,
+        "F_equals_int8": true
+      },
+      {
+        "module": "model.layers.1.mlp.up_proj.weight",
+        "shape": [
+          4864,
+          896
+        ],
+        "n_weights": 4358144,
+        "sqnr_4bit": 20.02402805828811,
+        "sqnr_int8": 45.194973064581454,
+        "sqnr_F_mixed": 45.194973064581454,
+        "F_equals_int8": true
+      },
+      {
+        "module": "model.layers.10.mlp.down_proj.weight",
+        "shape": [
+          896,
+          4864
+        ],
+        "n_weights": 4358144,
+        "sqnr_4bit": 19.615399258105178,
+        "sqnr_int8": 44.7470465490969,
+        "sqnr_F_mixed": 44.7470465490969,
+        "F_equals_int8": true
+      },
+      {
+        "module": "model.layers.10.mlp.gate_proj.weight",
+        "shape": [
+          4864,
+          896
+        ],
+        "n_weights": 4358144,
+        "sqnr_4bit": 19.829599079296717,
+        "sqnr_int8": 44.977407128956386,
+        "sqnr_F_mixed": 44.977407128956386,
+        "F_equals_int8": true
+      },
+      {
+        "module": "model.layers.10.mlp.up_proj.weight",
+        "shape": [
+          4864,
+          896
+        ],
+        "n_weights": 4358144,
+        "sqnr_4bit": 19.74192114544861,
+        "sqnr_int8": 44.8948142544445,
+        "sqnr_F_mixed": 44.8948142544445,
+        "F_equals_int8": true
+      },
+      {
+        "module": "model.layers.11.mlp.down_proj.weight",
+        "shape": [
+          896,
+          4864
+        ],
+        "n_weights": 4358144,
+        "sqnr_4bit": 19.44984604188288,
+        "sqnr_int8": 44.596829157849726,
+        "sqnr_F_mixed": 44.596829157849726,
+        "F_equals_int8": true
+      },
+      {
+        "module": "model.layers.11.mlp.gate_proj.weight",
+        "shape": [
+          4864,
+          896
+        ],
+        "n_weights": 4358144,
+        "sqnr_4bit": 19.707400794455957,
+        "sqnr_int8": 44.86241723128341,
+        "sqnr_F_mixed": 44.86241723128341,
+        "F_equals_int8": true
+      },
+      {
+        "module": "model.layers.11.mlp.up_proj.weight",
+        "shape": [
+          4864,
+          896
+        ],
+        "n_weights": 4358144,
+        "sqnr_4bit": 19.681061997378784,
+        "sqnr_int8": 44.80344272555592,
+        "sqnr_F_mixed": 44.80344272555592,
+        "F_equals_int8": true
+      },
+      {
+        "module": "model.layers.12.mlp.down_proj.weight",
+        "shape": [
+          896,
+          4864
+        ],
+        "n_weights": 4358144,
+        "sqnr_4bit": 19.622908877108202,
+        "sqnr_int8": 44.77959982146756,
+        "sqnr_F_mixed": 44.77959982146756,
+        "F_equals_int8": true
+      },
+      {
+        "module": "model.layers.12.mlp.gate_proj.weight",
+        "shape": [
+          4864,
+          896
+        ],
+        "n_weights": 4358144,
+        "sqnr_4bit": 19.71017513656443,
+        "sqnr_int8": 44.87243572696566,
+        "sqnr_F_mixed": 44.87243572696566,
+        "F_equals_int8": true
+      },
+      {
+        "module": "model.layers.12.mlp.up_proj.weight",
+        "shape": [
+          4864,
+          896
+        ],
+        "n_weights": 4358144,
+        "sqnr_4bit": 19.745547108838206,
+        "sqnr_int8": 44.89624139363033,
+        "sqnr_F_mixed": 44.89624139363033,
+        "F_equals_int8": true
+      },
+      {
+        "module": "model.layers.13.mlp.down_proj.weight",
+        "shape": [
+          896,
+          4864
+        ],
+        "n_weights": 4358144,
+        "sqnr_4bit": 19.44335559826132,
+        "sqnr_int8": 44.602213501357895,
+        "sqnr_F_mixed": 44.602213501357895,
+        "F_equals_int8": true
+      },
+      {
+        "module": "model.layers.13.mlp.gate_proj.weight",
+        "shape": [
+          4864,
+          896
+        ],
+        "n_weights": 4358144,
+        "sqnr_4bit": 19.642122786378312,
+        "sqnr_int8": 44.79876377637893,
+        "sqnr_F_mixed": 44.79876377637893,
+        "F_equals_int8": true
+      },
+      {
+        "module": "model.layers.13.mlp.up_proj.weight",
+        "shape": [
+          4864,
+          896
+        ],
+        "n_weights": 4358144,
+        "sqnr_4bit": 19.706493557743684,
+        "sqnr_int8": 44.865549427403494,
+        "sqnr_F_mixed": 44.865549427403494,
+        "F_equals_int8": true
+      },
+      {
+        "module": "model.layers.14.mlp.down_proj.weight",
+        "shape": [
+          896,
+          4864
+        ],
+        "n_weights": 4358144,
+        "sqnr_4bit": 19.57322268496171,
+        "sqnr_int8": 44.71379466594891,
+        "sqnr_F_mixed": 44.71379466594891,
+        "F_equals_int8": true
+      },
+      {
+        "module": "model.layers.14.mlp.gate_proj.weight",
+        "shape": [
+          4864,
+          896
+        ],
+        "n_weights": 4358144,
+        "sqnr_4bit": 19.562136663569305,
+        "sqnr_int8": 44.66391852570881,
+        "sqnr_F_mixed": 44.66391852570881,
+        "F_equals_int8": true
+      },
+      {
+        "module": "model.layers.14.mlp.up_proj.weight",
+        "shape": [
+          4864,
+          896
+        ],
+        "n_weights": 4358144,
+        "sqnr_4bit": 19.7226673800252,
+        "sqnr_int8": 44.87570042782561,
+        "sqnr_F_mixed": 44.87570042782561,
+        "F_equals_int8": true
+      },
+      {
+        "module": "model.layers.15.mlp.down_proj.weight",
+        "shape": [
+          896,
+          4864
+        ],
+        "n_weights": 4358144,
+        "sqnr_4bit": 19.45008851479789,
+        "sqnr_int8": 44.599684285772206,
+        "sqnr_F_mixed": 44.599684285772206,
+        "F_equals_int8": true
+      },
+      {
+        "module": "model.layers.15.mlp.gate_proj.weight",
+        "shape": [
+          4864,
+          896
+        ],
+        "n_weights": 4358144,
+        "sqnr_4bit": 19.58336819885944,
+        "sqnr_int8": 44.713584392587066,
+        "sqnr_F_mixed": 44.713584392587066,
+        "F_equals_int8": true
+      },
+      {
+        "module": "model.layers.15.mlp.up_proj.weight",
+        "shape": [
+          4864,
+          896
+        ],
+        "n_weights": 4358144,
+        "sqnr_4bit": 19.674993221041444,
+        "sqnr_int8": 44.83088918423042,
+        "sqnr_F_mixed": 44.83088918423042,
+        "F_equals_int8": true
+      },
+      {
+        "module": "model.layers.16.mlp.down_proj.weight",
+        "shape": [
+          896,
+          4864
+        ],
+        "n_weights": 4358144,
+        "sqnr_4bit": 19.330587075746884,
+        "sqnr_int8": 44.476468617530294,
+        "sqnr_F_mixed": 44.476468617530294,
+        "F_equals_int8": true
+      },
+      {
+        "module": "model.layers.16.mlp.gate_proj.weight",
+        "shape": [
+          4864,
+          896
+        ],
+        "n_weights": 4358144,
+        "sqnr_4bit": 19.489807613595296,
+        "sqnr_int8": 44.64407665302236,
+        "sqnr_F_mixed": 44.64407665302236,
+        "F_equals_int8": true
+      },
+      {
+        "module": "model.layers.16.mlp.up_proj.weight",
+        "shape": [
+          4864,
+          896
+        ],
+        "n_weights": 4358144,
+        "sqnr_4bit": 19.58695789859107,
+        "sqnr_int8": 44.73997022185996,
+        "sqnr_F_mixed": 44.73997022185996,
+        "F_equals_int8": true
+      },
+      {
+        "module": "model.layers.17.mlp.down_proj.weight",
+        "shape": [
+          896,
+          4864
+        ],
+        "n_weights": 4358144,
+        "sqnr_4bit": 19.75588348627707,
+        "sqnr_int8": 44.928747589176616,
+        "sqnr_F_mixed": 44.928747589176616,
+        "F_equals_int8": true
+      },
+      {
+        "module": "model.layers.17.mlp.gate_proj.weight",
+        "shape": [
+          4864,
+          896
+        ],
+        "n_weights": 4358144,
+        "sqnr_4bit": 19.704705979537785,
+        "sqnr_int8": 44.873927346335634,
+        "sqnr_F_mixed": 44.873927346335634,
+        "F_equals_int8": true
+      },
+      {
+        "module": "model.layers.17.mlp.up_proj.weight",
+        "shape": [
+          4864,
+          896
+        ],
+        "n_weights": 4358144,
+        "sqnr_4bit": 19.946383425619608,
+        "sqnr_int8": 45.11537802210795,
+        "sqnr_F_mixed": 45.11537802210795,
+        "F_equals_int8": true
+      },
+      {
+        "module": "model.layers.18.mlp.down_proj.weight",
+        "shape": [
+          896,
+          4864
+        ],
+        "n_weights": 4358144,
+        "sqnr_4bit": 19.945712406407836,
+        "sqnr_int8": 45.11815629511177,
+        "sqnr_F_mixed": 45.11815629511177,
+        "F_equals_int8": true
+      },
+      {
+        "module": "model.layers.18.mlp.gate_proj.weight",
+        "shape": [
+          4864,
+          896
+        ],
+        "n_weights": 4358144,
+        "sqnr_4bit": 19.905715253215416,
+        "sqnr_int8": 45.066854055343164,
+        "sqnr_F_mixed": 45.066854055343164,
+        "F_equals_int8": true
+      },
+      {
+        "module": "model.layers.18.mlp.up_proj.weight",
+        "shape": [
+          4864,
+          896
+        ],
+        "n_weights": 4358144,
+        "sqnr_4bit": 20.032813441314218,
+        "sqnr_int8": 45.19851758047621,
+        "sqnr_F_mixed": 45.19851758047621,
+        "F_equals_int8": true
+      },
+      {
+        "module": "model.layers.19.mlp.down_proj.weight",
+        "shape": [
+          896,
+          4864
+        ],
+        "n_weights": 4358144,
+        "sqnr_4bit": 19.724891865611376,
+        "sqnr_int8": 44.883473566349096,
+        "sqnr_F_mixed": 44.883473566349096,
+        "F_equals_int8": true
+      },
+      {
+        "module": "model.layers.19.mlp.gate_proj.weight",
+        "shape": [
+          4864,
+          896
+        ],
+        "n_weights": 4358144,
+        "sqnr_4bit": 19.674409606351407,
+        "sqnr_int8": 44.819051389303475,
+        "sqnr_F_mixed": 44.819051389303475,
+        "F_equals_int8": true
+      },
+      {
+        "module": "model.layers.19.mlp.up_proj.weight",
+        "shape": [
+          4864,
+          896
+        ],
+        "n_weights": 4358144,
+        "sqnr_4bit": 19.830922012878798,
+        "sqnr_int8": 44.987019679952525,
+        "sqnr_F_mixed": 44.987019679952525,
+        "F_equals_int8": true
+      },
+      {
+        "module": "model.layers.2.mlp.down_proj.weight",
+        "shape": [
+          896,
+          4864
+        ],
+        "n_weights": 4358144,
+        "sqnr_4bit": 19.938946926675392,
+        "sqnr_int8": 45.090241618389214,
+        "sqnr_F_mixed": 45.090241618389214,
+        "F_equals_int8": true
+      },
+      {
+        "module": "model.layers.2.mlp.gate_proj.weight",
+        "shape": [
+          4864,
+          896
+        ],
+        "n_weights": 4358144,
+        "sqnr_4bit": 20.043419414253446,
+        "sqnr_int8": 45.20986427322896,
+        "sqnr_F_mixed": 45.20986427322896,
+        "F_equals_int8": true
+      },
+      {
+        "module": "model.layers.2.mlp.up_proj.weight",
+        "shape": [
+          4864,
+          896
+        ],
+        "n_weights": 4358144,
+        "sqnr_4bit": 19.981622150086185,
+        "sqnr_int8": 45.151825568119854,
+        "sqnr_F_mixed": 45.151825568119854,
+        "F_equals_int8": true
+      },
+      {
+        "module": "model.layers.20.mlp.down_proj.weight",
+        "shape": [
+          896,
+          4864
+        ],
+        "n_weights": 4358144,
+        "sqnr_4bit": 19.79734306240603,
+        "sqnr_int8": 44.95203560813137,
+        "sqnr_F_mixed": 44.95203560813137,
+        "F_equals_int8": true
+      },
+      {
+        "module": "model.layers.20.mlp.gate_proj.weight",
+        "shape": [
+          4864,
+          896
+        ],
+        "n_weights": 4358144,
+        "sqnr_4bit": 19.680577814344836,
+        "sqnr_int8": 44.8390097994895,
+        "sqnr_F_mixed": 44.8390097994895,
+        "F_equals_int8": true
+      },
+      {
+        "module": "model.layers.20.mlp.up_proj.weight",
+        "shape": [
+          4864,
+          896
+        ],
+        "n_weights": 4358144,
+        "sqnr_4bit": 19.834367549342232,
+        "sqnr_int8": 44.978677269761114,
+        "sqnr_F_mixed": 44.978677269761114,
+        "F_equals_int8": true
+      },
+      {
+        "module": "model.layers.21.mlp.down_proj.weight",
+        "shape": [
+          896,
+          4864
+        ],
+        "n_weights": 4358144,
+        "sqnr_4bit": 20.01717017070545,
+        "sqnr_int8": 45.17770671547261,
+        "sqnr_F_mixed": 45.17770671547261,
+        "F_equals_int8": true
+      },
+      {
+        "module": "model.layers.21.mlp.gate_proj.weight",
+        "shape": [
+          4864,
+          896
+        ],
+        "n_weights": 4358144,
+        "sqnr_4bit": 19.92922009375814,
+        "sqnr_int8": 45.09633117150433,
+        "sqnr_F_mixed": 45.09633117150433,
+        "F_equals_int8": true
+      },
+      {
+        "module": "model.layers.21.mlp.up_proj.weight",
+        "shape": [
+          4864,
+          896
+        ],
+        "n_weights": 4358144,
+        "sqnr_4bit": 20.0187507875108,
+        "sqnr_int8": 45.188822994756634,
+        "sqnr_F_mixed": 45.188822994756634,
+        "F_equals_int8": true
+      },
+      {
+        "module": "model.layers.22.mlp.down_proj.weight",
+        "shape": [
+          896,
+          4864
+        ],
+        "n_weights": 4358144,
+        "sqnr_4bit": 19.96937041489061,
+        "sqnr_int8": 45.139361146099205,
+        "sqnr_F_mixed": 45.139361146099205,
+        "F_equals_int8": true
+      },
+      {
+        "module": "model.layers.22.mlp.gate_proj.weight",
+        "shape": [
+          4864,
+          896
+        ],
+        "n_weights": 4358144,
+        "sqnr_4bit": 19.897587697381645,
+        "sqnr_int8": 45.06600117562512,
+        "sqnr_F_mixed": 45.06600117562512,
+        "F_equals_int8": true
+      },
+      {
+        "module": "model.layers.22.mlp.up_proj.weight",
+        "shape": [
+          4864,
+          896
+        ],
+        "n_weights": 4358144,
+        "sqnr_4bit": 19.98040730473279,
+        "sqnr_int8": 45.14669250095062,
+        "sqnr_F_mixed": 45.14669250095062,
+        "F_equals_int8": true
+      },
+      {
+        "module": "model.layers.23.mlp.down_proj.weight",
+        "shape": [
+          896,
+          4864
+        ],
+        "n_weights": 4358144,
+        "sqnr_4bit": 19.734227287605137,
+        "sqnr_int8": 44.896668836615774,
+        "sqnr_F_mixed": 44.896668836615774,
+        "F_equals_int8": true
+      },
+      {
+        "module": "model.layers.23.mlp.gate_proj.weight",
+        "shape": [
+          4864,
+          896
+        ],
+        "n_weights": 4358144,
+        "sqnr_4bit": 20.029922821516777,
+        "sqnr_int8": 45.198849059089746,
+        "sqnr_F_mixed": 45.198849059089746,
+        "F_equals_int8": true
+      },
+      {
+        "module": "model.layers.23.mlp.up_proj.weight",
+        "shape": [
+          4864,
+          896
+        ],
+        "n_weights": 4358144,
+        "sqnr_4bit": 20.062936436716296,
+        "sqnr_int8": 45.23178056553475,
+        "sqnr_F_mixed": 45.23178056553475,
+        "F_equals_int8": true
+      },
+      {
+        "module": "model.layers.3.mlp.down_proj.weight",
+        "shape": [
+          896,
+          4864
+        ],
+        "n_weights": 4358144,
+        "sqnr_4bit": 19.91082190203851,
+        "sqnr_int8": 45.06202808288241,
+        "sqnr_F_mixed": 45.06202808288241,
+        "F_equals_int8": true
+      },
+      {
+        "module": "model.layers.3.mlp.gate_proj.weight",
+        "shape": [
+          4864,
+          896
+        ],
+        "n_weights": 4358144,
+        "sqnr_4bit": 20.025942433219832,
+        "sqnr_int8": 45.194484733655955,
+        "sqnr_F_mixed": 45.194484733655955,
+        "F_equals_int8": true
+      },
+      {
+        "module": "model.layers.3.mlp.up_proj.weight",
+        "shape": [
+          4864,
+          896
+        ],
+        "n_weights": 4358144,
+        "sqnr_4bit": 19.98902051986792,
+        "sqnr_int8": 45.15573956953776,
+        "sqnr_F_mixed": 45.15573956953776,
+        "F_equals_int8": true
+      },
+      {
+        "module": "model.layers.4.mlp.down_proj.weight",
+        "shape": [
+          896,
+          4864
+        ],
+        "n_weights": 4358144,
+        "sqnr_4bit": 19.63836000567094,
+        "sqnr_int8": 44.78143084935936,
+        "sqnr_F_mixed": 44.78143084935936,
+        "F_equals_int8": true
+      },
+      {
+        "module": "model.layers.4.mlp.gate_proj.weight",
+        "shape": [
+          4864,
+          896
+        ],
+        "n_weights": 4358144,
+        "sqnr_4bit": 19.928207260439194,
+        "sqnr_int8": 45.08469221079527,
+        "sqnr_F_mixed": 45.08469221079527,
+        "F_equals_int8": true
+      },
+      {
+        "module": "model.layers.4.mlp.up_proj.weight",
+        "shape": [
+          4864,
+          896
+        ],
+        "n_weights": 4358144,
+        "sqnr_4bit": 19.82876421226349,
+        "sqnr_int8": 44.96654789930473,
+        "sqnr_F_mixed": 44.96654789930473,
+        "F_equals_int8": true
+      },
+      {
+        "module": "model.layers.5.mlp.down_proj.weight",
+        "shape": [
+          896,
+          4864
+        ],
+        "n_weights": 4358144,
+        "sqnr_4bit": 19.88269677042911,
+        "sqnr_int8": 45.04591403996463,
+        "sqnr_F_mixed": 45.04591403996463,
+        "F_equals_int8": true
+      },
+      {
+        "module": "model.layers.5.mlp.gate_proj.weight",
+        "shape": [
+          4864,
+          896
+        ],
+        "n_weights": 4358144,
+        "sqnr_4bit": 20.055008589995197,
+        "sqnr_int8": 45.222751473843495,
+        "sqnr_F_mixed": 45.222751473843495,
+        "F_equals_int8": true
+      },
+      {
+        "module": "model.layers.5.mlp.up_proj.weight",
+        "shape": [
+          4864,
+          896
+        ],
+        "n_weights": 4358144,
+        "sqnr_4bit": 19.98022374942857,
+        "sqnr_int8": 45.13509892960848,
+        "sqnr_F_mixed": 45.13509892960848,
+        "F_equals_int8": true
+      },
+      {
+        "module": "model.layers.6.mlp.down_proj.weight",
+        "shape": [
+          896,
+          4864
+        ],
+        "n_weights": 4358144,
+        "sqnr_4bit": 19.82097900664171,
+        "sqnr_int8": 44.976178537012515,
+        "sqnr_F_mixed": 44.976178537012515,
+        "F_equals_int8": true
+      },
+      {
+        "module": "model.layers.6.mlp.gate_proj.weight",
+        "shape": [
+          4864,
+          896
+        ],
+        "n_weights": 4358144,
+        "sqnr_4bit": 19.91583730097244,
+        "sqnr_int8": 45.06466808502906,
+        "sqnr_F_mixed": 45.06466808502906,
+        "F_equals_int8": true
+      },
+      {
+        "module": "model.layers.6.mlp.up_proj.weight",
+        "shape": [
+          4864,
+          896
+        ],
+        "n_weights": 4358144,
+        "sqnr_4bit": 19.91787363844613,
+        "sqnr_int8": 45.07214836129074,
+        "sqnr_F_mixed": 45.07214836129074,
+        "F_equals_int8": true
+      },
+      {
+        "module": "model.layers.7.mlp.down_proj.weight",
+        "shape": [
+          896,
+          4864
+        ],
+        "n_weights": 4358144,
+        "sqnr_4bit": 19.400972423034425,
+        "sqnr_int8": 44.545478592835686,
+        "sqnr_F_mixed": 44.545478592835686,
+        "F_equals_int8": true
+      },
+      {
+        "module": "model.layers.7.mlp.gate_proj.weight",
+        "shape": [
+          4864,
+          896
+        ],
+        "n_weights": 4358144,
+        "sqnr_4bit": 19.84503784962255,
+        "sqnr_int8": 45.00494931201905,
+        "sqnr_F_mixed": 45.00494931201905,
+        "F_equals_int8": true
+      },
+      {
+        "module": "model.layers.7.mlp.up_proj.weight",
+        "shape": [
+          4864,
+          896
+        ],
+        "n_weights": 4358144,
+        "sqnr_4bit": 19.839225529562007,
+        "sqnr_int8": 45.00485499490472,
+        "sqnr_F_mixed": 45.00485499490472,
+        "F_equals_int8": true
+      },
+      {
+        "module": "model.layers.8.mlp.down_proj.weight",
+        "shape": [
+          896,
+          4864
+        ],
+        "n_weights": 4358144,
+        "sqnr_4bit": 19.76752564607522,
+        "sqnr_int8": 44.92202865892105,
+        "sqnr_F_mixed": 44.92202865892105,
+        "F_equals_int8": true
+      },
+      {
+        "module": "model.layers.8.mlp.gate_proj.weight",
+        "shape": [
+          4864,
+          896
+        ],
+        "n_weights": 4358144,
+        "sqnr_4bit": 19.892656813028026,
+        "sqnr_int8": 45.05368536649432,
+        "sqnr_F_mixed": 45.05368536649432,
+        "F_equals_int8": true
+      },
+      {
+        "module": "model.layers.8.mlp.up_proj.weight",
+        "shape": [
+          4864,
+          896
+        ],
+        "n_weights": 4358144,
+        "sqnr_4bit": 19.797627690513316,
+        "sqnr_int8": 44.95081805093883,
+        "sqnr_F_mixed": 44.95081805093883,
+        "F_equals_int8": true
+      },
+      {
+        "module": "model.layers.9.mlp.down_proj.weight",
+        "shape": [
+          896,
+          4864
+        ],
+        "n_weights": 4358144,
+        "sqnr_4bit": 19.461573428043472,
+        "sqnr_int8": 44.62464894716053,
+        "sqnr_F_mixed": 44.62464894716053,
+        "F_equals_int8": true
+      },
+      {
+        "module": "model.layers.9.mlp.gate_proj.weight",
+        "shape": [
+          4864,
+          896
+        ],
+        "n_weights": 4358144,
+        "sqnr_4bit": 19.88028898719329,
+        "sqnr_int8": 45.025608663554195,
+        "sqnr_F_mixed": 45.025608663554195,
+        "F_equals_int8": true
+      },
+      {
+        "module": "model.layers.9.mlp.up_proj.weight",
+        "shape": [
+          4864,
+          896
+        ],
+        "n_weights": 4358144,
+        "sqnr_4bit": 19.747375592689437,
+        "sqnr_int8": 44.902075644084825,
+        "sqnr_F_mixed": 44.902075644084825,
+        "F_equals_int8": true
+      }
+    ]
+  },
+  "tau_derivation": {
+    "artifact": {
+      "nrmse_g64": 0.11553141895906839,
+      "nrmse_g32": 0.10227284964844409,
+      "c": 11.736344029777811,
+      "nrmse_for_1p05": 0.06527074749745422,
+      "tau": 0.03263537374872711,
+      "base_bits_per_weight": 4.500251483200188,
+      "promotable_block_fraction_at_4p5": 0.0,
+      "rate_constraint_binding": true
+    },
+    "recomputed": {
+      "c": 11.736344029777811,
+      "nrmse_for_1p05": 0.06527074749745422,
+      "tau": 0.03263537374872711,
+      "promotable_block_fraction_at_4p5": 0.0,
+      "rate_constraint_binding": true
+    },
+    "agrees": true,
+    "model_at_g64_fit_point": 1.156650954826417,
+    "model_at_g32_fit_point": 1.1227590575184774,
+    "target_nrmse_below_both_fit_points": true,
+    "fit_points": 2,
+    "free_parameters": 1,
+    "residual_degrees_of_freedom": 0,
+    "half_factor_is_fiat": 0.5,
+    "base_bpp_measured": 4.500251483200188,
+    "base_bpp_docstring_claim": 4.52,
+    "docstring_base_bpp_error": 0.01974851679981171,
+    "budget": 4.5,
+    "promoted_fraction_shipped_F_mixed_block": 1.0,
+    "shipped_rate_breaches_budget": true,
+    "shipped_rate_over_budget_ratio": 1.8959132858187135
+  },
+  "sqnr_contract": {
+    "contract_edge_cases": {
+      "exact": "inf (string)",
+      "both_zero": "undefined_0_0",
+      "ref_zero_error_positive": "-inf"
+    },
+    "observed": {
+      "all_zero_weights": {
+        "returned": "inf"
+      },
+      "all_ones_uniform": {
+        "returned": 72.24719895935549
+      }
+    },
+    "implements_both_zero": false,
+    "implements_ref_zero_error_positive": false,
+    "note": "the code path is `10*log10(ref2/err2) if err2>0 else 'inf'`; a zero reference with nonzero error evaluates log10(0)",
+    "scoring_scope": "FFN only (gate/up/down), 72 tensors, 313786368 weights"
+  }
+}

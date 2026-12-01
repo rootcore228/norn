@@ -1,0 +1,30 @@
+loaded tokenizer: vocab=2048 merges=1791
+tokenised 4,414,756 chars -> 1,523,765 tokens (2.90 bytes/token) in 6.9s
+train 1,463,765 tokens, val 60,000 tokens
+model: 1,049,728 parameters, 4 layers, d_model=128, heads=4/2 (GQA)
+training 1800 steps, batch=8, seq=64 ...
+  step     0  loss 7.6480  lr 3.33e-05
+  step    90  loss 6.0965  lr 2.00e-03
+  step   180  loss 5.6314  lr 1.98e-03
+  step   270  loss 5.1629  lr 1.94e-03
+  step   360  loss 5.1012  lr 1.87e-03
+  step   450  loss 4.9987  lr 1.79e-03
+  step   540  loss 4.5425  lr 1.68e-03
+  step   630  loss 4.8699  lr 1.56e-03
+  step   720  loss 4.6213  lr 1.43e-03
+  step   810  loss 4.5550  lr 1.29e-03
+  step   900  loss 4.4814  lr 1.15e-03
+  step   990  loss 4.2894  lr 1.00e-03
+  step  1080  loss 4.2331  lr 8.59e-04
+  step  1170  loss 4.2872  lr 7.22e-04
+  step  1260  loss 4.5386  lr 5.95e-04
+  step  1350  loss 4.3104  lr 4.81e-04
+  step  1440  loss 4.0997  lr 3.84e-04
+  step  1530  loss 4.0994  lr 3.05e-04
+  step  1620  loss 4.4481  lr 2.47e-04
+  step  1710  loss 4.1953  lr 2.12e-04
+  step  1799  loss 4.2005  lr 2.00e-04
+final train loss 4.2005 | val loss 4.5629 | uniform baseline 7.6246
+weights -> /home/meth/norn/experiments/a4/raw_data/tiny_model.npz (8.1 MB)
+results -> /home/meth/norn/experiments/a4/raw_data/train_tiny.json
+figure -> /home/meth/norn/experiments/a4/raw_data/train_curve_tiny.png

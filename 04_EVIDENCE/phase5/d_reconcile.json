@@ -1,0 +1,31 @@
+{
+  "experiment": "agent_d_reconciliation",
+  "provenance": "ARITHMETIC over ESTIMATED/ASSUMED constants",
+  "method": "independent re-implementation of agent4_energy.evaluate()",
+  "cells_checked": 3,
+  "cells_exact": 3,
+  "worst_component_rel_error": 0.0,
+  "results": [
+    {
+      "ctx": 2048,
+      "arch": "nvm_digital",
+      "component_mismatches": {},
+      "aggregate_mismatches": {},
+      "clean": true
+    },
+    {
+      "ctx": 2048,
+      "arch": "analog_multibit",
+      "component_mismatches": {},
+      "aggregate_mismatches": {},
+      "clean": true
+    },
+    {
+      "ctx": 2048,
+      "arch": "analog_bitserial",
+      "component_mismatches": {},
+      "aggregate_mismatches": {},
+      "clean": true
+    }
+  ]
+}

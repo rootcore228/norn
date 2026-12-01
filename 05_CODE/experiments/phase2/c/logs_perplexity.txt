@@ -1,0 +1,5 @@
+========================================================================
+phase-2 agent C: perplexity of the trained tiny transformer
+========================================================================
+[runtime] reference prepared in 0.01s
+[runtime] digital prepared in 0.07s

@@ -1,0 +1,179 @@
+========================================================================
+phase-2 agent C: LLM validation on the analog + hybrid backends
+========================================================================
+[runtime] reference prepared in 0.02s
+[runtime] digital prepared in 0.13s
+[runtime] analog prepared in 698.4s (0 program/characterisation solves)
+[runtime] hybrid prepared in 0.0s
+[runtime] total prepare 714.2s
+
+[runtime ready in 714.2s]
+
+
+########################################################################
+# perplexity
+########################################################################
+========================================================================
+phase-2 agent C: perplexity of the trained tiny transformer
+========================================================================
+
+eval corpus: 256 tokens, sha 5f542d7651d882e5, byte range 4309783-4310465
+
+[1/4] reference (float64 oracle), full window
+    PPL 67.758 over 255 predictions, 0.13s
+
+[2/4] digital (INT8 weights x INT8 activations), full window
+    PPL 86.809 (0.65s), top1 agreement 0.5508
+
+[3/4] analog (default config, 16x16 tiles), first 32 tokens
+    72 s/token measured; this is the only tractable scope
+    PPL 175.316 (2498.75s, 131072 solves)
+
+[4/4] hybrid (accuracy policy: FFN analog, attention+lm_head digital), first 32 tokens
+    PPL 151.915 (1387.83s, 73728 analog solves)
+
+recomputing reference and digital on the common 32-token prefix
+
+========================================================================
+backend     tokens        PPL    x ref   PPL>warm    x ref   s/token
+reference       32    116.041    1.000    135.895    1.000      0.00
+digital         32    136.067    1.173    160.609    1.182      0.00
+analog          32    175.316    2.587    183.183    1.348     78.09
+hybrid          32    151.915    2.242    172.494    1.269     43.37
+
+wrote /home/meth/norn/experiments/phase2/c/raw_data/perplexity.json
+[perplexity] ok (3888s)
+
+########################################################################
+# layerwise
+########################################################################
+========================================================================
+phase-2 agent C: layer-wise error analysis
+========================================================================
+fixed input: 8 tokens, sha fd10886aba73a039
+
+[1/3] reference forward
+    29 linear calls captured
+
+[2/3] digital forward
+
+[3/3] analog forward (32768 nodal solves expected)
+    h0.q_proj    [8, 128]     dig   37.03 dB  ana   14.14 dB  cos  0.9917  in-drift   0.000
+    h0.k_proj    [8, 64]      dig   37.41 dB  ana   14.00 dB  cos  0.9921  in-drift   0.000
+    h0.v_proj    [8, 64]      dig   31.78 dB  ana    9.97 dB  cos  0.9646  in-drift   0.000
+    h0.o_proj    [8, 128]     dig   17.35 dB  ana    5.06 dB  cos  0.9320  in-drift   0.383
+    h0.gate      [8, 384]     dig   29.33 dB  ana   11.43 dB  cos  0.9763  in-drift   0.183
+    h0.up        [8, 384]     dig   29.36 dB  ana   11.25 dB  cos  0.9752  in-drift   0.183
+    h0.down      [8, 128]     dig   17.02 dB  ana    5.18 dB  cos  0.8735  in-drift   0.349
+    h1.q_proj    [8, 128]     dig   27.90 dB  ana   10.33 dB  cos  0.9530  in-drift   0.533
+    h1.k_proj    [8, 64]      dig   26.31 dB  ana    8.42 dB  cos  0.9255  in-drift   0.533
+    h1.v_proj    [8, 64]      dig   23.79 dB  ana    6.54 dB  cos  0.9051  in-drift   0.533
+    h1.o_proj    [8, 128]     dig   20.59 dB  ana    4.04 dB  cos  0.8755  in-drift   0.537
+    h1.gate      [8, 384]     dig   24.59 dB  ana    6.73 dB  cos  0.8975  in-drift   0.533
+    h1.up        [8, 384]     dig   23.33 dB  ana    5.74 dB  cos  0.8788  in-drift   0.533
+    h1.down      [8, 128]     dig   21.91 dB  ana    0.14 dB  cos  0.7388  in-drift   0.828
+    h2.q_proj    [8, 128]     dig   27.62 dB  ana   10.16 dB  cos  0.9508  in-drift   0.526
+    h2.k_proj    [8, 64]      dig   27.87 dB  ana    9.81 dB  cos  0.9464  in-drift   0.526
+    h2.v_proj    [8, 64]      dig   23.84 dB  ana    6.27 dB  cos  0.8988  in-drift   0.526
+    h2.o_proj    [8, 128]     dig   24.52 dB  ana    8.20 dB  cos  0.9272  in-drift   0.459
+    h2.gate      [8, 384]     dig   24.54 dB  ana    6.52 dB  cos  0.9018  in-drift   0.524
+    h2.up        [8, 384]     dig   23.58 dB  ana    6.02 dB  cos  0.8941  in-drift   0.524
+    h2.down      [8, 128]     dig   23.58 dB  ana    0.82 dB  cos  0.7181  in-drift   0.789
+    h3.q_proj    [8, 128]     dig   26.46 dB  ana    9.35 dB  cos  0.9440  in-drift   0.528
+    h3.k_proj    [8, 64]      dig   27.70 dB  ana   11.15 dB  cos  0.9610  in-drift   0.528
+    h3.v_proj    [8, 64]      dig   23.64 dB  ana    6.46 dB  cos  0.9150  in-drift   0.528
+    h3.o_proj    [8, 128]     dig   22.40 dB  ana    5.82 dB  cos  0.9218  in-drift   0.483
+    h3.gate      [8, 384]     dig   22.62 dB  ana    6.62 dB  cos  0.9036  in-drift   0.515
+    h3.up        [8, 384]     dig   22.90 dB  ana    6.47 dB  cos  0.9005  in-drift   0.515
+    h3.down      [8, 128]     dig   19.53 dB  ana    2.68 dB  cos  0.7056  in-drift   0.659
+    lm_head      [8, 2048]    dig   22.88 dB  ana    8.88 dB  cos  0.9582  in-drift   0.522
+
+residual-stream / logits
+
+wrote /home/meth/norn/experiments/phase2/c/raw_data/layerwise.json
+wrote /home/meth/norn/experiments/phase2/c/raw_data/layerwise_sqnr.png
+[layerwise] ok (649s)
+
+########################################################################
+# decode
+########################################################################
+========================================================================
+phase-2 agent C: greedy autoregressive decode, reference vs hybrid
+========================================================================
+prompt: 'To be or not to be' -> 6 tokens [697, 306, 456, 346, 282, 306]
+
+[1/2] reference decode
+    0.01 s/token, text: "\nTo the king, I'll be a"
+
+[2/2] hybrid decode (56.2% of MACs analog)
+    85.26 s/token, text: "\nsome, and the king, I'"
+
+reproducibility: re-running the hybrid decode with the same seed
+
+========================================================================
+first divergence at token index 1 (first logit drift at index 0)
+agreement 1/10 = 0.100, divergence rate 0.900
+reference: "\nTo the king, I'll be a"
+hybrid   : "\nsome, and the king, I'"
+wrote /home/meth/norn/experiments/phase2/c/raw_data/decode.json
+[decode] ok (1663s)
+
+########################################################################
+# stability
+########################################################################
+========================================================================
+phase-2 agent C: stability and reproducibility
+========================================================================
+
+--- window 0 (offset 0) ---
+    reference PPL 76.812 finite=True
+    digital   PPL 119.801 finite=True overflow=0
+    analog ...
+    analog    PPL 106.405 finite=True rail=0.0000 sqnr=12.60
+    hybrid ...
+    hybrid    PPL 109.204 finite=True rail=0.0000
+
+--- window 1 (offset 97) ---
+    reference PPL 57.126 finite=True
+    digital   PPL 54.641 finite=True overflow=0
+
+--- window 1 (offset 97) analog + hybrid ---
+    analog PPL 50.213 rail=0.0000
+    hybrid PPL 53.275 rail=0.0000
+
+--- full 256-token window: reference and digital ---
+    reference PPL 67.758, digital PPL 86.809, relative 1.2812
+
+--- reproducibility ---
+    reference  bit-identical=True ppl spread=0.000e+00
+    digital    bit-identical=True ppl spread=0.000e+00
+    analog     bit-identical=True ppl spread=0.000e+00
+    hybrid     bit-identical=True ppl spread=0.000e+00
+
+--- analog seed sensitivity (second device realisation) ---
+    PPL 16.556 -> 36.972 (2.2332x), sqnr delta -0.445 dB
+
+checks:
+  [ok] no_nan_or_inf_anywhere
+  [ok] no_int32_overflow
+  [ok] adc_rail_fraction_below_1pct
+  [ok] reference_reproducible
+  [ok] digital_reproducible
+  [ok] analog_reproducible
+  [ok] hybrid_reproducible
+  [XX] analog_ppl_higher_than_reference_on_every_window
+  [XX] hybrid_ppl_higher_than_reference_on_every_window
+  [XX] digital_ppl_higher_than_reference_on_every_window
+verdict: REVIEW
+
+wrote /home/meth/norn/experiments/phase2/c/raw_data/stability.json
+[stability] ok (2686s)
+
+========================================================================
+stage summary
+  perplexity   ok (3888s)
+  layerwise    ok (649s)
+  decode       ok (1663s)
+  stability    ok (2686s)
+total wall 9600s
+raw data: /home/meth/norn/experiments/phase2/c/raw_data

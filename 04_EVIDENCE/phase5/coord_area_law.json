@@ -1,0 +1,165 @@
+{
+  "experiment": "area_law_reconciliation",
+  "provenance": "ANALYTIC",
+  "question": "audit D01 - which area law makes an absolute die-size claim?",
+  "root_cause": "'periphery multiple' has three meanings in this repo: a direct multiplier (agent4_energy x2.0, architecture.py x6.0) and a fraction added (coordinator_memory_area * (1+p)). Comparing a number computed under one against a number computed under another is the entire 517.5 vs 912.9 mm2 discrepancy.",
+  "resolution": "Use M = TOTAL DIRECT MULTIPLE, and exclude data converters from the storage term because the energy model charges them separately. Storage periphery of 20-60 % (M 1.2-1.6) is normal for a memory macro; overheads of 160-260 % describe a macro that already contains the converters.",
+  "legacy_reproduction": {
+    "agent4_energy_mm2": 517.4898720768,
+    "architecture_py_mm2": 1552.4696162304,
+    "memory_area_reram_mm2": 912.8521343434754,
+    "memory_area_reram_array_mm2": 285.26629198233604,
+    "convention_agent4": "total = array * 2.0 (direct multiple), 20nm 12F^2, no ECC",
+    "convention_architecture": "total = array * 6.0 (direct multiple)",
+    "convention_memory_area": "total = array * (1 + 2.2) = array * 3.2 (fraction added)",
+    "why_they_differ": "1.77x = the ratio between '1.6 means total=1.6x' and '1.6 means add 1.6x, i.e. total=2.6x'. Both are arithmetically correct; the word 'periphery multiple' is what is ambiguous."
+  },
+  "standardised": {
+    "convention": "total = cell_array_with_ecc * M, converters excluded",
+    "reticle_limit_mm2": 858.0,
+    "params": 6738149376,
+    "bits": 8,
+    "rows": [
+      {
+        "technology": "mask_rom_4F2_28nm",
+        "node": "28nm",
+        "writable": false,
+        "cell_f2": 4.0,
+        "F_um": 0.028,
+        "ecc": 0.01,
+        "array_mm2": 170.7,
+        "m_total_range": [
+          1.2,
+          1.6
+        ],
+        "total_mm2_range": [
+          204.9,
+          273.2
+        ],
+        "dies_range": [
+          0.24,
+          0.32
+        ],
+        "fits_one_die": true,
+        "fits_best_case_only": false,
+        "note": "mask-programmed ROM, no access device in the array"
+      },
+      {
+        "technology": "mask_rom_6F2_28nm",
+        "node": "28nm",
+        "writable": false,
+        "cell_f2": 6.0,
+        "F_um": 0.028,
+        "ecc": 0.01,
+        "array_mm2": 256.1,
+        "m_total_range": [
+          1.2,
+          1.6
+        ],
+        "total_mm2_range": [
+          307.3,
+          409.8
+        ],
+        "dies_range": [
+          0.36,
+          0.48
+        ],
+        "fits_one_die": true,
+        "fits_best_case_only": false,
+        "note": "ROM with access device / diode isolation"
+      },
+      {
+        "technology": "reram_1T1R_6F2_28nm",
+        "node": "28nm",
+        "writable": true,
+        "cell_f2": 6.0,
+        "F_um": 0.028,
+        "ecc": 0.125,
+        "array_mm2": 285.3,
+        "m_total_range": [
+          1.5,
+          2.2
+        ],
+        "total_mm2_range": [
+          427.9,
+          627.6
+        ],
+        "dies_range": [
+          0.5,
+          0.73
+        ],
+        "fits_one_die": true,
+        "fits_best_case_only": false,
+        "note": "writable 1T1R ReRAM; write drivers and sneak-path management"
+      },
+      {
+        "technology": "reram_1T1R_10F2_28nm",
+        "node": "28nm",
+        "writable": true,
+        "cell_f2": 10.0,
+        "F_um": 0.028,
+        "ecc": 0.125,
+        "array_mm2": 475.4,
+        "m_total_range": [
+          1.5,
+          2.2
+        ],
+        "total_mm2_range": [
+          713.2,
+          1046.0
+        ],
+        "dies_range": [
+          0.83,
+          1.22
+        ],
+        "fits_one_die": false,
+        "fits_best_case_only": true,
+        "note": "1T1R ReRAM with contacts and margins"
+      },
+      {
+        "technology": "mask_rom_4F2_7nm",
+        "node": "7nm",
+        "writable": false,
+        "cell_f2": 4.0,
+        "F_um": 0.007,
+        "ecc": 0.01,
+        "array_mm2": 10.7,
+        "m_total_range": [
+          1.2,
+          1.6
+        ],
+        "total_mm2_range": [
+          12.8,
+          17.1
+        ],
+        "dies_range": [
+          0.01,
+          0.02
+        ],
+        "fits_one_die": true,
+        "fits_best_case_only": false,
+        "note": "mask ROM, advanced node"
+      }
+    ]
+  },
+  "converters": {
+    "n_converters_r128": null,
+    "converter_um2_range": [
+      1000.0,
+      1500.0
+    ],
+    "note": "charged by the energy model as converter_area_mm2; must not also be inside a storage periphery multiple"
+  },
+  "cross_check": {
+    "energy_model_mm2": 517.4898720768,
+    "memory_model_mm2": 527.7426401673217,
+    "ratio": 1.0198125000000002,
+    "agree_within_10pct": true,
+    "cell_area_product_um2": {
+      "energy_model_12F2_20nm": 0.0048000000000000004,
+      "memory_model_6F2_28nm": 0.004704000000000001
+    },
+    "why_they_now_agree": "cell_f2 * F^2 is 4.80e-3 vs 4.70e-3 um^2 (2 % apart); the remaining difference is ECC 12.5 % against a marginally smaller periphery multiple. Before the convention fix the memory law added a periphery fraction on top, giving 912.9 mm^2 and a 76 % gap."
+  },
+  "consequence": "The energy model's own 'fits one die' checks use law A and must be re-read as 'fits in energy-model area units', not silicon. The memory report's earlier 'ReRAM does not fit' verdict used law C, which adds a periphery fraction large enough to have already contained the converters, so it double-counted them; under the standardised convention writable ReRAM at 7B INT8 fits one reticle in its best case and is marginal-to-does-not-fit in its worst."
+}

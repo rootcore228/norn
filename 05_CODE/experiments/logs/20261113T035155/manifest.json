@@ -1,0 +1,201 @@
+{
+  "fingerprint": {
+    "timestamp": "2026-11-13T03:51:55+0500",
+    "platform": "Linux-7.3.0-x86_64-with-glibc2.42",
+    "machine": "x86_64",
+    "python": "3.13.15",
+    "cpu_count": 8,
+    "pid": 404232,
+    "numpy_version": "2.5.4",
+    "scipy_version": "1.18.1",
+    "cpu_model": "AMD Ryzen 7 PRO 3700U w/ Radeon Vega Mobile Gfx",
+    "mem_total_kib": 14184880,
+    "git_head": "HEAD",
+    "git_dirty": true
+  },
+  "steps": [
+    {
+      "agent": "unit",
+      "script": "tests/unit",
+      "status": "OK",
+      "returncode": 0,
+      "seconds": 8.1,
+      "log": "experiments/logs/20261113T035155/unit/pytest.log",
+      "tail": [
+        "........................................................................ [ 83%]",
+        "......................................................................s. [ 95%]",
+        ".............................                                            [100%]"
+      ]
+    },
+    {
+      "agent": "a3",
+      "script": "experiments/a3/run_accuracy_budget.py",
+      "status": "OK",
+      "returncode": 0,
+      "seconds": 204.0,
+      "log": "experiments/logs/20261113T035155/a3/run_accuracy_budget.log",
+      "tail": [
+        "worstcase_adc_sizing                 14.7   11.6   12.4   10.3    6.1    0.4",
+        "",
+        "max ADC rail fraction over all rows: 0.00000"
+      ]
+    },
+    {
+      "agent": "a3",
+      "script": "experiments/a3/run_residual_survey.py",
+      "status": "OK",
+      "returncode": 0,
+      "seconds": 5.04,
+      "log": "experiments/logs/20261113T035155/a3/run_residual_survey.log",
+      "tail": [
+        "  contract limit        : 1.0e-10",
+        "  margin                : 2.88 orders of magnitude",
+        "wrote experiments/a3/raw_data/residual_survey.json"
+      ]
+    },
+    {
+      "agent": "a2",
+      "script": "experiments/a2/run_digital_sweep.py",
+      "status": "OK",
+      "returncode": 0,
+      "seconds": 19.07,
+      "log": "experiments/logs/20261113T035155/a2/run_digital_sweep.log",
+      "tail": [
+        "  INT8 per_channel: SQNR median  36.74 dB  min  36.42  max  37.22  mean E     6.90 uJ  mean lat    51.35 us",
+        "",
+        "[a2] run time 17.1 s (host wall-clock, NOT hardware latency)"
+      ]
+    },
+    {
+      "agent": "a2",
+      "script": "experiments/a2/run_quant_study.py",
+      "status": "OK",
+      "returncode": 0,
+      "seconds": 4.59,
+      "log": "experiments/logs/20261113T035155/a2/run_quant_study.log",
+      "tail": [
+        "  worst case over 40 configurations: max LSB difference 1, max fraction differing 0.0084, fraction off by >1 LSB 0.000000",
+        "",
+        "[a2] run time 3.0 s (host wall-clock, NOT hardware latency)"
+      ]
+    },
+    {
+      "agent": "a1",
+      "script": "experiments/a1/run_roofline.py",
+      "status": "OK",
+      "returncode": 0,
+      "seconds": 3.51,
+      "log": "experiments/logs/20261113T035155/a1/run_roofline.log",
+      "tail": [
+        "  /home/meth/norn/experiments/a1/raw_data/fig_analog_digital_split.png  (52314 bytes)",
+        "  /home/meth/norn/experiments/a1/raw_data/fig_tile_tradeoff.png  (130462 bytes)",
+        "script wall-clock (simulation time, NOT hardware latency): 0.03 s"
+      ]
+    },
+    {
+      "agent": "a1",
+      "script": "experiments/a1/adc_readout_analysis.py",
+      "status": "OK",
+      "returncode": 0,
+      "seconds": 0.22,
+      "log": "experiments/logs/20261113T035155/a1/adc_readout_analysis.log",
+      "tail": [
+        "  it can is decided by the interconnect and the batch size, not by the ADC.",
+        "",
+        "wrote experiments/a1/raw_data/adc_readout.json (12 rows)"
+      ]
+    },
+    {
+      "agent": "a4",
+      "script": "experiments/a4/run_memory_footprint.py",
+      "status": "OK",
+      "returncode": 0,
+      "seconds": 1.91,
+      "log": "experiments/logs/20261113T035155/a4/run_memory_footprint.log",
+      "tail": [
+        "",
+        "300 MB is NOT a base-weight budget for a useful model: a 115M parameter model needs 100 MB at INT4.  300 MB is a sensible ADAPTER budget: it holds 95 rank-8 adapters (or 47 rank-16) for that model, i.e. dozens of simultaneous task/persona adapters, which is what the NAUU needs.",
+        "figure -> /home/meth/norn/experiments/a4/raw_data/memory_footprint.png"
+      ]
+    },
+    {
+      "agent": "a4",
+      "script": "experiments/a4/run_kv_cache.py",
+      "status": "OK",
+      "returncode": 0,
+      "seconds": 2.02,
+      "log": "experiments/logs/20261113T035155/a4/run_kv_cache.log",
+      "tail": [
+        " crossover (KV bytes == INT4 weight bytes) at 939 tokens for small_5_8m",
+        " GQA reduction: 2.0x fewer KV bytes than MHA at the same d_model",
+        "figure -> /home/meth/norn/experiments/a4/raw_data/kv_cache.png"
+      ]
+    },
+    {
+      "agent": "a4",
+      "script": "experiments/a4/run_generate.py",
+      "status": "OK",
+      "returncode": 0,
+      "seconds": 42.81,
+      "log": "experiments/logs/20261113T035155/a4/run_generate.log",
+      "tail": [
+        "  digital                ok",
+        "  hybrid_digital_only    ok",
+        "  hybrid                 ok"
+      ]
+    },
+    {
+      "agent": "a4",
+      "script": "experiments/a4/run_lora.py",
+      "status": "OK",
+      "returncode": 0,
+      "seconds": 29.17,
+      "log": "experiments/logs/20261113T035155/a4/run_lora.log",
+      "tail": [
+        "  reprogram 100%: 2.2 uJ / 44.6 ms",
+        "  residual cost/token 0.05 uJ (155,648 MACs)",
+        "figure -> /home/meth/norn/experiments/a4/raw_data/lora.png"
+      ]
+    },
+    {
+      "agent": "a4",
+      "script": "experiments/a4/run_multichip.py",
+      "status": "OK",
+      "returncode": 0,
+      "seconds": 109.98,
+      "log": "experiments/logs/20261113T035155/a4/run_multichip.log",
+      "tail": [
+        "",
+        "On the 100 M parameter compute-bound model, tensor-parallel decode peaks at 80117 tok/s on 4 chips on-die, versus 42591 tok/s on one chip (1.82x at 8, 1.59x at 12). 8-12 chips therefore do NOT pay: past 4 chips the all-reduce volume keeps growing while the per-chip MAC count shrinks, so latency rises again. Energy per token is flat on-die (all-reduce at 12 chips is only 0.1% of the total) but rises sharply over package SerDes (78.2 uJ at 12 chips vs 26.7 uJ at 1), where the peak throughput moves to 2 chips. The launch-bound 1.6 M model scales negatively (0.73x at 12 chips): small models cannot be scaled out at all because per-layer launch overhead dominates.",
+        "figure -> /home/meth/norn/experiments/a4/raw_data/multichip.png"
+      ]
+    },
+    {
+      "agent": "a4",
+      "script": "experiments/a4/run_system.py",
+      "status": "OK",
+      "returncode": 0,
+      "seconds": 1.99,
+      "log": "experiments/logs/20261113T035155/a4/run_system.log",
+      "tail": [
+        "",
+        "For a 1,049,600 parameter model generating 40 tokens, the Norn configuration costs 132.891 nJ/token in modelled memory+interconnect energy versus 86115.584 nJ/token for a DRAM-fed digital baseline \u2014 a 648.0x difference driven almost entirely by not refetching weights every token. Spilling the KV cache to HBM raises the baseline further to 5045.504 nJ/token (38.0x). A resident rank-8 adapter covering every linear layer adds 0.0% to the Norn per-token energy \u2014 the price of adaptivity without touching the crossbar. NOTE: compute energy is excluded (the oracle models zero); these are memory-and-interconnect numbers only.",
+        "figure -> /home/meth/norn/experiments/a4/raw_data/system.png"
+      ]
+    },
+    {
+      "agent": "a5",
+      "script": "experiments/a5/run_audit.py",
+      "status": "OK",
+      "returncode": 0,
+      "seconds": 1.68,
+      "log": "experiments/logs/20261113T035155/a5/run_audit.log",
+      "tail": [
+        "backends available: {'reference': True, 'digital': True, 'analog': True, 'hybrid': True}",
+        "energy audit digital: {'VERIFIED': 7} failures=0",
+        "energy audit analog: {'VERIFIED': 2, 'UNVERIFIABLE': 1, 'UP_TO_OPERAND': 1} failures=0"
+      ]
+    }
+  ],
+  "stamp": "20261113T035155"
+}

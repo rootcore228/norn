@@ -1,0 +1,7 @@
+$ /home/meth/norn/py -m pytest tests/unit -q
+
+--- stdout ---
+........................................                                 [100%]
+
+--- stderr ---
+

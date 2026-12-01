@@ -1,0 +1,81 @@
+{
+  "experiment": "GATE1_fp32_baseline_real_llm",
+  "provenance": "SIMULATED",
+  "config": {
+    "model": "Qwen2.5-0.5B",
+    "checkpoint": "models/Qwen2.5-0.5B",
+    "corpus": "data/wikitext2_test.txt",
+    "context": 512,
+    "n_windows": 20,
+    "n_scored_tokens": 10220,
+    "scoring": "all positions except position 0 of each window",
+    "dtype": "float32",
+    "window_tiers": {
+      "gate_deciding": 20,
+      "parameter_sweeps": 5,
+      "weight_draw_replication": 5,
+      "why": "shared 13 GiB CPU-only host; one fp32 window costs 20-26 s under load. Sweeps use a prefix of the same window list and are divided by the baseline on the same prefix, so tiers never mix evaluation sets."
+    },
+    "sqnr_scope": "first 64 tokens of window 0, all 72 FFN modules",
+    "sqnr_definition": "10*log10(sum y^2 / sum (y_hat-y)^2), contract \u00a73",
+    "bootstrap": {
+      "n_boot": 2000,
+      "paired": true,
+      "resample": "windows with replacement"
+    },
+    "thresholds": {
+      "strict": 1.05,
+      "moderate": 1.1,
+      "pass": 1.15,
+      "fail": 1.2
+    },
+    "harness": "common.PerturbFFN installed as identity transform on every run; weight error injected at W per contract \u00a75"
+  },
+  "rows": [
+    {
+      "key": "fp32",
+      "variant": "fp32",
+      "provenance": "SIMULATED",
+      "seed": 1234,
+      "sigma": null,
+      "bits": null,
+      "weight_mode": "exact",
+      "act_mode": null,
+      "ppl": 19.319852919607456,
+      "ppl_ratio": 1.0,
+      "nll": 2.961133215898637,
+      "n_tokens": 10220,
+      "sqnr_db": "inf",
+      "nrmse": 0.0,
+      "nll_per_window": [
+        2.5154215286389254,
+        3.0190029974786268,
+        3.0125621032341585,
+        2.8815074144277553,
+        2.744736740500493,
+        2.867090070317636,
+        2.9560728409052364,
+        3.1315368850170517,
+        3.4066682487084674,
+        3.1829281002574703,
+        2.940776539408764,
+        2.894605155093796,
+        3.3493150871560533,
+        3.0127295160013636,
+        3.0064084459890825,
+        3.2397188795056127,
+        1.8236628586532084,
+        3.0464498152238284,
+        3.180466126555799,
+        3.0110049648994104
+      ],
+      "agreement": 1.0,
+      "agreement_n": 10220,
+      "n_windows": 20,
+      "wall_s": 422.1057143211365,
+      "ci_lo": null,
+      "ci_hi": null,
+      "note": "fp32 reference; SQNR must be the string 'inf'"
+    }
+  ]
+}

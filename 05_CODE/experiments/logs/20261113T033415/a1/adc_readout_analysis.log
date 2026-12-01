@@ -1,0 +1,43 @@
+$ /home/meth/norn/py /home/meth/norn/experiments/a1/adc_readout_analysis.py
+
+--- stdout ---
+chip: 400 tiles of 512x512, 204800 columns total
+cell array area on chip: 6.0 mm^2
+
+architecture           bits conv/tile  conv/chip  area mm2  area%  static W   fJ/MAC   lat ns   Mvec/s passes
+-------------------------------------------------------------------------------------------------------------
+A: ADC per column         4       512     204800      51.2  89.4%      2.56     1.72     6.41   156.08      1
+A: ADC per column         6       512     204800     204.8  97.1%     10.24     6.41     6.41   156.08      1
+A: ADC per column         8       512     204800     819.2  99.3%     40.96    25.16     6.41   156.08      1
+B: shared bank 1/8        4        64      25600       6.4  51.4%      0.32     1.72    51.26    19.51      8
+B: shared bank 1/8        6        64      25600      25.6  80.9%      1.28     6.41    51.26    19.51      8
+B: shared bank 1/8        8        64      25600     102.4  94.4%      5.12    25.16    51.26    19.51      8
+C: shared bank 1/64       4         8       3200       0.8  11.7%      0.04     1.72   410.06     2.44     64
+C: shared bank 1/64       6         8       3200       3.2  34.6%      0.16     6.41   410.06     2.44     64
+C: shared bank 1/64       8         8       3200      12.8  67.9%      0.64    25.16   410.06     2.44     64
+D: single converter       4         1        400       0.1   1.6%      0.01     1.72  3280.47     0.30    512
+D: single converter       6         1        400       0.4   6.2%      0.02     6.41  3280.47     0.30    512
+D: single converter       8         1        400       1.6  20.9%      0.08    25.16  3280.47     0.30    512
+
+Reading the table:
+  * dynamic fJ/MAC is nearly INDEPENDENT of the readout architecture --
+    you pay per conversion, not per converter. Sharing converters buys
+    area and static power, and costs latency.
+  * the area and static-power columns are what A1's '1 kW converter bank'
+    finding is about, and they move by ~2 orders of magnitude between
+    architecture A and D.
+  * the latency column is the constraint that stops you going all the way
+    to D: at 1 converter/tile the array is read at ~1/512 the rate.
+
+Decision, computed rather than asserted:
+  A->C cuts converters/chip 204800->3200 (64x) and static power 10.2->0.16 W (64x),
+      at a latency cost of 64x (6.4->410.1 ns/MATVEC).
+  A->D cuts static power 512x at 512x the latency.
+  So the converter bank is a *schedulable* tradeoff, not a hard blocker,
+  provided the MATVEC latency budget can absorb the serialisation. Whether
+  it can is decided by the interconnect and the batch size, not by the ADC.
+
+wrote experiments/a1/raw_data/adc_readout.json (12 rows)
+
+--- stderr ---
+

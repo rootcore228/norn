@@ -1,0 +1,759 @@
+{
+ "experiment": "run_system",
+ "model": {
+  "config": {
+   "vocab_size": 2048,
+   "d_model": 128,
+   "n_layers": 4,
+   "n_heads": 4,
+   "n_kv_heads": 2,
+   "d_ff": 384,
+   "max_seq_len": 256,
+   "rope_theta": 10000.0,
+   "norm_eps": 1e-05,
+   "tie_embeddings": true,
+   "norm": "rmsnorm",
+   "activation": "silu"
+  },
+  "params": 1049600,
+  "fingerprint": "4f2081271c8fef38e0bfb87137808ff9"
+ },
+ "workload": {
+  "prompt": "To be or not to be, that is the",
+  "prompt_tokens": 10,
+  "tokens_to_generate": 40,
+  "sampling": {
+   "temperature": 0.75,
+   "top_k": 40,
+   "seed": 20261113
+  }
+ },
+ "method": {
+  "compute_backend": "simulator.mathematical.reference.ReferenceBackend",
+  "compute_energy_note": "the float64 oracle models ZERO compute energy by construction. This experiment isolates memory+interconnect accounting; the digital_hbm cases add the DRAM read energy, which is the term the architecture exists to remove. Compute energy for a real backend is measured by run_generate.py and by any backend with its own EnergyLedger.",
+  "memory_model": "norn.memory.hierarchy, Horowitz 45nm bit energies",
+  "latency_note": "latency = backend-modelled compute + serialised memory access latency; the memory term is an upper bound (no overlap)"
+ },
+ "rom_store": {
+  "tiles": 68,
+  "padded_cells": 2228224,
+  "footprint_MB_packed_int4": 1.048576,
+  "program_energy_j": 2.228224e-06,
+  "program_time_s": 0.044564480000000004
+ },
+ "cases": {
+  "norn_int4_nvm": {
+   "case": "norn_int4_nvm",
+   "n_chips": 1,
+   "tokens_generated": 40,
+   "prefill_tokens": 10,
+   "latency_s": 4.8702e-06,
+   "energy_j": 5.3156314368e-06,
+   "energy_per_token_j": 1.3289078592e-07,
+   "latency_per_token_s": 1.2175500000000002e-07,
+   "tokens_per_second_modelled": 8213215.063036424,
+   "compute_energy_j": 2.541098841762901e-21,
+   "memory_energy_j": 5.315631436799997e-06,
+   "interconnect_energy_j": 0,
+   "lora_energy_j": 0.0,
+   "energy_fraction": {
+    "compute": 4.780427070565746e-16,
+    "memory": 0.9999999999999993,
+    "interconnect": 0.0,
+    "lora": 0.0
+   },
+   "memory_by_level": {
+    "register": {
+     "energy_j": 1.0240000000000008e-08,
+     "latency_s": 2.2239999999999983e-08,
+     "bytes": 40960,
+     "fraction": 0.001933038343627772
+    },
+    "sram": {
+     "energy_j": 1.6383999999999996e-06,
+     "latency_s": 8.173600000000002e-07,
+     "bytes": 1259520,
+     "fraction": 0.3092861349804432
+    },
+    "global": {
+     "energy_j": 2.867200000000002e-07,
+     "latency_s": 3.160000000000002e-07,
+     "bytes": 61440,
+     "fraction": 0.054125073621577605
+    },
+    "hbm": {
+     "energy_j": 0.0,
+     "latency_s": 0.0,
+     "bytes": 0,
+     "fraction": 0.0
+    },
+    "nvm": {
+     "energy_j": 3.3619999999999968e-06,
+     "latency_s": 3.714600000000001e-06,
+     "bytes": 21516800,
+     "fraction": 0.6346557530543514
+    }
+   },
+   "bytes_moved": {
+    "register": 40960,
+    "sram": 1259520,
+    "global": 61440,
+    "hbm": 0,
+    "nvm": 21516800
+   },
+   "breakdown": {
+    "nvm_read": 3.380271436799997e-06,
+    "digital_sram": 1.93536e-06
+   },
+   "stats": {
+    "backend": "reference",
+    "provenance": "simulated",
+    "matvecs": 1189,
+    "analog_macs": 0,
+    "digital_macs": 52428800,
+    "adc": 0,
+    "dac": 0,
+    "max_abs_error": 0.0,
+    "rmse": 0.0,
+    "modelled_latency_s": 0.0,
+    "modelled_energy_j": 0.0,
+    "sim_seconds": 0.045746453281026334,
+    "modelled_pj_per_mac": 0.0
+   },
+   "simulation_seconds": 0.1457294370047748,
+   "extra": {
+    "generated_text_ids": [
+     10,
+     116,
+     552,
+     283,
+     356,
+     1169,
+     33,
+     10,
+     370,
+     274,
+     540,
+     45,
+     103,
+     382,
+     316,
+     44,
+     10,
+     461,
+     313,
+     374,
+     258,
+     688,
+     270,
+     377,
+     44,
+     396,
+     301,
+     39,
+     281,
+     835,
+     367,
+     283,
+     332,
+     10,
+     98,
+     263,
+     284,
+     59,
+     782,
+     349
+    ],
+    "kv_stats": {
+     "sequences": 1,
+     "blocks_total": 6,
+     "blocks_used": 4,
+     "block_size": 16,
+     "tokens_live": 50,
+     "bytes_reserved": 98304,
+     "bytes_live": 51200,
+     "bytes_written": 204800,
+     "bytes_read": 5038080,
+     "internal_frag_bytes": 14336,
+     "block_table_bytes": 32,
+     "evictions": 0,
+     "alloc_failures": 0,
+     "utilisation": 0.5208333333333334
+    },
+    "backend_name": "reference",
+    "rom_read_energy_j": 1.82714368e-08,
+    "memory_latency_serialised_s": 4.8702e-06,
+    "noc_latency_s": 0.0,
+    "latency_note": "latency = compute (from backend) + serialised memory access latency + LoRA + NoC; memory latency is an upper bound (no overlap assumed)"
+   },
+   "text": "\ntime of my son!\nThe fish-grace,\nAnd you have a great bore, but I'll tell her of his\nbrees; though we",
+   "host_wall_seconds": 0.1458271730080014,
+   "tokens_measured": 40
+  },
+  "digital_hbm": {
+   "case": "digital_hbm",
+   "n_chips": 1,
+   "tokens_generated": 40,
+   "prefill_tokens": 10,
+   "latency_s": 2.3186266666666665e-05,
+   "energy_j": 0.00344462336,
+   "energy_per_token_j": 8.6115584e-05,
+   "latency_per_token_s": 5.796566666666667e-07,
+   "tokens_per_second_modelled": 1725159.1459312122,
+   "compute_energy_j": 3.0357660829594124e-18,
+   "memory_energy_j": 0.0034446233599999968,
+   "interconnect_energy_j": 0,
+   "lora_energy_j": 0.0,
+   "energy_fraction": {
+    "compute": 8.813056655806377e-16,
+    "memory": 0.9999999999999991,
+    "interconnect": 0.0,
+    "lora": 0.0
+   },
+   "memory_by_level": {
+    "register": {
+     "energy_j": 1.0240000000000008e-08,
+     "latency_s": 2.2239999999999983e-08,
+     "bytes": 40960,
+     "fraction": 2.9727488116436676e-06
+    },
+    "sram": {
+     "energy_j": 1.6383999999999996e-06,
+     "latency_s": 8.173600000000002e-07,
+     "bytes": 1259520,
+     "fraction": 0.00047563980986298633
+    },
+    "global": {
+     "energy_j": 2.867200000000002e-07,
+     "latency_s": 3.160000000000002e-07,
+     "bytes": 61440,
+     "fraction": 8.323696672602268e-05
+    },
+    "hbm": {
+     "energy_j": 0.0034426879999999967,
+     "latency_s": 2.2030666666666645e-05,
+     "bytes": 21516800,
+     "fraction": 0.9994381504745993
+    },
+    "nvm": {
+     "energy_j": 0.0,
+     "latency_s": 0.0,
+     "bytes": 0,
+     "fraction": 0.0
+    }
+   },
+   "bytes_moved": {
+    "register": 40960,
+    "sram": 1259520,
+    "global": 61440,
+    "hbm": 21516800,
+    "nvm": 0
+   },
+   "breakdown": {
+    "dram": 0.0034426879999999967,
+    "digital_sram": 1.93536e-06
+   },
+   "stats": {
+    "backend": "reference",
+    "provenance": "simulated",
+    "matvecs": 1189,
+    "analog_macs": 0,
+    "digital_macs": 52428800,
+    "adc": 0,
+    "dac": 0,
+    "max_abs_error": 0.0,
+    "rmse": 0.0,
+    "modelled_latency_s": 0.0,
+    "modelled_energy_j": 0.0,
+    "sim_seconds": 0.05314860391081311,
+    "modelled_pj_per_mac": 0.0
+   },
+   "simulation_seconds": 0.16353700899344403,
+   "extra": {
+    "generated_text_ids": [
+     10,
+     116,
+     552,
+     283,
+     356,
+     1169,
+     33,
+     10,
+     370,
+     274,
+     540,
+     45,
+     103,
+     382,
+     316,
+     44,
+     10,
+     461,
+     313,
+     374,
+     258,
+     688,
+     270,
+     377,
+     44,
+     396,
+     301,
+     39,
+     281,
+     835,
+     367,
+     283,
+     332,
+     10,
+     98,
+     263,
+     284,
+     59,
+     782,
+     349
+    ],
+    "kv_stats": {
+     "sequences": 1,
+     "blocks_total": 6,
+     "blocks_used": 4,
+     "block_size": 16,
+     "tokens_live": 50,
+     "bytes_reserved": 98304,
+     "bytes_live": 51200,
+     "bytes_written": 204800,
+     "bytes_read": 5038080,
+     "internal_frag_bytes": 14336,
+     "block_table_bytes": 32,
+     "evictions": 0,
+     "alloc_failures": 0,
+     "utilisation": 0.5208333333333334
+    },
+    "backend_name": "reference",
+    "rom_read_energy_j": 0.0,
+    "memory_latency_serialised_s": 2.3186266666666665e-05,
+    "noc_latency_s": 0.0,
+    "latency_note": "latency = compute (from backend) + serialised memory access latency + LoRA + NoC; memory latency is an upper bound (no overlap assumed)"
+   },
+   "text": "\ntime of my son!\nThe fish-grace,\nAnd you have a great bore, but I'll tell her of his\nbrees; though we",
+   "host_wall_seconds": 0.16361845200299285,
+   "tokens_measured": 40
+  },
+  "digital_hbm_kv_hbm": {
+   "case": "digital_hbm_kv_hbm",
+   "n_chips": 1,
+   "tokens_generated": 40,
+   "prefill_tokens": 10,
+   "latency_s": 9.48784e-06,
+   "energy_j": 0.00020182016,
+   "energy_per_token_j": 5.045504e-06,
+   "latency_per_token_s": 2.37196e-07,
+   "tokens_per_second_modelled": 4215922.696841431,
+   "compute_energy_j": 5.421010862427522e-20,
+   "memory_energy_j": 0.00020182015999999995,
+   "interconnect_energy_j": 0,
+   "lora_energy_j": 0.0,
+   "energy_fraction": {
+    "compute": 2.686060135135916e-16,
+    "memory": 0.9999999999999998,
+    "interconnect": 0.0,
+    "lora": 0.0
+   },
+   "memory_by_level": {
+    "register": {
+     "energy_j": 1.0240000000000008e-08,
+     "latency_s": 2.2239999999999983e-08,
+     "bytes": 40960,
+     "fraction": 5.073824141255269e-05
+    },
+    "sram": {
+     "energy_j": 0.0,
+     "latency_s": 0.0,
+     "bytes": 0,
+     "fraction": 0.0
+    },
+    "global": {
+     "energy_j": 2.867200000000002e-07,
+     "latency_s": 3.160000000000002e-07,
+     "bytes": 61440,
+     "fraction": 0.0014206707595514753
+    },
+    "hbm": {
+     "energy_j": 0.00020152319999999993,
+     "latency_s": 9.1496e-06,
+     "bytes": 1259520,
+     "fraction": 0.9985285909990359
+    },
+    "nvm": {
+     "energy_j": 0.0,
+     "latency_s": 0.0,
+     "bytes": 0,
+     "fraction": 0.0
+    }
+   },
+   "bytes_moved": {
+    "register": 40960,
+    "sram": 0,
+    "global": 61440,
+    "hbm": 1259520,
+    "nvm": 0
+   },
+   "breakdown": {
+    "dram": 0.00020152319999999993,
+    "digital_sram": 2.9696000000000046e-07
+   },
+   "stats": {
+    "backend": "reference",
+    "provenance": "simulated",
+    "matvecs": 1189,
+    "analog_macs": 0,
+    "digital_macs": 52428800,
+    "adc": 0,
+    "dac": 0,
+    "max_abs_error": 0.0,
+    "rmse": 0.0,
+    "modelled_latency_s": 0.0,
+    "modelled_energy_j": 0.0,
+    "sim_seconds": 0.05172994874010328,
+    "modelled_pj_per_mac": 0.0
+   },
+   "simulation_seconds": 0.16154791899316479,
+   "extra": {
+    "generated_text_ids": [
+     10,
+     116,
+     552,
+     283,
+     356,
+     1169,
+     33,
+     10,
+     370,
+     274,
+     540,
+     45,
+     103,
+     382,
+     316,
+     44,
+     10,
+     461,
+     313,
+     374,
+     258,
+     688,
+     270,
+     377,
+     44,
+     396,
+     301,
+     39,
+     281,
+     835,
+     367,
+     283,
+     332,
+     10,
+     98,
+     263,
+     284,
+     59,
+     782,
+     349
+    ],
+    "kv_stats": {
+     "sequences": 1,
+     "blocks_total": 6,
+     "blocks_used": 4,
+     "block_size": 16,
+     "tokens_live": 50,
+     "bytes_reserved": 98304,
+     "bytes_live": 51200,
+     "bytes_written": 204800,
+     "bytes_read": 5038080,
+     "internal_frag_bytes": 14336,
+     "block_table_bytes": 32,
+     "evictions": 0,
+     "alloc_failures": 0,
+     "utilisation": 0.5208333333333334
+    },
+    "backend_name": "reference",
+    "rom_read_energy_j": 0.0,
+    "memory_latency_serialised_s": 9.48784e-06,
+    "noc_latency_s": 0.0,
+    "latency_note": "latency = compute (from backend) + serialised memory access latency + LoRA + NoC; memory latency is an upper bound (no overlap assumed)"
+   },
+   "text": "\ntime of my son!\nThe fish-grace,\nAnd you have a great bore, but I'll tell her of his\nbrees; though we",
+   "host_wall_seconds": 0.1616055589984171,
+   "tokens_measured": 40
+  },
+  "norn_with_adapter": {
+   "case": "norn_with_adapter",
+   "n_chips": 1,
+   "tokens_generated": 40,
+   "prefill_tokens": 10,
+   "latency_s": 4.8702e-06,
+   "energy_j": 5.3156314368e-06,
+   "energy_per_token_j": 1.3289078592e-07,
+   "latency_per_token_s": 1.2175500000000002e-07,
+   "tokens_per_second_modelled": 8213215.063036424,
+   "compute_energy_j": 2.541098841762901e-21,
+   "memory_energy_j": 5.315631436799997e-06,
+   "interconnect_energy_j": 0,
+   "lora_energy_j": 0.0,
+   "energy_fraction": {
+    "compute": 4.780427070565746e-16,
+    "memory": 0.9999999999999993,
+    "interconnect": 0.0,
+    "lora": 0.0
+   },
+   "memory_by_level": {
+    "register": {
+     "energy_j": 1.0240000000000008e-08,
+     "latency_s": 2.2239999999999983e-08,
+     "bytes": 40960,
+     "fraction": 0.001933038343627772
+    },
+    "sram": {
+     "energy_j": 1.6383999999999996e-06,
+     "latency_s": 8.173600000000002e-07,
+     "bytes": 1259520,
+     "fraction": 0.3092861349804432
+    },
+    "global": {
+     "energy_j": 2.867200000000002e-07,
+     "latency_s": 3.160000000000002e-07,
+     "bytes": 61440,
+     "fraction": 0.054125073621577605
+    },
+    "hbm": {
+     "energy_j": 0.0,
+     "latency_s": 0.0,
+     "bytes": 0,
+     "fraction": 0.0
+    },
+    "nvm": {
+     "energy_j": 3.3619999999999968e-06,
+     "latency_s": 3.714600000000001e-06,
+     "bytes": 21516800,
+     "fraction": 0.6346557530543514
+    }
+   },
+   "bytes_moved": {
+    "register": 40960,
+    "sram": 1259520,
+    "global": 61440,
+    "hbm": 0,
+    "nvm": 21516800
+   },
+   "breakdown": {
+    "nvm_read": 3.380271436799997e-06,
+    "digital_sram": 1.93536e-06
+   },
+   "stats": {
+    "backend": "reference",
+    "provenance": "simulated",
+    "matvecs": 1189,
+    "analog_macs": 0,
+    "digital_macs": 52428800,
+    "adc": 0,
+    "dac": 0,
+    "max_abs_error": 0.0,
+    "rmse": 0.0,
+    "modelled_latency_s": 0.0,
+    "modelled_energy_j": 0.0,
+    "sim_seconds": 0.044530998668051325,
+    "modelled_pj_per_mac": 0.0
+   },
+   "simulation_seconds": 0.14397470500261988,
+   "extra": {
+    "generated_text_ids": [
+     10,
+     116,
+     552,
+     283,
+     356,
+     1169,
+     33,
+     10,
+     370,
+     274,
+     540,
+     45,
+     103,
+     382,
+     316,
+     44,
+     10,
+     461,
+     313,
+     374,
+     258,
+     688,
+     270,
+     377,
+     44,
+     396,
+     301,
+     39,
+     281,
+     835,
+     367,
+     283,
+     332,
+     10,
+     98,
+     263,
+     284,
+     59,
+     782,
+     349
+    ],
+    "kv_stats": {
+     "sequences": 1,
+     "blocks_total": 6,
+     "blocks_used": 4,
+     "block_size": 16,
+     "tokens_live": 50,
+     "bytes_reserved": 98304,
+     "bytes_live": 51200,
+     "bytes_written": 204800,
+     "bytes_read": 5038080,
+     "internal_frag_bytes": 14336,
+     "block_table_bytes": 32,
+     "evictions": 0,
+     "alloc_failures": 0,
+     "utilisation": 0.5208333333333334
+    },
+    "backend_name": "reference",
+    "rom_read_energy_j": 1.82714368e-08,
+    "memory_latency_serialised_s": 4.8702e-06,
+    "noc_latency_s": 0.0,
+    "latency_note": "latency = compute (from backend) + serialised memory access latency + LoRA + NoC; memory latency is an upper bound (no overlap assumed)"
+   },
+   "text": "\ntime of my son!\nThe fish-grace,\nAnd you have a great bore, but I'll tell her of his\nbrees; though we",
+   "host_wall_seconds": 0.14404181200370658,
+   "tokens_measured": 40,
+   "nauu": {
+    "active": {
+     "name": "resident",
+     "generation": 1,
+     "n_layers": 28,
+     "n_bytes": 155648,
+     "n_parameters": 77824,
+     "base_fingerprint": "4f2081271c8fef38e0bfb87137808ff9",
+     "layers": [
+      "h0.down",
+      "h0.gate",
+      "h0.k_proj",
+      "h0.o_proj",
+      "h0.q_proj",
+      "h0.up",
+      "h0.v_proj",
+      "h1.down",
+      "h1.gate",
+      "h1.k_proj",
+      "h1.o_proj",
+      "h1.q_proj",
+      "h1.up",
+      "h1.v_proj",
+      "h2.down",
+      "h2.gate",
+      "h2.k_proj",
+      "h2.o_proj",
+      "h2.q_proj",
+      "h2.up",
+      "h2.v_proj",
+      "h3.down",
+      "h3.gate",
+      "h3.k_proj",
+      "h3.o_proj",
+      "h3.q_proj",
+      "h3.up",
+      "h3.v_proj"
+     ]
+    },
+    "resident": {
+     "resident": 155648
+    },
+    "resident_bytes": 155648,
+    "capacity_bytes": 67108864,
+    "utilisation": 0.0023193359375,
+    "generation": 1,
+    "commits": 1,
+    "rollbacks": 0,
+    "rejections": 0,
+    "load_energy_j": 0.0,
+    "load_latency_s": 0.0,
+    "residual_macs": 0,
+    "residual_energy_j": 0.0,
+    "residual_latency_s": 0.0,
+    "ledger_total_j": 0.0
+   },
+   "adapter_bytes": 155648
+  }
+ },
+ "comparison": {
+  "norn_int4_nvm": {
+   "energy_j": 5.3156314368e-06,
+   "energy_per_token_j": 1.3289078592e-07,
+   "latency_per_token_s": 1.2175500000000002e-07,
+   "energy_fraction": {
+    "compute": 4.780427070565746e-16,
+    "memory": 0.9999999999999993,
+    "interconnect": 0.0,
+    "lora": 0.0
+   },
+   "tokens_per_second": 8213215.063036424,
+   "text": "\ntime of my son!\nThe fish-grace,\nAnd you have a great bore, but I'll tell her of"
+  },
+  "digital_hbm": {
+   "energy_j": 0.00344462336,
+   "energy_per_token_j": 8.6115584e-05,
+   "latency_per_token_s": 5.796566666666667e-07,
+   "energy_fraction": {
+    "compute": 8.813056655806377e-16,
+    "memory": 0.9999999999999991,
+    "interconnect": 0.0,
+    "lora": 0.0
+   },
+   "tokens_per_second": 1725159.1459312122,
+   "text": "\ntime of my son!\nThe fish-grace,\nAnd you have a great bore, but I'll tell her of"
+  },
+  "digital_hbm_kv_hbm": {
+   "energy_j": 0.00020182016,
+   "energy_per_token_j": 5.045504e-06,
+   "latency_per_token_s": 2.37196e-07,
+   "energy_fraction": {
+    "compute": 2.686060135135916e-16,
+    "memory": 0.9999999999999998,
+    "interconnect": 0.0,
+    "lora": 0.0
+   },
+   "tokens_per_second": 4215922.696841431,
+   "text": "\ntime of my son!\nThe fish-grace,\nAnd you have a great bore, but I'll tell her of"
+  },
+  "norn_with_adapter": {
+   "energy_j": 5.3156314368e-06,
+   "energy_per_token_j": 1.3289078592e-07,
+   "latency_per_token_s": 1.2175500000000002e-07,
+   "energy_fraction": {
+    "compute": 4.780427070565746e-16,
+    "memory": 0.9999999999999993,
+    "interconnect": 0.0,
+    "lora": 0.0
+   },
+   "tokens_per_second": 8213215.063036424,
+   "text": "\ntime of my son!\nThe fish-grace,\nAnd you have a great bore, but I'll tell her of"
+  }
+ },
+ "verdict": {
+  "norn_energy_per_token_j": 1.3289078592e-07,
+  "digital_hbm_energy_per_token_j": 8.6115584e-05,
+  "digital_hbm_kv_hbm_energy_per_token_j": 5.045504e-06,
+  "norn_with_adapter_energy_per_token_j": 1.3289078592e-07,
+  "hbm_over_norn_ratio": 648.0177192408314,
+  "hbm_kv_over_norn_ratio": 37.96729746964838,
+  "adapter_overhead_fraction": 0.0,
+  "statement": "For a 1,049,600 parameter model generating 40 tokens, the Norn configuration costs 132.891 nJ/token in modelled memory+interconnect energy versus 86115.584 nJ/token for a DRAM-fed digital baseline \u2014 a 648.0x difference driven almost entirely by not refetching weights every token. Spilling the KV cache to HBM raises the baseline further to 5045.504 nJ/token (38.0x). A resident rank-8 adapter covering every linear layer adds 0.0% to the Norn per-token energy \u2014 the price of adaptivity without touching the crossbar. NOTE: compute energy is excluded (the oracle models zero); these are memory-and-interconnect numbers only."
+ }
+}

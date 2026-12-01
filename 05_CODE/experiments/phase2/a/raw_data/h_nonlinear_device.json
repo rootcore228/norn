@@ -1,0 +1,7 @@
+{
+  "experiment": "spice_nonlinear_device",
+  "provenance": "simulated",
+  "cross_validated": false,
+  "reason": "Nonlinearity is a static I-V compression applied in the device model; solve_nodal operates on the linear programmed conductance. Any SPICE comparison would validate the fitted constants, not the solver.",
+  "device_nonlinearity_parameter": 0.35
+}

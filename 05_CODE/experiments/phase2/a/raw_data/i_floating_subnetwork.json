@@ -1,0 +1,7 @@
+{
+  "experiment": "spice_floating_subnetwork",
+  "provenance": "simulated",
+  "note": "The crossbar topology has no floating node classes: every device column terminates in a sense node which is either pinned (ideal ground) or loaded by the TIA conductance. Verified by construction.",
+  "residual": 1.8503717077085943e-16,
+  "max_abs_col_current": 0.0
+}

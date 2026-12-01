@@ -1,0 +1,95 @@
+{
+  "experiment": "analog_perplexity_injected",
+  "provenance": "simulated",
+  "note": "HYBRID measurement: per-layer error magnitudes are MEASURED from real nodal solves (layerwise.json) and INJECTED into a float64 forward pass instead of re-solving the mesh at each of ~1500 decode steps, which would take days here (see cost_model). 'analog_independent' is the optimistic bound (errors decorrelate); 'analog_correlated' is the pessimistic bound (a permanently mis-programmed weight matrix, which is what a real crossbar produces). The truth lies between them.",
+  "environment": {
+    "numpy": "2.5.4",
+    "platform": "Linux-7.3.0-x86_64-with-glibc2.42"
+  },
+  "eval": {
+    "corpus_sha256": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+    "n_windows": 24,
+    "context_length": 64,
+    "seeds": [
+      11,
+      12,
+      13
+    ],
+    "note": "windows evenly spaced over the first 8000 corpus tokens"
+  },
+  "per_layer_rel_error": {
+    "h0.q_proj": 0.16755773373423435,
+    "h0.k_proj": 0.19550817877424093,
+    "h0.v_proj": 0.25566893112500383,
+    "h0.o_proj": 0.17467459046215267,
+    "h0.gate": 0.1513304264084718,
+    "h0.up": 0.16310482833733264,
+    "h0.down": 0.24930492583557498,
+    "h1.q_proj": 0.17534540645840674,
+    "h1.k_proj": 0.13582333383829523,
+    "h1.v_proj": 0.2161024592571324,
+    "h1.o_proj": 0.1237450157812615,
+    "h1.gate": 0.1869972261006192,
+    "h1.up": 0.191677317100134,
+    "h1.down": 0.26912716759182653,
+    "h2.q_proj": 0.17177087138841124,
+    "h2.k_proj": 0.1479743310186474,
+    "h2.v_proj": 0.1751283763655152,
+    "h2.o_proj": 0.10599524848358056,
+    "h2.gate": 0.14498274921916363,
+    "h2.up": 0.17077020808766358,
+    "h2.down": 0.42259702084733086,
+    "h3.q_proj": 0.14119508469609915,
+    "h3.k_proj": 0.12898523693971767,
+    "h3.v_proj": 0.22216364899142876,
+    "h3.o_proj": 0.16456971838243933,
+    "h3.gate": 0.20368237737218572,
+    "h3.up": 0.19876186784625002,
+    "h3.down": 0.2692437412059757
+  },
+  "runs": {
+    "reference": {
+      "mean_nll": 3.591681959679063,
+      "perplexity": 36.29507146282964,
+      "n_windows": 24,
+      "context_length": 64,
+      "ppl_ratio_vs_reference": 1.0,
+      "ppl_delta": 0.0
+    },
+    "digital_int8": {
+      "mean_nll": 3.8733425870893963,
+      "perplexity": 48.10290580769545,
+      "n_windows": 24,
+      "context_length": 64,
+      "ppl_ratio_vs_reference": 1.3253288633680858,
+      "ppl_delta": 11.80783434486581
+    },
+    "analog_independent": {
+      "mean_nll": 3.5764519235820487,
+      "perplexity": 35.75549342080455,
+      "perplexity_min": 35.00426125333342,
+      "perplexity_max": 36.8737342542724,
+      "n_seeds": 3,
+      "n_windows": 24,
+      "context_length": 64,
+      "ppl_ratio_vs_reference": 0.9851335726786574,
+      "ppl_delta": -0.5395780420250915
+    },
+    "analog_correlated": {
+      "mean_nll": 4.044062684018464,
+      "perplexity": 60.458701122060596,
+      "perplexity_min": 42.977118965945856,
+      "perplexity_max": 90.79504869247316,
+      "n_seeds": 3,
+      "n_windows": 24,
+      "context_length": 64,
+      "ppl_ratio_vs_reference": 1.6657551200574798,
+      "ppl_delta": 24.163629659230956
+    }
+  },
+  "cost_model": {
+    "nodal_solves_per_forward_token": 768,
+    "analog_seconds_per_forward_pass": 623.626954995998,
+    "note": "measured on this machine at 32x32 tiles. A genuinely end-to-end analog perplexity over these 24 windows would need ~24*64 forward passes; the extrapolated wall time is reported in the phase-2 report and is the reason this experiment is an injection model."
+  }
+}

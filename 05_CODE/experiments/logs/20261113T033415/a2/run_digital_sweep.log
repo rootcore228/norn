@@ -1,0 +1,78 @@
+$ /home/meth/norn/py /home/meth/norn/experiments/a2/run_digital_sweep.py
+
+--- stdout ---
+[a2] digital sweep: 60 cells (bits (4, 8) x ('per_tensor', 'per_channel') x tiles (32, 64, 128) x K (256, 768, 1000, 1024, 4096))
+[  1/60] INT4 per_tensor  tile  32 K   256  SQNR  10.86 dB  lat    15.84 us  E     0.65 uJ  tile_eff 1.000  ovf 0
+[  2/60] INT4 per_tensor  tile  32 K   768  SQNR  10.42 dB  lat    47.52 us  E     1.93 uJ  tile_eff 1.000  ovf 0
+[  3/60] INT4 per_tensor  tile  32 K  1000  SQNR  10.37 dB  lat    63.36 us  E     2.55 uJ  tile_eff 0.977  ovf 0
+[  4/60] INT4 per_tensor  tile  32 K  1024  SQNR  10.39 dB  lat    63.36 us  E     2.57 uJ  tile_eff 1.000  ovf 0
+[  5/60] INT4 per_tensor  tile  32 K  4096  SQNR  10.06 dB  lat   253.44 us  E    10.27 uJ  tile_eff 1.000  ovf 0
+[  6/60] INT4 per_tensor  tile  64 K   256  SQNR  10.86 dB  lat     7.80 us  E     0.65 uJ  tile_eff 1.000  ovf 0
+[  7/60] INT4 per_tensor  tile  64 K   768  SQNR  10.42 dB  lat    23.40 us  E     1.93 uJ  tile_eff 1.000  ovf 0
+[  8/60] INT4 per_tensor  tile  64 K  1000  SQNR  10.37 dB  lat    31.20 us  E     2.55 uJ  tile_eff 0.977  ovf 0
+[  9/60] INT4 per_tensor  tile  64 K  1024  SQNR  10.39 dB  lat    31.20 us  E     2.57 uJ  tile_eff 1.000  ovf 0
+[ 10/60] INT4 per_tensor  tile  64 K  4096  SQNR  10.06 dB  lat   124.80 us  E    10.27 uJ  tile_eff 1.000  ovf 0
+[ 11/60] INT4 per_tensor  tile 128 K   256  SQNR  10.86 dB  lat     3.87 us  E     0.65 uJ  tile_eff 1.000  ovf 0
+[ 12/60] INT4 per_tensor  tile 128 K   768  SQNR  10.42 dB  lat    11.61 us  E     1.93 uJ  tile_eff 1.000  ovf 0
+[ 13/60] INT4 per_tensor  tile 128 K  1000  SQNR  10.37 dB  lat    15.48 us  E     2.55 uJ  tile_eff 0.977  ovf 0
+[ 14/60] INT4 per_tensor  tile 128 K  1024  SQNR  10.39 dB  lat    15.48 us  E     2.57 uJ  tile_eff 1.000  ovf 0
+[ 15/60] INT4 per_tensor  tile 128 K  4096  SQNR  10.06 dB  lat    61.92 us  E    10.27 uJ  tile_eff 1.000  ovf 0
+[ 16/60] INT4 per_channel tile  32 K   256  SQNR  12.07 dB  lat    15.84 us  E     0.65 uJ  tile_eff 1.000  ovf 0
+[ 17/60] INT4 per_channel tile  32 K   768  SQNR  11.58 dB  lat    47.52 us  E     1.93 uJ  tile_eff 1.000  ovf 0
+[ 18/60] INT4 per_channel tile  32 K  1000  SQNR  11.54 dB  lat    63.36 us  E     2.55 uJ  tile_eff 0.977  ovf 0
+[ 19/60] INT4 per_channel tile  32 K  1024  SQNR  11.64 dB  lat    63.36 us  E     2.57 uJ  tile_eff 1.000  ovf 0
+[ 20/60] INT4 per_channel tile  32 K  4096  SQNR  11.20 dB  lat   253.44 us  E    10.27 uJ  tile_eff 1.000  ovf 0
+[ 21/60] INT4 per_channel tile  64 K   256  SQNR  12.07 dB  lat     7.80 us  E     0.65 uJ  tile_eff 1.000  ovf 0
+[ 22/60] INT4 per_channel tile  64 K   768  SQNR  11.58 dB  lat    23.40 us  E     1.93 uJ  tile_eff 1.000  ovf 0
+[ 23/60] INT4 per_channel tile  64 K  1000  SQNR  11.54 dB  lat    31.20 us  E     2.55 uJ  tile_eff 0.977  ovf 0
+[ 24/60] INT4 per_channel tile  64 K  1024  SQNR  11.64 dB  lat    31.20 us  E     2.57 uJ  tile_eff 1.000  ovf 0
+[ 25/60] INT4 per_channel tile  64 K  4096  SQNR  11.20 dB  lat   124.80 us  E    10.27 uJ  tile_eff 1.000  ovf 0
+[ 26/60] INT4 per_channel tile 128 K   256  SQNR  12.07 dB  lat     3.87 us  E     0.65 uJ  tile_eff 1.000  ovf 0
+[ 27/60] INT4 per_channel tile 128 K   768  SQNR  11.58 dB  lat    11.61 us  E     1.93 uJ  tile_eff 1.000  ovf 0
+[ 28/60] INT4 per_channel tile 128 K  1000  SQNR  11.54 dB  lat    15.48 us  E     2.55 uJ  tile_eff 0.977  ovf 0
+[ 29/60] INT4 per_channel tile 128 K  1024  SQNR  11.64 dB  lat    15.48 us  E     2.57 uJ  tile_eff 1.000  ovf 0
+[ 30/60] INT4 per_channel tile 128 K  4096  SQNR  11.20 dB  lat    61.92 us  E    10.27 uJ  tile_eff 1.000  ovf 0
+[ 31/60] INT8 per_tensor  tile  32 K   256  SQNR  36.08 dB  lat    15.84 us  E     1.25 uJ  tile_eff 1.000  ovf 0
+[ 32/60] INT8 per_tensor  tile  32 K   768  SQNR  35.65 dB  lat    47.52 us  E     3.71 uJ  tile_eff 1.000  ovf 0
+[ 33/60] INT8 per_tensor  tile  32 K  1000  SQNR  35.61 dB  lat    63.36 us  E     4.90 uJ  tile_eff 0.977  ovf 0
+[ 34/60] INT8 per_tensor  tile  32 K  1024  SQNR  35.68 dB  lat    63.36 us  E     4.94 uJ  tile_eff 1.000  ovf 0
+[ 35/60] INT8 per_tensor  tile  32 K  4096  SQNR  35.27 dB  lat   253.44 us  E    19.72 uJ  tile_eff 1.000  ovf 0
+[ 36/60] INT8 per_tensor  tile  64 K   256  SQNR  36.08 dB  lat     7.80 us  E     1.25 uJ  tile_eff 1.000  ovf 0
+[ 37/60] INT8 per_tensor  tile  64 K   768  SQNR  35.65 dB  lat    23.40 us  E     3.71 uJ  tile_eff 1.000  ovf 0
+[ 38/60] INT8 per_tensor  tile  64 K  1000  SQNR  35.61 dB  lat    31.20 us  E     4.90 uJ  tile_eff 0.977  ovf 0
+[ 39/60] INT8 per_tensor  tile  64 K  1024  SQNR  35.68 dB  lat    31.20 us  E     4.94 uJ  tile_eff 1.000  ovf 0
+[ 40/60] INT8 per_tensor  tile  64 K  4096  SQNR  35.27 dB  lat   124.80 us  E    19.72 uJ  tile_eff 1.000  ovf 0
+[ 41/60] INT8 per_tensor  tile 128 K   256  SQNR  36.08 dB  lat     3.87 us  E     1.25 uJ  tile_eff 1.000  ovf 0
+[ 42/60] INT8 per_tensor  tile 128 K   768  SQNR  35.65 dB  lat    11.61 us  E     3.71 uJ  tile_eff 1.000  ovf 0
+[ 43/60] INT8 per_tensor  tile 128 K  1000  SQNR  35.61 dB  lat    15.48 us  E     4.90 uJ  tile_eff 0.977  ovf 0
+[ 44/60] INT8 per_tensor  tile 128 K  1024  SQNR  35.68 dB  lat    15.48 us  E     4.94 uJ  tile_eff 1.000  ovf 0
+[ 45/60] INT8 per_tensor  tile 128 K  4096  SQNR  35.27 dB  lat    61.92 us  E    19.72 uJ  tile_eff 1.000  ovf 0
+[ 46/60] INT8 per_channel tile  32 K   256  SQNR  37.22 dB  lat    15.84 us  E     1.25 uJ  tile_eff 1.000  ovf 0
+[ 47/60] INT8 per_channel tile  32 K   768  SQNR  36.74 dB  lat    47.52 us  E     3.71 uJ  tile_eff 1.000  ovf 0
+[ 48/60] INT8 per_channel tile  32 K  1000  SQNR  36.66 dB  lat    63.36 us  E     4.90 uJ  tile_eff 0.977  ovf 0
+[ 49/60] INT8 per_channel tile  32 K  1024  SQNR  36.93 dB  lat    63.36 us  E     4.94 uJ  tile_eff 1.000  ovf 0
+[ 50/60] INT8 per_channel tile  32 K  4096  SQNR  36.42 dB  lat   253.44 us  E    19.72 uJ  tile_eff 1.000  ovf 0
+[ 51/60] INT8 per_channel tile  64 K   256  SQNR  37.22 dB  lat     7.80 us  E     1.25 uJ  tile_eff 1.000  ovf 0
+[ 52/60] INT8 per_channel tile  64 K   768  SQNR  36.74 dB  lat    23.40 us  E     3.71 uJ  tile_eff 1.000  ovf 0
+[ 53/60] INT8 per_channel tile  64 K  1000  SQNR  36.66 dB  lat    31.20 us  E     4.90 uJ  tile_eff 0.977  ovf 0
+[ 54/60] INT8 per_channel tile  64 K  1024  SQNR  36.93 dB  lat    31.20 us  E     4.94 uJ  tile_eff 1.000  ovf 0
+[ 55/60] INT8 per_channel tile  64 K  4096  SQNR  36.42 dB  lat   124.80 us  E    19.72 uJ  tile_eff 1.000  ovf 0
+[ 56/60] INT8 per_channel tile 128 K   256  SQNR  37.22 dB  lat     3.87 us  E     1.25 uJ  tile_eff 1.000  ovf 0
+[ 57/60] INT8 per_channel tile 128 K   768  SQNR  36.74 dB  lat    11.61 us  E     3.71 uJ  tile_eff 1.000  ovf 0
+[ 58/60] INT8 per_channel tile 128 K  1000  SQNR  36.66 dB  lat    15.48 us  E     4.90 uJ  tile_eff 0.977  ovf 0
+[ 59/60] INT8 per_channel tile 128 K  1024  SQNR  36.93 dB  lat    15.48 us  E     4.94 uJ  tile_eff 1.000  ovf 0
+[ 60/60] INT8 per_channel tile 128 K  4096  SQNR  36.42 dB  lat    61.92 us  E    19.72 uJ  tile_eff 1.000  ovf 0
+[a2] wrote /home/meth/norn/experiments/a2/raw_data/digital_sweep.json
+[a2] wrote /home/meth/norn/experiments/a2/raw_data/digital_sweep.csv (60 rows)
+[a2] wrote figures: ['fig_sqnr_vs_k.png', 'fig_energy_per_mac.png', 'fig_accuracy_vs_latency.png', 'fig_accumulator_bits.png']
+
+[a2] === headline ===
+  INT4 per_tensor : SQNR median  10.39 dB  min  10.06  max  10.86  mean E     3.59 uJ  mean lat    51.35 us
+  INT4 per_channel: SQNR median  11.58 dB  min  11.20  max  12.07  mean E     3.59 uJ  mean lat    51.35 us
+  INT8 per_tensor : SQNR median  35.65 dB  min  35.27  max  36.08  mean E     6.90 uJ  mean lat    51.35 us
+  INT8 per_channel: SQNR median  36.74 dB  min  36.42  max  37.22  mean E     6.90 uJ  mean lat    51.35 us
+
+[a2] run time 17.2 s (host wall-clock, NOT hardware latency)
+
+--- stderr ---
+

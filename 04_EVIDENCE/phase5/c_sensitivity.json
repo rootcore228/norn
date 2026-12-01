@@ -1,0 +1,681 @@
+{
+  "shape": "llama-7b",
+  "ctx": 2048,
+  "baseline_multibit": 1.1885488736748662,
+  "baseline_bitserial": 1.1843575958712824,
+  "ranked_by_swing": [
+    "adc_share",
+    "adc_bits",
+    "tile",
+    "memory_traffic",
+    "leakage",
+    "converter_bias",
+    "nvm_bw",
+    "devices_per_weight",
+    "utilisation",
+    "fom_adc",
+    "noise",
+    "fom_dac"
+  ],
+  "sweeps": {
+    "fom_adc": {
+      "name": "fom_adc",
+      "param": "fom_adc",
+      "unit": "fJ/step",
+      "points": [
+        {
+          "value": 1e-15,
+          "ratio_multibit": 1.1890373541426842,
+          "ratio_bitserial": 1.187273811601319,
+          "total_control_j": 0.08005628409094184,
+          "total_multibit_j": 0.06732865356333886
+        },
+        {
+          "value": 3e-15,
+          "ratio_multibit": 1.1890174083047094,
+          "ratio_bitserial": 1.1871545012958418,
+          "total_control_j": 0.08005628409094184,
+          "total_multibit_j": 0.06732978300551999
+        },
+        {
+          "value": 1e-14,
+          "ratio_multibit": 1.188947603141234,
+          "ratio_bitserial": 1.1867371039966221,
+          "total_control_j": 0.08005628409094184,
+          "total_multibit_j": 0.06733373605315392
+        },
+        {
+          "value": 3e-14,
+          "ratio_multibit": 1.1887482049726301,
+          "ratio_bitserial": 1.18554615595825,
+          "total_control_j": 0.08005628409094184,
+          "total_multibit_j": 0.06734503047496511
+        },
+        {
+          "value": 5e-14,
+          "ratio_multibit": 1.1885488736748662,
+          "ratio_bitserial": 1.1843575958712824,
+          "total_control_j": 0.08005628409094184,
+          "total_multibit_j": 0.06735632489677632
+        },
+        {
+          "value": 1e-13,
+          "ratio_multibit": 1.1880508377697199,
+          "ratio_bitserial": 1.1813965959267816,
+          "total_control_j": 0.08005628409094184,
+          "total_multibit_j": 0.06738456095130431
+        }
+      ],
+      "elasticity_multibit": -0.0003276908088662555,
+      "elasticity_bitserial": -0.001958805887726078,
+      "swing_multibit": 1.0008303654537345,
+      "swing_bitserial": 1.004974803291969,
+      "note": "Walden FoM band for 6-bit SAR/flash: ~5-50 fJ/step.  The converter's DYNAMIC energy is not what fails Gate 3."
+    },
+    "fom_dac": {
+      "name": "fom_dac",
+      "param": "fom_dac",
+      "unit": "fJ/step",
+      "points": [
+        {
+          "value": 5e-16,
+          "ratio_multibit": 1.1885928380672737,
+          "ratio_bitserial": 1.1843575958712824,
+          "total_control_j": 0.08005628409094184,
+          "total_multibit_j": 0.06735383348020031
+        },
+        {
+          "value": 1e-15,
+          "ratio_multibit": 1.188587952974168,
+          "ratio_bitserial": 1.1843575958712824,
+          "total_control_j": 0.08005628409094184,
+          "total_multibit_j": 0.06735411030426432
+        },
+        {
+          "value": 2e-15,
+          "ratio_multibit": 1.1885781829084219,
+          "ratio_bitserial": 1.1843575958712824,
+          "total_control_j": 0.08005628409094184,
+          "total_multibit_j": 0.06735466395239231
+        },
+        {
+          "value": 5e-15,
+          "ratio_multibit": 1.1885488736748662,
+          "ratio_bitserial": 1.1843575958712824,
+          "total_control_j": 0.08005628409094184,
+          "total_multibit_j": 0.06735632489677632
+        },
+        {
+          "value": 2e-14,
+          "ratio_multibit": 1.1884023491865694,
+          "ratio_bitserial": 1.1843575958712824,
+          "total_control_j": 0.08005628409094184,
+          "total_multibit_j": 0.06736462961869631
+        },
+        {
+          "value": 5e-14,
+          "ratio_multibit": 1.1881094085646284,
+          "ratio_bitserial": 1.1843575958712824,
+          "total_control_j": 0.08005628409094184,
+          "total_multibit_j": 0.0673812390625363
+        }
+      ],
+      "elasticity_multibit": -0.00010293829354524506,
+      "elasticity_bitserial": 0.0,
+      "swing_multibit": 1.0004068897183713,
+      "swing_bitserial": 1.0,
+      "note": "Even at 50 fJ/step the DAC term stays below the row-line charging term (C_row*V^2 = 12.8 fJ/row), so this parameter is nearly inert.  Phase 4 reached the same conclusion."
+    },
+    "adc_bits": {
+      "name": "adc_bits",
+      "param": "adc_bits",
+      "unit": "bit",
+      "points": [
+        {
+          "value": 4.0,
+          "ratio_multibit": 1.3605970231622293,
+          "ratio_bitserial": 1.3575404443069095,
+          "total_control_j": 0.08005628409094184,
+          "total_multibit_j": 0.058839085142843514
+        },
+        {
+          "value": 5.0,
+          "ratio_multibit": 1.2979679925950778,
+          "ratio_bitserial": 1.294446887671356,
+          "total_control_j": 0.08005628409094184,
+          "total_multibit_j": 0.06167816506082111
+        },
+        {
+          "value": 6.0,
+          "ratio_multibit": 1.1885488736748662,
+          "ratio_bitserial": 1.1843575958712824,
+          "total_control_j": 0.08005628409094184,
+          "total_multibit_j": 0.06735632489677632
+        },
+        {
+          "value": 7.0,
+          "ratio_multibit": 1.017070186494403,
+          "ratio_bitserial": 1.0121895035731232,
+          "total_control_j": 0.08005628409094184,
+          "total_multibit_j": 0.07871264456868671
+        },
+        {
+          "value": 8.0,
+          "ratio_multibit": 0.7893128912510692,
+          "ratio_bitserial": 0.7841952013772968,
+          "total_control_j": 0.08005628409094184,
+          "total_multibit_j": 0.10142528391250749
+        },
+        {
+          "value": 9.0,
+          "ratio_multibit": 0.5451547659978836,
+          "ratio_bitserial": 0.5406388688677783,
+          "total_control_j": 0.08005628409094184,
+          "total_multibit_j": 0.14685056260014911
+        },
+        {
+          "value": 10.0,
+          "ratio_multibit": 0.33679388679033606,
+          "ratio_bitserial": 0.3334883845609657,
+          "total_control_j": 0.08005628409094184,
+          "total_multibit_j": 0.2377011199754323
+        }
+      ],
+      "elasticity_multibit": -1.0582735917345982,
+      "elasticity_bitserial": -1.066333890279292,
+      "swing_multibit": 4.039850711450829,
+      "swing_bitserial": 4.070727818883703,
+      "note": "Doubling per conversion every extra bit, and quadrupling the converter's bias power and area (both scale as 2^(b-6)).  Bits are the most expensive thing in the design."
+    },
+    "tile": {
+      "name": "tile",
+      "param": "tile_side",
+      "unit": "cell",
+      "points": [
+        {
+          "value": 64.0,
+          "ratio_multibit": 0.5531116724493937,
+          "ratio_bitserial": 0.5483613480498007,
+          "total_control_j": 0.08005628409094184,
+          "total_multibit_j": 0.14473801237356185
+        },
+        {
+          "value": 128.0,
+          "ratio_multibit": 0.7980186206436246,
+          "ratio_bitserial": 0.7929965168218778,
+          "total_control_j": 0.08005628409094184,
+          "total_multibit_j": 0.1003188171553869
+        },
+        {
+          "value": 256.0,
+          "ratio_multibit": 1.0248937555126107,
+          "ratio_bitserial": 1.0204660745207503,
+          "total_control_j": 0.08005628409094184,
+          "total_multibit_j": 0.07811178832961169
+        },
+        {
+          "value": 512.0,
+          "ratio_multibit": 1.1885488736748662,
+          "ratio_bitserial": 1.1843575958712824,
+          "total_control_j": 0.08005628409094184,
+          "total_multibit_j": 0.06735632489677632
+        },
+        {
+          "value": 1024.0,
+          "ratio_multibit": 1.2972855800837677,
+          "ratio_bitserial": 1.2902125325563596,
+          "total_control_j": 0.08005628409094184,
+          "total_multibit_j": 0.06171060969148558
+        }
+      ],
+      "elasticity_multibit": 0.23366726312309655,
+      "elasticity_bitserial": 0.23407410053602157,
+      "swing_multibit": 2.3454315732280286,
+      "swing_bitserial": 2.3528509752645546,
+      "note": "Bigger tiles cut the number of converters (fewer columns banked) but raise settling time as rows^2 and hurt padding."
+    },
+    "adc_share": {
+      "name": "adc_share",
+      "param": "adc_share",
+      "unit": "col/converter",
+      "points": [
+        {
+          "value": 1.0,
+          "ratio_multibit": 0.19128108810293407,
+          "ratio_bitserial": 0.1911722092979389,
+          "total_control_j": 0.08005628409094184,
+          "total_multibit_j": 0.41852691703563066
+        },
+        {
+          "value": 2.0,
+          "ratio_multibit": 0.3373950643596122,
+          "ratio_bitserial": 0.33705646359237335,
+          "total_control_j": 0.08005628409094184,
+          "total_multibit_j": 0.2372775791575123
+        },
+        {
+          "value": 4.0,
+          "ratio_multibit": 0.5458895017609305,
+          "ratio_bitserial": 0.545003671070451,
+          "total_control_j": 0.08005628409094184,
+          "total_multibit_j": 0.14665291021845311
+        },
+        {
+          "value": 8.0,
+          "ratio_multibit": 0.7899726590194772,
+          "ratio_bitserial": 0.7881189124393664,
+          "total_control_j": 0.08005628409094184,
+          "total_multibit_j": 0.1013405757489235
+        },
+        {
+          "value": 16.0,
+          "ratio_multibit": 1.0174351641283073,
+          "ratio_bitserial": 1.0143622785664645,
+          "total_control_j": 0.08005628409094184,
+          "total_multibit_j": 0.07868440851415871
+        },
+        {
+          "value": 32.0,
+          "ratio_multibit": 1.1885488736748662,
+          "ratio_bitserial": 1.1843575958712824,
+          "total_control_j": 0.08005628409094184,
+          "total_multibit_j": 0.06735632489677632
+        },
+        {
+          "value": 64.0,
+          "ratio_multibit": 1.2976709579160224,
+          "ratio_bitserial": 1.2926763552679594,
+          "total_control_j": 0.08005628409094184,
+          "total_multibit_j": 0.061692283088085116
+        },
+        {
+          "value": 128.0,
+          "ratio_multibit": 1.360107500728358,
+          "ratio_bitserial": 1.3546217278142818,
+          "total_control_j": 0.08005628409094184,
+          "total_multibit_j": 0.05886026218373951
+        },
+        {
+          "value": 256.0,
+          "ratio_multibit": 1.393634379033079,
+          "ratio_bitserial": 1.3878753949196694,
+          "total_control_j": 0.08005628409094184,
+          "total_multibit_j": 0.05744425173156671
+        }
+      ],
+      "elasticity_multibit": 0.2634079653863504,
+      "elasticity_bitserial": 0.26271043774263314,
+      "swing_multibit": 7.285792823821259,
+      "swing_bitserial": 7.259817731962742,
+      "note": "Sharing trades converter bias and area for serialisation: the conversion count per column never falls, only the number of physical converters."
+    },
+    "noise": {
+      "name": "noise",
+      "param": "sigma_rel",
+      "unit": "of full scale",
+      "points": [
+        {
+          "value": 0.0001,
+          "ratio_multibit": 1.1885488736748662,
+          "ratio_bitserial": 1.1869239842824764,
+          "total_control_j": 0.08005628409094184,
+          "total_multibit_j": 0.06735632489677632
+        },
+        {
+          "value": 0.0003,
+          "ratio_multibit": 1.1885488736748662,
+          "ratio_bitserial": 1.1843575958712824,
+          "total_control_j": 0.08005628409094184,
+          "total_multibit_j": 0.06735632489677632
+        },
+        {
+          "value": 0.001,
+          "ratio_multibit": 1.1885488736748662,
+          "ratio_bitserial": 1.1843575958712824,
+          "total_control_j": 0.08005628409094184,
+          "total_multibit_j": 0.06735632489677632
+        },
+        {
+          "value": 0.003,
+          "ratio_multibit": 1.1885488736748662,
+          "ratio_bitserial": 1.1843575958712824,
+          "total_control_j": 0.08005628409094184,
+          "total_multibit_j": 0.06735632489677632
+        },
+        {
+          "value": 0.01,
+          "ratio_multibit": 1.1885488736748662,
+          "ratio_bitserial": 1.1843575958712824,
+          "total_control_j": 0.08005628409094184,
+          "total_multibit_j": 0.06735632489677632
+        }
+      ],
+      "elasticity_multibit": 0.0,
+      "elasticity_bitserial": 0.0,
+      "swing_multibit": 1.0,
+      "swing_bitserial": 1.002166903323912,
+      "note": "Reported as the planes a column may accumulate, and the charge-reuse flag that follows from it.  Elasticity is not meaningful because the response is a threshold, not a power law."
+    },
+    "leakage": {
+      "name": "leakage",
+      "param": "leakage_density",
+      "unit": "W/mm^2",
+      "points": [
+        {
+          "value": 0.005,
+          "ratio_multibit": 0.9442084029816564,
+          "ratio_bitserial": 0.9405131462644367,
+          "total_control_j": 0.05728357278709354,
+          "total_multibit_j": 0.060668357331073675
+        },
+        {
+          "value": 0.01,
+          "ratio_multibit": 0.9739854634716513,
+          "ratio_bitserial": 0.9702196173014138,
+          "total_control_j": 0.059813874043076684,
+          "total_multibit_j": 0.061411464838373966
+        },
+        {
+          "value": 0.02,
+          "ratio_multibit": 1.0314287698161402,
+          "ratio_bitserial": 1.0275346989416203,
+          "total_control_j": 0.06487447655504297,
+          "total_multibit_j": 0.06289767985297455
+        },
+        {
+          "value": 0.05,
+          "ratio_multibit": 1.1885488736748662,
+          "ratio_bitserial": 1.1843575958712824,
+          "total_control_j": 0.08005628409094184,
+          "total_multibit_j": 0.06735632489677632
+        },
+        {
+          "value": 0.1,
+          "ratio_multibit": 1.4087840557814257,
+          "ratio_bitserial": 1.4043082010980732,
+          "total_control_j": 0.10535929665077329,
+          "total_multibit_j": 0.07478739996977925
+        },
+        {
+          "value": 0.2,
+          "ratio_multibit": 1.7397223027778967,
+          "ratio_bitserial": 1.735108908147846,
+          "total_control_j": 0.15596532177043615,
+          "total_multibit_j": 0.08964955011578513
+        }
+      ],
+      "elasticity_multibit": 0.19363693128520154,
+      "elasticity_bitserial": 0.1940437105644072,
+      "swing_multibit": 1.8425194027972394,
+      "swing_bitserial": 1.8448534345738947,
+      "note": "Hurts the hybrid more than the control: the hybrid die is larger (converters), so it pays leakage on more area."
+    },
+    "converter_bias": {
+      "name": "converter_bias",
+      "param": "converter_static_w",
+      "unit": "uW/6b ADC",
+      "points": [
+        {
+          "value": 1e-06,
+          "ratio_multibit": 1.4231013156266583,
+          "ratio_bitserial": 1.4170967461556425,
+          "total_control_j": 0.08005628409094184,
+          "total_multibit_j": 0.05625480295174157
+        },
+        {
+          "value": 5e-06,
+          "ratio_multibit": 1.4005390837563392,
+          "ratio_bitserial": 1.3947230120506586,
+          "total_control_j": 0.08005628409094184,
+          "total_multibit_j": 0.05716104964113215
+        },
+        {
+          "value": 2e-05,
+          "ratio_multibit": 1.3219448228819053,
+          "ratio_bitserial": 1.3167619905067771,
+          "total_control_j": 0.08005628409094184,
+          "total_multibit_j": 0.060559474726346874
+        },
+        {
+          "value": 5e-05,
+          "ratio_multibit": 1.1885488736748662,
+          "ratio_bitserial": 1.1843575958712824,
+          "total_control_j": 0.08005628409094184,
+          "total_multibit_j": 0.06735632489677632
+        },
+        {
+          "value": 0.0001,
+          "ratio_multibit": 1.0174351641283073,
+          "ratio_bitserial": 1.0143622785664645,
+          "total_control_j": 0.08005628409094184,
+          "total_multibit_j": 0.07868440851415871
+        },
+        {
+          "value": 0.0002,
+          "ratio_multibit": 0.7899726590194771,
+          "ratio_bitserial": 0.7881189124393664,
+          "total_control_j": 0.08005628409094184,
+          "total_multibit_j": 0.10134057574892351
+        }
+      ],
+      "elasticity_multibit": -0.15522712856559742,
+      "elasticity_bitserial": -0.1547359140863385,
+      "swing_multibit": 1.801456416723368,
+      "swing_bitserial": 1.7980747876858827,
+      "note": "The single largest static assumption in the whole model.  No paper in the resource list reports static bias for a 6-bit column converter at this speed, which is why it is `assumed`."
+    },
+    "memory_traffic": {
+      "name": "memory_traffic",
+      "param": "kv_bits x dram_bit",
+      "unit": "relative",
+      "points": [
+        {
+          "value": 0.25,
+          "ratio_multibit": 2.0158793552340897,
+          "ratio_bitserial": 1.990205858377386,
+          "total_control_j": 0.03724941808838181,
+          "total_multibit_j": 0.018477999683694513
+        },
+        {
+          "value": 0.5,
+          "ratio_multibit": 2.078150665785555,
+          "ratio_bitserial": 2.054549046761098,
+          "total_control_j": 0.04312148704205658,
+          "total_multibit_j": 0.02074993298224427
+        },
+        {
+          "value": 1.0,
+          "ratio_multibit": 1.1885488736748662,
+          "ratio_bitserial": 1.1843575958712824,
+          "total_control_j": 0.08005628409094184,
+          "total_multibit_j": 0.06735632489677632
+        },
+        {
+          "value": 2.0,
+          "ratio_multibit": 1.0490059270905372,
+          "ratio_bitserial": 1.0478093101833392,
+          "total_control_j": 0.21895105445703977,
+          "total_multibit_j": 0.20872241881827103
+        },
+        {
+          "value": 4.0,
+          "ratio_multibit": 1.0069354485722022,
+          "ratio_bitserial": 1.0066206330421377,
+          "total_control_j": 0.7674556554132357,
+          "total_multibit_j": 0.7621696668852604
+        }
+      ],
+      "elasticity_multibit": -0.2503595251050661,
+      "elasticity_bitserial": -0.24584939750795384,
+      "swing_multibit": 2.063837030201188,
+      "swing_bitserial": 2.04103609574541,
+      "note": "At ctx 2048 the KV cache is off chip in every arm, so this term is 77% of the hybrid token.  It is shared, but the control carries a bigger share of it."
+    },
+    "nvm_bw": {
+      "name": "nvm_bw",
+      "param": "nvm_bw",
+      "unit": "TB/s",
+      "points": [
+        {
+          "value": 250000000000.0,
+          "ratio_multibit": 1.484042937491663,
+          "ratio_bitserial": 1.4817876230652371,
+          "total_control_j": 0.23241669023107636,
+          "total_multibit_j": 0.1566104890630107
+        },
+        {
+          "value": 500000000000.0,
+          "ratio_multibit": 1.3763488584543584,
+          "ratio_bitserial": 1.373249340820417,
+          "total_control_j": 0.14535360100814235,
+          "total_multibit_j": 0.10560810953944819
+        },
+        {
+          "value": 1000000000000.0,
+          "ratio_multibit": 1.2710769141951503,
+          "ratio_bitserial": 1.2673059412302938,
+          "total_control_j": 0.10182205639667534,
+          "total_multibit_j": 0.08010691977766693
+        },
+        {
+          "value": 2000000000000.0,
+          "ratio_multibit": 1.1885488736748662,
+          "ratio_bitserial": 1.1843575958712824,
+          "total_control_j": 0.08005628409094184,
+          "total_multibit_j": 0.06735632489677632
+        },
+        {
+          "value": 4000000000000.0,
+          "ratio_multibit": 1.1343429394922988,
+          "ratio_bitserial": 1.1299262452036338,
+          "total_control_j": 0.06917339793807509,
+          "total_multibit_j": 0.060981027456331
+        },
+        {
+          "value": 8000000000000.0,
+          "ratio_multibit": 1.1027553026904626,
+          "ratio_bitserial": 1.0982257479011226,
+          "total_control_j": 0.06373195486164171,
+          "total_multibit_j": 0.05779337873610835
+        }
+      ],
+      "elasticity_multibit": -0.07993337340510151,
+      "elasticity_bitserial": -0.0806047396418774,
+      "swing_multibit": 1.3457590581255412,
+      "swing_bitserial": 1.3492559484214972,
+      "note": "Faster streaming shortens the token, which shrinks the static bill -- but it shrinks it for the control too."
+    },
+    "utilisation": {
+      "name": "utilisation",
+      "param": "powered_fraction",
+      "unit": "of die",
+      "points": [
+        {
+          "value": 0.25,
+          "ratio_multibit": 1.193813811939585,
+          "ratio_bitserial": 1.1882777054494054,
+          "total_control_j": 0.06107902467106826,
+          "total_multibit_j": 0.05116294020072811
+        },
+        {
+          "value": 0.5,
+          "ratio_multibit": 1.2223250409212465,
+          "ratio_bitserial": 1.2170642443083435,
+          "total_control_j": 0.06740477781102612,
+          "total_multibit_j": 0.05514472464723805
+        },
+        {
+          "value": 0.75,
+          "ratio_multibit": 1.2178305677394257,
+          "ratio_bitserial": 1.2130545950202003,
+          "total_control_j": 0.07373053095098397,
+          "total_multibit_j": 0.06054251954592078
+        },
+        {
+          "value": 1.0,
+          "ratio_multibit": 1.1885488736748662,
+          "ratio_bitserial": 1.1843575958712824,
+          "total_control_j": 0.08005628409094184,
+          "total_multibit_j": 0.06735632489677632
+        }
+      ],
+      "elasticity_multibit": -0.0031883108045052413,
+      "elasticity_bitserial": -0.0023836481700963497,
+      "swing_multibit": 1.0284179876776527,
+      "swing_bitserial": 1.027615517940762,
+      "note": "Both arms are charged 100% of the die at batch 1.  At real batch-1 utilisation far below 1, the static bill is what actually scales, and the hybrid's bigger die is a liability."
+    },
+    "devices_per_weight": {
+      "name": "devices_per_weight",
+      "param": "devices_per_weight",
+      "unit": "device/weight",
+      "points": [
+        {
+          "value": 1.0,
+          "ratio_multibit": 1.2208434210823367,
+          "ratio_bitserial": 1.21642170674794,
+          "total_control_j": 0.08005628409094184,
+          "total_multibit_j": 0.06557457140569925
+        },
+        {
+          "value": 2.0,
+          "ratio_multibit": 1.1885488736748662,
+          "ratio_bitserial": 1.1843575958712824,
+          "total_control_j": 0.08005628409094184,
+          "total_multibit_j": 0.06735632489677632
+        },
+        {
+          "value": 4.0,
+          "ratio_multibit": 1.1288278887576688,
+          "ratio_bitserial": 1.125046557033344,
+          "total_control_j": 0.08005628409094184,
+          "total_multibit_j": 0.07091983187893042
+        },
+        {
+          "value": 8.0,
+          "ratio_multibit": 1.025746565745133,
+          "ratio_bitserial": 1.022623347533786,
+          "total_control_j": 0.08005628409094184,
+          "total_multibit_j": 0.07804684584323864
+        }
+      ],
+      "elasticity_multibit": -0.08373461857989324,
+      "elasticity_bitserial": -0.08345619884630724,
+      "swing_multibit": 1.1901998620833592,
+      "swing_bitserial": 1.1895109863094055,
+      "note": "Two devices per weight is the differential assumption.  It squares into the array conduction term and doubles into area."
+    }
+  },
+  "top_three": [
+    {
+      "name": "adc_share",
+      "param": "adc_share",
+      "range": [
+        0.19128108810293407,
+        1.393634379033079
+      ],
+      "swing": 7.259817731962742,
+      "elasticity": 0.2634079653863504
+    },
+    {
+      "name": "adc_bits",
+      "param": "adc_bits",
+      "range": [
+        0.33679388679033606,
+        1.3605970231622293
+      ],
+      "swing": 4.070727818883703,
+      "elasticity": -1.0582735917345982
+    },
+    {
+      "name": "tile",
+      "param": "tile_side",
+      "range": [
+        0.5531116724493937,
+        1.2972855800837677
+      ],
+      "swing": 2.3528509752645546,
+      "elasticity": 0.23366726312309655
+    }
+  ]
+}

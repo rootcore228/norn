@@ -1,0 +1,279 @@
+{
+  "experiment": "golden_vectors_32x32_int8",
+  "provenance": "SIMULATED",
+  "generated_by": "05_CODE/scripts/generate_golden_vectors_32x32.py",
+  "config": {
+    "rows": 32,
+    "cols": 32,
+    "act_bits": 8,
+    "weight_bits": 8,
+    "acc_bits": 32,
+    "out_bits": 8,
+    "seed": 20261113,
+    "acc_bits_required_exact": 20,
+    "acc_max_abs_symmetric": 516128,
+    "acc_max_abs_with_adc_min": 524288,
+    "cycles_batch1": 99,
+    "cycles_source": "50_FPGA.md \u00a72.3: 16 load + 62 compute + 32 requant + 4 drain"
+  },
+  "scenario_order": [
+    "zeros",
+    "max_positive",
+    "max_negative",
+    "min_twos_complement",
+    "alternating_signs",
+    "checkerboard",
+    "single_one",
+    "gaussian",
+    "saturation_ratio_one",
+    "saturation_negative_ratio_one"
+  ],
+  "register_cases": [
+    "acc_saturation_register",
+    "reset_mid_transaction",
+    "output_backpressure",
+    "boundary_rejection"
+  ],
+  "layout": {
+    "act.hex": "one line per scenario: 256-bit activation word (32 x int8, MSB first)",
+    "w.hex": "32 lines per scenario: the weight tile, one 256-bit word per tile row (word = 32 x int8 input codes for one output channel)",
+    "acc.hex": "one line per scenario: 256-bit accumulator word (32 x int32, one per output column)",
+    "out.hex": "one line per scenario: 256-bit output word (32 x int8 requantised results)",
+    "handshake.hex": "one line per cycle, hex 0..7 = {transfer, ready, valid}",
+    "ordering": "scenario blocks appear in scenario_order; line ranges below are 0-based, end-exclusive"
+  },
+  "blocks": {
+    "zeros": {
+      "act_lines": [
+        0,
+        1
+      ],
+      "w_lines": [
+        0,
+        32
+      ],
+      "acc_lines": [
+        0,
+        1
+      ],
+      "out_lines": [
+        0,
+        1
+      ]
+    },
+    "max_positive": {
+      "act_lines": [
+        1,
+        2
+      ],
+      "w_lines": [
+        32,
+        64
+      ],
+      "acc_lines": [
+        1,
+        2
+      ],
+      "out_lines": [
+        1,
+        2
+      ]
+    },
+    "max_negative": {
+      "act_lines": [
+        2,
+        3
+      ],
+      "w_lines": [
+        64,
+        96
+      ],
+      "acc_lines": [
+        2,
+        3
+      ],
+      "out_lines": [
+        2,
+        3
+      ]
+    },
+    "min_twos_complement": {
+      "act_lines": [
+        3,
+        4
+      ],
+      "w_lines": [
+        96,
+        128
+      ],
+      "acc_lines": [
+        3,
+        4
+      ],
+      "out_lines": [
+        3,
+        4
+      ]
+    },
+    "alternating_signs": {
+      "act_lines": [
+        4,
+        5
+      ],
+      "w_lines": [
+        128,
+        160
+      ],
+      "acc_lines": [
+        4,
+        5
+      ],
+      "out_lines": [
+        4,
+        5
+      ]
+    },
+    "checkerboard": {
+      "act_lines": [
+        5,
+        6
+      ],
+      "w_lines": [
+        160,
+        192
+      ],
+      "acc_lines": [
+        5,
+        6
+      ],
+      "out_lines": [
+        5,
+        6
+      ]
+    },
+    "single_one": {
+      "act_lines": [
+        6,
+        7
+      ],
+      "w_lines": [
+        192,
+        224
+      ],
+      "acc_lines": [
+        6,
+        7
+      ],
+      "out_lines": [
+        6,
+        7
+      ]
+    },
+    "gaussian": {
+      "act_lines": [
+        7,
+        8
+      ],
+      "w_lines": [
+        224,
+        256
+      ],
+      "acc_lines": [
+        7,
+        8
+      ],
+      "out_lines": [
+        7,
+        8
+      ]
+    },
+    "saturation_ratio_one": {
+      "act_lines": [
+        8,
+        9
+      ],
+      "w_lines": [
+        256,
+        288
+      ],
+      "acc_lines": [
+        8,
+        9
+      ],
+      "out_lines": [
+        8,
+        9
+      ]
+    },
+    "saturation_negative_ratio_one": {
+      "act_lines": [
+        9,
+        10
+      ],
+      "w_lines": [
+        288,
+        320
+      ],
+      "acc_lines": [
+        9,
+        10
+      ],
+      "out_lines": [
+        9,
+        10
+      ]
+    }
+  },
+  "handshake_blocks": {
+    "steady": [
+      0,
+      4
+    ],
+    "stalled": [
+      4,
+      11
+    ]
+  },
+  "files": {
+    "acc.hex": {
+      "bytes": 2570,
+      "sha256": "952082c26fac8ad07fcff1667261a68dcfc358a9dfe213467f718da15f4ec0eb"
+    },
+    "acc.mem": {
+      "bytes": 2980,
+      "sha256": "1c94109e05f06ee0b5c0c249e7c6524c99b751d380e7f5827f3d630103aa08b3"
+    },
+    "act.hex": {
+      "bytes": 650,
+      "sha256": "91fb274685b57d06be93de63b5efa24b7bc8a2a60b47be92cb8ab4f3fd98d32d"
+    },
+    "act.mem": {
+      "bytes": 1060,
+      "sha256": "5c780f5e64ac3db428d1120342496e69c428877a7d70691b37abaae72f451a09"
+    },
+    "golden_32x32.jsonl": {
+      "bytes": 67655,
+      "sha256": "35dc889549b1eeb2e4ccd251f8de23662f4e666ebd10d2f554b8380390421f38"
+    },
+    "handshake.hex": {
+      "bytes": 33,
+      "sha256": "28558f11aee1958634cf5a9101ea1da78d1b8822e139b9f63179f25548a0d64e"
+    },
+    "out.hex": {
+      "bytes": 650,
+      "sha256": "0de1450869ffc6c5e7209542dc8a3b162fbb7df1b8cac250b8edd33ab4e5ab04"
+    },
+    "out.mem": {
+      "bytes": 1060,
+      "sha256": "211d2144eaf2ba37bc717ec4db706a21f48e4e987f445fd131a470f0bdcd3684"
+    },
+    "w.hex": {
+      "bytes": 20800,
+      "sha256": "e62474239ca6b31112d198ebdfab598dde26218798ec94719297bca0cc2dd4cd"
+    },
+    "w.mem": {
+      "bytes": 33920,
+      "sha256": "504e326dff7cb996b573573f25338f1f50beb6f5cd5e565822940391e29ce0e5"
+    }
+  }
+}

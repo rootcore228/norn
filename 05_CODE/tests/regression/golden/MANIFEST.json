@@ -1,0 +1,906 @@
+{
+  "golden_version": "1",
+  "seed": 20261113,
+  "generator_script": "generate_golden.py",
+  "generator_sha256": "e35055c64451cb2c8ff09032985d190b48e4dc38790ff62878e33352cd4581cf",
+  "oracle_module": "simulator.mathematical.reference",
+  "oracle_sha256": "e6f859d5058cf5ca3d0a7117fc28a859bc0eb000a361c8af90eb9a653df2486c",
+  "numpy_version": "2.5.4",
+  "cases": {
+    "uniform_8x8": {
+      "file": "uniform_8x8.npz",
+      "payload_sha256": "9714d07e44d663608fefb08805cf1e25adcbe3d449e4d69b7083eb760f484782",
+      "arrays": {
+        "w": {
+          "dtype": "float64",
+          "shape": [
+            8,
+            8
+          ]
+        },
+        "x": {
+          "dtype": "float64",
+          "shape": [
+            3,
+            8
+          ]
+        },
+        "y_ref": {
+          "dtype": "float64",
+          "shape": [
+            3,
+            8
+          ]
+        },
+        "codes_w4": {
+          "dtype": "int32",
+          "shape": [
+            8,
+            8
+          ]
+        },
+        "scale_w4": {
+          "dtype": "float64",
+          "shape": [
+            8
+          ]
+        },
+        "codes_x4": {
+          "dtype": "int32",
+          "shape": [
+            3,
+            8
+          ]
+        },
+        "scale_x4": {
+          "dtype": "float64",
+          "shape": []
+        },
+        "y_q4_ref": {
+          "dtype": "float64",
+          "shape": [
+            3,
+            8
+          ]
+        },
+        "codes_w8": {
+          "dtype": "int32",
+          "shape": [
+            8,
+            8
+          ]
+        },
+        "scale_w8": {
+          "dtype": "float64",
+          "shape": [
+            8
+          ]
+        },
+        "codes_x8": {
+          "dtype": "int32",
+          "shape": [
+            3,
+            8
+          ]
+        },
+        "scale_x8": {
+          "dtype": "float64",
+          "shape": []
+        },
+        "y_q8_ref": {
+          "dtype": "float64",
+          "shape": [
+            3,
+            8
+          ]
+        }
+      }
+    },
+    "gaussian_6x10_bias": {
+      "file": "gaussian_6x10_bias.npz",
+      "payload_sha256": "a88cc34fbab0af6a333ad8a3053d06e3695d67316bcb28f6fade8f15060b22b8",
+      "arrays": {
+        "w": {
+          "dtype": "float64",
+          "shape": [
+            6,
+            10
+          ]
+        },
+        "x": {
+          "dtype": "float64",
+          "shape": [
+            4,
+            10
+          ]
+        },
+        "y_ref": {
+          "dtype": "float64",
+          "shape": [
+            4,
+            6
+          ]
+        },
+        "bias": {
+          "dtype": "float64",
+          "shape": [
+            6
+          ]
+        },
+        "codes_w4": {
+          "dtype": "int32",
+          "shape": [
+            6,
+            10
+          ]
+        },
+        "scale_w4": {
+          "dtype": "float64",
+          "shape": [
+            6
+          ]
+        },
+        "codes_x4": {
+          "dtype": "int32",
+          "shape": [
+            4,
+            10
+          ]
+        },
+        "scale_x4": {
+          "dtype": "float64",
+          "shape": []
+        },
+        "y_q4_ref": {
+          "dtype": "float64",
+          "shape": [
+            4,
+            6
+          ]
+        },
+        "codes_w8": {
+          "dtype": "int32",
+          "shape": [
+            6,
+            10
+          ]
+        },
+        "scale_w8": {
+          "dtype": "float64",
+          "shape": [
+            6
+          ]
+        },
+        "codes_x8": {
+          "dtype": "int32",
+          "shape": [
+            4,
+            10
+          ]
+        },
+        "scale_x8": {
+          "dtype": "float64",
+          "shape": []
+        },
+        "y_q8_ref": {
+          "dtype": "float64",
+          "shape": [
+            4,
+            6
+          ]
+        }
+      }
+    },
+    "heavy_tail_5x12": {
+      "file": "heavy_tail_5x12.npz",
+      "payload_sha256": "40f68b653bdb2a412f8d13041b43d86979a51462ec1900f677645ab4798aaa40",
+      "arrays": {
+        "w": {
+          "dtype": "float64",
+          "shape": [
+            5,
+            12
+          ]
+        },
+        "x": {
+          "dtype": "float64",
+          "shape": [
+            2,
+            12
+          ]
+        },
+        "y_ref": {
+          "dtype": "float64",
+          "shape": [
+            2,
+            5
+          ]
+        },
+        "codes_w4": {
+          "dtype": "int32",
+          "shape": [
+            5,
+            12
+          ]
+        },
+        "scale_w4": {
+          "dtype": "float64",
+          "shape": [
+            5
+          ]
+        },
+        "codes_x4": {
+          "dtype": "int32",
+          "shape": [
+            2,
+            12
+          ]
+        },
+        "scale_x4": {
+          "dtype": "float64",
+          "shape": []
+        },
+        "y_q4_ref": {
+          "dtype": "float64",
+          "shape": [
+            2,
+            5
+          ]
+        },
+        "codes_w8": {
+          "dtype": "int32",
+          "shape": [
+            5,
+            12
+          ]
+        },
+        "scale_w8": {
+          "dtype": "float64",
+          "shape": [
+            5
+          ]
+        },
+        "codes_x8": {
+          "dtype": "int32",
+          "shape": [
+            2,
+            12
+          ]
+        },
+        "scale_x8": {
+          "dtype": "float64",
+          "shape": []
+        },
+        "y_q8_ref": {
+          "dtype": "float64",
+          "shape": [
+            2,
+            5
+          ]
+        }
+      }
+    },
+    "sparse_7x9": {
+      "file": "sparse_7x9.npz",
+      "payload_sha256": "2b0d1c65e05410c61fd0d3526b9da9e388be31f808cb64c2f8c055ed4bd5f195",
+      "arrays": {
+        "w": {
+          "dtype": "float64",
+          "shape": [
+            7,
+            9
+          ]
+        },
+        "x": {
+          "dtype": "float64",
+          "shape": [
+            2,
+            9
+          ]
+        },
+        "y_ref": {
+          "dtype": "float64",
+          "shape": [
+            2,
+            7
+          ]
+        },
+        "codes_w4": {
+          "dtype": "int32",
+          "shape": [
+            7,
+            9
+          ]
+        },
+        "scale_w4": {
+          "dtype": "float64",
+          "shape": [
+            7
+          ]
+        },
+        "codes_x4": {
+          "dtype": "int32",
+          "shape": [
+            2,
+            9
+          ]
+        },
+        "scale_x4": {
+          "dtype": "float64",
+          "shape": []
+        },
+        "y_q4_ref": {
+          "dtype": "float64",
+          "shape": [
+            2,
+            7
+          ]
+        },
+        "codes_w8": {
+          "dtype": "int32",
+          "shape": [
+            7,
+            9
+          ]
+        },
+        "scale_w8": {
+          "dtype": "float64",
+          "shape": [
+            7
+          ]
+        },
+        "codes_x8": {
+          "dtype": "int32",
+          "shape": [
+            2,
+            9
+          ]
+        },
+        "scale_x8": {
+          "dtype": "float64",
+          "shape": []
+        },
+        "y_q8_ref": {
+          "dtype": "float64",
+          "shape": [
+            2,
+            7
+          ]
+        }
+      }
+    },
+    "lowrank_8x6": {
+      "file": "lowrank_8x6.npz",
+      "payload_sha256": "c7c6a999dd31f7342dfd625ab369279d76c40fe67314966e1c659f3e9db67bc7",
+      "arrays": {
+        "w": {
+          "dtype": "float64",
+          "shape": [
+            8,
+            6
+          ]
+        },
+        "x": {
+          "dtype": "float64",
+          "shape": [
+            3,
+            6
+          ]
+        },
+        "y_ref": {
+          "dtype": "float64",
+          "shape": [
+            3,
+            8
+          ]
+        },
+        "codes_w4": {
+          "dtype": "int32",
+          "shape": [
+            8,
+            6
+          ]
+        },
+        "scale_w4": {
+          "dtype": "float64",
+          "shape": [
+            8
+          ]
+        },
+        "codes_x4": {
+          "dtype": "int32",
+          "shape": [
+            3,
+            6
+          ]
+        },
+        "scale_x4": {
+          "dtype": "float64",
+          "shape": []
+        },
+        "y_q4_ref": {
+          "dtype": "float64",
+          "shape": [
+            3,
+            8
+          ]
+        },
+        "codes_w8": {
+          "dtype": "int32",
+          "shape": [
+            8,
+            6
+          ]
+        },
+        "scale_w8": {
+          "dtype": "float64",
+          "shape": [
+            8
+          ]
+        },
+        "codes_x8": {
+          "dtype": "int32",
+          "shape": [
+            3,
+            6
+          ]
+        },
+        "scale_x8": {
+          "dtype": "float64",
+          "shape": []
+        },
+        "y_q8_ref": {
+          "dtype": "float64",
+          "shape": [
+            3,
+            8
+          ]
+        }
+      }
+    },
+    "orthogonal_6x6": {
+      "file": "orthogonal_6x6.npz",
+      "payload_sha256": "a54bf33ae64d183964135a658ecb17375b38ef183ddab52b091f32995c706d1b",
+      "arrays": {
+        "w": {
+          "dtype": "float64",
+          "shape": [
+            6,
+            6
+          ]
+        },
+        "x": {
+          "dtype": "float64",
+          "shape": [
+            2,
+            6
+          ]
+        },
+        "y_ref": {
+          "dtype": "float64",
+          "shape": [
+            2,
+            6
+          ]
+        },
+        "codes_w4": {
+          "dtype": "int32",
+          "shape": [
+            6,
+            6
+          ]
+        },
+        "scale_w4": {
+          "dtype": "float64",
+          "shape": [
+            6
+          ]
+        },
+        "codes_x4": {
+          "dtype": "int32",
+          "shape": [
+            2,
+            6
+          ]
+        },
+        "scale_x4": {
+          "dtype": "float64",
+          "shape": []
+        },
+        "y_q4_ref": {
+          "dtype": "float64",
+          "shape": [
+            2,
+            6
+          ]
+        },
+        "codes_w8": {
+          "dtype": "int32",
+          "shape": [
+            6,
+            6
+          ]
+        },
+        "scale_w8": {
+          "dtype": "float64",
+          "shape": [
+            6
+          ]
+        },
+        "codes_x8": {
+          "dtype": "int32",
+          "shape": [
+            2,
+            6
+          ]
+        },
+        "scale_x8": {
+          "dtype": "float64",
+          "shape": []
+        },
+        "y_q8_ref": {
+          "dtype": "float64",
+          "shape": [
+            2,
+            6
+          ]
+        }
+      }
+    },
+    "single_vector_4x5": {
+      "file": "single_vector_4x5.npz",
+      "payload_sha256": "81ee909e6cfad191584c231a55d52a3560e2ca45201364c4908c89290c5a1fd2",
+      "arrays": {
+        "w": {
+          "dtype": "float64",
+          "shape": [
+            4,
+            5
+          ]
+        },
+        "x": {
+          "dtype": "float64",
+          "shape": [
+            5
+          ]
+        },
+        "y_ref": {
+          "dtype": "float64",
+          "shape": [
+            1,
+            4
+          ]
+        },
+        "codes_w4": {
+          "dtype": "int32",
+          "shape": [
+            4,
+            5
+          ]
+        },
+        "scale_w4": {
+          "dtype": "float64",
+          "shape": [
+            4
+          ]
+        },
+        "codes_x4": {
+          "dtype": "int32",
+          "shape": [
+            1,
+            5
+          ]
+        },
+        "scale_x4": {
+          "dtype": "float64",
+          "shape": []
+        },
+        "y_q4_ref": {
+          "dtype": "float64",
+          "shape": [
+            1,
+            4
+          ]
+        },
+        "codes_w8": {
+          "dtype": "int32",
+          "shape": [
+            4,
+            5
+          ]
+        },
+        "scale_w8": {
+          "dtype": "float64",
+          "shape": [
+            4
+          ]
+        },
+        "codes_x8": {
+          "dtype": "int32",
+          "shape": [
+            1,
+            5
+          ]
+        },
+        "scale_x8": {
+          "dtype": "float64",
+          "shape": []
+        },
+        "y_q8_ref": {
+          "dtype": "float64",
+          "shape": [
+            1,
+            4
+          ]
+        }
+      }
+    },
+    "all_zero_4x4": {
+      "file": "all_zero_4x4.npz",
+      "payload_sha256": "81753cb43d1e9317cfa38dda45c81f057e6f63f5ffac173b3604bf5d6dbc97d2",
+      "arrays": {
+        "w": {
+          "dtype": "float64",
+          "shape": [
+            4,
+            4
+          ]
+        },
+        "x": {
+          "dtype": "float64",
+          "shape": [
+            2,
+            4
+          ]
+        },
+        "y_ref": {
+          "dtype": "float64",
+          "shape": [
+            2,
+            4
+          ]
+        },
+        "codes_w4": {
+          "dtype": "int32",
+          "shape": [
+            4,
+            4
+          ]
+        },
+        "scale_w4": {
+          "dtype": "float64",
+          "shape": [
+            4
+          ]
+        },
+        "codes_x4": {
+          "dtype": "int32",
+          "shape": [
+            2,
+            4
+          ]
+        },
+        "scale_x4": {
+          "dtype": "float64",
+          "shape": []
+        },
+        "y_q4_ref": {
+          "dtype": "float64",
+          "shape": [
+            2,
+            4
+          ]
+        },
+        "codes_w8": {
+          "dtype": "int32",
+          "shape": [
+            4,
+            4
+          ]
+        },
+        "scale_w8": {
+          "dtype": "float64",
+          "shape": [
+            4
+          ]
+        },
+        "codes_x8": {
+          "dtype": "int32",
+          "shape": [
+            2,
+            4
+          ]
+        },
+        "scale_x8": {
+          "dtype": "float64",
+          "shape": []
+        },
+        "y_q8_ref": {
+          "dtype": "float64",
+          "shape": [
+            2,
+            4
+          ]
+        }
+      }
+    },
+    "quant_boundary_3x8": {
+      "file": "quant_boundary_3x8.npz",
+      "payload_sha256": "d8ae449588a22c58933ff74bafffb3eb8a8d79d23e98699adc5e228ea783d14f",
+      "arrays": {
+        "w": {
+          "dtype": "float64",
+          "shape": [
+            3,
+            8
+          ]
+        },
+        "x": {
+          "dtype": "float64",
+          "shape": [
+            1,
+            8
+          ]
+        },
+        "y_ref": {
+          "dtype": "float64",
+          "shape": [
+            1,
+            3
+          ]
+        },
+        "codes_w4": {
+          "dtype": "int32",
+          "shape": [
+            3,
+            8
+          ]
+        },
+        "scale_w4": {
+          "dtype": "float64",
+          "shape": [
+            3
+          ]
+        },
+        "codes_x4": {
+          "dtype": "int32",
+          "shape": [
+            1,
+            8
+          ]
+        },
+        "scale_x4": {
+          "dtype": "float64",
+          "shape": []
+        },
+        "y_q4_ref": {
+          "dtype": "float64",
+          "shape": [
+            1,
+            3
+          ]
+        },
+        "codes_w8": {
+          "dtype": "int32",
+          "shape": [
+            3,
+            8
+          ]
+        },
+        "scale_w8": {
+          "dtype": "float64",
+          "shape": [
+            3
+          ]
+        },
+        "codes_x8": {
+          "dtype": "int32",
+          "shape": [
+            1,
+            8
+          ]
+        },
+        "scale_x8": {
+          "dtype": "float64",
+          "shape": []
+        },
+        "y_q8_ref": {
+          "dtype": "float64",
+          "shape": [
+            1,
+            3
+          ]
+        }
+      }
+    },
+    "prime_13x17": {
+      "file": "prime_13x17.npz",
+      "payload_sha256": "500356ccc5e8b3ed8da2d31783a8a622aba3c142ba5e9b4b004960309fbbce2b",
+      "arrays": {
+        "w": {
+          "dtype": "float64",
+          "shape": [
+            13,
+            17
+          ]
+        },
+        "x": {
+          "dtype": "float64",
+          "shape": [
+            5,
+            17
+          ]
+        },
+        "y_ref": {
+          "dtype": "float64",
+          "shape": [
+            5,
+            13
+          ]
+        },
+        "codes_w4": {
+          "dtype": "int32",
+          "shape": [
+            13,
+            17
+          ]
+        },
+        "scale_w4": {
+          "dtype": "float64",
+          "shape": [
+            13
+          ]
+        },
+        "codes_x4": {
+          "dtype": "int32",
+          "shape": [
+            5,
+            17
+          ]
+        },
+        "scale_x4": {
+          "dtype": "float64",
+          "shape": []
+        },
+        "y_q4_ref": {
+          "dtype": "float64",
+          "shape": [
+            5,
+            13
+          ]
+        },
+        "codes_w8": {
+          "dtype": "int32",
+          "shape": [
+            13,
+            17
+          ]
+        },
+        "scale_w8": {
+          "dtype": "float64",
+          "shape": [
+            13
+          ]
+        },
+        "codes_x8": {
+          "dtype": "int32",
+          "shape": [
+            5,
+            17
+          ]
+        },
+        "scale_x8": {
+          "dtype": "float64",
+          "shape": []
+        },
+        "y_q8_ref": {
+          "dtype": "float64",
+          "shape": [
+            5,
+            13
+          ]
+        }
+      }
+    }
+  }
+}

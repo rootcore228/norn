@@ -1,0 +1,14 @@
+* text=auto
+*.sv text
+*.py text
+*.md text
+*.json text
+*.sh text
+*.npz binary
+*.safetensors binary
+*.zip binary
+*.png binary
+
+04_EVIDENCE/phase2/spice_sweep.json -diff linguist-generated
+NORN_ENGINEERING/NORN_NEXT_COPY/ linguist-vendored
+99_OLD_K8/ linguist-vendored

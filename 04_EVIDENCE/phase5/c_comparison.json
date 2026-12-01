@@ -1,0 +1,276 @@
+{
+  "shape": "llama-7b",
+  "batch": 1,
+  "boundary_inside": [
+    "NVM weight storage and its read energy",
+    "analog array conduction, wordline and bitline drive",
+    "DAC and ADC conversion (dynamic) and converter static bias",
+    "digital accumulation, int4 multiply, FP32 elementwise/softmax control",
+    "SRAM read/write for on-chip activations and any on-chip KV cache",
+    "DRAM read energy for KV traffic when the cache does not fit on chip",
+    "clock tree (fraction of clocked logic energy)",
+    "die leakage on the whole die area, converters included as area",
+    "NoC and inter-die serdes movement"
+  ],
+  "boundary_outside": [
+    "host CPU/GPU, PCIe, and any off-package link",
+    "DRAM refresh beyond the assumed fraction",
+    "voltage regulation and power delivery loss",
+    "cooling and thermal management",
+    "weight programming (one-time, not per token)",
+    "yield, test, and packaging cost",
+    "the energy of producing the model or the training run"
+  ],
+  "by_ctx": {
+    "128": {
+      "phase4_point": {
+        "multibit_own": 1.960908408771233,
+        "multibit_gated": 1.2015016410398265,
+        "multibit_ungated": 0.7805295574158683,
+        "bitserial_own": 1.9332523560951316,
+        "bitserial_gated": 1.1910615827872229
+      },
+      "realistic": {
+        "multibit_own": 1.9637730697872844,
+        "multibit_gated": 1.2048872404191766,
+        "multibit_ungated": 0.78331729113305,
+        "bitserial_own": 1.9360977536616208,
+        "bitserial_gated": 1.1944117471863556
+      }
+    },
+    "256": {
+      "phase4_point": {
+        "multibit_own": 1.9815085970093689,
+        "multibit_gated": 1.190831062418654,
+        "multibit_ungated": 0.7878453859788527,
+        "bitserial_own": 1.9544734363631124,
+        "bitserial_gated": 1.1810133976139687
+      },
+      "realistic": {
+        "multibit_own": 1.9841529706522754,
+        "multibit_gated": 1.1940572871317574,
+        "multibit_ungated": 0.7905329765853806,
+        "bitserial_own": 1.957100845478092,
+        "bitserial_gated": 1.184206619184607
+      }
+    },
+    "512": {
+      "phase4_point": {
+        "multibit_own": 2.0186409269483363,
+        "multibit_gated": 1.1724621852757604,
+        "multibit_ungated": 0.8010921265361775,
+        "bitserial_own": 1.9927914790369166,
+        "bitserial_gated": 1.1636948363299295
+      },
+      "realistic": {
+        "multibit_own": 2.020892051702189,
+        "multibit_gated": 1.1754101891692734,
+        "multibit_ungated": 0.8035992933527522,
+        "bitserial_own": 1.9950293434242035,
+        "bitserial_gated": 1.1666139261847814
+      }
+    },
+    "1024": {
+      "phase4_point": {
+        "multibit_own": 2.079688530137524,
+        "multibit_gated": 1.144355871620341,
+        "multibit_ungated": 0.823132443231654,
+        "bitserial_own": 2.0559911308331347,
+        "bitserial_gated": 1.1371438394014055
+      },
+      "realistic": {
+        "multibit_own": 2.0813026632229406,
+        "multibit_gated": 1.146868686960931,
+        "multibit_ungated": 0.825342003640846,
+        "bitserial_own": 2.057596929447856,
+        "bitserial_gated": 1.1396337151386546
+      }
+    },
+    "1526": {
+      "phase4_point": {
+        "multibit_own": 1.4622623680577842,
+        "multibit_gated": 1.095036062034031,
+        "multibit_ungated": 0.7918767716717594,
+        "bitserial_own": 1.450213483038571,
+        "bitserial_gated": 1.088265063387579
+      },
+      "realistic": {
+        "multibit_own": 1.245487561249458,
+        "multibit_gated": 1.058452117154051,
+        "multibit_ungated": 0.861284366430466,
+        "bitserial_own": 1.2400440004948052,
+        "bitserial_gated": 1.0545181398043137
+      }
+    },
+    "2048": {
+      "phase4_point": {
+        "multibit_own": 1.382784780024185,
+        "multibit_gated": 1.0706115898781907,
+        "multibit_ungated": 0.7964980322310288,
+        "bitserial_own": 1.3728672898541792,
+        "bitserial_gated": 1.0646568850595712
+      },
+      "realistic": {
+        "multibit_own": 1.1885488736748662,
+        "multibit_gated": 1.040348540412397,
+        "multibit_ungated": 0.8741835385168141,
+        "bitserial_own": 1.1843575958712824,
+        "bitserial_gated": 1.0371359076373308
+      }
+    },
+    "4096": {
+      "phase4_point": {
+        "multibit_own": 1.2034827639775374,
+        "multibit_gated": 1.0089262302911388,
+        "multibit_ungated": 0.8094464558853773,
+        "bitserial_own": 1.197760525385381,
+        "bitserial_gated": 1.0049014795408602
+      },
+      "realistic": {
+        "multibit_own": 1.0862571712242535,
+        "multibit_gated": 1.0049427586043291,
+        "multibit_ungated": 0.90201055095739,
+        "bitserial_own": 1.0840780567896338,
+        "bitserial_gated": 1.0030773988722275
+      }
+    },
+    "8192": {
+      "phase4_point": {
+        "multibit_own": 1.062092217031578,
+        "multibit_gated": 0.9525782459024136,
+        "multibit_ungated": 0.8231855306702119,
+        "bitserial_own": 1.0590757024316175,
+        "bitserial_gated": 0.9501510238971276
+      },
+      "realistic": {
+        "multibit_own": 1.0239145609874962,
+        "multibit_gated": 0.9813161082025728,
+        "multibit_ungated": 0.9227915032818795,
+        "bitserial_own": 1.0228115653179988,
+        "bitserial_gated": 0.9803029350134507
+      }
+    }
+  },
+  "points": {
+    "realistic": {
+      "label": "realistic",
+      "adc_bits": 6,
+      "dac_bits": 6,
+      "weight_bits": 4,
+      "act_bits": 6,
+      "kv_bits": 4,
+      "fom_adc": 5e-14,
+      "fom_dac": 5e-15,
+      "plane_adc_bits": 4,
+      "charge_reuse": false,
+      "tile_rows": 512,
+      "tile_cols": 512,
+      "adc_share": 32,
+      "devices_per_weight": 2,
+      "converter_static_w": 5e-05,
+      "converter_area_um2": 1000.0,
+      "leakage_density": 0.05,
+      "powered_fraction": 1.0,
+      "nvm_read_multiple": 2.0,
+      "nvm_bw": 2000000000000.0,
+      "peak_macs": 50000000000000.0,
+      "sram_budget": 200000000.0,
+      "clock_hz": 1000000000.0,
+      "dram_bit": 2e-11,
+      "sram_mm2_per_mb": 1.0,
+      "clock_tree_fraction": 0.15,
+      "dram_refresh_fraction": 0.05,
+      "charge_conversion_to_array": false
+    },
+    "optimistic": {
+      "label": "optimistic",
+      "adc_bits": 6,
+      "dac_bits": 6,
+      "weight_bits": 4,
+      "act_bits": 6,
+      "kv_bits": 4,
+      "fom_adc": 1e-14,
+      "fom_dac": 2e-15,
+      "plane_adc_bits": 5,
+      "charge_reuse": false,
+      "tile_rows": 512,
+      "tile_cols": 512,
+      "adc_share": 64,
+      "devices_per_weight": 2,
+      "converter_static_w": 5e-05,
+      "converter_area_um2": 1000.0,
+      "leakage_density": 0.01,
+      "powered_fraction": 1.0,
+      "nvm_read_multiple": 1.0,
+      "nvm_bw": 2000000000000.0,
+      "peak_macs": 50000000000000.0,
+      "sram_budget": 200000000.0,
+      "clock_hz": 2000000000.0,
+      "dram_bit": 2e-11,
+      "sram_mm2_per_mb": 1.0,
+      "clock_tree_fraction": 0.15,
+      "dram_refresh_fraction": 0.05,
+      "charge_conversion_to_array": false
+    },
+    "pessimistic": {
+      "label": "pessimistic",
+      "adc_bits": 6,
+      "dac_bits": 6,
+      "weight_bits": 4,
+      "act_bits": 6,
+      "kv_bits": 4,
+      "fom_adc": 1e-13,
+      "fom_dac": 2e-14,
+      "plane_adc_bits": 3,
+      "charge_reuse": false,
+      "tile_rows": 128,
+      "tile_cols": 128,
+      "adc_share": 1,
+      "devices_per_weight": 2,
+      "converter_static_w": 5e-05,
+      "converter_area_um2": 1000.0,
+      "leakage_density": 0.2,
+      "powered_fraction": 1.0,
+      "nvm_read_multiple": 10.0,
+      "nvm_bw": 2000000000000.0,
+      "peak_macs": 50000000000000.0,
+      "sram_budget": 200000000.0,
+      "clock_hz": 500000000.0,
+      "dram_bit": 2e-11,
+      "sram_mm2_per_mb": 1.0,
+      "clock_tree_fraction": 0.15,
+      "dram_refresh_fraction": 0.05,
+      "charge_conversion_to_array": false
+    },
+    "phase4_point": {
+      "label": "phase4-equivalent",
+      "adc_bits": 6,
+      "dac_bits": 6,
+      "weight_bits": 4,
+      "act_bits": 6,
+      "kv_bits": 4,
+      "fom_adc": 5e-14,
+      "fom_dac": 5e-15,
+      "plane_adc_bits": 4,
+      "charge_reuse": false,
+      "tile_rows": 512,
+      "tile_cols": 512,
+      "adc_share": 32,
+      "devices_per_weight": 2,
+      "converter_static_w": 5e-05,
+      "converter_area_um2": 1000.0,
+      "leakage_density": 0.05,
+      "powered_fraction": 1.0,
+      "nvm_read_multiple": 2.0,
+      "nvm_bw": 2000000000000.0,
+      "peak_macs": 50000000000000.0,
+      "sram_budget": 200000000.0,
+      "clock_hz": 1000000000.0,
+      "dram_bit": 5e-12,
+      "sram_mm2_per_mb": 1.0,
+      "clock_tree_fraction": 0.0,
+      "dram_refresh_fraction": 0.0,
+      "charge_conversion_to_array": false
+    }
+  }
+}

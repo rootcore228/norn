@@ -1,0 +1,9 @@
+{
+  "experiment": "spice_power_balance",
+  "provenance": "simulated",
+  "p_delivered_w": 9.542914007980524e-06,
+  "p_devices_w": 9.504407716818858e-06,
+  "p_wires_w": 3.8506291160731785e-08,
+  "p_tia_w": 1.2040511819702151e-18,
+  "relative_imbalance": 2.822580995716855e-14
+}

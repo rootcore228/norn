@@ -1,0 +1,35 @@
+========================================================================
+phase-2 agent C: perplexity of the trained tiny transformer
+========================================================================
+[runtime] reference prepared in 0.01s
+[runtime] digital prepared in 0.07s
+[runtime] analog prepared in 402.0s (29 layers programmed; program-and-verify + characterisation solves are not counted in BackendStats, which tracks inference only)
+[runtime] hybrid prepared in 0.0s
+[runtime] total prepare 408.3s
+
+eval corpus: 256 tokens, sha 5f542d7651d882e5, byte range 4309783-4310465
+
+[1/4] reference (float64 oracle), full window
+    PPL 67.758 over 255 predictions, 0.12s
+
+[2/4] digital (INT8 weights x INT8 activations), full window
+    PPL 86.809 (0.56s), top1 agreement 0.5508
+
+[3/4] analog (default config, 16x16 tiles), first 32 tokens
+    72 s/token measured; this is the only tractable scope
+    PPL 175.316 (2166.39s, 131072 solves)
+
+[4/4] hybrid (accuracy policy: FFN analog, attention+lm_head digital), first 32 tokens
+    PPL 151.915 (1259.85s, 73728 analog solves)
+
+recomputing reference and digital on the common 32-token prefix
+
+========================================================================
+backend     tokens        PPL    x ref   PPL>warm    x ref   s/token
+reference       32    116.041    1.000    135.895    1.000      0.00
+digital         32    136.067    1.173    160.609    1.182      0.00
+analog          32    175.316    2.587    183.183    1.348     67.70
+hybrid          32    151.915    2.242    172.494    1.269     39.37
+
+wrote /home/meth/norn/experiments/phase2/c/raw_data/c_perplexity.json
+WARNING: /home/meth/norn/experiments/phase2/c/raw_data/perplexity.json now holds 'analog_perplexity_injected', not agent C's measurement

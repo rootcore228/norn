@@ -1,0 +1,52 @@
+$ /home/meth/norn/py /home/meth/norn/experiments/a4/run_multichip.py
+
+--- stdout ---
+== launch-bound model (1.6 M params)
+
+== compute-bound model (100 M params)
+ chip  strategy  link        lat/token(us)  tok/s   E/token(uJ)  comm%  allreduce(B)
+    1  tensor    on_die              23.48   42591       26.686    0.0           0
+    2  tensor    on_die              15.48   64618       26.687    0.0     884,736
+    4  tensor    on_die              12.48   80117       26.689    0.0   2,654,208
+    8  tensor    on_die              12.89   77562       26.696    0.0   6,193,152
+   12  tensor    on_die              14.80   67561       26.703    0.1   9,732,096
+    1  layer     on_die              23.48   42591       26.686    0.0           0
+    2  layer     on_die              24.04   41603       26.687    0.0           0
+    4  layer     on_die              24.38   41019       26.688    0.0           0
+    8  layer     on_die              24.72   40452       26.689    0.0           0
+   12  layer     on_die              24.63   40604       26.689    0.0           0
+    1  batch     on_die              23.48   42591       26.686    0.0           0
+    2  batch     on_die              23.48   42591       26.686    0.0           0
+    4  batch     on_die              23.48   42591       26.686    0.0           0
+    8  batch     on_die              23.48   42591       26.686    0.0           0
+   12  batch     on_die              23.48   42591       26.686    0.0           0
+    1  tensor    package             23.48   42591       26.686    0.0           0
+    2  tensor    package             18.04   55425       29.242    8.7     884,736
+    4  tensor    package             21.15   47274       38.188   30.1   2,654,208
+    8  tensor    package             34.37   29098       57.996   54.0   6,193,152
+   12  tensor    package             49.14   20351       78.230   65.9   9,732,096
+    1  layer     package             23.48   42591       26.686    0.0           0
+    2  layer     package             27.37   36535       32.437   17.7           0
+    4  layer     package             29.32   34110       35.312   24.4           0
+    8  layer     package             31.26   31987       38.188   30.1           0
+   12  layer     package             30.61   32665       37.229   28.3           0
+    1  batch     package             23.48   42591       26.686    0.0           0
+    2  batch     package             23.48   42591       26.686    0.0           0
+    4  batch     package             23.48   42591       26.686    0.0           0
+    8  batch     package             23.48   42591       26.686    0.0           0
+   12  batch     package             23.48   42591       26.686    0.0           0
+
+ contention at 8 chips (tensor, on-die):
+   u0.0  lat/token    12.89 us  E/token   26.696 uJ
+   u0.2  lat/token    13.89 us  E/token   26.696 uJ
+   u0.4  lat/token    15.56 us  E/token   26.696 uJ
+   u0.6  lat/token    18.90 us  E/token   26.696 uJ
+   u0.8  lat/token    28.92 us  E/token   26.696 uJ
+
+results -> /home/meth/norn/experiments/a4/raw_data/multichip.json
+
+On the 100 M parameter compute-bound model, tensor-parallel decode peaks at 80117 tok/s on 4 chips on-die, versus 42591 tok/s on one chip (1.82x at 8, 1.59x at 12). 8-12 chips therefore do NOT pay: past 4 chips the all-reduce volume keeps growing while the per-chip MAC count shrinks, so latency rises again. Energy per token is flat on-die (all-reduce at 12 chips is only 0.1% of the total) but rises sharply over package SerDes (78.2 uJ at 12 chips vs 26.7 uJ at 1), where the peak throughput moves to 2 chips. The launch-bound 1.6 M model scales negatively (0.73x at 12 chips): small models cannot be scaled out at all because per-layer launch overhead dominates.
+figure -> /home/meth/norn/experiments/a4/raw_data/multichip.png
+
+--- stderr ---
+

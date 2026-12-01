@@ -1,0 +1,232 @@
+{
+  "experiment": "phase5_gate3_equal_converter_recheck",
+  "provenance": "SIMULATED from ESTIMATED/ASSUMED constants; no measured energy",
+  "method": "re-cost from components; conversion COUNT recovered as adc_j / e_adc_per_conv_j so the count is invariant to width",
+  "rows": [
+    {
+      "model": "qwen-0.5b",
+      "ctx": 2048,
+      "arms": {
+        "analog_multibit": {
+          "as_shipped": {
+            "total_ratio": 2.3666341337755656,
+            "converter_bits": 6
+          },
+          "equal_6bit": {
+            "total_ratio": 2.3666341337755656,
+            "dynamic_ratio": 2.5068932195555536,
+            "converter_area_mm2": 23.04,
+            "converter_static_w": 1.1520000000000001,
+            "e_adc_per_conv_j": 3.2e-12,
+            "area_mm2": 48.2979274752,
+            "total_w": 2.4148963737600004
+          },
+          "base_total_j": 0.0009475703226753163,
+          "hybrid_total_j_equal": 0.00040038733032368956
+        },
+        "analog_bitserial": {
+          "as_shipped": {
+            "total_ratio": 2.56137168178057,
+            "converter_bits": 4
+          },
+          "equal_6bit": {
+            "total_ratio": 2.2574483501509777,
+            "dynamic_ratio": 2.350398940205207,
+            "converter_area_mm2": 23.04,
+            "converter_static_w": 1.1520000000000001,
+            "e_adc_per_conv_j": 3.2e-12,
+            "area_mm2": 48.297927475200005,
+            "total_w": 2.4148963737600004
+          },
+          "base_total_j": 0.0009475703226753163,
+          "hybrid_total_j_equal": 0.00041975282518067045
+        }
+      }
+    },
+    {
+      "model": "llama-1.3b",
+      "ctx": 2048,
+      "arms": {
+        "analog_multibit": {
+          "as_shipped": {
+            "total_ratio": 2.3004715979837296,
+            "converter_bits": 6
+          },
+          "equal_6bit": {
+            "total_ratio": 2.3004715979837296,
+            "dynamic_ratio": 2.3799753269479704,
+            "converter_area_mm2": 50.687999999999995,
+            "converter_static_w": 2.5344,
+            "e_adc_per_conv_j": 3.2e-12,
+            "area_mm2": 190.07482675199998,
+            "total_w": 9.5037413376
+          },
+          "base_total_j": 0.004605857602697111,
+          "hybrid_total_j_equal": 0.002002136260553688
+        },
+        "analog_bitserial": {
+          "as_shipped": {
+            "total_ratio": 2.5740642863530576,
+            "converter_bits": 4
+          },
+          "equal_6bit": {
+            "total_ratio": 2.252539108161674,
+            "dynamic_ratio": 2.2653405324122793,
+            "converter_area_mm2": 50.687999999999995,
+            "converter_static_w": 2.5344,
+            "e_adc_per_conv_j": 3.2e-12,
+            "area_mm2": 190.074826752,
+            "total_w": 9.503741337600001
+          },
+          "base_total_j": 0.004605857602697111,
+          "hybrid_total_j_equal": 0.0020447403492390463
+        }
+      }
+    },
+    {
+      "model": "llama-7b",
+      "ctx": 2048,
+      "arms": {
+        "analog_multibit": {
+          "as_shipped": {
+            "total_ratio": 1.3828882328121201,
+            "converter_bits": 6
+          },
+          "equal_6bit": {
+            "total_ratio": 1.3828882328121201,
+            "dynamic_ratio": 1.4280521807127138,
+            "converter_area_mm2": 270.336,
+            "converter_static_w": 13.5168,
+            "e_adc_per_conv_j": 3.2e-12,
+            "area_mm2": 447.67288934400005,
+            "total_w": 22.3836444672
+          },
+          "base_total_j": 0.045501647303229836,
+          "hybrid_total_j_equal": 0.032903344047336115
+        },
+        "analog_bitserial": {
+          "as_shipped": {
+            "total_ratio": 1.856457485249122,
+            "converter_bits": 4
+          },
+          "equal_6bit": {
+            "total_ratio": 1.3734038683255962,
+            "dynamic_ratio": 1.405473696063505,
+            "converter_area_mm2": 270.336,
+            "converter_static_w": 13.5168,
+            "e_adc_per_conv_j": 3.2e-12,
+            "area_mm2": 447.67288934400005,
+            "total_w": 22.3836444672
+          },
+          "base_total_j": 0.045501647303229836,
+          "hybrid_total_j_equal": 0.03313056585365802
+        }
+      }
+    },
+    {
+      "model": "llama-13b",
+      "ctx": 2048,
+      "arms": {
+        "analog_multibit": {
+          "as_shipped": {
+            "total_ratio": 1.4462593558166865,
+            "converter_bits": 6
+          },
+          "equal_6bit": {
+            "total_ratio": 1.4462593558166865,
+            "dynamic_ratio": 1.5109023472951837,
+            "converter_area_mm2": 518.4,
+            "converter_static_w": 25.92,
+            "e_adc_per_conv_j": 3.2e-12,
+            "area_mm2": 853.6272691199999,
+            "total_w": 42.681363456
+          },
+          "base_total_j": 0.1267822273091076,
+          "hybrid_total_j_equal": 0.0876621657099083
+        },
+        "analog_bitserial": {
+          "as_shipped": {
+            "total_ratio": 2.1663027586542825,
+            "converter_bits": 4
+          },
+          "equal_6bit": {
+            "total_ratio": 1.4391062970167317,
+            "dynamic_ratio": 1.4831164271694246,
+            "converter_area_mm2": 518.4,
+            "converter_static_w": 25.92,
+            "e_adc_per_conv_j": 3.2e-12,
+            "area_mm2": 853.62726912,
+            "total_w": 42.68136345600001
+          },
+          "base_total_j": 0.1267822273091076,
+          "hybrid_total_j_equal": 0.08809788934419038
+        }
+      }
+    },
+    {
+      "model": "l3-100b",
+      "ctx": 2048,
+      "arms": {
+        "analog_multibit": {
+          "as_shipped": {
+            "total_ratio": 2.800264523696961,
+            "converter_bits": 6
+          },
+          "equal_6bit": {
+            "total_ratio": 2.800264523696961,
+            "dynamic_ratio": 3.9557765327891565,
+            "converter_area_mm2": 4902.911999999999,
+            "converter_static_w": 245.1456,
+            "e_adc_per_conv_j": 3.2e-12,
+            "area_mm2": 7151.3760718848,
+            "total_w": 357.56880359424
+          },
+          "base_total_j": 4.917752066624394,
+          "hybrid_total_j_equal": 1.7561741131983797
+        },
+        "analog_bitserial": {
+          "as_shipped": {
+            "total_ratio": 5.623025204238801,
+            "converter_bits": 4
+          },
+          "equal_6bit": {
+            "total_ratio": 2.793708903213789,
+            "dynamic_ratio": 3.568944017127908,
+            "converter_area_mm2": 4902.911999999999,
+            "converter_static_w": 245.1456,
+            "e_adc_per_conv_j": 3.2e-12,
+            "area_mm2": 7151.3760718848,
+            "total_w": 357.56880359424
+          },
+          "base_total_j": 4.917752066624394,
+          "hybrid_total_j_equal": 1.7602950905039452
+        }
+      }
+    }
+  ],
+  "crosscheck_vs_phase4": {
+    "path": "/home/meth/norn_chip/phase4/raw_data/coord_gate3_equal.json",
+    "note": "agreement to 5e-3 in total ratio is expected; a large gap means one of the two re-derivations is wrong",
+    "mine": {
+      "qwen-0.5b": 2.2574483501509777,
+      "llama-1.3b": 2.252539108161674,
+      "llama-7b": 1.3734038683255962,
+      "llama-13b": 1.4391062970167317,
+      "l3-100b": 2.793708903213789
+    },
+    "theirs": {
+      "qwen-0.5b": 2.2574483501509777,
+      "llama-1.3b": 2.2525391081616744,
+      "llama-7b": 1.3734038683255962,
+      "llama-13b": 1.4391062970167319,
+      "l3-100b": 2.793708903213789
+    },
+    "agree": {
+      "qwen-0.5b": 0.0,
+      "llama-1.3b": 0.0,
+      "llama-7b": 0.0,
+      "llama-13b": 0.0,
+      "l3-100b": 0.0
+    }
+  }
+}

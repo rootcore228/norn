@@ -1,0 +1,30 @@
+{
+  "seed": 20261113,
+  "bits": [
+    4,
+    8
+  ],
+  "scale_modes": [
+    "per_tensor",
+    "per_channel"
+  ],
+  "tile_sizes": [
+    32,
+    64,
+    128
+  ],
+  "k_values": [
+    256,
+    768,
+    1000,
+    1024,
+    4096
+  ],
+  "n": 768,
+  "batch": 8,
+  "clock_hz": 1000000000.0,
+  "n_pes": 4,
+  "output_sigma": 4.0,
+  "weight_distribution": "orthogonal",
+  "tile_cols": null
+}

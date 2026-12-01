@@ -1,0 +1,32 @@
+$ /home/meth/norn/py /home/meth/norn/experiments/a4/run_generate.py
+
+--- stdout ---
+[1/4] reference backend (float64 oracle, full model)
+  'To be or not to' -> ' the whale casteep\nDY:\nmirs.\n\nOTHE:\ngoo, as to the hundred practing;\nI have been seen with the _VI have been\ninur, and a hote, and\nL'
+  'The king said unto' -> " some\nAnd bandench of the bones,\nthe ship;\nto. HENRY YORK:\nof\nthe whales, and his band's; when they was\non,\nof in the dying by my lord. I can know to them,"
+  'It was the best of times' -> '; and\nands the time, if is\nhept and all a great\nAnd,\nWICKOural of his filler,\nma, that we have very bript with it;\niteries, the rocks.”\r\n\r\n“'
+[2/4] digital backend (full model)
+  'To be or not to' -> ' the first secky is\nDY:\ngar\r\nlin, to his\nHONKa, we had alices and seven.\nInding round at him, with my deed the wooks, in that the\nfleminc'
+  'The king said unto' -> ' such\nthe friels that,-whon, I knew of a good, that she seemed,\ngood\non’stay; and the pinary. When thou bating,\nAnd now, and his eyes\r\nt him. It has been for the'
+  'It was the best of times' -> ' to have. Gen and his\nWithout, captains which\r\nwith “Prorous\nt him to him to his fine,\nga, with their wrencendes of her.\r\ns, then\ngood and the\r\nat of one'
+[3/4] probing sub-backends against the float64 oracle
+  digital_single_tile: rel_err=0.01634 (0.001s/call)
+  digital_multi_tile: rel_err=0.01577 (0.001s/call)
+  digital_realistic_layer: rel_err=0.01511 (0.001s/call)
+  analog_single_tile: rel_err=0.2342 (0.032s/call)
+  analog_multi_tile: rel_err=0.1846 (0.063s/call)
+  analog_realistic_layer: rel_err=0.2415 (3.089s/call)
+[4/4] hybrid placement with digital sub-backends (full model)
+  'To be or not to' -> '-the spoted up\nChamark. er,\nDYCR'
+  hybrid with the real analog backend (reduced model: 1 layer, d_model=32)
+  'To be or not to' -> ' to to to to to to'
+  'To be or not to' -> ' theisisisisis'
+
+results -> /home/meth/norn/experiments/a4/raw_data/generate.json
+  reference              ok
+  digital                ok
+  hybrid_digital_only    ok
+  hybrid                 ok
+
+--- stderr ---
+

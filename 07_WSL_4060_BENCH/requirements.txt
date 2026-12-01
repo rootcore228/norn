@@ -1,0 +1,16 @@
+# 07_WSL_4060_BENCH — requirements
+#
+# Installed by run_bench.sh, which creates the venv for you:
+#   ./run_bench.sh setup
+#
+# torch is NOT pinned here: `run_bench.sh` installs the CUDA build that matches
+# the installed driver first, and only then installs this file. Pinning `torch`
+# here would silently replace the CUDA wheel with a CPU one on a fresh resolve.
+numpy>=1.26,<3
+transformers>=4.44
+accelerate>=0.33
+nvidia-ml-py>=12.0
+safetensors>=0.4
+pynvml>=11.5
+psutil>=5.9
+datasets>=2.19

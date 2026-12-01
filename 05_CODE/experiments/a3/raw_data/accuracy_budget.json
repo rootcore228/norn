@@ -1,0 +1,6474 @@
+{
+ "script": "experiments/a3/run_accuracy_budget.py",
+ "fingerprint": {
+  "python": "3.13.15",
+  "numpy": "2.5.4",
+  "machine": "x86_64",
+  "host": "meth"
+ },
+ "seeds": 3,
+ "shapes": [
+  [
+   16,
+   16
+  ],
+  [
+   17,
+   16
+  ],
+  [
+   32,
+   16
+  ],
+  [
+   33,
+   32
+  ],
+  [
+   64,
+   32
+  ],
+  [
+   128,
+   64
+  ]
+ ],
+ "configs": {
+  "default_4bw_4ba_6badc_lv32": {},
+  "wide_acts_4bw_8ba_6badc": {
+   "act_bits": 8
+  },
+  "wide_weights_8bw_8ba_6badc": {
+   "weight_bits": 8,
+   "act_bits": 8,
+   "device_levels": 256
+  },
+  "wide_both_10badc": {
+   "weight_bits": 8,
+   "act_bits": 8,
+   "adc_bits": 10,
+   "device_levels": 256
+  },
+  "device_16_levels": {
+   "device_levels": 16
+  },
+  "device_64_levels": {
+   "device_levels": 64
+  },
+  "device_256_levels": {
+   "device_levels": 256
+  },
+  "no_variation": {
+   "sigma_rel": 0.0
+  },
+  "no_calibration": {
+   "calibrate": false,
+   "verify_iterations": 0
+  },
+  "no_ir_drop": {
+   "mode": "ideal"
+  },
+  "adc_8b": {
+   "adc_bits": 8
+  },
+  "adc_10b": {
+   "adc_bits": 10
+  },
+  "worstcase_adc_sizing": {
+   "adc_sizing": "worst_case"
+  }
+ },
+ "rows": [
+  {
+   "K": 16,
+   "N": 16,
+   "seed": 0,
+   "sqnr_db": 14.8965580829786,
+   "cosine": 0.9846168710146164,
+   "rmse": 0.17786582364627604,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 1.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.0,
+   "i_fs_a": 2.135994502606006e-06,
+   "v_fs_v": 0.021359945026060062,
+   "energy_pj_per_mac": 0.2100489558642789,
+   "energy_by_component_j": {
+    "adc": 5.12e-11,
+    "tia": 1.2800000000000002e-12,
+    "dac": 1.28e-12,
+    "analog_cim": 1.2532701255397898e-14
+   },
+   "prepare_s": 0.11177591800515074,
+   "linear_s": 0.01805973899899982,
+   "config": {},
+   "config_name": "default_4bw_4ba_6badc_lv32"
+  },
+  {
+   "K": 16,
+   "N": 16,
+   "seed": 1,
+   "sqnr_db": 16.268345980926576,
+   "cosine": 0.9967923208532763,
+   "rmse": 0.10702913542976702,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 1.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.0,
+   "i_fs_a": 2.2289617894415222e-06,
+   "v_fs_v": 0.022289617894415224,
+   "energy_pj_per_mac": 0.21006342081959517,
+   "energy_by_component_j": {
+    "adc": 5.12e-11,
+    "tia": 1.2800000000000002e-12,
+    "dac": 1.28e-12,
+    "analog_cim": 1.6235729816356196e-14
+   },
+   "prepare_s": 0.10728822200326249,
+   "linear_s": 0.018453532000421546,
+   "config": {},
+   "config_name": "default_4bw_4ba_6badc_lv32"
+  },
+  {
+   "K": 16,
+   "N": 16,
+   "seed": 2,
+   "sqnr_db": 15.799792514243848,
+   "cosine": 0.9922437655463339,
+   "rmse": 0.14980578148305093,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 1.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.0,
+   "i_fs_a": 2.1726168228562563e-06,
+   "v_fs_v": 0.021726168228562562,
+   "energy_pj_per_mac": 0.21008682783742733,
+   "energy_by_component_j": {
+    "adc": 5.12e-11,
+    "tia": 1.2800000000000002e-12,
+    "dac": 1.28e-12,
+    "analog_cim": 2.2227926381394098e-14
+   },
+   "prepare_s": 0.11518807199900039,
+   "linear_s": 0.017622522995225154,
+   "config": {},
+   "config_name": "default_4bw_4ba_6badc_lv32"
+  },
+  {
+   "K": 17,
+   "N": 16,
+   "seed": 0,
+   "sqnr_db": 9.114442860908639,
+   "cosine": 0.9809963421767398,
+   "rmse": 0.3007621395021901,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 2.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.4920771015684184,
+   "i_fs_a": 2.2030434031226185e-06,
+   "v_fs_v": 0.022030434031226186,
+   "energy_pj_per_mac": 0.10767740071914447,
+   "energy_by_component_j": {
+    "adc": 5.12e-11,
+    "tia": 2.5600000000000004e-12,
+    "dac": 1.36e-12,
+    "analog_cim": 1.0829168201969814e-14
+   },
+   "prepare_s": 0.11455361399566755,
+   "linear_s": 0.024157174993888475,
+   "config": {},
+   "config_name": "default_4bw_4ba_6badc_lv32"
+  },
+  {
+   "K": 17,
+   "N": 16,
+   "seed": 1,
+   "sqnr_db": 18.022545376173625,
+   "cosine": 0.9924187416921212,
+   "rmse": 0.1382879060985537,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 2.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.5764018557002752,
+   "i_fs_a": 2.181318808851077e-06,
+   "v_fs_v": 0.02181318808851077,
+   "energy_pj_per_mac": 0.10768026900803493,
+   "energy_by_component_j": {
+    "adc": 5.12e-11,
+    "tia": 2.5600000000000004e-12,
+    "dac": 1.36e-12,
+    "analog_cim": 1.2297732113884526e-14
+   },
+   "prepare_s": 0.11317854700610042,
+   "linear_s": 0.019611719995737076,
+   "config": {},
+   "config_name": "default_4bw_4ba_6badc_lv32"
+  },
+  {
+   "K": 17,
+   "N": 16,
+   "seed": 2,
+   "sqnr_db": 19.715042003706266,
+   "cosine": 0.9959615531772795,
+   "rmse": 0.1132541140711341,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 2.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.5291572292318472,
+   "i_fs_a": 2.051397835088173e-06,
+   "v_fs_v": 0.02051397835088173,
+   "energy_pj_per_mac": 0.10768474472455988,
+   "energy_by_component_j": {
+    "adc": 5.12e-11,
+    "tia": 2.5600000000000004e-12,
+    "dac": 1.36e-12,
+    "analog_cim": 1.4589298974658548e-14
+   },
+   "prepare_s": 0.1123766929958947,
+   "linear_s": 0.018705909009440802,
+   "config": {},
+   "config_name": "default_4bw_4ba_6badc_lv32"
+  },
+  {
+   "K": 32,
+   "N": 16,
+   "seed": 0,
+   "sqnr_db": 14.608197401998355,
+   "cosine": 0.9843704911613559,
+   "rmse": 0.1470888229641337,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 2.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.5223210333249301,
+   "i_fs_a": 2.3262211516138914e-06,
+   "v_fs_v": 0.023262211516138914,
+   "energy_pj_per_mac": 0.11008090896919041,
+   "energy_by_component_j": {
+    "adc": 5.12e-11,
+    "tia": 2.5600000000000004e-12,
+    "dac": 2.56e-12,
+    "analog_cim": 4.142539222548831e-14
+   },
+   "prepare_s": 0.20077139999193605,
+   "linear_s": 0.033226443993044086,
+   "config": {},
+   "config_name": "default_4bw_4ba_6badc_lv32"
+  },
+  {
+   "K": 32,
+   "N": 16,
+   "seed": 1,
+   "sqnr_db": 18.103099335755942,
+   "cosine": 0.9945029459507164,
+   "rmse": 0.16685253515288165,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 2.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.5030365273311437,
+   "i_fs_a": 2.1424477332209704e-06,
+   "v_fs_v": 0.021424477332209705,
+   "energy_pj_per_mac": 0.11007223048135786,
+   "energy_by_component_j": {
+    "adc": 5.12e-11,
+    "tia": 2.5600000000000004e-12,
+    "dac": 2.56e-12,
+    "analog_cim": 3.698200645522848e-14
+   },
+   "prepare_s": 0.20558848799555562,
+   "linear_s": 0.033205333005753346,
+   "config": {},
+   "config_name": "default_4bw_4ba_6badc_lv32"
+  },
+  {
+   "K": 32,
+   "N": 16,
+   "seed": 2,
+   "sqnr_db": 12.146664334985296,
+   "cosine": 0.9922968267003197,
+   "rmse": 0.20746170620938595,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 2.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.5420547511643738,
+   "i_fs_a": 2.2540733557431695e-06,
+   "v_fs_v": 0.022540733557431695,
+   "energy_pj_per_mac": 0.11007194953687158,
+   "energy_by_component_j": {
+    "adc": 5.12e-11,
+    "tia": 2.5600000000000004e-12,
+    "dac": 2.56e-12,
+    "analog_cim": 3.683816287824022e-14
+   },
+   "prepare_s": 0.20429632801096886,
+   "linear_s": 0.03420832799747586,
+   "config": {},
+   "config_name": "default_4bw_4ba_6badc_lv32"
+  },
+  {
+   "K": 33,
+   "N": 32,
+   "seed": 0,
+   "sqnr_db": 12.422137405517082,
+   "cosine": 0.9836727913608918,
+   "rmse": 0.26771011813407686,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 3.0,
+   "n_col_tiles": 2.0,
+   "tile_gain_spread_diagnostic": 0.3818237710283943,
+   "i_fs_a": 2.553132622114523e-06,
+   "v_fs_v": 0.025531326221145227,
+   "energy_pj_per_mac": 0.07341206094933019,
+   "energy_by_component_j": {
+    "adc": 1.024e-10,
+    "tia": 7.680000000000001e-12,
+    "dac": 2.64e-12,
+    "analog_cim": 4.092561817116797e-14
+   },
+   "prepare_s": 0.436039581996738,
+   "linear_s": 0.0720504690107191,
+   "config": {},
+   "config_name": "default_4bw_4ba_6badc_lv32"
+  },
+  {
+   "K": 33,
+   "N": 32,
+   "seed": 1,
+   "sqnr_db": 14.188041249561573,
+   "cosine": 0.9870737645073391,
+   "rmse": 0.18490709092367336,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 3.0,
+   "n_col_tiles": 2.0,
+   "tile_gain_spread_diagnostic": 0.38317968087704324,
+   "i_fs_a": 2.2903170364291127e-06,
+   "v_fs_v": 0.022903170364291126,
+   "energy_pj_per_mac": 0.07343771623057554,
+   "energy_by_component_j": {
+    "adc": 1.024e-10,
+    "tia": 7.680000000000001e-12,
+    "dac": 2.64e-12,
+    "analog_cim": 8.033213016402354e-14
+   },
+   "prepare_s": 0.426699211995583,
+   "linear_s": 0.07253976400534157,
+   "config": {},
+   "config_name": "default_4bw_4ba_6badc_lv32"
+  },
+  {
+   "K": 33,
+   "N": 32,
+   "seed": 2,
+   "sqnr_db": 13.157303418812369,
+   "cosine": 0.9826296244921664,
+   "rmse": 0.184209270333442,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 3.0,
+   "n_col_tiles": 2.0,
+   "tile_gain_spread_diagnostic": 0.39633685246800304,
+   "i_fs_a": 2.3656859955553235e-06,
+   "v_fs_v": 0.023656859955553236,
+   "energy_pj_per_mac": 0.07342220707205704,
+   "energy_by_component_j": {
+    "adc": 1.024e-10,
+    "tia": 7.680000000000001e-12,
+    "dac": 2.64e-12,
+    "analog_cim": 5.651006267961614e-14
+   },
+   "prepare_s": 0.4277435840049293,
+   "linear_s": 0.06959835800807923,
+   "config": {},
+   "config_name": "default_4bw_4ba_6badc_lv32"
+  },
+  {
+   "K": 64,
+   "N": 32,
+   "seed": 0,
+   "sqnr_db": 13.078790813792748,
+   "cosine": 0.9870527992372475,
+   "rmse": 0.21073188636837178,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 4.0,
+   "n_col_tiles": 2.0,
+   "tile_gain_spread_diagnostic": 0.3671465711120061,
+   "i_fs_a": 2.928563373139612e-06,
+   "v_fs_v": 0.02928563373139612,
+   "energy_pj_per_mac": 0.057565166370885226,
+   "energy_by_component_j": {
+    "adc": 1.024e-10,
+    "tia": 1.0240000000000002e-11,
+    "dac": 5.12e-12,
+    "analog_cim": 1.334607275729496e-13
+   },
+   "prepare_s": 0.8108219419955276,
+   "linear_s": 0.13409539200074505,
+   "config": {},
+   "config_name": "default_4bw_4ba_6badc_lv32"
+  },
+  {
+   "K": 64,
+   "N": 32,
+   "seed": 1,
+   "sqnr_db": 11.885899100148482,
+   "cosine": 0.9756593133878555,
+   "rmse": 0.2444572045015193,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 4.0,
+   "n_col_tiles": 2.0,
+   "tile_gain_spread_diagnostic": 0.469426149896248,
+   "i_fs_a": 2.7349022223650094e-06,
+   "v_fs_v": 0.027349022223650096,
+   "energy_pj_per_mac": 0.05754052369640161,
+   "energy_by_component_j": {
+    "adc": 1.024e-10,
+    "tia": 1.0240000000000002e-11,
+    "dac": 5.12e-12,
+    "analog_cim": 8.29925302304841e-14
+   },
+   "prepare_s": 0.8198754510085564,
+   "linear_s": 0.13506487300037406,
+   "config": {},
+   "config_name": "default_4bw_4ba_6badc_lv32"
+  },
+  {
+   "K": 64,
+   "N": 32,
+   "seed": 2,
+   "sqnr_db": 12.246631199831963,
+   "cosine": 0.9822150688046174,
+   "rmse": 0.3053623873632494,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 4.0,
+   "n_col_tiles": 2.0,
+   "tile_gain_spread_diagnostic": 0.3583875871750068,
+   "i_fs_a": 2.6533022445503298e-06,
+   "v_fs_v": 0.026533022445503297,
+   "energy_pj_per_mac": 0.0575381291720856,
+   "energy_by_component_j": {
+    "adc": 1.024e-10,
+    "tia": 1.0240000000000002e-11,
+    "dac": 5.12e-12,
+    "analog_cim": 7.808854443130679e-14
+   },
+   "prepare_s": 0.8308255419979105,
+   "linear_s": 0.13461760799691547,
+   "config": {},
+   "config_name": "default_4bw_4ba_6badc_lv32"
+  },
+  {
+   "K": 128,
+   "N": 64,
+   "seed": 0,
+   "sqnr_db": 10.403752518299784,
+   "cosine": 0.9703079493209644,
+   "rmse": 0.29436233049661925,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 8.0,
+   "n_col_tiles": 4.0,
+   "tile_gain_spread_diagnostic": 0.26146457166420883,
+   "i_fs_a": 3.710601986831252e-06,
+   "v_fs_v": 0.03710601986831252,
+   "energy_pj_per_mac": 0.03128697015787913,
+   "energy_by_component_j": {
+    "adc": 2.048e-10,
+    "tia": 4.0960000000000026e-11,
+    "dac": 1.024e-11,
+    "analog_cim": 3.028595333458276e-13
+   },
+   "prepare_s": 3.2984954550047405,
+   "linear_s": 0.5421626040042611,
+   "config": {},
+   "config_name": "default_4bw_4ba_6badc_lv32"
+  },
+  {
+   "K": 128,
+   "N": 64,
+   "seed": 1,
+   "sqnr_db": 12.000857487772564,
+   "cosine": 0.9798189616220111,
+   "rmse": 0.21020566033818108,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 8.0,
+   "n_col_tiles": 4.0,
+   "tile_gain_spread_diagnostic": 0.25537158217094247,
+   "i_fs_a": 3.300650489151138e-06,
+   "v_fs_v": 0.03300650489151138,
+   "energy_pj_per_mac": 0.0312881807985554,
+   "energy_by_component_j": {
+    "adc": 2.048e-10,
+    "tia": 4.0960000000000026e-11,
+    "dac": 1.024e-11,
+    "analog_cim": 3.1277710176581866e-13
+   },
+   "prepare_s": 3.3280592410010286,
+   "linear_s": 0.5384555229975376,
+   "config": {},
+   "config_name": "default_4bw_4ba_6badc_lv32"
+  },
+  {
+   "K": 128,
+   "N": 64,
+   "seed": 2,
+   "sqnr_db": 12.546711830600177,
+   "cosine": 0.9771063237119237,
+   "rmse": 0.2665466612200267,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 8.0,
+   "n_col_tiles": 4.0,
+   "tile_gain_spread_diagnostic": 0.29413447521782343,
+   "i_fs_a": 3.332209881636236e-06,
+   "v_fs_v": 0.03332209881636236,
+   "energy_pj_per_mac": 0.03127239711779911,
+   "energy_by_component_j": {
+    "adc": 2.048e-10,
+    "tia": 4.0960000000000026e-11,
+    "dac": 1.024e-11,
+    "analog_cim": 1.8347718901026742e-13
+   },
+   "prepare_s": 3.3114394529984565,
+   "linear_s": 0.5309478429990122,
+   "config": {},
+   "config_name": "default_4bw_4ba_6badc_lv32"
+  },
+  {
+   "K": 16,
+   "N": 16,
+   "seed": 0,
+   "sqnr_db": 16.79884032065011,
+   "cosine": 0.9909219933647999,
+   "rmse": 0.14288228795825994,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 1.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.0,
+   "i_fs_a": 2.135994502606006e-06,
+   "v_fs_v": 0.021359945026060062,
+   "energy_pj_per_mac": 0.2850455450171188,
+   "energy_by_component_j": {
+    "adc": 5.12e-11,
+    "dac": 2.048e-11,
+    "tia": 1.2800000000000002e-12,
+    "analog_cim": 1.165952438241451e-14
+   },
+   "prepare_s": 0.09907590100192465,
+   "linear_s": 0.01651804699213244,
+   "config": {
+    "act_bits": 8
+   },
+   "config_name": "wide_acts_4bw_8ba_6badc"
+  },
+  {
+   "K": 16,
+   "N": 16,
+   "seed": 1,
+   "sqnr_db": 19.811428618767252,
+   "cosine": 0.995238090777656,
+   "rmse": 0.07117834492721127,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 1.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.0,
+   "i_fs_a": 2.2289617894415222e-06,
+   "v_fs_v": 0.022289617894415224,
+   "energy_pj_per_mac": 0.2850549273058004,
+   "energy_by_component_j": {
+    "adc": 5.12e-11,
+    "dac": 2.048e-11,
+    "tia": 1.2800000000000002e-12,
+    "analog_cim": 1.4061390284894675e-14
+   },
+   "prepare_s": 0.1000214570085518,
+   "linear_s": 0.017055200994946063,
+   "config": {
+    "act_bits": 8
+   },
+   "config_name": "wide_acts_4bw_8ba_6badc"
+  },
+  {
+   "K": 16,
+   "N": 16,
+   "seed": 2,
+   "sqnr_db": 16.91871858083597,
+   "cosine": 0.9925284075068516,
+   "rmse": 0.13169893747689185,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 1.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.0,
+   "i_fs_a": 2.1726168228562563e-06,
+   "v_fs_v": 0.021726168228562562,
+   "energy_pj_per_mac": 0.28507860902800203,
+   "energy_by_component_j": {
+    "adc": 5.12e-11,
+    "dac": 2.048e-11,
+    "tia": 1.2800000000000002e-12,
+    "analog_cim": 2.0123911168519628e-14
+   },
+   "prepare_s": 0.09970698300458025,
+   "linear_s": 0.016764051004429348,
+   "config": {
+    "act_bits": 8
+   },
+   "config_name": "wide_acts_4bw_8ba_6badc"
+  },
+  {
+   "K": 17,
+   "N": 16,
+   "seed": 0,
+   "sqnr_db": 16.148833001622798,
+   "cosine": 0.9885196009720322,
+   "rmse": 0.13381464877459062,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 2.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.4920771015684184,
+   "i_fs_a": 2.2030434031226185e-06,
+   "v_fs_v": 0.022030434031226186,
+   "energy_pj_per_mac": 0.1475186990087775,
+   "energy_by_component_j": {
+    "adc": 5.12e-11,
+    "dac": 2.176e-11,
+    "tia": 2.5600000000000004e-12,
+    "analog_cim": 9.573892494084274e-15
+   },
+   "prepare_s": 0.11015454499283805,
+   "linear_s": 0.01873548500589095,
+   "config": {
+    "act_bits": 8
+   },
+   "config_name": "wide_acts_4bw_8ba_6badc"
+  },
+  {
+   "K": 17,
+   "N": 16,
+   "seed": 1,
+   "sqnr_db": 19.40741290449826,
+   "cosine": 0.9942606461881336,
+   "rmse": 0.11790733527221407,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 2.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.5764018557002752,
+   "i_fs_a": 2.181318808851077e-06,
+   "v_fs_v": 0.02181318808851077,
+   "energy_pj_per_mac": 0.1475220569788053,
+   "energy_by_component_j": {
+    "adc": 5.12e-11,
+    "dac": 2.176e-11,
+    "tia": 2.5600000000000004e-12,
+    "analog_cim": 1.1293173148310986e-14
+   },
+   "prepare_s": 0.11126431101001799,
+   "linear_s": 0.01888621000398416,
+   "config": {
+    "act_bits": 8
+   },
+   "config_name": "wide_acts_4bw_8ba_6badc"
+  },
+  {
+   "K": 17,
+   "N": 16,
+   "seed": 2,
+   "sqnr_db": 18.952991588040984,
+   "cosine": 0.9945526450660508,
+   "rmse": 0.12363929156206234,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 2.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.5291572292318472,
+   "i_fs_a": 2.051397835088173e-06,
+   "v_fs_v": 0.02051397835088173,
+   "energy_pj_per_mac": 0.14752674506960411,
+   "energy_by_component_j": {
+    "adc": 5.12e-11,
+    "dac": 2.176e-11,
+    "tia": 2.5600000000000004e-12,
+    "analog_cim": 1.3693475637298372e-14
+   },
+   "prepare_s": 0.1144224859890528,
+   "linear_s": 0.01879588900192175,
+   "config": {
+    "act_bits": 8
+   },
+   "config_name": "wide_acts_4bw_8ba_6badc"
+  },
+  {
+   "K": 32,
+   "N": 16,
+   "seed": 0,
+   "sqnr_db": 15.706763743600295,
+   "cosine": 0.9870411469301085,
+   "rmse": 0.1296138334830092,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 2.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.5223210333249301,
+   "i_fs_a": 2.3262211516138914e-06,
+   "v_fs_v": 0.023262211516138914,
+   "energy_pj_per_mac": 0.18507602705564058,
+   "energy_by_component_j": {
+    "adc": 5.12e-11,
+    "dac": 4.096e-11,
+    "tia": 2.5600000000000004e-12,
+    "analog_cim": 3.892585248797622e-14
+   },
+   "prepare_s": 0.20182813600695226,
+   "linear_s": 0.033470655005658045,
+   "config": {
+    "act_bits": 8
+   },
+   "config_name": "wide_acts_4bw_8ba_6badc"
+  },
+  {
+   "K": 32,
+   "N": 16,
+   "seed": 1,
+   "sqnr_db": 24.711492590898366,
+   "cosine": 0.9983108956456935,
+   "rmse": 0.07796741705788247,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 2.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.5030365273311437,
+   "i_fs_a": 2.1424477332209704e-06,
+   "v_fs_v": 0.021424477332209705,
+   "energy_pj_per_mac": 0.18506423598489466,
+   "energy_by_component_j": {
+    "adc": 5.12e-11,
+    "dac": 4.096e-11,
+    "tia": 2.5600000000000004e-12,
+    "analog_cim": 3.288882426606459e-14
+   },
+   "prepare_s": 0.20175971700518858,
+   "linear_s": 0.03779257700080052,
+   "config": {
+    "act_bits": 8
+   },
+   "config_name": "wide_acts_4bw_8ba_6badc"
+  },
+  {
+   "K": 32,
+   "N": 16,
+   "seed": 2,
+   "sqnr_db": 15.312862876883305,
+   "cosine": 0.9926677347783212,
+   "rmse": 0.14408806801166354,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 2.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.5420547511643738,
+   "i_fs_a": 2.2540733557431695e-06,
+   "v_fs_v": 0.022540733557431695,
+   "energy_pj_per_mac": 0.18506519157268553,
+   "energy_by_component_j": {
+    "adc": 5.12e-11,
+    "dac": 4.096e-11,
+    "tia": 2.5600000000000004e-12,
+    "analog_cim": 3.337808521498458e-14
+   },
+   "prepare_s": 0.2020328420039732,
+   "linear_s": 0.0334542940108804,
+   "config": {
+    "act_bits": 8
+   },
+   "config_name": "wide_acts_4bw_8ba_6badc"
+  },
+  {
+   "K": 33,
+   "N": 32,
+   "seed": 0,
+   "sqnr_db": 16.88589815423571,
+   "cosine": 0.9909045411008285,
+   "rmse": 0.1601314913111283,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 3.0,
+   "n_col_tiles": 2.0,
+   "tile_gain_spread_diagnostic": 0.3818237710283943,
+   "i_fs_a": 2.553132622114523e-06,
+   "v_fs_v": 0.025531326221145227,
+   "energy_pj_per_mac": 0.09919040189591653,
+   "energy_by_component_j": {
+    "adc": 1.024e-10,
+    "dac": 4.224e-11,
+    "tia": 7.680000000000001e-12,
+    "analog_cim": 3.6457312127814514e-14
+   },
+   "prepare_s": 0.43053051800234243,
+   "linear_s": 0.07165333999728318,
+   "config": {
+    "act_bits": 8
+   },
+   "config_name": "wide_acts_4bw_8ba_6badc"
+  },
+  {
+   "K": 33,
+   "N": 32,
+   "seed": 1,
+   "sqnr_db": 15.747832541345375,
+   "cosine": 0.9893668981408693,
+   "rmse": 0.1545126359182994,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 3.0,
+   "n_col_tiles": 2.0,
+   "tile_gain_spread_diagnostic": 0.38317968087704324,
+   "i_fs_a": 2.2903170364291127e-06,
+   "v_fs_v": 0.022903170364291126,
+   "energy_pj_per_mac": 0.09921271058197036,
+   "energy_by_component_j": {
+    "adc": 1.024e-10,
+    "dac": 4.224e-11,
+    "tia": 7.680000000000001e-12,
+    "analog_cim": 7.072345390647691e-14
+   },
+   "prepare_s": 0.43223190199933015,
+   "linear_s": 0.07104483999137301,
+   "config": {
+    "act_bits": 8
+   },
+   "config_name": "wide_acts_4bw_8ba_6badc"
+  },
+  {
+   "K": 33,
+   "N": 32,
+   "seed": 2,
+   "sqnr_db": 16.14876567111247,
+   "cosine": 0.9889549101317245,
+   "rmse": 0.13053842536693955,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 3.0,
+   "n_col_tiles": 2.0,
+   "tile_gain_spread_diagnostic": 0.39633685246800304,
+   "i_fs_a": 2.3656859955553235e-06,
+   "v_fs_v": 0.023656859955553236,
+   "energy_pj_per_mac": 0.09920040082293179,
+   "energy_by_component_j": {
+    "adc": 1.024e-10,
+    "dac": 4.224e-11,
+    "tia": 7.680000000000001e-12,
+    "analog_cim": 5.181566402321137e-14
+   },
+   "prepare_s": 0.42991477499890607,
+   "linear_s": 0.07071164000080898,
+   "config": {
+    "act_bits": 8
+   },
+   "config_name": "wide_acts_4bw_8ba_6badc"
+  },
+  {
+   "K": 64,
+   "N": 32,
+   "seed": 0,
+   "sqnr_db": 14.549594390221191,
+   "cosine": 0.9891648820707524,
+   "rmse": 0.17790578728716827,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 4.0,
+   "n_col_tiles": 2.0,
+   "tile_gain_spread_diagnostic": 0.3671465711120061,
+   "i_fs_a": 2.928563373139612e-06,
+   "v_fs_v": 0.02928563373139612,
+   "energy_pj_per_mac": 0.0950595021690334,
+   "energy_by_component_j": {
+    "adc": 1.024e-10,
+    "dac": 8.192e-11,
+    "tia": 1.0240000000000002e-11,
+    "analog_cim": 1.2186044218040096e-13
+   },
+   "prepare_s": 0.8431288590072654,
+   "linear_s": 0.13405597698874772,
+   "config": {
+    "act_bits": 8
+   },
+   "config_name": "wide_acts_4bw_8ba_6badc"
+  },
+  {
+   "K": 64,
+   "N": 32,
+   "seed": 1,
+   "sqnr_db": 15.275356477587179,
+   "cosine": 0.9865684185135727,
+   "rmse": 0.16547407886030338,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 4.0,
+   "n_col_tiles": 2.0,
+   "tile_gain_spread_diagnostic": 0.469426149896248,
+   "i_fs_a": 2.7349022223650094e-06,
+   "v_fs_v": 0.027349022223650096,
+   "energy_pj_per_mac": 0.09503613639457138,
+   "energy_by_component_j": {
+    "adc": 1.024e-10,
+    "dac": 8.192e-11,
+    "tia": 1.0240000000000002e-11,
+    "analog_cim": 7.40073360821901e-14
+   },
+   "prepare_s": 0.812562038001488,
+   "linear_s": 0.13900174800073728,
+   "config": {
+    "act_bits": 8
+   },
+   "config_name": "wide_acts_4bw_8ba_6badc"
+  },
+  {
+   "K": 64,
+   "N": 32,
+   "seed": 2,
+   "sqnr_db": 14.773709723948617,
+   "cosine": 0.9871511462399342,
+   "rmse": 0.22827671598926422,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 4.0,
+   "n_col_tiles": 2.0,
+   "tile_gain_spread_diagnostic": 0.3583875871750068,
+   "i_fs_a": 2.6533022445503298e-06,
+   "v_fs_v": 0.026533022445503297,
+   "energy_pj_per_mac": 0.09503362544792708,
+   "energy_by_component_j": {
+    "adc": 1.024e-10,
+    "dac": 8.192e-11,
+    "tia": 1.0240000000000002e-11,
+    "analog_cim": 6.886491735465418e-14
+   },
+   "prepare_s": 0.8140410010091728,
+   "linear_s": 0.135050204989966,
+   "config": {
+    "act_bits": 8
+   },
+   "config_name": "wide_acts_4bw_8ba_6badc"
+  },
+  {
+   "K": 128,
+   "N": 64,
+   "seed": 0,
+   "sqnr_db": 13.938806680928131,
+   "cosine": 0.9814062323175471,
+   "rmse": 0.1959428968739275,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 8.0,
+   "n_col_tiles": 4.0,
+   "tile_gain_spread_diagnostic": 0.26146457166420883,
+   "i_fs_a": 3.710601986831252e-06,
+   "v_fs_v": 0.03710601986831252,
+   "energy_pj_per_mac": 0.05003175780616364,
+   "energy_by_component_j": {
+    "adc": 2.048e-10,
+    "dac": 1.6384e-10,
+    "tia": 4.0960000000000026e-11,
+    "analog_cim": 2.6015994809247985e-13
+   },
+   "prepare_s": 3.279513767003664,
+   "linear_s": 0.552005003002705,
+   "config": {
+    "act_bits": 8
+   },
+   "config_name": "wide_acts_4bw_8ba_6badc"
+  },
+  {
+   "K": 128,
+   "N": 64,
+   "seed": 1,
+   "sqnr_db": 13.689365328239575,
+   "cosine": 0.9830901897758616,
+   "rmse": 0.17306889241534518,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 8.0,
+   "n_col_tiles": 4.0,
+   "tile_gain_spread_diagnostic": 0.25537158217094247,
+   "i_fs_a": 3.300650489151138e-06,
+   "v_fs_v": 0.03300650489151138,
+   "energy_pj_per_mac": 0.05003276165204183,
+   "energy_by_component_j": {
+    "adc": 2.048e-10,
+    "dac": 1.6384e-10,
+    "tia": 4.0960000000000026e-11,
+    "analog_cim": 2.6838345352668756e-13
+   },
+   "prepare_s": 3.28736345199286,
+   "linear_s": 0.5576807729958091,
+   "config": {
+    "act_bits": 8
+   },
+   "config_name": "wide_acts_4bw_8ba_6badc"
+  },
+  {
+   "K": 128,
+   "N": 64,
+   "seed": 2,
+   "sqnr_db": 13.515144191275212,
+   "cosine": 0.9797958052216017,
+   "rmse": 0.23842491081886028,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 8.0,
+   "n_col_tiles": 4.0,
+   "tile_gain_spread_diagnostic": 0.29413447521782343,
+   "i_fs_a": 3.332209881636236e-06,
+   "v_fs_v": 0.03332209881636236,
+   "energy_pj_per_mac": 0.050019043553035186,
+   "energy_by_component_j": {
+    "adc": 2.048e-10,
+    "dac": 1.6384e-10,
+    "tia": 4.0960000000000026e-11,
+    "analog_cim": 1.5600478646422084e-13
+   },
+   "prepare_s": 3.2959043940063566,
+   "linear_s": 0.5377025310008321,
+   "config": {
+    "act_bits": 8
+   },
+   "config_name": "wide_acts_4bw_8ba_6badc"
+  },
+  {
+   "K": 16,
+   "N": 16,
+   "seed": 0,
+   "sqnr_db": 20.787512113870186,
+   "cosine": 0.9972264437885913,
+   "rmse": 0.09027028346990214,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 1.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.0,
+   "i_fs_a": 2.14031500170466e-06,
+   "v_fs_v": 0.0214031500170466,
+   "energy_pj_per_mac": 0.2850454561008723,
+   "energy_by_component_j": {
+    "adc": 5.12e-11,
+    "dac": 2.048e-11,
+    "tia": 1.2800000000000002e-12,
+    "analog_cim": 1.1636761823303613e-14
+   },
+   "prepare_s": 0.10272850999899674,
+   "linear_s": 0.016985980997560546,
+   "config": {
+    "weight_bits": 8,
+    "act_bits": 8,
+    "device_levels": 256
+   },
+   "config_name": "wide_weights_8bw_8ba_6badc"
+  },
+  {
+   "K": 16,
+   "N": 16,
+   "seed": 1,
+   "sqnr_db": 22.0642425234999,
+   "cosine": 0.9990882194484849,
+   "rmse": 0.05491704874768788,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 1.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.0,
+   "i_fs_a": 2.1808785468834194e-06,
+   "v_fs_v": 0.021808785468834194,
+   "energy_pj_per_mac": 0.2850547600789713,
+   "energy_by_component_j": {
+    "adc": 5.12e-11,
+    "dac": 2.048e-11,
+    "tia": 1.2800000000000002e-12,
+    "analog_cim": 1.4018580216645733e-14
+   },
+   "prepare_s": 0.1018104660033714,
+   "linear_s": 0.016886993995285593,
+   "config": {
+    "weight_bits": 8,
+    "act_bits": 8,
+    "device_levels": 256
+   },
+   "config_name": "wide_weights_8bw_8ba_6badc"
+  },
+  {
+   "K": 16,
+   "N": 16,
+   "seed": 2,
+   "sqnr_db": 22.977773032377314,
+   "cosine": 0.9991280851391234,
+   "rmse": 0.06555858157228713,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 1.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.0,
+   "i_fs_a": 2.1389562968290547e-06,
+   "v_fs_v": 0.021389562968290546,
+   "energy_pj_per_mac": 0.28507844615863576,
+   "energy_by_component_j": {
+    "adc": 5.12e-11,
+    "dac": 2.048e-11,
+    "tia": 1.2800000000000002e-12,
+    "analog_cim": 2.008221661074495e-14
+   },
+   "prepare_s": 0.10127427299448755,
+   "linear_s": 0.018124200010788627,
+   "config": {
+    "weight_bits": 8,
+    "act_bits": 8,
+    "device_levels": 256
+   },
+   "config_name": "wide_weights_8bw_8ba_6badc"
+  },
+  {
+   "K": 17,
+   "N": 16,
+   "seed": 0,
+   "sqnr_db": 21.19045528048205,
+   "cosine": 0.9962718657052684,
+   "rmse": 0.0748897782412972,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 2.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.6161746271262721,
+   "i_fs_a": 2.215645499231677e-06,
+   "v_fs_v": 0.02215645499231677,
+   "energy_pj_per_mac": 0.14751863374733742,
+   "energy_by_component_j": {
+    "adc": 5.12e-11,
+    "dac": 2.176e-11,
+    "tia": 2.5600000000000004e-12,
+    "analog_cim": 9.54047863677024e-15
+   },
+   "prepare_s": 0.11488409699813928,
+   "linear_s": 0.01886350699351169,
+   "config": {
+    "weight_bits": 8,
+    "act_bits": 8,
+    "device_levels": 256
+   },
+   "config_name": "wide_weights_8bw_8ba_6badc"
+  },
+  {
+   "K": 17,
+   "N": 16,
+   "seed": 1,
+   "sqnr_db": 21.59206971952527,
+   "cosine": 0.9970821027239601,
+   "rmse": 0.09168704660410903,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 2.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.5292148190938916,
+   "i_fs_a": 2.1132306686509743e-06,
+   "v_fs_v": 0.02113230668650974,
+   "energy_pj_per_mac": 0.14752197934582426,
+   "energy_by_component_j": {
+    "adc": 5.12e-11,
+    "dac": 2.176e-11,
+    "tia": 2.5600000000000004e-12,
+    "analog_cim": 1.1253425062016309e-14
+   },
+   "prepare_s": 0.11426802400092129,
+   "linear_s": 0.018781842998578213,
+   "config": {
+    "weight_bits": 8,
+    "act_bits": 8,
+    "device_levels": 256
+   },
+   "config_name": "wide_weights_8bw_8ba_6badc"
+  },
+  {
+   "K": 17,
+   "N": 16,
+   "seed": 2,
+   "sqnr_db": 23.470378872863694,
+   "cosine": 0.9984362775452651,
+   "rmse": 0.07349996693374082,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 2.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.6557552983722955,
+   "i_fs_a": 2.006478289980456e-06,
+   "v_fs_v": 0.02006478289980456,
+   "energy_pj_per_mac": 0.14752669237720706,
+   "energy_by_component_j": {
+    "adc": 5.12e-11,
+    "dac": 2.176e-11,
+    "tia": 2.5600000000000004e-12,
+    "analog_cim": 1.3666497130012789e-14
+   },
+   "prepare_s": 0.11313999300182331,
+   "linear_s": 0.018697894003707916,
+   "config": {
+    "weight_bits": 8,
+    "act_bits": 8,
+    "device_levels": 256
+   },
+   "config_name": "wide_weights_8bw_8ba_6badc"
+  },
+  {
+   "K": 32,
+   "N": 16,
+   "seed": 0,
+   "sqnr_db": 22.82368416386587,
+   "cosine": 0.9984958821097398,
+   "rmse": 0.0571222538078641,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 2.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.5127036587333957,
+   "i_fs_a": 2.3128238613205043e-06,
+   "v_fs_v": 0.023128238613205045,
+   "energy_pj_per_mac": 0.18507578793139184,
+   "energy_by_component_j": {
+    "adc": 5.12e-11,
+    "dac": 4.096e-11,
+    "tia": 2.5600000000000004e-12,
+    "analog_cim": 3.8803420872620035e-14
+   },
+   "prepare_s": 0.20817145600449294,
+   "linear_s": 0.03556771500734612,
+   "config": {
+    "weight_bits": 8,
+    "act_bits": 8,
+    "device_levels": 256
+   },
+   "config_name": "wide_weights_8bw_8ba_6badc"
+  },
+  {
+   "K": 32,
+   "N": 16,
+   "seed": 1,
+   "sqnr_db": 25.19189574458732,
+   "cosine": 0.999114949933426,
+   "rmse": 0.07377224319369514,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 2.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.5406979177280945,
+   "i_fs_a": 2.1475109146457264e-06,
+   "v_fs_v": 0.021475109146457266,
+   "energy_pj_per_mac": 0.18506399872973067,
+   "energy_by_component_j": {
+    "adc": 5.12e-11,
+    "dac": 4.096e-11,
+    "tia": 2.5600000000000004e-12,
+    "analog_cim": 3.276734962210109e-14
+   },
+   "prepare_s": 0.20540434001304675,
+   "linear_s": 0.03380207100417465,
+   "config": {
+    "weight_bits": 8,
+    "act_bits": 8,
+    "device_levels": 256
+   },
+   "config_name": "wide_weights_8bw_8ba_6badc"
+  },
+  {
+   "K": 32,
+   "N": 16,
+   "seed": 2,
+   "sqnr_db": 23.730389243723536,
+   "cosine": 0.9982679969628233,
+   "rmse": 0.05467033056501154,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 2.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.49514195746798434,
+   "i_fs_a": 2.208811431827086e-06,
+   "v_fs_v": 0.02208811431827086,
+   "energy_pj_per_mac": 0.18506505081202032,
+   "energy_by_component_j": {
+    "adc": 5.12e-11,
+    "dac": 4.096e-11,
+    "tia": 2.5600000000000004e-12,
+    "analog_cim": 3.33060157544099e-14
+   },
+   "prepare_s": 0.2063627800089307,
+   "linear_s": 0.03403058199910447,
+   "config": {
+    "weight_bits": 8,
+    "act_bits": 8,
+    "device_levels": 256
+   },
+   "config_name": "wide_weights_8bw_8ba_6badc"
+  },
+  {
+   "K": 33,
+   "N": 32,
+   "seed": 0,
+   "sqnr_db": 20.882563856736883,
+   "cosine": 0.9969170218987179,
+   "rmse": 0.10107493323784485,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 3.0,
+   "n_col_tiles": 2.0,
+   "tile_gain_spread_diagnostic": 0.41930260269713704,
+   "i_fs_a": 2.469466290798702e-06,
+   "v_fs_v": 0.024694662907987018,
+   "energy_pj_per_mac": 0.09919031203539852,
+   "energy_by_component_j": {
+    "adc": 1.024e-10,
+    "dac": 4.224e-11,
+    "tia": 7.680000000000001e-12,
+    "analog_cim": 3.631928637211815e-14
+   },
+   "prepare_s": 0.4265150549908867,
+   "linear_s": 0.0704324730031658,
+   "config": {
+    "weight_bits": 8,
+    "act_bits": 8,
+    "device_levels": 256
+   },
+   "config_name": "wide_weights_8bw_8ba_6badc"
+  },
+  {
+   "K": 33,
+   "N": 32,
+   "seed": 1,
+   "sqnr_db": 21.67562913917857,
+   "cosine": 0.9988005692022901,
+   "rmse": 0.0780861789291311,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 3.0,
+   "n_col_tiles": 2.0,
+   "tile_gain_spread_diagnostic": 0.39048927427876234,
+   "i_fs_a": 2.2599895196730144e-06,
+   "v_fs_v": 0.022599895196730144,
+   "energy_pj_per_mac": 0.09921263158207919,
+   "energy_by_component_j": {
+    "adc": 1.024e-10,
+    "dac": 4.224e-11,
+    "tia": 7.680000000000001e-12,
+    "analog_cim": 7.06021100736305e-14
+   },
+   "prepare_s": 0.4400474920112174,
+   "linear_s": 0.07219203699787613,
+   "config": {
+    "weight_bits": 8,
+    "act_bits": 8,
+    "device_levels": 256
+   },
+   "config_name": "wide_weights_8bw_8ba_6badc"
+  },
+  {
+   "K": 33,
+   "N": 32,
+   "seed": 2,
+   "sqnr_db": 20.57946843002736,
+   "cosine": 0.9964965036273449,
+   "rmse": 0.07837963409935646,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 3.0,
+   "n_col_tiles": 2.0,
+   "tile_gain_spread_diagnostic": 0.3884339225867593,
+   "i_fs_a": 2.335071717350511e-06,
+   "v_fs_v": 0.02335071717350511,
+   "energy_pj_per_mac": 0.0992003162670411,
+   "energy_by_component_j": {
+    "adc": 1.024e-10,
+    "dac": 4.224e-11,
+    "tia": 7.680000000000001e-12,
+    "analog_cim": 5.1685786175113944e-14
+   },
+   "prepare_s": 0.4286242179950932,
+   "linear_s": 0.07036762101051863,
+   "config": {
+    "weight_bits": 8,
+    "act_bits": 8,
+    "device_levels": 256
+   },
+   "config_name": "wide_weights_8bw_8ba_6badc"
+  },
+  {
+   "K": 64,
+   "N": 32,
+   "seed": 0,
+   "sqnr_db": 21.584501412030516,
+   "cosine": 0.9976480970667954,
+   "rmse": 0.07914887109080547,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 4.0,
+   "n_col_tiles": 2.0,
+   "tile_gain_spread_diagnostic": 0.3579548270589919,
+   "i_fs_a": 2.89818505915269e-06,
+   "v_fs_v": 0.0289818505915269,
+   "energy_pj_per_mac": 0.0950592861226581,
+   "energy_by_component_j": {
+    "adc": 1.024e-10,
+    "dac": 8.192e-11,
+    "tia": 1.0240000000000002e-11,
+    "analog_cim": 1.2141797920376877e-13
+   },
+   "prepare_s": 0.8130656399880536,
+   "linear_s": 0.13493955599551555,
+   "config": {
+    "weight_bits": 8,
+    "act_bits": 8,
+    "device_levels": 256
+   },
+   "config_name": "wide_weights_8bw_8ba_6badc"
+  },
+  {
+   "K": 64,
+   "N": 32,
+   "seed": 1,
+   "sqnr_db": 22.26655291724665,
+   "cosine": 0.9978616263817429,
+   "rmse": 0.07398950983302183,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 4.0,
+   "n_col_tiles": 2.0,
+   "tile_gain_spread_diagnostic": 0.348832703002965,
+   "i_fs_a": 2.6918237842971337e-06,
+   "v_fs_v": 0.026918237842971336,
+   "energy_pj_per_mac": 0.09503596886459938,
+   "energy_by_component_j": {
+    "adc": 1.024e-10,
+    "dac": 8.192e-11,
+    "tia": 1.0240000000000002e-11,
+    "analog_cim": 7.36642346995217e-14
+   },
+   "prepare_s": 0.8468054330005543,
+   "linear_s": 0.13596995199623052,
+   "config": {
+    "weight_bits": 8,
+    "act_bits": 8,
+    "device_levels": 256
+   },
+   "config_name": "wide_weights_8bw_8ba_6badc"
+  },
+  {
+   "K": 64,
+   "N": 32,
+   "seed": 2,
+   "sqnr_db": 19.758692510364316,
+   "cosine": 0.995806356292432,
+   "rmse": 0.1285915635034336,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 4.0,
+   "n_col_tiles": 2.0,
+   "tile_gain_spread_diagnostic": 0.363638584634632,
+   "i_fs_a": 2.6568907150063966e-06,
+   "v_fs_v": 0.026568907150063967,
+   "energy_pj_per_mac": 0.09503350032870045,
+   "energy_by_component_j": {
+    "adc": 1.024e-10,
+    "dac": 8.192e-11,
+    "tia": 1.0240000000000002e-11,
+    "analog_cim": 6.860867317850216e-14
+   },
+   "prepare_s": 0.8124300289928215,
+   "linear_s": 0.13216255100269336,
+   "config": {
+    "weight_bits": 8,
+    "act_bits": 8,
+    "device_levels": 256
+   },
+   "config_name": "wide_weights_8bw_8ba_6badc"
+  },
+  {
+   "K": 128,
+   "N": 64,
+   "seed": 0,
+   "sqnr_db": 16.049365190889795,
+   "cosine": 0.989481668771227,
+   "rmse": 0.15367442577331192,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 8.0,
+   "n_col_tiles": 4.0,
+   "tile_gain_spread_diagnostic": 0.2631557293069417,
+   "i_fs_a": 3.6561214656143537e-06,
+   "v_fs_v": 0.03656121465614354,
+   "energy_pj_per_mac": 0.0500316209893772,
+   "energy_by_component_j": {
+    "adc": 2.048e-10,
+    "dac": 1.6384e-10,
+    "tia": 4.0960000000000026e-11,
+    "analog_cim": 2.5903914497800595e-13
+   },
+   "prepare_s": 3.3580192789959256,
+   "linear_s": 0.5447388300090097,
+   "config": {
+    "weight_bits": 8,
+    "act_bits": 8,
+    "device_levels": 256
+   },
+   "config_name": "wide_weights_8bw_8ba_6badc"
+  },
+  {
+   "K": 128,
+   "N": 64,
+   "seed": 1,
+   "sqnr_db": 15.778236617283756,
+   "cosine": 0.9904410945120585,
+   "rmse": 0.13607409352516736,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 8.0,
+   "n_col_tiles": 4.0,
+   "tile_gain_spread_diagnostic": 0.29414580909852883,
+   "i_fs_a": 3.2797329070246916e-06,
+   "v_fs_v": 0.03279732907024692,
+   "energy_pj_per_mac": 0.05003263101916184,
+   "energy_by_component_j": {
+    "adc": 2.048e-10,
+    "dac": 1.6384e-10,
+    "tia": 4.0960000000000026e-11,
+    "analog_cim": 2.6731330897373045e-13
+   },
+   "prepare_s": 3.369328068001778,
+   "linear_s": 0.5424587539891945,
+   "config": {
+    "weight_bits": 8,
+    "act_bits": 8,
+    "device_levels": 256
+   },
+   "config_name": "wide_weights_8bw_8ba_6badc"
+  },
+  {
+   "K": 128,
+   "N": 64,
+   "seed": 2,
+   "sqnr_db": 15.012769900840489,
+   "cosine": 0.9897132005731719,
+   "rmse": 0.20066440578712835,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 8.0,
+   "n_col_tiles": 4.0,
+   "tile_gain_spread_diagnostic": 0.26739008813543924,
+   "i_fs_a": 3.3130047212373496e-06,
+   "v_fs_v": 0.0331300472123735,
+   "energy_pj_per_mac": 0.05001895739042088,
+   "energy_by_component_j": {
+    "adc": 2.048e-10,
+    "dac": 1.6384e-10,
+    "tia": 4.0960000000000026e-11,
+    "analog_cim": 1.552989423278059e-13
+   },
+   "prepare_s": 3.3140353390044766,
+   "linear_s": 0.5434119139972609,
+   "config": {
+    "weight_bits": 8,
+    "act_bits": 8,
+    "device_levels": 256
+   },
+   "config_name": "wide_weights_8bw_8ba_6badc"
+  },
+  {
+   "K": 16,
+   "N": 16,
+   "seed": 0,
+   "sqnr_db": 37.47456653381758,
+   "cosine": 0.9999307894837343,
+   "rmse": 0.013218801627724878,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 1.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.0,
+   "i_fs_a": 2.14031500170466e-06,
+   "v_fs_v": 0.0214031500170466,
+   "energy_pj_per_mac": 3.2850454561008724,
+   "energy_by_component_j": {
+    "adc": 8.192e-10,
+    "dac": 2.048e-11,
+    "tia": 1.2800000000000002e-12,
+    "analog_cim": 1.1636761823303613e-14
+   },
+   "prepare_s": 0.10185213400109205,
+   "linear_s": 0.016920166002819315,
+   "config": {
+    "weight_bits": 8,
+    "act_bits": 8,
+    "adc_bits": 10,
+    "device_levels": 256
+   },
+   "config_name": "wide_both_10badc"
+  },
+  {
+   "K": 16,
+   "N": 16,
+   "seed": 1,
+   "sqnr_db": 35.8135885270628,
+   "cosine": 0.9999168547347257,
+   "rmse": 0.01127820254864855,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 1.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.0,
+   "i_fs_a": 2.182536067686834e-06,
+   "v_fs_v": 0.021825360676868338,
+   "energy_pj_per_mac": 3.2850547600789715,
+   "energy_by_component_j": {
+    "adc": 8.192e-10,
+    "dac": 2.048e-11,
+    "tia": 1.2800000000000002e-12,
+    "analog_cim": 1.4018580216645733e-14
+   },
+   "prepare_s": 0.10255136599880643,
+   "linear_s": 0.017206748001626693,
+   "config": {
+    "weight_bits": 8,
+    "act_bits": 8,
+    "adc_bits": 10,
+    "device_levels": 256
+   },
+   "config_name": "wide_both_10badc"
+  },
+  {
+   "K": 16,
+   "N": 16,
+   "seed": 2,
+   "sqnr_db": 40.5438172334195,
+   "cosine": 0.9999627995116226,
+   "rmse": 0.00867615572779913,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 1.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.0,
+   "i_fs_a": 2.1399217445281265e-06,
+   "v_fs_v": 0.021399217445281265,
+   "energy_pj_per_mac": 3.2850784461586358,
+   "energy_by_component_j": {
+    "adc": 8.192e-10,
+    "dac": 2.048e-11,
+    "tia": 1.2800000000000002e-12,
+    "analog_cim": 2.008221661074495e-14
+   },
+   "prepare_s": 0.10328479099553078,
+   "linear_s": 0.01770857599331066,
+   "config": {
+    "weight_bits": 8,
+    "act_bits": 8,
+    "adc_bits": 10,
+    "device_levels": 256
+   },
+   "config_name": "wide_both_10badc"
+  },
+  {
+   "K": 17,
+   "N": 16,
+   "seed": 0,
+   "sqnr_db": 34.45379466769907,
+   "cosine": 0.9998851027873714,
+   "rmse": 0.016265056462249086,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 2.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.11799276505576617,
+   "i_fs_a": 2.215645499231677e-06,
+   "v_fs_v": 0.02215645499231677,
+   "energy_pj_per_mac": 1.6475186337473375,
+   "energy_by_component_j": {
+    "adc": 8.192e-10,
+    "dac": 2.176e-11,
+    "tia": 2.5600000000000004e-12,
+    "analog_cim": 9.54047863677024e-15
+   },
+   "prepare_s": 0.11355498799821362,
+   "linear_s": 0.01861715200357139,
+   "config": {
+    "weight_bits": 8,
+    "act_bits": 8,
+    "adc_bits": 10,
+    "device_levels": 256
+   },
+   "config_name": "wide_both_10badc"
+  },
+  {
+   "K": 17,
+   "N": 16,
+   "seed": 1,
+   "sqnr_db": 40.01491693013066,
+   "cosine": 0.9999623800043481,
+   "rmse": 0.010994250375336991,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 2.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.04423250061042977,
+   "i_fs_a": 2.1164220486329396e-06,
+   "v_fs_v": 0.021164220486329394,
+   "energy_pj_per_mac": 1.6475219793458242,
+   "energy_by_component_j": {
+    "adc": 8.192e-10,
+    "dac": 2.176e-11,
+    "tia": 2.5600000000000004e-12,
+    "analog_cim": 1.1253425062016309e-14
+   },
+   "prepare_s": 0.11134105600649491,
+   "linear_s": 0.0190612099977443,
+   "config": {
+    "weight_bits": 8,
+    "act_bits": 8,
+    "adc_bits": 10,
+    "device_levels": 256
+   },
+   "config_name": "wide_both_10badc"
+  },
+  {
+   "K": 17,
+   "N": 16,
+   "seed": 2,
+   "sqnr_db": 35.718369316395744,
+   "cosine": 0.9999165908359526,
+   "rmse": 0.017942692798491398,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 2.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.03360570240627997,
+   "i_fs_a": 2.0076613610692345e-06,
+   "v_fs_v": 0.020076613610692344,
+   "energy_pj_per_mac": 1.6475266923772072,
+   "energy_by_component_j": {
+    "adc": 8.192e-10,
+    "dac": 2.176e-11,
+    "tia": 2.5600000000000004e-12,
+    "analog_cim": 1.3666497130012789e-14
+   },
+   "prepare_s": 0.11246418701193761,
+   "linear_s": 0.018895186003646813,
+   "config": {
+    "weight_bits": 8,
+    "act_bits": 8,
+    "adc_bits": 10,
+    "device_levels": 256
+   },
+   "config_name": "wide_both_10badc"
+  },
+  {
+   "K": 32,
+   "N": 16,
+   "seed": 0,
+   "sqnr_db": 34.21178045751943,
+   "cosine": 0.999867737192797,
+   "rmse": 0.015395738286923297,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 2.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.0420239942812064,
+   "i_fs_a": 2.3153428184084895e-06,
+   "v_fs_v": 0.023153428184084893,
+   "energy_pj_per_mac": 1.685075787931392,
+   "energy_by_component_j": {
+    "adc": 8.192e-10,
+    "dac": 4.096e-11,
+    "tia": 2.5600000000000004e-12,
+    "analog_cim": 3.8803420872620035e-14
+   },
+   "prepare_s": 0.20811637298902497,
+   "linear_s": 0.03359196400560904,
+   "config": {
+    "weight_bits": 8,
+    "act_bits": 8,
+    "adc_bits": 10,
+    "device_levels": 256
+   },
+   "config_name": "wide_both_10badc"
+  },
+  {
+   "K": 32,
+   "N": 16,
+   "seed": 1,
+   "sqnr_db": 38.115560595905734,
+   "cosine": 0.9999415916464227,
+   "rmse": 0.01666133308590286,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 2.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.02836074251345111,
+   "i_fs_a": 2.1475109146457264e-06,
+   "v_fs_v": 0.021475109146457266,
+   "energy_pj_per_mac": 1.6850639987297307,
+   "energy_by_component_j": {
+    "adc": 8.192e-10,
+    "dac": 4.096e-11,
+    "tia": 2.5600000000000004e-12,
+    "analog_cim": 3.276734962210109e-14
+   },
+   "prepare_s": 0.20320049799920525,
+   "linear_s": 0.03433423599926755,
+   "config": {
+    "weight_bits": 8,
+    "act_bits": 8,
+    "adc_bits": 10,
+    "device_levels": 256
+   },
+   "config_name": "wide_both_10badc"
+  },
+  {
+   "K": 32,
+   "N": 16,
+   "seed": 2,
+   "sqnr_db": 37.67787613851103,
+   "cosine": 0.9999466054336085,
+   "rmse": 0.010974313316240903,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 2.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.021220079495544275,
+   "i_fs_a": 2.208811431827086e-06,
+   "v_fs_v": 0.02208811431827086,
+   "energy_pj_per_mac": 1.6850650508120204,
+   "energy_by_component_j": {
+    "adc": 8.192e-10,
+    "dac": 4.096e-11,
+    "tia": 2.5600000000000004e-12,
+    "analog_cim": 3.33060157544099e-14
+   },
+   "prepare_s": 0.20622892800020054,
+   "linear_s": 0.03460185100266244,
+   "config": {
+    "weight_bits": 8,
+    "act_bits": 8,
+    "adc_bits": 10,
+    "device_levels": 256
+   },
+   "config_name": "wide_both_10badc"
+  },
+  {
+   "K": 33,
+   "N": 32,
+   "seed": 0,
+   "sqnr_db": 36.89796964506395,
+   "cosine": 0.9999311816956631,
+   "rmse": 0.01599090980630881,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 3.0,
+   "n_col_tiles": 2.0,
+   "tile_gain_spread_diagnostic": 0.07371028005288303,
+   "i_fs_a": 2.469466290798702e-06,
+   "v_fs_v": 0.024694662907987018,
+   "energy_pj_per_mac": 1.0991903120353985,
+   "energy_by_component_j": {
+    "adc": 1.6384e-09,
+    "dac": 4.224e-11,
+    "tia": 7.680000000000001e-12,
+    "analog_cim": 3.631928637211815e-14
+   },
+   "prepare_s": 0.4381370150076691,
+   "linear_s": 0.07110745800309815,
+   "config": {
+    "weight_bits": 8,
+    "act_bits": 8,
+    "adc_bits": 10,
+    "device_levels": 256
+   },
+   "config_name": "wide_both_10badc"
+  },
+  {
+   "K": 33,
+   "N": 32,
+   "seed": 1,
+   "sqnr_db": 37.41143416927083,
+   "cosine": 0.9999514249957075,
+   "rmse": 0.012758038843086086,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 3.0,
+   "n_col_tiles": 2.0,
+   "tile_gain_spread_diagnostic": 0.04554262500175264,
+   "i_fs_a": 2.2599895196730144e-06,
+   "v_fs_v": 0.022599895196730144,
+   "energy_pj_per_mac": 1.0992126315820792,
+   "energy_by_component_j": {
+    "adc": 1.6384e-09,
+    "dac": 4.224e-11,
+    "tia": 7.680000000000001e-12,
+    "analog_cim": 7.06021100736305e-14
+   },
+   "prepare_s": 0.4334626359923277,
+   "linear_s": 0.07043890601198655,
+   "config": {
+    "weight_bits": 8,
+    "act_bits": 8,
+    "adc_bits": 10,
+    "device_levels": 256
+   },
+   "config_name": "wide_both_10badc"
+  },
+  {
+   "K": 33,
+   "N": 32,
+   "seed": 2,
+   "sqnr_db": 38.00049687723818,
+   "cosine": 0.9999306847192663,
+   "rmse": 0.010547555259495632,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 3.0,
+   "n_col_tiles": 2.0,
+   "tile_gain_spread_diagnostic": 0.0695618408216387,
+   "i_fs_a": 2.3354927026175056e-06,
+   "v_fs_v": 0.023354927026175056,
+   "energy_pj_per_mac": 1.0992003162670412,
+   "energy_by_component_j": {
+    "adc": 1.6384e-09,
+    "dac": 4.224e-11,
+    "tia": 7.680000000000001e-12,
+    "analog_cim": 5.1685786175113944e-14
+   },
+   "prepare_s": 0.4314727180026239,
+   "linear_s": 0.07100744999479502,
+   "config": {
+    "weight_bits": 8,
+    "act_bits": 8,
+    "adc_bits": 10,
+    "device_levels": 256
+   },
+   "config_name": "wide_both_10badc"
+  },
+  {
+   "K": 64,
+   "N": 32,
+   "seed": 0,
+   "sqnr_db": 35.708945646987075,
+   "cosine": 0.9999058679447378,
+   "rmse": 0.015567630431921518,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 4.0,
+   "n_col_tiles": 2.0,
+   "tile_gain_spread_diagnostic": 0.05521236181107807,
+   "i_fs_a": 2.89818505915269e-06,
+   "v_fs_v": 0.0289818505915269,
+   "energy_pj_per_mac": 0.8450592861226581,
+   "energy_by_component_j": {
+    "adc": 1.6384e-09,
+    "dac": 8.192e-11,
+    "tia": 1.0240000000000002e-11,
+    "analog_cim": 1.2141797920376877e-13
+   },
+   "prepare_s": 0.8433204609900713,
+   "linear_s": 0.15930845100956503,
+   "config": {
+    "weight_bits": 8,
+    "act_bits": 8,
+    "adc_bits": 10,
+    "device_levels": 256
+   },
+   "config_name": "wide_both_10badc"
+  },
+  {
+   "K": 64,
+   "N": 32,
+   "seed": 1,
+   "sqnr_db": 34.698669023672736,
+   "cosine": 0.9998949840179466,
+   "rmse": 0.01768334193979458,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 4.0,
+   "n_col_tiles": 2.0,
+   "tile_gain_spread_diagnostic": 0.06410051739496823,
+   "i_fs_a": 2.6924254416939297e-06,
+   "v_fs_v": 0.026924254416939297,
+   "energy_pj_per_mac": 0.8450359688645994,
+   "energy_by_component_j": {
+    "adc": 1.6384e-09,
+    "dac": 8.192e-11,
+    "tia": 1.0240000000000002e-11,
+    "analog_cim": 7.36642346995217e-14
+   },
+   "prepare_s": 0.846349753002869,
+   "linear_s": 0.14148988699889742,
+   "config": {
+    "weight_bits": 8,
+    "act_bits": 8,
+    "adc_bits": 10,
+    "device_levels": 256
+   },
+   "config_name": "wide_both_10badc"
+  },
+  {
+   "K": 64,
+   "N": 32,
+   "seed": 2,
+   "sqnr_db": 37.01883756492621,
+   "cosine": 0.999923410293802,
+   "rmse": 0.017628088576995368,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 4.0,
+   "n_col_tiles": 2.0,
+   "tile_gain_spread_diagnostic": 0.05738253487466138,
+   "i_fs_a": 2.6568907150063966e-06,
+   "v_fs_v": 0.026568907150063967,
+   "energy_pj_per_mac": 0.8450335003287005,
+   "energy_by_component_j": {
+    "adc": 1.6384e-09,
+    "dac": 8.192e-11,
+    "tia": 1.0240000000000002e-11,
+    "analog_cim": 6.860867317850216e-14
+   },
+   "prepare_s": 0.8783447010064265,
+   "linear_s": 0.1339957830059575,
+   "config": {
+    "weight_bits": 8,
+    "act_bits": 8,
+    "adc_bits": 10,
+    "device_levels": 256
+   },
+   "config_name": "wide_both_10badc"
+  },
+  {
+   "K": 128,
+   "N": 64,
+   "seed": 0,
+   "sqnr_db": 33.18584619620631,
+   "cosine": 0.9998769958229436,
+   "rmse": 0.02136867277965839,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 8.0,
+   "n_col_tiles": 4.0,
+   "tile_gain_spread_diagnostic": 0.17500278683168485,
+   "i_fs_a": 3.6561214656143537e-06,
+   "v_fs_v": 0.03656121465614354,
+   "energy_pj_per_mac": 0.42503162098937725,
+   "energy_by_component_j": {
+    "adc": 3.2768e-09,
+    "dac": 1.6384e-10,
+    "tia": 4.0960000000000026e-11,
+    "analog_cim": 2.5903914497800595e-13
+   },
+   "prepare_s": 3.274061181989964,
+   "linear_s": 0.5354695129935862,
+   "config": {
+    "weight_bits": 8,
+    "act_bits": 8,
+    "adc_bits": 10,
+    "device_levels": 256
+   },
+   "config_name": "wide_both_10badc"
+  },
+  {
+   "K": 128,
+   "N": 64,
+   "seed": 1,
+   "sqnr_db": 34.38443243379393,
+   "cosine": 0.9998757574966475,
+   "rmse": 0.015975911978567424,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 8.0,
+   "n_col_tiles": 4.0,
+   "tile_gain_spread_diagnostic": 0.1739450299372113,
+   "i_fs_a": 3.2797329070246916e-06,
+   "v_fs_v": 0.03279732907024692,
+   "energy_pj_per_mac": 0.42503263101916183,
+   "energy_by_component_j": {
+    "adc": 3.2768e-09,
+    "dac": 1.6384e-10,
+    "tia": 4.0960000000000026e-11,
+    "analog_cim": 2.6731330897373045e-13
+   },
+   "prepare_s": 3.3231172129890183,
+   "linear_s": 0.537037023997982,
+   "config": {
+    "weight_bits": 8,
+    "act_bits": 8,
+    "adc_bits": 10,
+    "device_levels": 256
+   },
+   "config_name": "wide_both_10badc"
+  },
+  {
+   "K": 128,
+   "N": 64,
+   "seed": 2,
+   "sqnr_db": 33.42971271786749,
+   "cosine": 0.9998352145955556,
+   "rmse": 0.02407815481655624,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 8.0,
+   "n_col_tiles": 4.0,
+   "tile_gain_spread_diagnostic": 0.1739518726628993,
+   "i_fs_a": 3.3130047212373496e-06,
+   "v_fs_v": 0.0331300472123735,
+   "energy_pj_per_mac": 0.4250189573904209,
+   "energy_by_component_j": {
+    "adc": 3.2768e-09,
+    "dac": 1.6384e-10,
+    "tia": 4.0960000000000026e-11,
+    "analog_cim": 1.552989423278059e-13
+   },
+   "prepare_s": 3.267067082997528,
+   "linear_s": 0.5498185250035021,
+   "config": {
+    "weight_bits": 8,
+    "act_bits": 8,
+    "adc_bits": 10,
+    "device_levels": 256
+   },
+   "config_name": "wide_both_10badc"
+  },
+  {
+   "K": 16,
+   "N": 16,
+   "seed": 0,
+   "sqnr_db": 15.278666291534188,
+   "cosine": 0.9856638655875193,
+   "rmse": 0.1702107939014211,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 1.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.0,
+   "i_fs_a": 2.185615151221323e-06,
+   "v_fs_v": 0.021856151512213227,
+   "energy_pj_per_mac": 0.21004895174566965,
+   "energy_by_component_j": {
+    "adc": 5.12e-11,
+    "tia": 1.2800000000000002e-12,
+    "dac": 1.28e-12,
+    "analog_cim": 1.253164689142581e-14
+   },
+   "prepare_s": 0.10103847799473442,
+   "linear_s": 0.016621051996480674,
+   "config": {
+    "device_levels": 16
+   },
+   "config_name": "device_16_levels"
+  },
+  {
+   "K": 16,
+   "N": 16,
+   "seed": 1,
+   "sqnr_db": 10.78897977727258,
+   "cosine": 0.9958991529843133,
+   "rmse": 0.20112697763157086,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 1.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.0,
+   "i_fs_a": 2.2947556997030953e-06,
+   "v_fs_v": 0.022947556997030952,
+   "energy_pj_per_mac": 0.21006371466549464,
+   "energy_by_component_j": {
+    "adc": 5.12e-11,
+    "tia": 1.2800000000000002e-12,
+    "dac": 1.28e-12,
+    "analog_cim": 1.631095436662399e-14
+   },
+   "prepare_s": 0.10043472699180711,
+   "linear_s": 0.017586754998774268,
+   "config": {
+    "device_levels": 16
+   },
+   "config_name": "device_16_levels"
+  },
+  {
+   "K": 16,
+   "N": 16,
+   "seed": 2,
+   "sqnr_db": 14.048785482083748,
+   "cosine": 0.9924941391282143,
+   "rmse": 0.18326474465918868,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 1.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.0,
+   "i_fs_a": 2.22446981264166e-06,
+   "v_fs_v": 0.0222446981264166,
+   "energy_pj_per_mac": 0.21008684611549688,
+   "energy_by_component_j": {
+    "adc": 5.12e-11,
+    "tia": 1.2800000000000002e-12,
+    "dac": 1.28e-12,
+    "analog_cim": 2.223260556719806e-14
+   },
+   "prepare_s": 0.10296205099439248,
+   "linear_s": 0.017400242999428883,
+   "config": {
+    "device_levels": 16
+   },
+   "config_name": "device_16_levels"
+  },
+  {
+   "K": 17,
+   "N": 16,
+   "seed": 0,
+   "sqnr_db": 11.10923452338554,
+   "cosine": 0.9873062133122811,
+   "rmse": 0.2390471567042684,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 2.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.50849991906725,
+   "i_fs_a": 2.245569079088333e-06,
+   "v_fs_v": 0.02245569079088333,
+   "energy_pj_per_mac": 0.10767752268525171,
+   "energy_by_component_j": {
+    "adc": 5.12e-11,
+    "tia": 2.5600000000000004e-12,
+    "dac": 1.36e-12,
+    "analog_cim": 1.0891614848874817e-14
+   },
+   "prepare_s": 0.11291546000575181,
+   "linear_s": 0.019010774994967505,
+   "config": {
+    "device_levels": 16
+   },
+   "config_name": "device_16_levels"
+  },
+  {
+   "K": 17,
+   "N": 16,
+   "seed": 1,
+   "sqnr_db": 15.666821100032218,
+   "cosine": 0.9935304266599607,
+   "rmse": 0.18137207205978537,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 2.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.5085086934750848,
+   "i_fs_a": 2.2186108633006827e-06,
+   "v_fs_v": 0.022186108633006827,
+   "energy_pj_per_mac": 0.1076803714809387,
+   "energy_by_component_j": {
+    "adc": 5.12e-11,
+    "tia": 2.5600000000000004e-12,
+    "dac": 1.36e-12,
+    "analog_cim": 1.2350198240611777e-14
+   },
+   "prepare_s": 0.11299033100658562,
+   "linear_s": 0.018649491990800016,
+   "config": {
+    "device_levels": 16
+   },
+   "config_name": "device_16_levels"
+  },
+  {
+   "K": 17,
+   "N": 16,
+   "seed": 2,
+   "sqnr_db": 14.119436299948534,
+   "cosine": 0.9876064253722617,
+   "rmse": 0.2156921166616012,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 2.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.5091422747411708,
+   "i_fs_a": 2.0879367020086244e-06,
+   "v_fs_v": 0.020879367020086245,
+   "energy_pj_per_mac": 0.10768485745486926,
+   "energy_by_component_j": {
+    "adc": 5.12e-11,
+    "tia": 2.5600000000000004e-12,
+    "dac": 1.36e-12,
+    "analog_cim": 1.4647016893057955e-14
+   },
+   "prepare_s": 0.1132876519986894,
+   "linear_s": 0.018545295999501832,
+   "config": {
+    "device_levels": 16
+   },
+   "config_name": "device_16_levels"
+  },
+  {
+   "K": 32,
+   "N": 16,
+   "seed": 0,
+   "sqnr_db": 12.6891217856951,
+   "cosine": 0.9804623460461939,
+   "rmse": 0.1834566477379088,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 2.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.5824307369294209,
+   "i_fs_a": 2.413706862960588e-06,
+   "v_fs_v": 0.02413706862960588,
+   "energy_pj_per_mac": 0.11008122190304913,
+   "energy_by_component_j": {
+    "adc": 5.12e-11,
+    "tia": 2.5600000000000004e-12,
+    "dac": 2.56e-12,
+    "analog_cim": 4.158561436115199e-14
+   },
+   "prepare_s": 0.2040799790120218,
+   "linear_s": 0.033018150003044866,
+   "config": {
+    "device_levels": 16
+   },
+   "config_name": "device_16_levels"
+  },
+  {
+   "K": 32,
+   "N": 16,
+   "seed": 1,
+   "sqnr_db": 13.985051393810913,
+   "cosine": 0.9903113432698007,
+   "rmse": 0.26806197116049285,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 2.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.6611343478211591,
+   "i_fs_a": 2.2204765705931684e-06,
+   "v_fs_v": 0.022204765705931682,
+   "energy_pj_per_mac": 0.11007253903027708,
+   "energy_by_component_j": {
+    "adc": 5.12e-11,
+    "tia": 2.5600000000000004e-12,
+    "dac": 2.56e-12,
+    "analog_cim": 3.7139983501865044e-14
+   },
+   "prepare_s": 0.20158961600100156,
+   "linear_s": 0.033563840988790616,
+   "config": {
+    "device_levels": 16
+   },
+   "config_name": "device_16_levels"
+  },
+  {
+   "K": 32,
+   "N": 16,
+   "seed": 2,
+   "sqnr_db": 8.776726625470113,
+   "cosine": 0.9848649116205965,
+   "rmse": 0.30579813385157617,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 2.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.5672902983869262,
+   "i_fs_a": 2.351598661210905e-06,
+   "v_fs_v": 0.02351598661210905,
+   "energy_pj_per_mac": 0.11007215650491758,
+   "energy_by_component_j": {
+    "adc": 5.12e-11,
+    "tia": 2.5600000000000004e-12,
+    "dac": 2.56e-12,
+    "analog_cim": 3.694413051780328e-14
+   },
+   "prepare_s": 0.2055910430062795,
+   "linear_s": 0.03363369300495833,
+   "config": {
+    "device_levels": 16
+   },
+   "config_name": "device_16_levels"
+  },
+  {
+   "K": 33,
+   "N": 32,
+   "seed": 0,
+   "sqnr_db": 11.904649640512838,
+   "cosine": 0.9853848107099583,
+   "rmse": 0.28414444756018886,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 3.0,
+   "n_col_tiles": 2.0,
+   "tile_gain_spread_diagnostic": 0.38211250564163707,
+   "i_fs_a": 2.6362874469027305e-06,
+   "v_fs_v": 0.026362874469027305,
+   "energy_pj_per_mac": 0.07341216821401955,
+   "energy_by_component_j": {
+    "adc": 1.024e-10,
+    "tia": 7.680000000000001e-12,
+    "dac": 2.64e-12,
+    "analog_cim": 4.109037673403222e-14
+   },
+   "prepare_s": 0.43413127900566906,
+   "linear_s": 0.07025619100022595,
+   "config": {
+    "device_levels": 16
+   },
+   "config_name": "device_16_levels"
+  },
+  {
+   "K": 33,
+   "N": 32,
+   "seed": 1,
+   "sqnr_db": 10.411681067857398,
+   "cosine": 0.9820971504613171,
+   "rmse": 0.28560879383010457,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 3.0,
+   "n_col_tiles": 2.0,
+   "tile_gain_spread_diagnostic": 0.38535904735733245,
+   "i_fs_a": 2.3507327368420176e-06,
+   "v_fs_v": 0.023507327368420178,
+   "energy_pj_per_mac": 0.07343799952429926,
+   "energy_by_component_j": {
+    "adc": 1.024e-10,
+    "tia": 7.680000000000001e-12,
+    "dac": 2.64e-12,
+    "analog_cim": 8.076726932365574e-14
+   },
+   "prepare_s": 0.42800824499863666,
+   "linear_s": 0.07175620400812477,
+   "config": {
+    "device_levels": 16
+   },
+   "config_name": "device_16_levels"
+  },
+  {
+   "K": 33,
+   "N": 32,
+   "seed": 2,
+   "sqnr_db": 12.696821459091009,
+   "cosine": 0.9884410396477368,
+   "rmse": 0.1942386183814569,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 3.0,
+   "n_col_tiles": 2.0,
+   "tile_gain_spread_diagnostic": 0.381669691772751,
+   "i_fs_a": 2.438241763325413e-06,
+   "v_fs_v": 0.02438241763325413,
+   "energy_pj_per_mac": 0.07342233656781846,
+   "energy_by_component_j": {
+    "adc": 1.024e-10,
+    "tia": 7.680000000000001e-12,
+    "dac": 2.64e-12,
+    "analog_cim": 5.6708968169156014e-14
+   },
+   "prepare_s": 0.4348296779935481,
+   "linear_s": 0.0698453340010019,
+   "config": {
+    "device_levels": 16
+   },
+   "config_name": "device_16_levels"
+  },
+  {
+   "K": 64,
+   "N": 32,
+   "seed": 0,
+   "sqnr_db": 10.16711924954318,
+   "cosine": 0.9847961338228876,
+   "rmse": 0.2946550121720235,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 4.0,
+   "n_col_tiles": 2.0,
+   "tile_gain_spread_diagnostic": 0.45887159769961844,
+   "i_fs_a": 3.0176207555741216e-06,
+   "v_fs_v": 0.030176207555741217,
+   "energy_pj_per_mac": 0.05756548011771363,
+   "energy_by_component_j": {
+    "adc": 1.024e-10,
+    "tia": 1.0240000000000002e-11,
+    "dac": 5.12e-12,
+    "analog_cim": 1.3410328107750316e-13
+   },
+   "prepare_s": 0.8142815269966377,
+   "linear_s": 0.13664806299493648,
+   "config": {
+    "device_levels": 16
+   },
+   "config_name": "device_16_levels"
+  },
+  {
+   "K": 64,
+   "N": 32,
+   "seed": 1,
+   "sqnr_db": 9.27867138748136,
+   "cosine": 0.9743494395112923,
+   "rmse": 0.33003821280740087,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 4.0,
+   "n_col_tiles": 2.0,
+   "tile_gain_spread_diagnostic": 0.34028389663709446,
+   "i_fs_a": 2.86041241647669e-06,
+   "v_fs_v": 0.0286041241647669,
+   "energy_pj_per_mac": 0.05754073734746236,
+   "energy_by_component_j": {
+    "adc": 1.024e-10,
+    "tia": 1.0240000000000002e-11,
+    "dac": 5.12e-12,
+    "analog_cim": 8.343008760289912e-14
+   },
+   "prepare_s": 0.8047414999891771,
+   "linear_s": 0.13526615301088896,
+   "config": {
+    "device_levels": 16
+   },
+   "config_name": "device_16_levels"
+  },
+  {
+   "K": 64,
+   "N": 32,
+   "seed": 2,
+   "sqnr_db": 9.972660686600896,
+   "cosine": 0.9737811770383654,
+   "rmse": 0.3967473804572694,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 4.0,
+   "n_col_tiles": 2.0,
+   "tile_gain_spread_diagnostic": 0.44270112224176245,
+   "i_fs_a": 2.7819978607145914e-06,
+   "v_fs_v": 0.027819978607145912,
+   "energy_pj_per_mac": 0.057538318023554275,
+   "energy_by_component_j": {
+    "adc": 1.024e-10,
+    "tia": 1.0240000000000002e-11,
+    "dac": 5.12e-12,
+    "analog_cim": 7.847531223915449e-14
+   },
+   "prepare_s": 0.8149474349920638,
+   "linear_s": 0.1343420680059353,
+   "config": {
+    "device_levels": 16
+   },
+   "config_name": "device_16_levels"
+  },
+  {
+   "K": 128,
+   "N": 64,
+   "seed": 0,
+   "sqnr_db": 8.265138775671225,
+   "cosine": 0.9660682526164168,
+   "rmse": 0.3765415619166474,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 8.0,
+   "n_col_tiles": 4.0,
+   "tile_gain_spread_diagnostic": 0.2524354771151524,
+   "i_fs_a": 3.862216201697207e-06,
+   "v_fs_v": 0.03862216201697207,
+   "energy_pj_per_mac": 0.031287155496119504,
+   "energy_by_component_j": {
+    "adc": 2.048e-10,
+    "tia": 4.0960000000000026e-11,
+    "dac": 1.024e-11,
+    "analog_cim": 3.0437782421089784e-13
+   },
+   "prepare_s": 3.2990093319967855,
+   "linear_s": 0.5450965059862938,
+   "config": {
+    "device_levels": 16
+   },
+   "config_name": "device_16_levels"
+  },
+  {
+   "K": 128,
+   "N": 64,
+   "seed": 1,
+   "sqnr_db": 8.338448350844889,
+   "cosine": 0.9658866735351516,
+   "rmse": 0.3204533848133299,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 8.0,
+   "n_col_tiles": 4.0,
+   "tile_gain_spread_diagnostic": 0.24710579705851582,
+   "i_fs_a": 3.5151962030980573e-06,
+   "v_fs_v": 0.035151962030980574,
+   "energy_pj_per_mac": 0.03128839326259257,
+   "energy_by_component_j": {
+    "adc": 2.048e-10,
+    "tia": 4.0960000000000026e-11,
+    "dac": 1.024e-11,
+    "analog_cim": 3.145176071583181e-13
+   },
+   "prepare_s": 3.2979421169875422,
+   "linear_s": 0.5571394209982827,
+   "config": {
+    "device_levels": 16
+   },
+   "config_name": "device_16_levels"
+  },
+  {
+   "K": 128,
+   "N": 64,
+   "seed": 2,
+   "sqnr_db": 9.838919681317858,
+   "cosine": 0.9703732363612706,
+   "rmse": 0.36405152476757136,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 8.0,
+   "n_col_tiles": 4.0,
+   "tile_gain_spread_diagnostic": 0.30234057540571946,
+   "i_fs_a": 3.5485191474247287e-06,
+   "v_fs_v": 0.03548519147424729,
+   "energy_pj_per_mac": 0.03127250421996292,
+   "energy_by_component_j": {
+    "adc": 2.048e-10,
+    "tia": 4.0960000000000026e-11,
+    "dac": 1.024e-11,
+    "analog_cim": 1.8435456993619932e-13
+   },
+   "prepare_s": 3.263508122996427,
+   "linear_s": 0.5376336420013104,
+   "config": {
+    "device_levels": 16
+   },
+   "config_name": "device_16_levels"
+  },
+  {
+   "K": 16,
+   "N": 16,
+   "seed": 0,
+   "sqnr_db": 16.538882073983494,
+   "cosine": 0.9899461675781568,
+   "rmse": 0.14722321866098123,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 1.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.0,
+   "i_fs_a": 2.157288789512277e-06,
+   "v_fs_v": 0.02157288789512277,
+   "energy_pj_per_mac": 0.21004886793852273,
+   "energy_by_component_j": {
+    "adc": 5.12e-11,
+    "tia": 1.2800000000000002e-12,
+    "dac": 1.28e-12,
+    "analog_cim": 1.2510192261813183e-14
+   },
+   "prepare_s": 0.10333405299752485,
+   "linear_s": 0.01657025500026066,
+   "config": {
+    "device_levels": 64
+   },
+   "config_name": "device_64_levels"
+  },
+  {
+   "K": 16,
+   "N": 16,
+   "seed": 1,
+   "sqnr_db": 16.91717495277285,
+   "cosine": 0.9964992731433515,
+   "rmse": 0.09932545625126761,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 1.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.0,
+   "i_fs_a": 2.195569932864296e-06,
+   "v_fs_v": 0.02195569932864296,
+   "energy_pj_per_mac": 0.21006312035683758,
+   "energy_by_component_j": {
+    "adc": 5.12e-11,
+    "tia": 1.2800000000000002e-12,
+    "dac": 1.28e-12,
+    "analog_cim": 1.6158811350413207e-14
+   },
+   "prepare_s": 0.10106765299860854,
+   "linear_s": 0.01683679899724666,
+   "config": {
+    "device_levels": 64
+   },
+   "config_name": "device_64_levels"
+  },
+  {
+   "K": 16,
+   "N": 16,
+   "seed": 2,
+   "sqnr_db": 17.904177446279462,
+   "cosine": 0.9946442527008004,
+   "rmse": 0.11757346782735441,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 1.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.0,
+   "i_fs_a": 2.1712538601814148e-06,
+   "v_fs_v": 0.021712538601814147,
+   "energy_pj_per_mac": 0.21008650647893762,
+   "energy_by_component_j": {
+    "adc": 5.12e-11,
+    "tia": 1.2800000000000002e-12,
+    "dac": 1.28e-12,
+    "analog_cim": 2.214565860803164e-14
+   },
+   "prepare_s": 0.0996094889997039,
+   "linear_s": 0.016599391005001962,
+   "config": {
+    "device_levels": 64
+   },
+   "config_name": "device_64_levels"
+  },
+  {
+   "K": 17,
+   "N": 16,
+   "seed": 0,
+   "sqnr_db": 10.425856263784766,
+   "cosine": 0.9820265642077066,
+   "rmse": 0.25861427619725297,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 2.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.5043181845235102,
+   "i_fs_a": 2.186327085628223e-06,
+   "v_fs_v": 0.021863270856282233,
+   "energy_pj_per_mac": 0.10767732965616944,
+   "energy_by_component_j": {
+    "adc": 5.12e-11,
+    "tia": 2.5600000000000004e-12,
+    "dac": 1.36e-12,
+    "analog_cim": 1.0792783958751652e-14
+   },
+   "prepare_s": 0.11084469899651594,
+   "linear_s": 0.018572486995253712,
+   "config": {
+    "device_levels": 64
+   },
+   "config_name": "device_64_levels"
+  },
+  {
+   "K": 17,
+   "N": 16,
+   "seed": 1,
+   "sqnr_db": 15.552717811135135,
+   "cosine": 0.9883736506338461,
+   "rmse": 0.18377040777702783,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 2.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.5266577921736647,
+   "i_fs_a": 2.1287162508584814e-06,
+   "v_fs_v": 0.021287162508584815,
+   "energy_pj_per_mac": 0.10768020083072073,
+   "energy_by_component_j": {
+    "adc": 5.12e-11,
+    "tia": 2.5600000000000004e-12,
+    "dac": 1.36e-12,
+    "analog_cim": 1.2262825329013137e-14
+   },
+   "prepare_s": 0.1133897959953174,
+   "linear_s": 0.018599738003103994,
+   "config": {
+    "device_levels": 64
+   },
+   "config_name": "device_64_levels"
+  },
+  {
+   "K": 17,
+   "N": 16,
+   "seed": 2,
+   "sqnr_db": 18.3186755872817,
+   "cosine": 0.9930225418237131,
+   "rmse": 0.13300632929625444,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 2.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.5783300733231678,
+   "i_fs_a": 2.043955563346152e-06,
+   "v_fs_v": 0.02043955563346152,
+   "energy_pj_per_mac": 0.10768470661895789,
+   "energy_by_component_j": {
+    "adc": 5.12e-11,
+    "tia": 2.5600000000000004e-12,
+    "dac": 1.36e-12,
+    "analog_cim": 1.4569788906435882e-14
+   },
+   "prepare_s": 0.11052342200127896,
+   "linear_s": 0.018400211993139237,
+   "config": {
+    "device_levels": 64
+   },
+   "config_name": "device_64_levels"
+  },
+  {
+   "K": 32,
+   "N": 16,
+   "seed": 0,
+   "sqnr_db": 15.577059954926737,
+   "cosine": 0.9885967062927438,
+   "rmse": 0.13156384124685103,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 2.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.12814916215956618,
+   "i_fs_a": 2.343839141007678e-06,
+   "v_fs_v": 0.023438391410076777,
+   "energy_pj_per_mac": 0.11008053426299425,
+   "energy_by_component_j": {
+    "adc": 5.12e-11,
+    "tia": 2.5600000000000004e-12,
+    "dac": 2.56e-12,
+    "analog_cim": 4.123354265305364e-14
+   },
+   "prepare_s": 0.19922770500124898,
+   "linear_s": 0.033210294001037255,
+   "config": {
+    "device_levels": 64
+   },
+   "config_name": "device_64_levels"
+  },
+  {
+   "K": 32,
+   "N": 16,
+   "seed": 1,
+   "sqnr_db": 16.793601685796645,
+   "cosine": 0.9954020614290924,
+   "rmse": 0.19400266337204447,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 2.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.5426615943508043,
+   "i_fs_a": 2.122085862996914e-06,
+   "v_fs_v": 0.021220858629969138,
+   "energy_pj_per_mac": 0.11007194350108218,
+   "energy_by_component_j": {
+    "adc": 5.12e-11,
+    "tia": 2.5600000000000004e-12,
+    "dac": 2.56e-12,
+    "analog_cim": 3.683507255407418e-14
+   },
+   "prepare_s": 0.2008266850025393,
+   "linear_s": 0.032491325007868,
+   "config": {
+    "device_levels": 64
+   },
+   "config_name": "device_64_levels"
+  },
+  {
+   "K": 32,
+   "N": 16,
+   "seed": 2,
+   "sqnr_db": 12.028800813793062,
+   "cosine": 0.9885719446097181,
+   "rmse": 0.21029605289272515,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 2.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.5242896449337374,
+   "i_fs_a": 2.2583423073901822e-06,
+   "v_fs_v": 0.022583423073901824,
+   "energy_pj_per_mac": 0.11007168028269755,
+   "energy_by_component_j": {
+    "adc": 5.12e-11,
+    "tia": 2.5600000000000004e-12,
+    "dac": 2.56e-12,
+    "analog_cim": 3.67003047411432e-14
+   },
+   "prepare_s": 0.19828035500540864,
+   "linear_s": 0.032763349008746445,
+   "config": {
+    "device_levels": 64
+   },
+   "config_name": "device_64_levels"
+  },
+  {
+   "K": 33,
+   "N": 32,
+   "seed": 0,
+   "sqnr_db": 12.338637083991184,
+   "cosine": 0.9824641396993752,
+   "rmse": 0.27029611388459124,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 3.0,
+   "n_col_tiles": 2.0,
+   "tile_gain_spread_diagnostic": 0.38531229687619517,
+   "i_fs_a": 2.5134751256466745e-06,
+   "v_fs_v": 0.025134751256466744,
+   "energy_pj_per_mac": 0.07341198344695825,
+   "energy_by_component_j": {
+    "adc": 1.024e-10,
+    "tia": 7.680000000000001e-12,
+    "dac": 2.64e-12,
+    "analog_cim": 4.0806574527850034e-14
+   },
+   "prepare_s": 0.4219807519984897,
+   "linear_s": 0.07905825499619823,
+   "config": {
+    "device_levels": 64
+   },
+   "config_name": "device_64_levels"
+  },
+  {
+   "K": 33,
+   "N": 32,
+   "seed": 1,
+   "sqnr_db": 13.342177870939322,
+   "cosine": 0.9862550430987157,
+   "rmse": 0.20381997077636274,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 3.0,
+   "n_col_tiles": 2.0,
+   "tile_gain_spread_diagnostic": 0.3854560145324361,
+   "i_fs_a": 2.2914368706947287e-06,
+   "v_fs_v": 0.022914368706947286,
+   "energy_pj_per_mac": 0.07343762612867454,
+   "energy_by_component_j": {
+    "adc": 1.024e-10,
+    "tia": 7.680000000000001e-12,
+    "dac": 2.64e-12,
+    "analog_cim": 8.019373364408514e-14
+   },
+   "prepare_s": 0.42916428900207393,
+   "linear_s": 0.06928645899461117,
+   "config": {
+    "device_levels": 64
+   },
+   "config_name": "device_64_levels"
+  },
+  {
+   "K": 33,
+   "N": 32,
+   "seed": 2,
+   "sqnr_db": 14.9366030169614,
+   "cosine": 0.9898724456258076,
+   "rmse": 0.15008818383137884,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 3.0,
+   "n_col_tiles": 2.0,
+   "tile_gain_spread_diagnostic": 0.37998579431764257,
+   "i_fs_a": 2.294137847114951e-06,
+   "v_fs_v": 0.022941378471149514,
+   "energy_pj_per_mac": 0.07342208813074627,
+   "energy_by_component_j": {
+    "adc": 1.024e-10,
+    "tia": 7.680000000000001e-12,
+    "dac": 2.64e-12,
+    "analog_cim": 5.632736882625737e-14
+   },
+   "prepare_s": 0.42382883199024945,
+   "linear_s": 0.07057066498964559,
+   "config": {
+    "device_levels": 64
+   },
+   "config_name": "device_64_levels"
+  },
+  {
+   "K": 64,
+   "N": 32,
+   "seed": 0,
+   "sqnr_db": 13.152424757985582,
+   "cosine": 0.9914694935525231,
+   "rmse": 0.20895297437268298,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 4.0,
+   "n_col_tiles": 2.0,
+   "tile_gain_spread_diagnostic": 0.35570727400547575,
+   "i_fs_a": 2.8939833055136836e-06,
+   "v_fs_v": 0.028939833055136838,
+   "energy_pj_per_mac": 0.05756490704309492,
+   "energy_by_component_j": {
+    "adc": 1.024e-10,
+    "tia": 1.0240000000000002e-11,
+    "dac": 5.12e-12,
+    "analog_cim": 1.3292962425838972e-13
+   },
+   "prepare_s": 0.8079906960047083,
+   "linear_s": 0.13050325700896792,
+   "config": {
+    "device_levels": 64
+   },
+   "config_name": "device_64_levels"
+  },
+  {
+   "K": 64,
+   "N": 32,
+   "seed": 1,
+   "sqnr_db": 13.285385806354563,
+   "cosine": 0.9884389904991496,
+   "rmse": 0.20807912156367345,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 4.0,
+   "n_col_tiles": 2.0,
+   "tile_gain_spread_diagnostic": 0.4481315056337442,
+   "i_fs_a": 2.7119737477955797e-06,
+   "v_fs_v": 0.027119737477955798,
+   "energy_pj_per_mac": 0.057540335884545525,
+   "energy_by_component_j": {
+    "adc": 1.024e-10,
+    "tia": 1.0240000000000002e-11,
+    "dac": 5.12e-12,
+    "analog_cim": 8.260789154923639e-14
+   },
+   "prepare_s": 0.8127566680050222,
+   "linear_s": 0.144090158995823,
+   "config": {
+    "device_levels": 64
+   },
+   "config_name": "device_64_levels"
+  },
+  {
+   "K": 64,
+   "N": 32,
+   "seed": 2,
+   "sqnr_db": 12.322806448340431,
+   "cosine": 0.9856831493961008,
+   "rmse": 0.3026960682515004,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 4.0,
+   "n_col_tiles": 2.0,
+   "tile_gain_spread_diagnostic": 0.44186909504132327,
+   "i_fs_a": 2.670721695761743e-06,
+   "v_fs_v": 0.02670721695761743,
+   "energy_pj_per_mac": 0.05753798204821641,
+   "energy_by_component_j": {
+    "adc": 1.024e-10,
+    "tia": 1.0240000000000002e-11,
+    "dac": 5.12e-12,
+    "analog_cim": 7.778723474721152e-14
+   },
+   "prepare_s": 0.8169793130073231,
+   "linear_s": 0.1324772160005523,
+   "config": {
+    "device_levels": 64
+   },
+   "config_name": "device_64_levels"
+  },
+  {
+   "K": 128,
+   "N": 64,
+   "seed": 0,
+   "sqnr_db": 11.414627852229032,
+   "cosine": 0.9749145932627856,
+   "rmse": 0.26202242755507976,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 8.0,
+   "n_col_tiles": 4.0,
+   "tile_gain_spread_diagnostic": 0.25951192266120127,
+   "i_fs_a": 3.6719087570581156e-06,
+   "v_fs_v": 0.036719087570581156,
+   "energy_pj_per_mac": 0.031286795666592364,
+   "energy_by_component_j": {
+    "adc": 2.048e-10,
+    "tia": 4.0960000000000026e-11,
+    "dac": 1.024e-11,
+    "analog_cim": 3.014301007245977e-13
+   },
+   "prepare_s": 3.2750871930038556,
+   "linear_s": 0.5409498850058299,
+   "config": {
+    "device_levels": 64
+   },
+   "config_name": "device_64_levels"
+  },
+  {
+   "K": 128,
+   "N": 64,
+   "seed": 1,
+   "sqnr_db": 12.27550756933335,
+   "cosine": 0.9832901562553715,
+   "rmse": 0.20366289005824315,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 8.0,
+   "n_col_tiles": 4.0,
+   "tile_gain_spread_diagnostic": 0.24707458278045005,
+   "i_fs_a": 3.28460171342967e-06,
+   "v_fs_v": 0.032846017134296704,
+   "energy_pj_per_mac": 0.03128799500367546,
+   "energy_by_component_j": {
+    "adc": 2.048e-10,
+    "tia": 4.0960000000000026e-11,
+    "dac": 1.024e-11,
+    "analog_cim": 3.1125507010931635e-13
+   },
+   "prepare_s": 3.2882916719972854,
+   "linear_s": 0.5309962050087051,
+   "config": {
+    "device_levels": 64
+   },
+   "config_name": "device_64_levels"
+  },
+  {
+   "K": 128,
+   "N": 64,
+   "seed": 2,
+   "sqnr_db": 12.61118876858755,
+   "cosine": 0.9807148724470938,
+   "rmse": 0.2645753625984254,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 8.0,
+   "n_col_tiles": 4.0,
+   "tile_gain_spread_diagnostic": 0.2649310178663674,
+   "i_fs_a": 3.3031947531775973e-06,
+   "v_fs_v": 0.033031947531775976,
+   "energy_pj_per_mac": 0.0312722930686383,
+   "energy_by_component_j": {
+    "adc": 2.048e-10,
+    "tia": 4.0960000000000026e-11,
+    "dac": 1.024e-11,
+    "analog_cim": 1.8262481828494442e-13
+   },
+   "prepare_s": 3.3178445079975063,
+   "linear_s": 0.5405984609969892,
+   "config": {
+    "device_levels": 64
+   },
+   "config_name": "device_64_levels"
+  },
+  {
+   "K": 16,
+   "N": 16,
+   "seed": 0,
+   "sqnr_db": 17.14430917396903,
+   "cosine": 0.9920271643038576,
+   "rmse": 0.13731088087733473,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 1.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.0,
+   "i_fs_a": 2.1597072770641097e-06,
+   "v_fs_v": 0.021597072770641098,
+   "energy_pj_per_mac": 0.21004886527323913,
+   "energy_by_component_j": {
+    "adc": 5.12e-11,
+    "tia": 1.2800000000000002e-12,
+    "dac": 1.28e-12,
+    "analog_cim": 1.2509509949215377e-14
+   },
+   "prepare_s": 0.1026865110034123,
+   "linear_s": 0.016599531008978374,
+   "config": {
+    "device_levels": 256
+   },
+   "config_name": "device_256_levels"
+  },
+  {
+   "K": 16,
+   "N": 16,
+   "seed": 1,
+   "sqnr_db": 16.50404291676921,
+   "cosine": 0.9964992731433513,
+   "rmse": 0.1041638852535626,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 1.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.0,
+   "i_fs_a": 2.2122987774777584e-06,
+   "v_fs_v": 0.022122987774777586,
+   "energy_pj_per_mac": 0.21006325627322156,
+   "energy_by_component_j": {
+    "adc": 5.12e-11,
+    "tia": 1.2800000000000002e-12,
+    "dac": 1.28e-12,
+    "analog_cim": 1.6193605944718628e-14
+   },
+   "prepare_s": 0.09999154099205043,
+   "linear_s": 0.017948799999430776,
+   "config": {
+    "device_levels": 256
+   },
+   "config_name": "device_256_levels"
+  },
+  {
+   "K": 16,
+   "N": 16,
+   "seed": 2,
+   "sqnr_db": 17.98252373255879,
+   "cosine": 0.9954996781499704,
+   "rmse": 0.11651772959051364,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 1.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.0,
+   "i_fs_a": 2.1671193850605212e-06,
+   "v_fs_v": 0.021671193850605213,
+   "energy_pj_per_mac": 0.21008667210747026,
+   "energy_by_component_j": {
+    "adc": 5.12e-11,
+    "tia": 1.2800000000000002e-12,
+    "dac": 1.28e-12,
+    "analog_cim": 2.2188059512385773e-14
+   },
+   "prepare_s": 0.10165779798990116,
+   "linear_s": 0.01705315799335949,
+   "config": {
+    "device_levels": 256
+   },
+   "config_name": "device_256_levels"
+  },
+  {
+   "K": 17,
+   "N": 16,
+   "seed": 0,
+   "sqnr_db": 10.876169936090562,
+   "cosine": 0.9819565222074883,
+   "rmse": 0.24554823219126,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 2.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.49866902129892704,
+   "i_fs_a": 2.2010058280248424e-06,
+   "v_fs_v": 0.022010058280248424,
+   "energy_pj_per_mac": 0.10767734467151345,
+   "energy_by_component_j": {
+    "adc": 5.12e-11,
+    "tia": 2.5600000000000004e-12,
+    "dac": 1.36e-12,
+    "analog_cim": 1.080047181488689e-14
+   },
+   "prepare_s": 0.11268457399273757,
+   "linear_s": 0.019396663992665708,
+   "config": {
+    "device_levels": 256
+   },
+   "config_name": "device_256_levels"
+  },
+  {
+   "K": 17,
+   "N": 16,
+   "seed": 1,
+   "sqnr_db": 15.132183375687307,
+   "cosine": 0.9869930790397825,
+   "rmse": 0.19288670788371995,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 2.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.6031874519566093,
+   "i_fs_a": 2.1462326568497386e-06,
+   "v_fs_v": 0.021462326568497385,
+   "energy_pj_per_mac": 0.10768019451401051,
+   "energy_by_component_j": {
+    "adc": 5.12e-11,
+    "tia": 2.5600000000000004e-12,
+    "dac": 1.36e-12,
+    "analog_cim": 1.2259591173382933e-14
+   },
+   "prepare_s": 0.1128326339967316,
+   "linear_s": 0.018687553994823247,
+   "config": {
+    "device_levels": 256
+   },
+   "config_name": "device_256_levels"
+  },
+  {
+   "K": 17,
+   "N": 16,
+   "seed": 2,
+   "sqnr_db": 18.804928096718942,
+   "cosine": 0.9942113688736027,
+   "rmse": 0.1257649673815631,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 2.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.5380556220435654,
+   "i_fs_a": 2.0375694124075116e-06,
+   "v_fs_v": 0.020375694124075115,
+   "energy_pj_per_mac": 0.1076846960701335,
+   "energy_by_component_j": {
+    "adc": 5.12e-11,
+    "tia": 2.5600000000000004e-12,
+    "dac": 1.36e-12,
+    "analog_cim": 1.4564387908357223e-14
+   },
+   "prepare_s": 0.1169475450005848,
+   "linear_s": 0.018559472999186255,
+   "config": {
+    "device_levels": 256
+   },
+   "config_name": "device_256_levels"
+  },
+  {
+   "K": 32,
+   "N": 16,
+   "seed": 0,
+   "sqnr_db": 14.134782143579855,
+   "cosine": 0.9846223467018999,
+   "rmse": 0.15532824509056395,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 2.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.5168735197238354,
+   "i_fs_a": 2.326217994885942e-06,
+   "v_fs_v": 0.02326217994885942,
+   "energy_pj_per_mac": 0.11008068917571213,
+   "energy_by_component_j": {
+    "adc": 5.12e-11,
+    "tia": 2.5600000000000004e-12,
+    "dac": 2.56e-12,
+    "analog_cim": 4.1312857964607326e-14
+   },
+   "prepare_s": 0.20296452299226075,
+   "linear_s": 0.032660746001056395,
+   "config": {
+    "device_levels": 256
+   },
+   "config_name": "device_256_levels"
+  },
+  {
+   "K": 32,
+   "N": 16,
+   "seed": 1,
+   "sqnr_db": 16.915843479156752,
+   "cosine": 0.993812380146975,
+   "rmse": 0.19129146910706712,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 2.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.5073059465224928,
+   "i_fs_a": 2.1364115955815044e-06,
+   "v_fs_v": 0.021364115955815045,
+   "energy_pj_per_mac": 0.11007199961235052,
+   "energy_by_component_j": {
+    "adc": 5.12e-11,
+    "tia": 2.5600000000000004e-12,
+    "dac": 2.56e-12,
+    "analog_cim": 3.6863801523462623e-14
+   },
+   "prepare_s": 0.201229976999457,
+   "linear_s": 0.034553100005723536,
+   "config": {
+    "device_levels": 256
+   },
+   "config_name": "device_256_levels"
+  },
+  {
+   "K": 32,
+   "N": 16,
+   "seed": 2,
+   "sqnr_db": 12.574886217873743,
+   "cosine": 0.9899382617094684,
+   "rmse": 0.19748169728051376,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 2.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.549272606029152,
+   "i_fs_a": 2.2600321454581533e-06,
+   "v_fs_v": 0.022600321454581532,
+   "energy_pj_per_mac": 0.11007182202064952,
+   "energy_by_component_j": {
+    "adc": 5.12e-11,
+    "tia": 2.5600000000000004e-12,
+    "dac": 2.56e-12,
+    "analog_cim": 3.677287457255276e-14
+   },
+   "prepare_s": 0.20236241498787422,
+   "linear_s": 0.03406874400388915,
+   "config": {
+    "device_levels": 256
+   },
+   "config_name": "device_256_levels"
+  },
+  {
+   "K": 33,
+   "N": 32,
+   "seed": 0,
+   "sqnr_db": 12.700925498204649,
+   "cosine": 0.9852674662543969,
+   "rmse": 0.2592539494257243,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 3.0,
+   "n_col_tiles": 2.0,
+   "tile_gain_spread_diagnostic": 0.4238976247960288,
+   "i_fs_a": 2.5322854106448133e-06,
+   "v_fs_v": 0.025322854106448134,
+   "energy_pj_per_mac": 0.07341197358070779,
+   "energy_by_component_j": {
+    "adc": 1.024e-10,
+    "tia": 7.680000000000001e-12,
+    "dac": 2.64e-12,
+    "analog_cim": 4.0791419967166125e-14
+   },
+   "prepare_s": 0.4246814120124327,
+   "linear_s": 0.07047418200818356,
+   "config": {
+    "device_levels": 256
+   },
+   "config_name": "device_256_levels"
+  },
+  {
+   "K": 33,
+   "N": 32,
+   "seed": 1,
+   "sqnr_db": 13.472615930768736,
+   "cosine": 0.9874655961348341,
+   "rmse": 0.2007820259108205,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 3.0,
+   "n_col_tiles": 2.0,
+   "tile_gain_spread_diagnostic": 0.3849218273782327,
+   "i_fs_a": 2.2786917407933565e-06,
+   "v_fs_v": 0.022786917407933566,
+   "energy_pj_per_mac": 0.07343764242378159,
+   "energy_by_component_j": {
+    "adc": 1.024e-10,
+    "tia": 7.680000000000001e-12,
+    "dac": 2.64e-12,
+    "analog_cim": 8.02187629285188e-14
+   },
+   "prepare_s": 0.42645896899921354,
+   "linear_s": 0.0707709429989336,
+   "config": {
+    "device_levels": 256
+   },
+   "config_name": "device_256_levels"
+  },
+  {
+   "K": 33,
+   "N": 32,
+   "seed": 2,
+   "sqnr_db": 13.976466621827282,
+   "cosine": 0.985114634600021,
+   "rmse": 0.1676306087419369,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 3.0,
+   "n_col_tiles": 2.0,
+   "tile_gain_spread_diagnostic": 0.38750613071748335,
+   "i_fs_a": 2.3160932070130182e-06,
+   "v_fs_v": 0.02316093207013018,
+   "energy_pj_per_mac": 0.07342212570287657,
+   "energy_by_component_j": {
+    "adc": 1.024e-10,
+    "tia": 7.680000000000001e-12,
+    "dac": 2.64e-12,
+    "analog_cim": 5.638507961840245e-14
+   },
+   "prepare_s": 0.47375977599585894,
+   "linear_s": 0.07122561200230848,
+   "config": {
+    "device_levels": 256
+   },
+   "config_name": "device_256_levels"
+  },
+  {
+   "K": 64,
+   "N": 32,
+   "seed": 0,
+   "sqnr_db": 13.327029893474553,
+   "cosine": 0.9901429823370032,
+   "rmse": 0.20479450557112266,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 4.0,
+   "n_col_tiles": 2.0,
+   "tile_gain_spread_diagnostic": 0.3481790231891761,
+   "i_fs_a": 2.893969374656141e-06,
+   "v_fs_v": 0.028939693746561412,
+   "energy_pj_per_mac": 0.05756495234784827,
+   "energy_by_component_j": {
+    "adc": 1.024e-10,
+    "tia": 1.0240000000000002e-11,
+    "dac": 5.12e-12,
+    "analog_cim": 1.3302240839325364e-13
+   },
+   "prepare_s": 0.8643080020119669,
+   "linear_s": 0.1350249579991214,
+   "config": {
+    "device_levels": 256
+   },
+   "config_name": "device_256_levels"
+  },
+  {
+   "K": 64,
+   "N": 32,
+   "seed": 1,
+   "sqnr_db": 13.481781468461666,
+   "cosine": 0.9889766528277493,
+   "rmse": 0.20342706003968183,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 4.0,
+   "n_col_tiles": 2.0,
+   "tile_gain_spread_diagnostic": 0.3792495778895419,
+   "i_fs_a": 2.722292310774602e-06,
+   "v_fs_v": 0.02722292310774602,
+   "energy_pj_per_mac": 0.057540351013613475,
+   "energy_by_component_j": {
+    "adc": 1.024e-10,
+    "tia": 1.0240000000000002e-11,
+    "dac": 5.12e-12,
+    "analog_cim": 8.263887588037961e-14
+   },
+   "prepare_s": 0.8330734000046505,
+   "linear_s": 0.13571083299757447,
+   "config": {
+    "device_levels": 256
+   },
+   "config_name": "device_256_levels"
+  },
+  {
+   "K": 64,
+   "N": 32,
+   "seed": 2,
+   "sqnr_db": 12.03888970146005,
+   "cosine": 0.9857690752263083,
+   "rmse": 0.31275381592331586,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 4.0,
+   "n_col_tiles": 2.0,
+   "tile_gain_spread_diagnostic": 0.3901682084539056,
+   "i_fs_a": 2.655925545781299e-06,
+   "v_fs_v": 0.02655925545781299,
+   "energy_pj_per_mac": 0.057538002543431555,
+   "energy_by_component_j": {
+    "adc": 1.024e-10,
+    "tia": 1.0240000000000002e-11,
+    "dac": 5.12e-12,
+    "analog_cim": 7.78292089478289e-14
+   },
+   "prepare_s": 0.826488202001201,
+   "linear_s": 0.13827194001351018,
+   "config": {
+    "device_levels": 256
+   },
+   "config_name": "device_256_levels"
+  },
+  {
+   "K": 128,
+   "N": 64,
+   "seed": 0,
+   "sqnr_db": 11.882814305281444,
+   "cosine": 0.977558574227922,
+   "rmse": 0.2482728006126084,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 8.0,
+   "n_col_tiles": 4.0,
+   "tile_gain_spread_diagnostic": 0.2664720190235092,
+   "i_fs_a": 3.681017662077655e-06,
+   "v_fs_v": 0.03681017662077655,
+   "energy_pj_per_mac": 0.031286829342474586,
+   "energy_by_component_j": {
+    "adc": 2.048e-10,
+    "tia": 4.0960000000000026e-11,
+    "dac": 1.024e-11,
+    "analog_cim": 3.017059735517899e-13
+   },
+   "prepare_s": 3.321496284988825,
+   "linear_s": 0.544484209996881,
+   "config": {
+    "device_levels": 256
+   },
+   "config_name": "device_256_levels"
+  },
+  {
+   "K": 128,
+   "N": 64,
+   "seed": 1,
+   "sqnr_db": 12.7359285251244,
+   "cosine": 0.9825871069395179,
+   "rmse": 0.19314828419212135,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 8.0,
+   "n_col_tiles": 4.0,
+   "tile_gain_spread_diagnostic": 0.24681285902812716,
+   "i_fs_a": 3.2857317478407355e-06,
+   "v_fs_v": 0.03285731747840735,
+   "energy_pj_per_mac": 0.03128804392766721,
+   "energy_by_component_j": {
+    "adc": 2.048e-10,
+    "tia": 4.0960000000000026e-11,
+    "dac": 1.024e-11,
+    "analog_cim": 3.1165585544971925e-13
+   },
+   "prepare_s": 3.3487925399967935,
+   "linear_s": 0.5315560230083065,
+   "config": {
+    "device_levels": 256
+   },
+   "config_name": "device_256_levels"
+  },
+  {
+   "K": 128,
+   "N": 64,
+   "seed": 2,
+   "sqnr_db": 11.908247671398893,
+   "cosine": 0.9772831355400292,
+   "rmse": 0.28687747839265776,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 8.0,
+   "n_col_tiles": 4.0,
+   "tile_gain_spread_diagnostic": 0.2558289877628218,
+   "i_fs_a": 3.305637684929293e-06,
+   "v_fs_v": 0.03305637684929293,
+   "energy_pj_per_mac": 0.03127230861747541,
+   "energy_by_component_j": {
+    "adc": 2.048e-10,
+    "tia": 4.0960000000000026e-11,
+    "dac": 1.024e-11,
+    "analog_cim": 1.8275219435853387e-13
+   },
+   "prepare_s": 3.266405087997555,
+   "linear_s": 0.5942639369895915,
+   "config": {
+    "device_levels": 256
+   },
+   "config_name": "device_256_levels"
+  },
+  {
+   "K": 16,
+   "N": 16,
+   "seed": 0,
+   "sqnr_db": 16.44716000749255,
+   "cosine": 0.989795135300418,
+   "rmse": 0.14878611761885835,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 1.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.0,
+   "i_fs_a": 2.1405864510058424e-06,
+   "v_fs_v": 0.021405864510058423,
+   "energy_pj_per_mac": 0.21004901460250205,
+   "energy_by_component_j": {
+    "adc": 5.12e-11,
+    "tia": 1.2800000000000002e-12,
+    "dac": 1.28e-12,
+    "analog_cim": 1.2547738240523424e-14
+   },
+   "prepare_s": 0.10294127199449576,
+   "linear_s": 0.017398759999196045,
+   "config": {
+    "sigma_rel": 0.0
+   },
+   "config_name": "no_variation"
+  },
+  {
+   "K": 16,
+   "N": 16,
+   "seed": 1,
+   "sqnr_db": 15.566760582022923,
+   "cosine": 0.9948662742592588,
+   "rmse": 0.11603293754807287,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 1.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.0,
+   "i_fs_a": 2.242326007427546e-06,
+   "v_fs_v": 0.022423260074275458,
+   "energy_pj_per_mac": 0.21006344763321227,
+   "energy_by_component_j": {
+    "adc": 5.12e-11,
+    "tia": 1.2800000000000002e-12,
+    "dac": 1.28e-12,
+    "analog_cim": 1.6242594102340953e-14
+   },
+   "prepare_s": 0.10562074200424831,
+   "linear_s": 0.01777921899338253,
+   "config": {
+    "sigma_rel": 0.0
+   },
+   "config_name": "no_variation"
+  },
+  {
+   "K": 16,
+   "N": 16,
+   "seed": 2,
+   "sqnr_db": 17.371220687257868,
+   "cosine": 0.9950378728860331,
+   "rmse": 0.12501357241445435,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 1.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.0,
+   "i_fs_a": 2.1774139972362815e-06,
+   "v_fs_v": 0.021774139972362813,
+   "energy_pj_per_mac": 0.21008681186535808,
+   "energy_by_component_j": {
+    "adc": 5.12e-11,
+    "tia": 1.2800000000000002e-12,
+    "dac": 1.28e-12,
+    "analog_cim": 2.2223837531661083e-14
+   },
+   "prepare_s": 0.10566066799219698,
+   "linear_s": 0.017568630995810963,
+   "config": {
+    "sigma_rel": 0.0
+   },
+   "config_name": "no_variation"
+  },
+  {
+   "K": 17,
+   "N": 16,
+   "seed": 0,
+   "sqnr_db": 9.437795757605155,
+   "cosine": 0.9769720643477926,
+   "rmse": 0.2897714011260753,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 2.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.1017549287920238,
+   "i_fs_a": 2.22272153486474e-06,
+   "v_fs_v": 0.0222272153486474,
+   "energy_pj_per_mac": 0.10767743057282571,
+   "energy_by_component_j": {
+    "adc": 5.12e-11,
+    "tia": 2.5600000000000004e-12,
+    "dac": 1.36e-12,
+    "analog_cim": 1.0844453286764743e-14
+   },
+   "prepare_s": 0.11492045699560549,
+   "linear_s": 0.0189295320014935,
+   "config": {
+    "sigma_rel": 0.0
+   },
+   "config_name": "no_variation"
+  },
+  {
+   "K": 17,
+   "N": 16,
+   "seed": 1,
+   "sqnr_db": 18.124361687783928,
+   "cosine": 0.9924176143967279,
+   "rmse": 0.13667635406424036,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 2.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.09828686760388583,
+   "i_fs_a": 2.1686521755180097e-06,
+   "v_fs_v": 0.021686521755180096,
+   "energy_pj_per_mac": 0.10768027773850734,
+   "energy_by_component_j": {
+    "adc": 5.12e-11,
+    "tia": 2.5600000000000004e-12,
+    "dac": 1.36e-12,
+    "analog_cim": 1.2302202115755362e-14
+   },
+   "prepare_s": 0.11521326001093257,
+   "linear_s": 0.01935022599354852,
+   "config": {
+    "sigma_rel": 0.0
+   },
+   "config_name": "no_variation"
+  },
+  {
+   "K": 17,
+   "N": 16,
+   "seed": 2,
+   "sqnr_db": 17.750294741198815,
+   "cosine": 0.9949465687363473,
+   "rmse": 0.14200098283489096,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 2.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.5177865236715895,
+   "i_fs_a": 2.0564476385305197e-06,
+   "v_fs_v": 0.020564476385305196,
+   "energy_pj_per_mac": 0.10768477437685677,
+   "energy_by_component_j": {
+    "adc": 5.12e-11,
+    "tia": 2.5600000000000004e-12,
+    "dac": 1.36e-12,
+    "analog_cim": 1.4604480950664497e-14
+   },
+   "prepare_s": 0.11548032399150543,
+   "linear_s": 0.01904949800518807,
+   "config": {
+    "sigma_rel": 0.0
+   },
+   "config_name": "no_variation"
+  },
+  {
+   "K": 32,
+   "N": 16,
+   "seed": 0,
+   "sqnr_db": 15.004414141977485,
+   "cosine": 0.9862879842515044,
+   "rmse": 0.1405299318549977,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 2.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.5118187078568104,
+   "i_fs_a": 2.326364619737291e-06,
+   "v_fs_v": 0.02326364619737291,
+   "energy_pj_per_mac": 0.11008095206406429,
+   "energy_by_component_j": {
+    "adc": 5.12e-11,
+    "tia": 2.5600000000000004e-12,
+    "dac": 2.56e-12,
+    "analog_cim": 4.144745680091351e-14
+   },
+   "prepare_s": 0.2068436989939073,
+   "linear_s": 0.03468065999913961,
+   "config": {
+    "sigma_rel": 0.0
+   },
+   "config_name": "no_variation"
+  },
+  {
+   "K": 32,
+   "N": 16,
+   "seed": 1,
+   "sqnr_db": 18.86075026823567,
+   "cosine": 0.996069141064029,
+   "rmse": 0.1529150612708909,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 2.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.16642196232200795,
+   "i_fs_a": 2.154251775502423e-06,
+   "v_fs_v": 0.02154251775502423,
+   "energy_pj_per_mac": 0.11007226223723642,
+   "energy_by_component_j": {
+    "adc": 5.12e-11,
+    "tia": 2.5600000000000004e-12,
+    "dac": 2.56e-12,
+    "analog_cim": 3.699826546504142e-14
+   },
+   "prepare_s": 0.2097540059912717,
+   "linear_s": 0.0390807509975275,
+   "config": {
+    "sigma_rel": 0.0
+   },
+   "config_name": "no_variation"
+  },
+  {
+   "K": 32,
+   "N": 16,
+   "seed": 2,
+   "sqnr_db": 12.76936712775955,
+   "cosine": 0.9900276570175714,
+   "rmse": 0.1931091292917754,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 2.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.5107898564653828,
+   "i_fs_a": 2.2540662053053027e-06,
+   "v_fs_v": 0.022540662053053027,
+   "energy_pj_per_mac": 0.11007196726544771,
+   "energy_by_component_j": {
+    "adc": 5.12e-11,
+    "tia": 2.5600000000000004e-12,
+    "dac": 2.56e-12,
+    "analog_cim": 3.684723990922884e-14
+   },
+   "prepare_s": 0.21008959999016952,
+   "linear_s": 0.03467957800603472,
+   "config": {
+    "sigma_rel": 0.0
+   },
+   "config_name": "no_variation"
+  },
+  {
+   "K": 33,
+   "N": 32,
+   "seed": 0,
+   "sqnr_db": 11.898941850741853,
+   "cosine": 0.9823335140959014,
+   "rmse": 0.28433122978254216,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 3.0,
+   "n_col_tiles": 2.0,
+   "tile_gain_spread_diagnostic": 0.2183122257903953,
+   "i_fs_a": 2.551141024543514e-06,
+   "v_fs_v": 0.025511410245435143,
+   "energy_pj_per_mac": 0.07341207583193712,
+   "energy_by_component_j": {
+    "adc": 1.024e-10,
+    "tia": 7.680000000000001e-12,
+    "dac": 2.64e-12,
+    "analog_cim": 4.094847785542089e-14
+   },
+   "prepare_s": 0.43153540798812173,
+   "linear_s": 0.07147405100113247,
+   "config": {
+    "sigma_rel": 0.0
+   },
+   "config_name": "no_variation"
+  },
+  {
+   "K": 33,
+   "N": 32,
+   "seed": 1,
+   "sqnr_db": 13.262204499770313,
+   "cosine": 0.9866892247846721,
+   "rmse": 0.2057052631026971,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 3.0,
+   "n_col_tiles": 2.0,
+   "tile_gain_spread_diagnostic": 0.3697238294839773,
+   "i_fs_a": 2.294819216682487e-06,
+   "v_fs_v": 0.02294819216682487,
+   "energy_pj_per_mac": 0.07343782540734496,
+   "energy_by_component_j": {
+    "adc": 1.024e-10,
+    "tia": 7.680000000000001e-12,
+    "dac": 2.64e-12,
+    "analog_cim": 8.049982568184232e-14
+   },
+   "prepare_s": 0.4342420890025096,
+   "linear_s": 0.07042746400111355,
+   "config": {
+    "sigma_rel": 0.0
+   },
+   "config_name": "no_variation"
+  },
+  {
+   "K": 33,
+   "N": 32,
+   "seed": 2,
+   "sqnr_db": 14.092418809683506,
+   "cosine": 0.98681404843023,
+   "rmse": 0.16540769616593745,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 3.0,
+   "n_col_tiles": 2.0,
+   "tile_gain_spread_diagnostic": 0.3931098730913978,
+   "i_fs_a": 2.3607179276798206e-06,
+   "v_fs_v": 0.023607179276798205,
+   "energy_pj_per_mac": 0.07342223575841572,
+   "energy_by_component_j": {
+    "adc": 1.024e-10,
+    "tia": 7.680000000000001e-12,
+    "dac": 2.64e-12,
+    "analog_cim": 5.655412492653603e-14
+   },
+   "prepare_s": 0.43291079500340857,
+   "linear_s": 0.07053667100262828,
+   "config": {
+    "sigma_rel": 0.0
+   },
+   "config_name": "no_variation"
+  },
+  {
+   "K": 64,
+   "N": 32,
+   "seed": 0,
+   "sqnr_db": 13.260531437517887,
+   "cosine": 0.9898457313136916,
+   "rmse": 0.2063684126087008,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 4.0,
+   "n_col_tiles": 2.0,
+   "tile_gain_spread_diagnostic": 0.34774801338953526,
+   "i_fs_a": 2.917957099577319e-06,
+   "v_fs_v": 0.02917957099577319,
+   "energy_pj_per_mac": 0.057565157644264515,
+   "energy_by_component_j": {
+    "adc": 1.024e-10,
+    "tia": 1.0240000000000002e-11,
+    "dac": 5.12e-12,
+    "analog_cim": 1.3344285545371902e-13
+   },
+   "prepare_s": 0.8266006750054657,
+   "linear_s": 0.13445320700702723,
+   "config": {
+    "sigma_rel": 0.0
+   },
+   "config_name": "no_variation"
+  },
+  {
+   "K": 64,
+   "N": 32,
+   "seed": 1,
+   "sqnr_db": 12.41582848390161,
+   "cosine": 0.9760544183564916,
+   "rmse": 0.22998863298851138,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 4.0,
+   "n_col_tiles": 2.0,
+   "tile_gain_spread_diagnostic": 0.43758254872404806,
+   "i_fs_a": 2.724551837165117e-06,
+   "v_fs_v": 0.02724551837165117,
+   "energy_pj_per_mac": 0.05754050808245144,
+   "energy_by_component_j": {
+    "adc": 1.024e-10,
+    "tia": 1.0240000000000002e-11,
+    "dac": 5.12e-12,
+    "analog_cim": 8.296055286053192e-14
+   },
+   "prepare_s": 0.8162158910126891,
+   "linear_s": 0.13631413198891096,
+   "config": {
+    "sigma_rel": 0.0
+   },
+   "config_name": "no_variation"
+  },
+  {
+   "K": 64,
+   "N": 32,
+   "seed": 2,
+   "sqnr_db": 11.668531085890535,
+   "cosine": 0.9812012002073934,
+   "rmse": 0.3263777529229078,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 4.0,
+   "n_col_tiles": 2.0,
+   "tile_gain_spread_diagnostic": 0.36456262972308867,
+   "i_fs_a": 2.6583617944218384e-06,
+   "v_fs_v": 0.026583617944218384,
+   "energy_pj_per_mac": 0.057538129366905735,
+   "energy_by_component_j": {
+    "adc": 1.024e-10,
+    "tia": 1.0240000000000002e-11,
+    "dac": 5.12e-12,
+    "analog_cim": 7.808894342294181e-14
+   },
+   "prepare_s": 0.8378340810013469,
+   "linear_s": 0.13549185000010766,
+   "config": {
+    "sigma_rel": 0.0
+   },
+   "config_name": "no_variation"
+  },
+  {
+   "K": 128,
+   "N": 64,
+   "seed": 0,
+   "sqnr_db": 11.453835142977958,
+   "cosine": 0.9770505398882584,
+   "rmse": 0.26084234829231917,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 8.0,
+   "n_col_tiles": 4.0,
+   "tile_gain_spread_diagnostic": 0.2460557068724682,
+   "i_fs_a": 3.7143887685223325e-06,
+   "v_fs_v": 0.03714388768522332,
+   "energy_pj_per_mac": 0.0312869772951264,
+   "energy_by_component_j": {
+    "adc": 2.048e-10,
+    "tia": 4.0960000000000026e-11,
+    "dac": 1.024e-11,
+    "analog_cim": 3.0291800167546255e-13
+   },
+   "prepare_s": 3.399618094001198,
+   "linear_s": 0.5539685429976089,
+   "config": {
+    "sigma_rel": 0.0
+   },
+   "config_name": "no_variation"
+  },
+  {
+   "K": 128,
+   "N": 64,
+   "seed": 1,
+   "sqnr_db": 12.7686510498804,
+   "cosine": 0.9821187662117051,
+   "rmse": 0.19242200174838914,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 8.0,
+   "n_col_tiles": 4.0,
+   "tile_gain_spread_diagnostic": 0.2943837922034559,
+   "i_fs_a": 3.2908732141550093e-06,
+   "v_fs_v": 0.032908732141550094,
+   "energy_pj_per_mac": 0.03128819423642445,
+   "energy_by_component_j": {
+    "adc": 2.048e-10,
+    "tia": 4.0960000000000026e-11,
+    "dac": 1.024e-11,
+    "analog_cim": 3.128871847890522e-13
+   },
+   "prepare_s": 3.3593175999994855,
+   "linear_s": 0.5504550780024147,
+   "config": {
+    "sigma_rel": 0.0
+   },
+   "config_name": "no_variation"
+  },
+  {
+   "K": 128,
+   "N": 64,
+   "seed": 2,
+   "sqnr_db": 12.145745579556507,
+   "cosine": 0.9776385344818377,
+   "rmse": 0.27913966917105554,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 8.0,
+   "n_col_tiles": 4.0,
+   "tile_gain_spread_diagnostic": 0.27379148010345455,
+   "i_fs_a": 3.3057843608102105e-06,
+   "v_fs_v": 0.03305784360810211,
+   "energy_pj_per_mac": 0.03127239938674127,
+   "energy_by_component_j": {
+    "adc": 2.048e-10,
+    "tia": 4.0960000000000026e-11,
+    "dac": 1.024e-11,
+    "analog_cim": 1.8349577618447832e-13
+   },
+   "prepare_s": 3.355473930001608,
+   "linear_s": 0.5470595639926614,
+   "config": {
+    "sigma_rel": 0.0
+   },
+   "config_name": "no_variation"
+  },
+  {
+   "K": 16,
+   "N": 16,
+   "seed": 0,
+   "sqnr_db": 15.987988915710092,
+   "cosine": 0.9875114213877181,
+   "rmse": 0.15686316236768555,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 1.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": null,
+   "i_fs_a": 2.138816683988229e-06,
+   "v_fs_v": 0.02138816683988229,
+   "energy_pj_per_mac": 0.21004880826312078,
+   "energy_by_component_j": {
+    "adc": 5.12e-11,
+    "tia": 1.2800000000000002e-12,
+    "dac": 1.28e-12,
+    "analog_cim": 1.2494915358916563e-14
+   },
+   "prepare_s": 0.016999586994643323,
+   "linear_s": 0.016312798994476907,
+   "config": {
+    "calibrate": false,
+    "verify_iterations": 0
+   },
+   "config_name": "no_calibration"
+  },
+  {
+   "K": 16,
+   "N": 16,
+   "seed": 1,
+   "sqnr_db": 14.526483440133468,
+   "cosine": 0.9951385391928632,
+   "rmse": 0.13079620530290562,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 1.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": null,
+   "i_fs_a": 2.267189484536848e-06,
+   "v_fs_v": 0.022671894845368478,
+   "energy_pj_per_mac": 0.21006350242132218,
+   "energy_by_component_j": {
+    "adc": 5.12e-11,
+    "tia": 1.2800000000000002e-12,
+    "dac": 1.28e-12,
+    "analog_cim": 1.6256619858473814e-14
+   },
+   "prepare_s": 0.017388059990480542,
+   "linear_s": 0.01713896000001114,
+   "config": {
+    "calibrate": false,
+    "verify_iterations": 0
+   },
+   "config_name": "no_calibration"
+  },
+  {
+   "K": 16,
+   "N": 16,
+   "seed": 2,
+   "sqnr_db": 15.84919053493399,
+   "cosine": 0.9933483720405089,
+   "rmse": 0.14895623049368556,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 1.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": null,
+   "i_fs_a": 2.1792377100220254e-06,
+   "v_fs_v": 0.021792377100220254,
+   "energy_pj_per_mac": 0.21008680043542882,
+   "energy_by_component_j": {
+    "adc": 5.12e-11,
+    "tia": 1.2800000000000002e-12,
+    "dac": 1.28e-12,
+    "analog_cim": 2.222091146977253e-14
+   },
+   "prepare_s": 0.017291248004767112,
+   "linear_s": 0.017025495995767415,
+   "config": {
+    "calibrate": false,
+    "verify_iterations": 0
+   },
+   "config_name": "no_calibration"
+  },
+  {
+   "K": 17,
+   "N": 16,
+   "seed": 0,
+   "sqnr_db": 11.260046712918507,
+   "cosine": 0.9838659375492878,
+   "rmse": 0.2349324311741389,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 2.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": null,
+   "i_fs_a": 2.197658886633649e-06,
+   "v_fs_v": 0.02197658886633649,
+   "energy_pj_per_mac": 0.10767740172943442,
+   "energy_by_component_j": {
+    "adc": 5.12e-11,
+    "tia": 2.5600000000000004e-12,
+    "dac": 1.36e-12,
+    "analog_cim": 1.082968547041777e-14
+   },
+   "prepare_s": 0.018958005995955318,
+   "linear_s": 0.018395063001662493,
+   "config": {
+    "calibrate": false,
+    "verify_iterations": 0
+   },
+   "config_name": "no_calibration"
+  },
+  {
+   "K": 17,
+   "N": 16,
+   "seed": 1,
+   "sqnr_db": 17.39047574525255,
+   "cosine": 0.9937038435731906,
+   "rmse": 0.14872626868953454,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 2.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": null,
+   "i_fs_a": 2.1695224888895265e-06,
+   "v_fs_v": 0.021695224888895265,
+   "energy_pj_per_mac": 0.10768031947380012,
+   "energy_by_component_j": {
+    "adc": 5.12e-11,
+    "tia": 2.5600000000000004e-12,
+    "dac": 1.36e-12,
+    "analog_cim": 1.2323570585659819e-14
+   },
+   "prepare_s": 0.018787042004987597,
+   "linear_s": 0.018919351990916766,
+   "config": {
+    "calibrate": false,
+    "verify_iterations": 0
+   },
+   "config_name": "no_calibration"
+  },
+  {
+   "K": 17,
+   "N": 16,
+   "seed": 2,
+   "sqnr_db": 19.332140888104927,
+   "cosine": 0.995456034837098,
+   "rmse": 0.11835838836841989,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 2.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": null,
+   "i_fs_a": 2.013448672004627e-06,
+   "v_fs_v": 0.02013448672004627,
+   "energy_pj_per_mac": 0.10768466700002001,
+   "energy_by_component_j": {
+    "adc": 5.12e-11,
+    "tia": 2.5600000000000004e-12,
+    "dac": 1.36e-12,
+    "analog_cim": 1.454950401024099e-14
+   },
+   "prepare_s": 0.018736066995188594,
+   "linear_s": 0.018904604003182612,
+   "config": {
+    "calibrate": false,
+    "verify_iterations": 0
+   },
+   "config_name": "no_calibration"
+  },
+  {
+   "K": 32,
+   "N": 16,
+   "seed": 0,
+   "sqnr_db": 16.850598141042394,
+   "cosine": 0.9918170229188938,
+   "rmse": 0.11362126906417307,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 2.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": null,
+   "i_fs_a": 2.321228332628719e-06,
+   "v_fs_v": 0.02321228332628719,
+   "energy_pj_per_mac": 0.11008095335567708,
+   "energy_by_component_j": {
+    "adc": 5.12e-11,
+    "tia": 2.5600000000000004e-12,
+    "dac": 2.56e-12,
+    "analog_cim": 4.144811810666409e-14
+   },
+   "prepare_s": 0.03335335399606265,
+   "linear_s": 0.03312055399874225,
+   "config": {
+    "calibrate": false,
+    "verify_iterations": 0
+   },
+   "config_name": "no_calibration"
+  },
+  {
+   "K": 32,
+   "N": 16,
+   "seed": 1,
+   "sqnr_db": 17.943295704409604,
+   "cosine": 0.9962856639001895,
+   "rmse": 0.1699507131305118,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 2.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": null,
+   "i_fs_a": 2.1714753468897514e-06,
+   "v_fs_v": 0.021714753468897514,
+   "energy_pj_per_mac": 0.11007230585226248,
+   "energy_by_component_j": {
+    "adc": 5.12e-11,
+    "tia": 2.5600000000000004e-12,
+    "dac": 2.56e-12,
+    "analog_cim": 3.7020596358384157e-14
+   },
+   "prepare_s": 0.033746866989531554,
+   "linear_s": 0.033258543990086764,
+   "config": {
+    "calibrate": false,
+    "verify_iterations": 0
+   },
+   "config_name": "no_calibration"
+  },
+  {
+   "K": 32,
+   "N": 16,
+   "seed": 2,
+   "sqnr_db": 12.125492703563829,
+   "cosine": 0.9942372478472682,
+   "rmse": 0.20796800554950873,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 2.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": null,
+   "i_fs_a": 2.256207887100558e-06,
+   "v_fs_v": 0.02256207887100558,
+   "energy_pj_per_mac": 0.11007204001994186,
+   "energy_by_component_j": {
+    "adc": 5.12e-11,
+    "tia": 2.5600000000000004e-12,
+    "dac": 2.56e-12,
+    "analog_cim": 3.688449021023465e-14
+   },
+   "prepare_s": 0.03411312898970209,
+   "linear_s": 0.03410890098894015,
+   "config": {
+    "calibrate": false,
+    "verify_iterations": 0
+   },
+   "config_name": "no_calibration"
+  },
+  {
+   "K": 33,
+   "N": 32,
+   "seed": 0,
+   "sqnr_db": 11.454342433510362,
+   "cosine": 0.9805400958047925,
+   "rmse": 0.2992640398513723,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 3.0,
+   "n_col_tiles": 2.0,
+   "tile_gain_spread_diagnostic": null,
+   "i_fs_a": 2.551588649666764e-06,
+   "v_fs_v": 0.02551588649666764,
+   "energy_pj_per_mac": 0.07341207019741208,
+   "energy_by_component_j": {
+    "adc": 1.024e-10,
+    "tia": 7.680000000000001e-12,
+    "dac": 2.64e-12,
+    "analog_cim": 4.0939823224953287e-14
+   },
+   "prepare_s": 0.07203999999910593,
+   "linear_s": 0.07093186699785292,
+   "config": {
+    "calibrate": false,
+    "verify_iterations": 0
+   },
+   "config_name": "no_calibration"
+  },
+  {
+   "K": 33,
+   "N": 32,
+   "seed": 1,
+   "sqnr_db": 12.479580686589513,
+   "cosine": 0.9820345797361731,
+   "rmse": 0.2251005697300232,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 3.0,
+   "n_col_tiles": 2.0,
+   "tile_gain_spread_diagnostic": null,
+   "i_fs_a": 2.2847491786066202e-06,
+   "v_fs_v": 0.022847491786066203,
+   "energy_pj_per_mac": 0.07343777160111856,
+   "energy_by_component_j": {
+    "adc": 1.024e-10,
+    "tia": 7.680000000000001e-12,
+    "dac": 2.64e-12,
+    "analog_cim": 8.041717931809954e-14
+   },
+   "prepare_s": 0.07231303500884678,
+   "linear_s": 0.07212060099118389,
+   "config": {
+    "calibrate": false,
+    "verify_iterations": 0
+   },
+   "config_name": "no_calibration"
+  },
+  {
+   "K": 33,
+   "N": 32,
+   "seed": 2,
+   "sqnr_db": 12.978503950332112,
+   "cosine": 0.9835432306996367,
+   "rmse": 0.18804052528669404,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 3.0,
+   "n_col_tiles": 2.0,
+   "tile_gain_spread_diagnostic": null,
+   "i_fs_a": 2.360428033580418e-06,
+   "v_fs_v": 0.02360428033580418,
+   "energy_pj_per_mac": 0.07342221402482899,
+   "energy_by_component_j": {
+    "adc": 1.024e-10,
+    "tia": 7.680000000000001e-12,
+    "dac": 2.64e-12,
+    "analog_cim": 5.652074213731712e-14
+   },
+   "prepare_s": 0.07211092300713062,
+   "linear_s": 0.07043005900050048,
+   "config": {
+    "calibrate": false,
+    "verify_iterations": 0
+   },
+   "config_name": "no_calibration"
+  },
+  {
+   "K": 64,
+   "N": 32,
+   "seed": 0,
+   "sqnr_db": 11.503345090184569,
+   "cosine": 0.9815045076720333,
+   "rmse": 0.25264024914128586,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 4.0,
+   "n_col_tiles": 2.0,
+   "tile_gain_spread_diagnostic": null,
+   "i_fs_a": 2.965158198082838e-06,
+   "v_fs_v": 0.02965158198082838,
+   "energy_pj_per_mac": 0.05756523179563108,
+   "energy_by_component_j": {
+    "adc": 1.024e-10,
+    "tia": 1.0240000000000002e-11,
+    "dac": 5.12e-12,
+    "analog_cim": 1.3359471745244007e-13
+   },
+   "prepare_s": 0.1353069199976744,
+   "linear_s": 0.1394894389959518,
+   "config": {
+    "calibrate": false,
+    "verify_iterations": 0
+   },
+   "config_name": "no_calibration"
+  },
+  {
+   "K": 64,
+   "N": 32,
+   "seed": 1,
+   "sqnr_db": 12.194669435463958,
+   "cosine": 0.9792087902841258,
+   "rmse": 0.2359197635637984,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 4.0,
+   "n_col_tiles": 2.0,
+   "tile_gain_spread_diagnostic": null,
+   "i_fs_a": 2.731832662787288e-06,
+   "v_fs_v": 0.02731832662787288,
+   "energy_pj_per_mac": 0.05754053098819044,
+   "energy_by_component_j": {
+    "adc": 1.024e-10,
+    "tia": 1.0240000000000002e-11,
+    "dac": 5.12e-12,
+    "analog_cim": 8.300746381400356e-14
+   },
+   "prepare_s": 0.13488364100339822,
+   "linear_s": 0.13158173400734086,
+   "config": {
+    "calibrate": false,
+    "verify_iterations": 0
+   },
+   "config_name": "no_calibration"
+  },
+  {
+   "K": 64,
+   "N": 32,
+   "seed": 2,
+   "sqnr_db": 11.330729324156561,
+   "cosine": 0.9774324167524001,
+   "rmse": 0.33932092021608756,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 4.0,
+   "n_col_tiles": 2.0,
+   "tile_gain_spread_diagnostic": null,
+   "i_fs_a": 2.6597803494055353e-06,
+   "v_fs_v": 0.026597803494055352,
+   "energy_pj_per_mac": 0.05753816016566184,
+   "energy_by_component_j": {
+    "adc": 1.024e-10,
+    "tia": 1.0240000000000002e-11,
+    "dac": 5.12e-12,
+    "analog_cim": 7.815201927545071e-14
+   },
+   "prepare_s": 0.1396713930007536,
+   "linear_s": 0.13745985699642915,
+   "config": {
+    "calibrate": false,
+    "verify_iterations": 0
+   },
+   "config_name": "no_calibration"
+  },
+  {
+   "K": 128,
+   "N": 64,
+   "seed": 0,
+   "sqnr_db": 10.114216565899717,
+   "cosine": 0.9703307475176269,
+   "rmse": 0.30433999576783655,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 8.0,
+   "n_col_tiles": 4.0,
+   "tile_gain_spread_diagnostic": null,
+   "i_fs_a": 3.7442932848909593e-06,
+   "v_fs_v": 0.037442932848909594,
+   "energy_pj_per_mac": 0.03128698134061971,
+   "energy_by_component_j": {
+    "adc": 2.048e-10,
+    "tia": 4.0960000000000026e-11,
+    "dac": 1.024e-11,
+    "analog_cim": 3.0295114235667095e-13
+   },
+   "prepare_s": 0.5449574140075129,
+   "linear_s": 0.5411125929967966,
+   "config": {
+    "calibrate": false,
+    "verify_iterations": 0
+   },
+   "config_name": "no_calibration"
+  },
+  {
+   "K": 128,
+   "N": 64,
+   "seed": 1,
+   "sqnr_db": 10.953840633627582,
+   "cosine": 0.9743703648354618,
+   "rmse": 0.23713477643698447,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 8.0,
+   "n_col_tiles": 4.0,
+   "tile_gain_spread_diagnostic": null,
+   "i_fs_a": 3.332672730361815e-06,
+   "v_fs_v": 0.03332672730361815,
+   "energy_pj_per_mac": 0.03128821152115717,
+   "energy_by_component_j": {
+    "adc": 2.048e-10,
+    "tia": 4.0960000000000026e-11,
+    "dac": 1.024e-11,
+    "analog_cim": 3.1302878131948583e-13
+   },
+   "prepare_s": 0.5547697970032459,
+   "linear_s": 0.5501184119930258,
+   "config": {
+    "calibrate": false,
+    "verify_iterations": 0
+   },
+   "config_name": "no_calibration"
+  },
+  {
+   "K": 128,
+   "N": 64,
+   "seed": 2,
+   "sqnr_db": 10.36939998757693,
+   "cosine": 0.9647522802872156,
+   "rmse": 0.34248285803351336,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 8.0,
+   "n_col_tiles": 4.0,
+   "tile_gain_spread_diagnostic": null,
+   "i_fs_a": 3.3610975487938167e-06,
+   "v_fs_v": 0.03361097548793817,
+   "energy_pj_per_mac": 0.03127240600425748,
+   "energy_by_component_j": {
+    "adc": 2.048e-10,
+    "tia": 4.0960000000000026e-11,
+    "dac": 1.024e-11,
+    "analog_cim": 1.8354998687726836e-13
+   },
+   "prepare_s": 0.5500962390069617,
+   "linear_s": 0.5474892059864942,
+   "config": {
+    "calibrate": false,
+    "verify_iterations": 0
+   },
+   "config_name": "no_calibration"
+  },
+  {
+   "K": 16,
+   "N": 16,
+   "seed": 0,
+   "sqnr_db": 14.8965580829786,
+   "cosine": 0.9846168710146164,
+   "rmse": 0.17786582364627604,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 1.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.0,
+   "i_fs_a": 2.135994502606006e-06,
+   "v_fs_v": 0.021359945026060062,
+   "energy_pj_per_mac": 0.21004898146188017,
+   "energy_by_component_j": {
+    "adc": 5.12e-11,
+    "tia": 1.2800000000000002e-12,
+    "dac": 1.28e-12,
+    "analog_cim": 1.2539254241324358e-14
+   },
+   "prepare_s": 0.03838877400266938,
+   "linear_s": 0.006644199005677365,
+   "config": {
+    "mode": "ideal"
+   },
+   "config_name": "no_ir_drop"
+  },
+  {
+   "K": 16,
+   "N": 16,
+   "seed": 1,
+   "sqnr_db": 16.268345980926576,
+   "cosine": 0.9967923208532763,
+   "rmse": 0.10702913542976702,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 1.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.0,
+   "i_fs_a": 2.2289617894415222e-06,
+   "v_fs_v": 0.022289617894415224,
+   "energy_pj_per_mac": 0.21006345960235906,
+   "energy_by_component_j": {
+    "adc": 5.12e-11,
+    "tia": 1.2800000000000002e-12,
+    "dac": 1.28e-12,
+    "analog_cim": 1.6245658203911172e-14
+   },
+   "prepare_s": 0.03714893200958613,
+   "linear_s": 0.007034615991869941,
+   "config": {
+    "mode": "ideal"
+   },
+   "config_name": "no_ir_drop"
+  },
+  {
+   "K": 16,
+   "N": 16,
+   "seed": 2,
+   "sqnr_db": 15.799792514243848,
+   "cosine": 0.9922437655463339,
+   "rmse": 0.14980578148305093,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 1.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.0,
+   "i_fs_a": 2.1726168228562563e-06,
+   "v_fs_v": 0.021726168228562562,
+   "energy_pj_per_mac": 0.21008687943087645,
+   "energy_by_component_j": {
+    "adc": 5.12e-11,
+    "tia": 1.2800000000000002e-12,
+    "dac": 1.28e-12,
+    "analog_cim": 2.2241134304366427e-14
+   },
+   "prepare_s": 0.037033593995147385,
+   "linear_s": 0.006577613006811589,
+   "config": {
+    "mode": "ideal"
+   },
+   "config_name": "no_ir_drop"
+  },
+  {
+   "K": 17,
+   "N": 16,
+   "seed": 0,
+   "sqnr_db": 9.114442860908639,
+   "cosine": 0.9809963421767398,
+   "rmse": 0.3007621395021901,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 2.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.4920771015684184,
+   "i_fs_a": 2.2030434031226185e-06,
+   "v_fs_v": 0.022030434031226186,
+   "energy_pj_per_mac": 0.1076774137159536,
+   "energy_by_component_j": {
+    "adc": 5.12e-11,
+    "tia": 2.5600000000000004e-12,
+    "dac": 1.36e-12,
+    "analog_cim": 1.083582256824627e-14
+   },
+   "prepare_s": 0.04116752199479379,
+   "linear_s": 0.006827905002865009,
+   "config": {
+    "mode": "ideal"
+   },
+   "config_name": "no_ir_drop"
+  },
+  {
+   "K": 17,
+   "N": 16,
+   "seed": 1,
+   "sqnr_db": 18.022545376173625,
+   "cosine": 0.9924187416921212,
+   "rmse": 0.1382879060985537,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 2.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.5764018557002752,
+   "i_fs_a": 2.181318808851077e-06,
+   "v_fs_v": 0.02181318808851077,
+   "energy_pj_per_mac": 0.10768028145839426,
+   "energy_by_component_j": {
+    "adc": 5.12e-11,
+    "tia": 2.5600000000000004e-12,
+    "dac": 1.36e-12,
+    "analog_cim": 1.2304106697857923e-14
+   },
+   "prepare_s": 0.04158076200110372,
+   "linear_s": 0.0071503649960504845,
+   "config": {
+    "mode": "ideal"
+   },
+   "config_name": "no_ir_drop"
+  },
+  {
+   "K": 17,
+   "N": 16,
+   "seed": 2,
+   "sqnr_db": 19.715042003706266,
+   "cosine": 0.9959615531772795,
+   "rmse": 0.1132541140711341,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 2.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.5291572292318472,
+   "i_fs_a": 2.051397835088173e-06,
+   "v_fs_v": 0.02051397835088173,
+   "energy_pj_per_mac": 0.10768475981542928,
+   "energy_by_component_j": {
+    "adc": 5.12e-11,
+    "tia": 2.5600000000000004e-12,
+    "dac": 1.36e-12,
+    "analog_cim": 1.459702549979017e-14
+   },
+   "prepare_s": 0.04143313399981707,
+   "linear_s": 0.007241215993417427,
+   "config": {
+    "mode": "ideal"
+   },
+   "config_name": "no_ir_drop"
+  },
+  {
+   "K": 32,
+   "N": 16,
+   "seed": 0,
+   "sqnr_db": 14.608197401998355,
+   "cosine": 0.9843704911613559,
+   "rmse": 0.1470888229641337,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 2.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.5223210333249301,
+   "i_fs_a": 2.3262211516138914e-06,
+   "v_fs_v": 0.023262211516138914,
+   "energy_pj_per_mac": 0.11008095210195003,
+   "energy_by_component_j": {
+    "adc": 5.12e-11,
+    "tia": 2.5600000000000004e-12,
+    "dac": 2.56e-12,
+    "analog_cim": 4.144747619841061e-14
+   },
+   "prepare_s": 0.07532657700357959,
+   "linear_s": 0.012391452997690067,
+   "config": {
+    "mode": "ideal"
+   },
+   "config_name": "no_ir_drop"
+  },
+  {
+   "K": 32,
+   "N": 16,
+   "seed": 1,
+   "sqnr_db": 18.103099335755942,
+   "cosine": 0.9945029459507164,
+   "rmse": 0.16685253515288165,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 2.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.5030365273311437,
+   "i_fs_a": 2.1424477332209704e-06,
+   "v_fs_v": 0.021424477332209705,
+   "energy_pj_per_mac": 0.11007226963669346,
+   "energy_by_component_j": {
+    "adc": 5.12e-11,
+    "tia": 2.5600000000000004e-12,
+    "dac": 2.56e-12,
+    "analog_cim": 3.700205398705511e-14
+   },
+   "prepare_s": 0.0744831640040502,
+   "linear_s": 0.012357439001789317,
+   "config": {
+    "mode": "ideal"
+   },
+   "config_name": "no_ir_drop"
+  },
+  {
+   "K": 32,
+   "N": 16,
+   "seed": 2,
+   "sqnr_db": 11.996940672796129,
+   "cosine": 0.992356191215116,
+   "rmse": 0.21106884246782084,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 2.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.5420547511643738,
+   "i_fs_a": 2.2540733557431695e-06,
+   "v_fs_v": 0.022540733557431695,
+   "energy_pj_per_mac": 0.1100719873789367,
+   "energy_by_component_j": {
+    "adc": 5.12e-11,
+    "tia": 2.5600000000000004e-12,
+    "dac": 2.56e-12,
+    "analog_cim": 3.6857538015592115e-14
+   },
+   "prepare_s": 0.0741607749951072,
+   "linear_s": 0.014100991989835165,
+   "config": {
+    "mode": "ideal"
+   },
+   "config_name": "no_ir_drop"
+  },
+  {
+   "K": 33,
+   "N": 32,
+   "seed": 0,
+   "sqnr_db": 12.422137405517082,
+   "cosine": 0.9836727913608918,
+   "rmse": 0.26771011813407686,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 3.0,
+   "n_col_tiles": 2.0,
+   "tile_gain_spread_diagnostic": 0.3934347772721295,
+   "i_fs_a": 2.553132622114523e-06,
+   "v_fs_v": 0.025531326221145227,
+   "energy_pj_per_mac": 0.0734120779619306,
+   "energy_by_component_j": {
+    "adc": 1.024e-10,
+    "tia": 7.680000000000001e-12,
+    "dac": 2.64e-12,
+    "analog_cim": 4.095174952539534e-14
+   },
+   "prepare_s": 0.16498074399714824,
+   "linear_s": 0.026502694992814213,
+   "config": {
+    "mode": "ideal"
+   },
+   "config_name": "no_ir_drop"
+  },
+  {
+   "K": 33,
+   "N": 32,
+   "seed": 1,
+   "sqnr_db": 14.188041249561573,
+   "cosine": 0.9870737645073391,
+   "rmse": 0.18490709092367336,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 3.0,
+   "n_col_tiles": 2.0,
+   "tile_gain_spread_diagnostic": 0.38317968087704324,
+   "i_fs_a": 2.2903170364291127e-06,
+   "v_fs_v": 0.022903170364291126,
+   "energy_pj_per_mac": 0.07343774381325813,
+   "energy_by_component_j": {
+    "adc": 1.024e-10,
+    "tia": 7.680000000000001e-12,
+    "dac": 2.64e-12,
+    "analog_cim": 8.037449716446809e-14
+   },
+   "prepare_s": 0.15985795899177901,
+   "linear_s": 0.026580511999782175,
+   "config": {
+    "mode": "ideal"
+   },
+   "config_name": "no_ir_drop"
+  },
+  {
+   "K": 33,
+   "N": 32,
+   "seed": 2,
+   "sqnr_db": 13.157303418812369,
+   "cosine": 0.9826296244921664,
+   "rmse": 0.184209270333442,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 3.0,
+   "n_col_tiles": 2.0,
+   "tile_gain_spread_diagnostic": 0.39633685246800304,
+   "i_fs_a": 2.3656859955553235e-06,
+   "v_fs_v": 0.023656859955553236,
+   "energy_pj_per_mac": 0.07342223189996495,
+   "energy_by_component_j": {
+    "adc": 1.024e-10,
+    "tia": 7.680000000000001e-12,
+    "dac": 2.64e-12,
+    "analog_cim": 5.6548198346179686e-14
+   },
+   "prepare_s": 0.16027449500688817,
+   "linear_s": 0.02644299200619571,
+   "config": {
+    "mode": "ideal"
+   },
+   "config_name": "no_ir_drop"
+  },
+  {
+   "K": 64,
+   "N": 32,
+   "seed": 0,
+   "sqnr_db": 13.210327921769826,
+   "cosine": 0.9868611217810089,
+   "rmse": 0.20756465376706132,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 4.0,
+   "n_col_tiles": 2.0,
+   "tile_gain_spread_diagnostic": 0.3671465711120061,
+   "i_fs_a": 2.928563373139612e-06,
+   "v_fs_v": 0.02928563373139612,
+   "energy_pj_per_mac": 0.05756520371970117,
+   "energy_by_component_j": {
+    "adc": 1.024e-10,
+    "tia": 1.0240000000000002e-11,
+    "dac": 5.12e-12,
+    "analog_cim": 1.3353721794799154e-13
+   },
+   "prepare_s": 0.296987721012556,
+   "linear_s": 0.04919953200442251,
+   "config": {
+    "mode": "ideal"
+   },
+   "config_name": "no_ir_drop"
+  },
+  {
+   "K": 64,
+   "N": 32,
+   "seed": 1,
+   "sqnr_db": 11.885899100148482,
+   "cosine": 0.9756593133878555,
+   "rmse": 0.2444572045015193,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 4.0,
+   "n_col_tiles": 2.0,
+   "tile_gain_spread_diagnostic": 0.469426149896248,
+   "i_fs_a": 2.7349022223650094e-06,
+   "v_fs_v": 0.027349022223650096,
+   "energy_pj_per_mac": 0.05754054637471256,
+   "energy_by_component_j": {
+    "adc": 1.024e-10,
+    "tia": 1.0240000000000002e-11,
+    "dac": 5.12e-12,
+    "analog_cim": 8.303897541130962e-14
+   },
+   "prepare_s": 0.30153589200926945,
+   "linear_s": 0.048406864996650256,
+   "config": {
+    "mode": "ideal"
+   },
+   "config_name": "no_ir_drop"
+  },
+  {
+   "K": 64,
+   "N": 32,
+   "seed": 2,
+   "sqnr_db": 12.246631199831963,
+   "cosine": 0.9822150688046174,
+   "rmse": 0.3053623873632494,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 4.0,
+   "n_col_tiles": 2.0,
+   "tile_gain_spread_diagnostic": 0.3583875871750068,
+   "i_fs_a": 2.6533022445503298e-06,
+   "v_fs_v": 0.026533022445503297,
+   "energy_pj_per_mac": 0.05753814915530329,
+   "energy_by_component_j": {
+    "adc": 1.024e-10,
+    "tia": 1.0240000000000002e-11,
+    "dac": 5.12e-12,
+    "analog_cim": 7.812947006111445e-14
+   },
+   "prepare_s": 0.3119273769989377,
+   "linear_s": 0.049356236995663494,
+   "config": {
+    "mode": "ideal"
+   },
+   "config_name": "no_ir_drop"
+  },
+  {
+   "K": 128,
+   "N": 64,
+   "seed": 0,
+   "sqnr_db": 10.261144036432633,
+   "cosine": 0.9695698854843247,
+   "rmse": 0.2992351841933908,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 8.0,
+   "n_col_tiles": 4.0,
+   "tile_gain_spread_diagnostic": 0.26146457166420883,
+   "i_fs_a": 3.710601986831252e-06,
+   "v_fs_v": 0.03710601986831252,
+   "energy_pj_per_mac": 0.03128699264034454,
+   "energy_by_component_j": {
+    "adc": 2.048e-10,
+    "tia": 4.0960000000000026e-11,
+    "dac": 1.024e-11,
+    "analog_cim": 3.030437097024645e-13
+   },
+   "prepare_s": 1.2256570410099812,
+   "linear_s": 0.1972341099899495,
+   "config": {
+    "mode": "ideal"
+   },
+   "config_name": "no_ir_drop"
+  },
+  {
+   "K": 128,
+   "N": 64,
+   "seed": 1,
+   "sqnr_db": 12.000857487772564,
+   "cosine": 0.9798189616220111,
+   "rmse": 0.21020566033818108,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 8.0,
+   "n_col_tiles": 4.0,
+   "tile_gain_spread_diagnostic": 0.2558695607096173,
+   "i_fs_a": 3.300650489151138e-06,
+   "v_fs_v": 0.03300650489151138,
+   "energy_pj_per_mac": 0.03128820065360053,
+   "energy_by_component_j": {
+    "adc": 2.048e-10,
+    "tia": 4.0960000000000026e-11,
+    "dac": 1.024e-11,
+    "analog_cim": 3.129397542954928e-13
+   },
+   "prepare_s": 1.280148938007187,
+   "linear_s": 0.19685591499728616,
+   "config": {
+    "mode": "ideal"
+   },
+   "config_name": "no_ir_drop"
+  },
+  {
+   "K": 128,
+   "N": 64,
+   "seed": 2,
+   "sqnr_db": 12.546711830600177,
+   "cosine": 0.9771063237119237,
+   "rmse": 0.2665466612200267,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 8.0,
+   "n_col_tiles": 4.0,
+   "tile_gain_spread_diagnostic": 0.29413447521782343,
+   "i_fs_a": 3.332209881636236e-06,
+   "v_fs_v": 0.03332209881636236,
+   "energy_pj_per_mac": 0.03127240928274241,
+   "energy_by_component_j": {
+    "adc": 2.048e-10,
+    "tia": 4.0960000000000026e-11,
+    "dac": 1.024e-11,
+    "analog_cim": 1.835768442257806e-13
+   },
+   "prepare_s": 1.2126648129924433,
+   "linear_s": 0.19688750499335583,
+   "config": {
+    "mode": "ideal"
+   },
+   "config_name": "no_ir_drop"
+  },
+  {
+   "K": 16,
+   "N": 16,
+   "seed": 0,
+   "sqnr_db": 16.233406779571048,
+   "cosine": 0.9884776985657224,
+   "rmse": 0.15249305778410122,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 1.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.0,
+   "i_fs_a": 2.135994502606006e-06,
+   "v_fs_v": 0.021359945026060062,
+   "energy_pj_per_mac": 0.8100489558642789,
+   "energy_by_component_j": {
+    "adc": 2.048e-10,
+    "tia": 1.2800000000000002e-12,
+    "dac": 1.28e-12,
+    "analog_cim": 1.2532701255397898e-14
+   },
+   "prepare_s": 0.10367805400164798,
+   "linear_s": 0.017679149998002686,
+   "config": {
+    "adc_bits": 8
+   },
+   "config_name": "adc_8b"
+  },
+  {
+   "K": 16,
+   "N": 16,
+   "seed": 1,
+   "sqnr_db": 18.178744588433013,
+   "cosine": 0.9973966335701548,
+   "rmse": 0.08589780909488859,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 1.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.0,
+   "i_fs_a": 2.2289617894415222e-06,
+   "v_fs_v": 0.022289617894415224,
+   "energy_pj_per_mac": 0.8100634208195951,
+   "energy_by_component_j": {
+    "adc": 2.048e-10,
+    "tia": 1.2800000000000002e-12,
+    "dac": 1.28e-12,
+    "analog_cim": 1.6235729816356196e-14
+   },
+   "prepare_s": 0.10795193500234745,
+   "linear_s": 0.017797794003854506,
+   "config": {
+    "adc_bits": 8
+   },
+   "config_name": "adc_8b"
+  },
+  {
+   "K": 16,
+   "N": 16,
+   "seed": 2,
+   "sqnr_db": 17.503811899530483,
+   "cosine": 0.9935452501963468,
+   "rmse": 0.12311971605494539,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 1.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.0,
+   "i_fs_a": 2.1726168228562563e-06,
+   "v_fs_v": 0.021726168228562562,
+   "energy_pj_per_mac": 0.8100868278374274,
+   "energy_by_component_j": {
+    "adc": 2.048e-10,
+    "tia": 1.2800000000000002e-12,
+    "dac": 1.28e-12,
+    "analog_cim": 2.2227926381394098e-14
+   },
+   "prepare_s": 0.1029424839944113,
+   "linear_s": 0.017082182006561197,
+   "config": {
+    "adc_bits": 8
+   },
+   "config_name": "adc_8b"
+  },
+  {
+   "K": 17,
+   "N": 16,
+   "seed": 0,
+   "sqnr_db": 11.86132772462841,
+   "cosine": 0.9847922644320277,
+   "rmse": 0.21921936851162419,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 2.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.504379029107629,
+   "i_fs_a": 2.2030434031226185e-06,
+   "v_fs_v": 0.022030434031226186,
+   "energy_pj_per_mac": 0.4076774007191445,
+   "energy_by_component_j": {
+    "adc": 2.048e-10,
+    "tia": 2.5600000000000004e-12,
+    "dac": 1.36e-12,
+    "analog_cim": 1.0829168201969814e-14
+   },
+   "prepare_s": 0.115624566009501,
+   "linear_s": 0.0192445770080667,
+   "config": {
+    "adc_bits": 8
+   },
+   "config_name": "adc_8b"
+  },
+  {
+   "K": 17,
+   "N": 16,
+   "seed": 1,
+   "sqnr_db": 18.0194050628888,
+   "cosine": 0.9931200035812418,
+   "rmse": 0.13833791201379547,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 2.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.5187616701302477,
+   "i_fs_a": 2.181318808851077e-06,
+   "v_fs_v": 0.02181318808851077,
+   "energy_pj_per_mac": 0.40768026900803495,
+   "energy_by_component_j": {
+    "adc": 2.048e-10,
+    "tia": 2.5600000000000004e-12,
+    "dac": 1.36e-12,
+    "analog_cim": 1.2297732113884526e-14
+   },
+   "prepare_s": 0.11999105400172994,
+   "linear_s": 0.02611603500554338,
+   "config": {
+    "adc_bits": 8
+   },
+   "config_name": "adc_8b"
+  },
+  {
+   "K": 17,
+   "N": 16,
+   "seed": 2,
+   "sqnr_db": 18.286874406070282,
+   "cosine": 0.9927204879761419,
+   "rmse": 0.13349419077145439,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 2.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.49608490240485664,
+   "i_fs_a": 2.051397835088173e-06,
+   "v_fs_v": 0.02051397835088173,
+   "energy_pj_per_mac": 0.40768474472455984,
+   "energy_by_component_j": {
+    "adc": 2.048e-10,
+    "tia": 2.5600000000000004e-12,
+    "dac": 1.36e-12,
+    "analog_cim": 1.4589298974658548e-14
+   },
+   "prepare_s": 0.11858704200130887,
+   "linear_s": 0.019985215010819957,
+   "config": {
+    "adc_bits": 8
+   },
+   "config_name": "adc_8b"
+  },
+  {
+   "K": 32,
+   "N": 16,
+   "seed": 0,
+   "sqnr_db": 16.31831282131143,
+   "cosine": 0.9892342443336951,
+   "rmse": 0.12080193801726712,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 2.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.07925781121514458,
+   "i_fs_a": 2.3262211516138914e-06,
+   "v_fs_v": 0.023262211516138914,
+   "energy_pj_per_mac": 0.4100809089691904,
+   "energy_by_component_j": {
+    "adc": 2.048e-10,
+    "tia": 2.5600000000000004e-12,
+    "dac": 2.56e-12,
+    "analog_cim": 4.142539222548831e-14
+   },
+   "prepare_s": 0.23039348800375592,
+   "linear_s": 0.036569778007105924,
+   "config": {
+    "adc_bits": 8
+   },
+   "config_name": "adc_8b"
+  },
+  {
+   "K": 32,
+   "N": 16,
+   "seed": 1,
+   "sqnr_db": 19.22272749847985,
+   "cosine": 0.9950616381202373,
+   "rmse": 0.14667341424860025,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 2.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.15230760959518863,
+   "i_fs_a": 2.1424477332209704e-06,
+   "v_fs_v": 0.021424477332209705,
+   "energy_pj_per_mac": 0.4100722304813579,
+   "energy_by_component_j": {
+    "adc": 2.048e-10,
+    "tia": 2.5600000000000004e-12,
+    "dac": 2.56e-12,
+    "analog_cim": 3.698200645522848e-14
+   },
+   "prepare_s": 0.21048886400240008,
+   "linear_s": 0.03395830599765759,
+   "config": {
+    "adc_bits": 8
+   },
+   "config_name": "adc_8b"
+  },
+  {
+   "K": 32,
+   "N": 16,
+   "seed": 2,
+   "sqnr_db": 13.461012306285378,
+   "cosine": 0.9930110869552891,
+   "rmse": 0.17832841385096773,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 2.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.03086324887953651,
+   "i_fs_a": 2.2540733557431695e-06,
+   "v_fs_v": 0.022540733557431695,
+   "energy_pj_per_mac": 0.41007194953687154,
+   "energy_by_component_j": {
+    "adc": 2.048e-10,
+    "tia": 2.5600000000000004e-12,
+    "dac": 2.56e-12,
+    "analog_cim": 3.683816287824022e-14
+   },
+   "prepare_s": 0.20556698899599724,
+   "linear_s": 0.03457500100194011,
+   "config": {
+    "adc_bits": 8
+   },
+   "config_name": "adc_8b"
+  },
+  {
+   "K": 33,
+   "N": 32,
+   "seed": 0,
+   "sqnr_db": 13.359279115792573,
+   "cosine": 0.9847632454499701,
+   "rmse": 0.24032984158723616,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 3.0,
+   "n_col_tiles": 2.0,
+   "tile_gain_spread_diagnostic": 0.37937401372580354,
+   "i_fs_a": 2.553132622114523e-06,
+   "v_fs_v": 0.025531326221145227,
+   "energy_pj_per_mac": 0.2734120609493302,
+   "energy_by_component_j": {
+    "adc": 4.096e-10,
+    "tia": 7.680000000000001e-12,
+    "dac": 2.64e-12,
+    "analog_cim": 4.092561817116797e-14
+   },
+   "prepare_s": 0.4412044990021968,
+   "linear_s": 0.0733517379994737,
+   "config": {
+    "adc_bits": 8
+   },
+   "config_name": "adc_8b"
+  },
+  {
+   "K": 33,
+   "N": 32,
+   "seed": 1,
+   "sqnr_db": 14.693302293235266,
+   "cosine": 0.98876471049688,
+   "rmse": 0.17445784915486648,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 3.0,
+   "n_col_tiles": 2.0,
+   "tile_gain_spread_diagnostic": 0.37497535742980004,
+   "i_fs_a": 2.2903170364291127e-06,
+   "v_fs_v": 0.022903170364291126,
+   "energy_pj_per_mac": 0.2734377162305755,
+   "energy_by_component_j": {
+    "adc": 4.096e-10,
+    "tia": 7.680000000000001e-12,
+    "dac": 2.64e-12,
+    "analog_cim": 8.033213016402354e-14
+   },
+   "prepare_s": 0.4436369930044748,
+   "linear_s": 0.07311189400206786,
+   "config": {
+    "adc_bits": 8
+   },
+   "config_name": "adc_8b"
+  },
+  {
+   "K": 33,
+   "N": 32,
+   "seed": 2,
+   "sqnr_db": 14.976877614363083,
+   "cosine": 0.9870744274510488,
+   "rmse": 0.14939386822478914,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 3.0,
+   "n_col_tiles": 2.0,
+   "tile_gain_spread_diagnostic": 0.3777651506089839,
+   "i_fs_a": 2.3656859955553235e-06,
+   "v_fs_v": 0.023656859955553236,
+   "energy_pj_per_mac": 0.27342220707205706,
+   "energy_by_component_j": {
+    "adc": 4.096e-10,
+    "tia": 7.680000000000001e-12,
+    "dac": 2.64e-12,
+    "analog_cim": 5.651006267961614e-14
+   },
+   "prepare_s": 0.4308641099923989,
+   "linear_s": 0.07284121299744584,
+   "config": {
+    "adc_bits": 8
+   },
+   "config_name": "adc_8b"
+  },
+  {
+   "K": 64,
+   "N": 32,
+   "seed": 0,
+   "sqnr_db": 15.208616672257776,
+   "cosine": 0.9908824254395231,
+   "rmse": 0.164906950941026,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 4.0,
+   "n_col_tiles": 2.0,
+   "tile_gain_spread_diagnostic": 0.33292457113840523,
+   "i_fs_a": 2.928563373139612e-06,
+   "v_fs_v": 0.02928563373139612,
+   "energy_pj_per_mac": 0.20756516637088523,
+   "energy_by_component_j": {
+    "adc": 4.096e-10,
+    "tia": 1.0240000000000002e-11,
+    "dac": 5.12e-12,
+    "analog_cim": 1.334607275729496e-13
+   },
+   "prepare_s": 0.825650250990293,
+   "linear_s": 0.13577585500024725,
+   "config": {
+    "adc_bits": 8
+   },
+   "config_name": "adc_8b"
+  },
+  {
+   "K": 64,
+   "N": 32,
+   "seed": 1,
+   "sqnr_db": 13.715636437967042,
+   "cosine": 0.9845060510691402,
+   "rmse": 0.19802315434097867,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 4.0,
+   "n_col_tiles": 2.0,
+   "tile_gain_spread_diagnostic": 0.343646006888669,
+   "i_fs_a": 2.7349022223650094e-06,
+   "v_fs_v": 0.027349022223650096,
+   "energy_pj_per_mac": 0.2075405236964016,
+   "energy_by_component_j": {
+    "adc": 4.096e-10,
+    "tia": 1.0240000000000002e-11,
+    "dac": 5.12e-12,
+    "analog_cim": 8.29925302304841e-14
+   },
+   "prepare_s": 0.82663750500069,
+   "linear_s": 0.13487392300157808,
+   "config": {
+    "adc_bits": 8
+   },
+   "config_name": "adc_8b"
+  },
+  {
+   "K": 64,
+   "N": 32,
+   "seed": 2,
+   "sqnr_db": 13.380149593991424,
+   "cosine": 0.9860605229462405,
+   "rmse": 0.26800297970400244,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 4.0,
+   "n_col_tiles": 2.0,
+   "tile_gain_spread_diagnostic": 0.07798261087066734,
+   "i_fs_a": 2.6533022445503298e-06,
+   "v_fs_v": 0.026533022445503297,
+   "energy_pj_per_mac": 0.20753812917208558,
+   "energy_by_component_j": {
+    "adc": 4.096e-10,
+    "tia": 1.0240000000000002e-11,
+    "dac": 5.12e-12,
+    "analog_cim": 7.808854443130679e-14
+   },
+   "prepare_s": 0.8298494820046471,
+   "linear_s": 0.13598353799898177,
+   "config": {
+    "adc_bits": 8
+   },
+   "config_name": "adc_8b"
+  },
+  {
+   "K": 128,
+   "N": 64,
+   "seed": 0,
+   "sqnr_db": 13.210091333239198,
+   "cosine": 0.981517345378772,
+   "rmse": 0.2130910904813801,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 8.0,
+   "n_col_tiles": 4.0,
+   "tile_gain_spread_diagnostic": 0.1750286500459252,
+   "i_fs_a": 3.710601986831252e-06,
+   "v_fs_v": 0.03710601986831252,
+   "energy_pj_per_mac": 0.10628697015787913,
+   "energy_by_component_j": {
+    "adc": 8.192e-10,
+    "tia": 4.0960000000000026e-11,
+    "dac": 1.024e-11,
+    "analog_cim": 3.028595333458276e-13
+   },
+   "prepare_s": 3.3072543510061223,
+   "linear_s": 0.5424614700023085,
+   "config": {
+    "adc_bits": 8
+   },
+   "config_name": "adc_8b"
+  },
+  {
+   "K": 128,
+   "N": 64,
+   "seed": 1,
+   "sqnr_db": 13.860995217659529,
+   "cosine": 0.9854105540783525,
+   "rmse": 0.16968268194619693,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 8.0,
+   "n_col_tiles": 4.0,
+   "tile_gain_spread_diagnostic": 0.18020926909647694,
+   "i_fs_a": 3.300650489151138e-06,
+   "v_fs_v": 0.03300650489151138,
+   "energy_pj_per_mac": 0.10628818079855541,
+   "energy_by_component_j": {
+    "adc": 8.192e-10,
+    "tia": 4.0960000000000026e-11,
+    "dac": 1.024e-11,
+    "analog_cim": 3.1277710176581866e-13
+   },
+   "prepare_s": 3.2776658090006094,
+   "linear_s": 0.5410255290044006,
+   "config": {
+    "adc_bits": 8
+   },
+   "config_name": "adc_8b"
+  },
+  {
+   "K": 128,
+   "N": 64,
+   "seed": 2,
+   "sqnr_db": 14.42019406208976,
+   "cosine": 0.9839147621777297,
+   "rmse": 0.21483208100115941,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 8.0,
+   "n_col_tiles": 4.0,
+   "tile_gain_spread_diagnostic": 0.1924271903896684,
+   "i_fs_a": 3.332209881636236e-06,
+   "v_fs_v": 0.03332209881636236,
+   "energy_pj_per_mac": 0.10627239711779911,
+   "energy_by_component_j": {
+    "adc": 8.192e-10,
+    "tia": 4.0960000000000026e-11,
+    "dac": 1.024e-11,
+    "analog_cim": 1.8347718901026742e-13
+   },
+   "prepare_s": 3.256063038003049,
+   "linear_s": 0.5455837769986829,
+   "config": {
+    "adc_bits": 8
+   },
+   "config_name": "adc_8b"
+  },
+  {
+   "K": 16,
+   "N": 16,
+   "seed": 0,
+   "sqnr_db": 16.376337420370735,
+   "cosine": 0.988476805660047,
+   "rmse": 0.150004242066874,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 1.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.0,
+   "i_fs_a": 2.135994502606006e-06,
+   "v_fs_v": 0.021359945026060062,
+   "energy_pj_per_mac": 3.210048955864279,
+   "energy_by_component_j": {
+    "adc": 8.192e-10,
+    "tia": 1.2800000000000002e-12,
+    "dac": 1.28e-12,
+    "analog_cim": 1.2532701255397898e-14
+   },
+   "prepare_s": 0.1011509300005855,
+   "linear_s": 0.01725515899306629,
+   "config": {
+    "adc_bits": 10
+   },
+   "config_name": "adc_10b"
+  },
+  {
+   "K": 16,
+   "N": 16,
+   "seed": 1,
+   "sqnr_db": 18.654337775883963,
+   "cosine": 0.9974287445646721,
+   "rmse": 0.0813209470109824,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 1.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.0,
+   "i_fs_a": 2.2289617894415222e-06,
+   "v_fs_v": 0.022289617894415224,
+   "energy_pj_per_mac": 3.2100634208195955,
+   "energy_by_component_j": {
+    "adc": 8.192e-10,
+    "tia": 1.2800000000000002e-12,
+    "dac": 1.28e-12,
+    "analog_cim": 1.6235729816356196e-14
+   },
+   "prepare_s": 0.10189626799547113,
+   "linear_s": 0.016847197999595664,
+   "config": {
+    "adc_bits": 10
+   },
+   "config_name": "adc_10b"
+  },
+  {
+   "K": 16,
+   "N": 16,
+   "seed": 2,
+   "sqnr_db": 17.920377918757666,
+   "cosine": 0.993781688691558,
+   "rmse": 0.11735438025012297,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 1.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.0,
+   "i_fs_a": 2.1746046172384877e-06,
+   "v_fs_v": 0.021746046172384875,
+   "energy_pj_per_mac": 3.2100868278374275,
+   "energy_by_component_j": {
+    "adc": 8.192e-10,
+    "tia": 1.2800000000000002e-12,
+    "dac": 1.28e-12,
+    "analog_cim": 2.2227926381394098e-14
+   },
+   "prepare_s": 0.10517758499190677,
+   "linear_s": 0.02101264600059949,
+   "config": {
+    "adc_bits": 10
+   },
+   "config_name": "adc_10b"
+  },
+  {
+   "K": 17,
+   "N": 16,
+   "seed": 0,
+   "sqnr_db": 12.173354604739806,
+   "cosine": 0.9837531440860284,
+   "rmse": 0.21148403035307822,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 2.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.040432578448805545,
+   "i_fs_a": 2.2030434031226185e-06,
+   "v_fs_v": 0.022030434031226186,
+   "energy_pj_per_mac": 1.6076774007191446,
+   "energy_by_component_j": {
+    "adc": 8.192e-10,
+    "tia": 2.5600000000000004e-12,
+    "dac": 1.36e-12,
+    "analog_cim": 1.0829168201969814e-14
+   },
+   "prepare_s": 0.15059898101026192,
+   "linear_s": 0.020493395000812598,
+   "config": {
+    "adc_bits": 10
+   },
+   "config_name": "adc_10b"
+  },
+  {
+   "K": 17,
+   "N": 16,
+   "seed": 1,
+   "sqnr_db": 18.04859041401339,
+   "cosine": 0.9925823431334085,
+   "rmse": 0.13787386455088715,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 2.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.13169743017363805,
+   "i_fs_a": 2.181318808851077e-06,
+   "v_fs_v": 0.02181318808851077,
+   "energy_pj_per_mac": 1.607680269008035,
+   "energy_by_component_j": {
+    "adc": 8.192e-10,
+    "tia": 2.5600000000000004e-12,
+    "dac": 1.36e-12,
+    "analog_cim": 1.2297732113884526e-14
+   },
+   "prepare_s": 0.11620884999865666,
+   "linear_s": 0.01995291400817223,
+   "config": {
+    "adc_bits": 10
+   },
+   "config_name": "adc_10b"
+  },
+  {
+   "K": 17,
+   "N": 16,
+   "seed": 2,
+   "sqnr_db": 18.663606654054462,
+   "cosine": 0.9932363196962286,
+   "rmse": 0.12782792955171188,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 2.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.13415092310720894,
+   "i_fs_a": 2.0525608850547513e-06,
+   "v_fs_v": 0.02052560885054751,
+   "energy_pj_per_mac": 1.60768474472456,
+   "energy_by_component_j": {
+    "adc": 8.192e-10,
+    "tia": 2.5600000000000004e-12,
+    "dac": 1.36e-12,
+    "analog_cim": 1.4589298974658548e-14
+   },
+   "prepare_s": 0.11355500800709706,
+   "linear_s": 0.024163135996786878,
+   "config": {
+    "adc_bits": 10
+   },
+   "config_name": "adc_10b"
+  },
+  {
+   "K": 32,
+   "N": 16,
+   "seed": 0,
+   "sqnr_db": 16.431779202911667,
+   "cosine": 0.9892765465460296,
+   "rmse": 0.11923412874429842,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 2.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.03150799431230178,
+   "i_fs_a": 2.3262211516138914e-06,
+   "v_fs_v": 0.023262211516138914,
+   "energy_pj_per_mac": 1.6100809089691905,
+   "energy_by_component_j": {
+    "adc": 8.192e-10,
+    "tia": 2.5600000000000004e-12,
+    "dac": 2.56e-12,
+    "analog_cim": 4.142539222548831e-14
+   },
+   "prepare_s": 0.20662534699658863,
+   "linear_s": 0.033320490998448804,
+   "config": {
+    "adc_bits": 10
+   },
+   "config_name": "adc_10b"
+  },
+  {
+   "K": 32,
+   "N": 16,
+   "seed": 1,
+   "sqnr_db": 19.268641459872484,
+   "cosine": 0.9951682297575772,
+   "rmse": 0.14590013827598955,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 2.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.017186670416796723,
+   "i_fs_a": 2.1424477332209704e-06,
+   "v_fs_v": 0.021424477332209705,
+   "energy_pj_per_mac": 1.610072230481358,
+   "energy_by_component_j": {
+    "adc": 8.192e-10,
+    "tia": 2.5600000000000004e-12,
+    "dac": 2.56e-12,
+    "analog_cim": 3.698200645522848e-14
+   },
+   "prepare_s": 0.20406676499987952,
+   "linear_s": 0.03350972900807392,
+   "config": {
+    "adc_bits": 10
+   },
+   "config_name": "adc_10b"
+  },
+  {
+   "K": 32,
+   "N": 16,
+   "seed": 2,
+   "sqnr_db": 13.709720935049903,
+   "cosine": 0.9927856051279006,
+   "rmse": 0.17329463405459553,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 2.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.006001429408285075,
+   "i_fs_a": 2.2540733557431695e-06,
+   "v_fs_v": 0.022540733557431695,
+   "energy_pj_per_mac": 1.6100719495368716,
+   "energy_by_component_j": {
+    "adc": 8.192e-10,
+    "tia": 2.5600000000000004e-12,
+    "dac": 2.56e-12,
+    "analog_cim": 3.683816287824022e-14
+   },
+   "prepare_s": 0.20200324800680391,
+   "linear_s": 0.033594759996049106,
+   "config": {
+    "adc_bits": 10
+   },
+   "config_name": "adc_10b"
+  },
+  {
+   "K": 33,
+   "N": 32,
+   "seed": 0,
+   "sqnr_db": 13.671711492679464,
+   "cosine": 0.9853952448739561,
+   "rmse": 0.2318387792488286,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 3.0,
+   "n_col_tiles": 2.0,
+   "tile_gain_spread_diagnostic": 0.12144848979997365,
+   "i_fs_a": 2.553132622114523e-06,
+   "v_fs_v": 0.025531326221145227,
+   "energy_pj_per_mac": 1.07341206094933,
+   "energy_by_component_j": {
+    "adc": 1.6384e-09,
+    "tia": 7.680000000000001e-12,
+    "dac": 2.64e-12,
+    "analog_cim": 4.092561817116797e-14
+   },
+   "prepare_s": 0.4271792310028104,
+   "linear_s": 0.07026498700724915,
+   "config": {
+    "adc_bits": 10
+   },
+   "config_name": "adc_10b"
+  },
+  {
+   "K": 33,
+   "N": 32,
+   "seed": 1,
+   "sqnr_db": 14.928831323314567,
+   "cosine": 0.9887782663316023,
+   "rmse": 0.1697907639435778,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 3.0,
+   "n_col_tiles": 2.0,
+   "tile_gain_spread_diagnostic": 0.372673433078779,
+   "i_fs_a": 2.2903170364291127e-06,
+   "v_fs_v": 0.022903170364291126,
+   "energy_pj_per_mac": 1.0734377162305757,
+   "energy_by_component_j": {
+    "adc": 1.6384e-09,
+    "tia": 7.680000000000001e-12,
+    "dac": 2.64e-12,
+    "analog_cim": 8.033213016402354e-14
+   },
+   "prepare_s": 0.42246702099510003,
+   "linear_s": 0.0693940330093028,
+   "config": {
+    "adc_bits": 10
+   },
+   "config_name": "adc_10b"
+  },
+  {
+   "K": 33,
+   "N": 32,
+   "seed": 2,
+   "sqnr_db": 15.318131499628066,
+   "cosine": 0.9875926759582503,
+   "rmse": 0.1436382410484183,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 3.0,
+   "n_col_tiles": 2.0,
+   "tile_gain_spread_diagnostic": 0.37190024792707593,
+   "i_fs_a": 2.3656859955553235e-06,
+   "v_fs_v": 0.023656859955553236,
+   "energy_pj_per_mac": 1.0734222070720572,
+   "energy_by_component_j": {
+    "adc": 1.6384e-09,
+    "tia": 7.680000000000001e-12,
+    "dac": 2.64e-12,
+    "analog_cim": 5.651006267961614e-14
+   },
+   "prepare_s": 0.432546458003344,
+   "linear_s": 0.0706058910000138,
+   "config": {
+    "adc_bits": 10
+   },
+   "config_name": "adc_10b"
+  },
+  {
+   "K": 64,
+   "N": 32,
+   "seed": 0,
+   "sqnr_db": 15.223609342915982,
+   "cosine": 0.9905283132412721,
+   "rmse": 0.16462255139878218,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 4.0,
+   "n_col_tiles": 2.0,
+   "tile_gain_spread_diagnostic": 0.04241391513177213,
+   "i_fs_a": 2.928563373139612e-06,
+   "v_fs_v": 0.02928563373139612,
+   "energy_pj_per_mac": 0.8075651663708853,
+   "energy_by_component_j": {
+    "adc": 1.6384e-09,
+    "tia": 1.0240000000000002e-11,
+    "dac": 5.12e-12,
+    "analog_cim": 1.334607275729496e-13
+   },
+   "prepare_s": 0.8152435060037533,
+   "linear_s": 0.1339637130004121,
+   "config": {
+    "adc_bits": 10
+   },
+   "config_name": "adc_10b"
+  },
+  {
+   "K": 64,
+   "N": 32,
+   "seed": 1,
+   "sqnr_db": 13.88847379755466,
+   "cosine": 0.9841051885311157,
+   "rmse": 0.19412170905001006,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 4.0,
+   "n_col_tiles": 2.0,
+   "tile_gain_spread_diagnostic": 0.33053590068870986,
+   "i_fs_a": 2.735543691165411e-06,
+   "v_fs_v": 0.02735543691165411,
+   "energy_pj_per_mac": 0.8075405236964016,
+   "energy_by_component_j": {
+    "adc": 1.6384e-09,
+    "tia": 1.0240000000000002e-11,
+    "dac": 5.12e-12,
+    "analog_cim": 8.29925302304841e-14
+   },
+   "prepare_s": 0.858124434002093,
+   "linear_s": 0.13653043100202922,
+   "config": {
+    "adc_bits": 10
+   },
+   "config_name": "adc_10b"
+  },
+  {
+   "K": 64,
+   "N": 32,
+   "seed": 2,
+   "sqnr_db": 13.747414245598632,
+   "cosine": 0.986526946290607,
+   "rmse": 0.25690726755537513,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 4.0,
+   "n_col_tiles": 2.0,
+   "tile_gain_spread_diagnostic": 0.01697430303843784,
+   "i_fs_a": 2.6534850019790826e-06,
+   "v_fs_v": 0.026534850019790827,
+   "energy_pj_per_mac": 0.8075381291720856,
+   "energy_by_component_j": {
+    "adc": 1.6384e-09,
+    "tia": 1.0240000000000002e-11,
+    "dac": 5.12e-12,
+    "analog_cim": 7.808854443130679e-14
+   },
+   "prepare_s": 0.8139232719986467,
+   "linear_s": 0.1345490690000588,
+   "config": {
+    "adc_bits": 10
+   },
+   "config_name": "adc_10b"
+  },
+  {
+   "K": 128,
+   "N": 64,
+   "seed": 0,
+   "sqnr_db": 13.556966241342327,
+   "cosine": 0.9822318316930583,
+   "rmse": 0.2047488855024155,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 8.0,
+   "n_col_tiles": 4.0,
+   "tile_gain_spread_diagnostic": 0.17471655790072493,
+   "i_fs_a": 3.710601986831252e-06,
+   "v_fs_v": 0.03710601986831252,
+   "energy_pj_per_mac": 0.4062869701578792,
+   "energy_by_component_j": {
+    "adc": 3.2768e-09,
+    "tia": 4.0960000000000026e-11,
+    "dac": 1.024e-11,
+    "analog_cim": 3.028595333458276e-13
+   },
+   "prepare_s": 3.341602475004038,
+   "linear_s": 0.5586224839935312,
+   "config": {
+    "adc_bits": 10
+   },
+   "config_name": "adc_10b"
+  },
+  {
+   "K": 128,
+   "N": 64,
+   "seed": 1,
+   "sqnr_db": 14.024544522941207,
+   "cosine": 0.9848661790802907,
+   "rmse": 0.16651756617738198,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 8.0,
+   "n_col_tiles": 4.0,
+   "tile_gain_spread_diagnostic": 0.1742012687062549,
+   "i_fs_a": 3.300650489151138e-06,
+   "v_fs_v": 0.03300650489151138,
+   "energy_pj_per_mac": 0.40628818079855544,
+   "energy_by_component_j": {
+    "adc": 3.2768e-09,
+    "tia": 4.0960000000000026e-11,
+    "dac": 1.024e-11,
+    "analog_cim": 3.1277710176581866e-13
+   },
+   "prepare_s": 3.3736610939959064,
+   "linear_s": 0.5403172610094771,
+   "config": {
+    "adc_bits": 10
+   },
+   "config_name": "adc_10b"
+  },
+  {
+   "K": 128,
+   "N": 64,
+   "seed": 2,
+   "sqnr_db": 15.145419208225663,
+   "cosine": 0.9856055100782251,
+   "rmse": 0.19762317757329928,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 8.0,
+   "n_col_tiles": 4.0,
+   "tile_gain_spread_diagnostic": 0.17419408122204252,
+   "i_fs_a": 3.332209881636236e-06,
+   "v_fs_v": 0.03332209881636236,
+   "energy_pj_per_mac": 0.4062723971177991,
+   "energy_by_component_j": {
+    "adc": 3.2768e-09,
+    "tia": 4.0960000000000026e-11,
+    "dac": 1.024e-11,
+    "analog_cim": 1.8347718901026742e-13
+   },
+   "prepare_s": 3.2904713549942244,
+   "linear_s": 0.5429980040062219,
+   "config": {
+    "adc_bits": 10
+   },
+   "config_name": "adc_10b"
+  },
+  {
+   "K": 16,
+   "N": 16,
+   "seed": 0,
+   "sqnr_db": 15.665598915969571,
+   "cosine": 0.9875386636222911,
+   "rmse": 0.16279477661914796,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 1.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.0,
+   "i_fs_a": 4.3209852286835285e-06,
+   "v_fs_v": 0.043209852286835285,
+   "energy_pj_per_mac": 0.2100489558642789,
+   "energy_by_component_j": {
+    "adc": 5.12e-11,
+    "tia": 1.2800000000000002e-12,
+    "dac": 1.28e-12,
+    "analog_cim": 1.2532701255397898e-14
+   },
+   "prepare_s": 0.10168947800411843,
+   "linear_s": 0.016693338999175467,
+   "config": {
+    "adc_sizing": "worst_case"
+   },
+   "config_name": "worstcase_adc_sizing"
+  },
+  {
+   "K": 16,
+   "N": 16,
+   "seed": 1,
+   "sqnr_db": 14.708246064500974,
+   "cosine": 0.9936475789271488,
+   "rmse": 0.12808757782139565,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 1.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.0,
+   "i_fs_a": 4.6105454064332115e-06,
+   "v_fs_v": 0.04610545406433211,
+   "energy_pj_per_mac": 0.21006342081959517,
+   "energy_by_component_j": {
+    "adc": 5.12e-11,
+    "tia": 1.2800000000000002e-12,
+    "dac": 1.28e-12,
+    "analog_cim": 1.6235729816356196e-14
+   },
+   "prepare_s": 0.09922111600462813,
+   "linear_s": 0.017474704000051133,
+   "config": {
+    "adc_sizing": "worst_case"
+   },
+   "config_name": "worstcase_adc_sizing"
+  },
+  {
+   "K": 16,
+   "N": 16,
+   "seed": 2,
+   "sqnr_db": 13.770522922688365,
+   "cosine": 0.9867445997872849,
+   "rmse": 0.1892308996321013,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 1.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.0,
+   "i_fs_a": 4.433181423158928e-06,
+   "v_fs_v": 0.04433181423158928,
+   "energy_pj_per_mac": 0.21008682783742733,
+   "energy_by_component_j": {
+    "adc": 5.12e-11,
+    "tia": 1.2800000000000002e-12,
+    "dac": 1.28e-12,
+    "analog_cim": 2.2227926381394098e-14
+   },
+   "prepare_s": 0.10115490799944382,
+   "linear_s": 0.017136173992184922,
+   "config": {
+    "adc_sizing": "worst_case"
+   },
+   "config_name": "worstcase_adc_sizing"
+  },
+  {
+   "K": 17,
+   "N": 16,
+   "seed": 0,
+   "sqnr_db": 10.507858344342518,
+   "cosine": 0.9770927651176157,
+   "rmse": 0.256184229492204,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 2.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.5136511289137166,
+   "i_fs_a": 4.587181420953e-06,
+   "v_fs_v": 0.04587181420953,
+   "energy_pj_per_mac": 0.10767740071914447,
+   "energy_by_component_j": {
+    "adc": 5.12e-11,
+    "tia": 2.5600000000000004e-12,
+    "dac": 1.36e-12,
+    "analog_cim": 1.0829168201969814e-14
+   },
+   "prepare_s": 0.11125827000068966,
+   "linear_s": 0.01884956100548152,
+   "config": {
+    "adc_sizing": "worst_case"
+   },
+   "config_name": "worstcase_adc_sizing"
+  },
+  {
+   "K": 17,
+   "N": 16,
+   "seed": 1,
+   "sqnr_db": 11.745980286079627,
+   "cosine": 0.9803852376924413,
+   "rmse": 0.28484752826425813,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 2.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.5194578985290069,
+   "i_fs_a": 4.58473516813304e-06,
+   "v_fs_v": 0.0458473516813304,
+   "energy_pj_per_mac": 0.10768026900803493,
+   "energy_by_component_j": {
+    "adc": 5.12e-11,
+    "tia": 2.5600000000000004e-12,
+    "dac": 1.36e-12,
+    "analog_cim": 1.2297732113884526e-14
+   },
+   "prepare_s": 0.11240215098951012,
+   "linear_s": 0.01908427399757784,
+   "config": {
+    "adc_sizing": "worst_case"
+   },
+   "config_name": "worstcase_adc_sizing"
+  },
+  {
+   "K": 17,
+   "N": 16,
+   "seed": 2,
+   "sqnr_db": 12.405775039589642,
+   "cosine": 0.973530048629635,
+   "rmse": 0.2627346397948701,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 2.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.5075157155574902,
+   "i_fs_a": 4.45418959728817e-06,
+   "v_fs_v": 0.0445418959728817,
+   "energy_pj_per_mac": 0.10768474472455988,
+   "energy_by_component_j": {
+    "adc": 5.12e-11,
+    "tia": 2.5600000000000004e-12,
+    "dac": 1.36e-12,
+    "analog_cim": 1.4589298974658548e-14
+   },
+   "prepare_s": 0.11186365399044007,
+   "linear_s": 0.01887133199488744,
+   "config": {
+    "adc_sizing": "worst_case"
+   },
+   "config_name": "worstcase_adc_sizing"
+  },
+  {
+   "K": 32,
+   "N": 16,
+   "seed": 0,
+   "sqnr_db": 11.495218921582794,
+   "cosine": 0.9705269355227156,
+   "rmse": 0.21048860830510066,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 2.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.5558303517016463,
+   "i_fs_a": 7.5763134791359844e-06,
+   "v_fs_v": 0.07576313479135985,
+   "energy_pj_per_mac": 0.11008090896919041,
+   "energy_by_component_j": {
+    "adc": 5.12e-11,
+    "tia": 2.5600000000000004e-12,
+    "dac": 2.56e-12,
+    "analog_cim": 4.142539222548831e-14
+   },
+   "prepare_s": 0.2023652109928662,
+   "linear_s": 0.033456598001066595,
+   "config": {
+    "adc_sizing": "worst_case"
+   },
+   "config_name": "worstcase_adc_sizing"
+  },
+  {
+   "K": 32,
+   "N": 16,
+   "seed": 1,
+   "sqnr_db": 17.011503494814843,
+   "cosine": 0.991348817325053,
+   "rmse": 0.1891962838106049,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 2.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.5307813924139505,
+   "i_fs_a": 6.329719059826331e-06,
+   "v_fs_v": 0.0632971905982633,
+   "energy_pj_per_mac": 0.11007223048135786,
+   "energy_by_component_j": {
+    "adc": 5.12e-11,
+    "tia": 2.5600000000000004e-12,
+    "dac": 2.56e-12,
+    "analog_cim": 3.698200645522848e-14
+   },
+   "prepare_s": 0.20337818400003016,
+   "linear_s": 0.03288865499780513,
+   "config": {
+    "adc_sizing": "worst_case"
+   },
+   "config_name": "worstcase_adc_sizing"
+  },
+  {
+   "K": 32,
+   "N": 16,
+   "seed": 2,
+   "sqnr_db": 8.75007475527669,
+   "cosine": 0.9846470229303419,
+   "rmse": 0.3067378889278834,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 2.0,
+   "n_col_tiles": 1.0,
+   "tile_gain_spread_diagnostic": 0.5538395737029082,
+   "i_fs_a": 6.909237620876314e-06,
+   "v_fs_v": 0.06909237620876314,
+   "energy_pj_per_mac": 0.11007194953687158,
+   "energy_by_component_j": {
+    "adc": 5.12e-11,
+    "tia": 2.5600000000000004e-12,
+    "dac": 2.56e-12,
+    "analog_cim": 3.683816287824022e-14
+   },
+   "prepare_s": 0.20419350499287248,
+   "linear_s": 0.03346356199472211,
+   "config": {
+    "adc_sizing": "worst_case"
+   },
+   "config_name": "worstcase_adc_sizing"
+  },
+  {
+   "K": 33,
+   "N": 32,
+   "seed": 0,
+   "sqnr_db": 10.143837547616307,
+   "cosine": 0.9705827682691889,
+   "rmse": 0.3480004284186758,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 3.0,
+   "n_col_tiles": 2.0,
+   "tile_gain_spread_diagnostic": 0.5662822658092214,
+   "i_fs_a": 8.162273961159638e-06,
+   "v_fs_v": 0.08162273961159638,
+   "energy_pj_per_mac": 0.07341206094933019,
+   "energy_by_component_j": {
+    "adc": 1.024e-10,
+    "tia": 7.680000000000001e-12,
+    "dac": 2.64e-12,
+    "analog_cim": 4.092561817116797e-14
+   },
+   "prepare_s": 0.4282743789954111,
+   "linear_s": 0.06986114500614349,
+   "config": {
+    "adc_sizing": "worst_case"
+   },
+   "config_name": "worstcase_adc_sizing"
+  },
+  {
+   "K": 33,
+   "N": 32,
+   "seed": 1,
+   "sqnr_db": 10.400229400359953,
+   "cosine": 0.9752962086985244,
+   "rmse": 0.28598559506806964,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 3.0,
+   "n_col_tiles": 2.0,
+   "tile_gain_spread_diagnostic": 0.549903706715629,
+   "i_fs_a": 7.33561864612805e-06,
+   "v_fs_v": 0.0733561864612805,
+   "energy_pj_per_mac": 0.07343771623057554,
+   "energy_by_component_j": {
+    "adc": 1.024e-10,
+    "tia": 7.680000000000001e-12,
+    "dac": 2.64e-12,
+    "analog_cim": 8.033213016402354e-14
+   },
+   "prepare_s": 0.43028605901054107,
+   "linear_s": 0.07064863199775573,
+   "config": {
+    "adc_sizing": "worst_case"
+   },
+   "config_name": "worstcase_adc_sizing"
+  },
+  {
+   "K": 33,
+   "N": 32,
+   "seed": 2,
+   "sqnr_db": 10.497591942523448,
+   "cosine": 0.9651932056923749,
+   "rmse": 0.2502056175318263,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 3.0,
+   "n_col_tiles": 2.0,
+   "tile_gain_spread_diagnostic": 0.41676710787681454,
+   "i_fs_a": 7.294710940267261e-06,
+   "v_fs_v": 0.07294710940267261,
+   "energy_pj_per_mac": 0.07342220707205704,
+   "energy_by_component_j": {
+    "adc": 1.024e-10,
+    "tia": 7.680000000000001e-12,
+    "dac": 2.64e-12,
+    "analog_cim": 5.651006267961614e-14
+   },
+   "prepare_s": 0.4311436279967893,
+   "linear_s": 0.0704051420034375,
+   "config": {
+    "adc_sizing": "worst_case"
+   },
+   "config_name": "worstcase_adc_sizing"
+  },
+  {
+   "K": 64,
+   "N": 32,
+   "seed": 0,
+   "sqnr_db": 7.56120433685965,
+   "cosine": 0.962063169597141,
+   "rmse": 0.3977494415971178,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 4.0,
+   "n_col_tiles": 2.0,
+   "tile_gain_spread_diagnostic": 0.5280627164863007,
+   "i_fs_a": 1.3616651486148796e-05,
+   "v_fs_v": 0.13616651486148795,
+   "energy_pj_per_mac": 0.057565166370885226,
+   "energy_by_component_j": {
+    "adc": 1.024e-10,
+    "tia": 1.0240000000000002e-11,
+    "dac": 5.12e-12,
+    "analog_cim": 1.334607275729496e-13
+   },
+   "prepare_s": 0.8565083520079497,
+   "linear_s": 0.1536561660032021,
+   "config": {
+    "adc_sizing": "worst_case"
+   },
+   "config_name": "worstcase_adc_sizing"
+  },
+  {
+   "K": 64,
+   "N": 32,
+   "seed": 1,
+   "sqnr_db": 4.843121120062933,
+   "cosine": 0.8922898616555646,
+   "rmse": 0.549973469830832,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 4.0,
+   "n_col_tiles": 2.0,
+   "tile_gain_spread_diagnostic": 0.5,
+   "i_fs_a": 1.3227985265931403e-05,
+   "v_fs_v": 0.13227985265931402,
+   "energy_pj_per_mac": 0.05754052369640161,
+   "energy_by_component_j": {
+    "adc": 1.024e-10,
+    "tia": 1.0240000000000002e-11,
+    "dac": 5.12e-12,
+    "analog_cim": 8.29925302304841e-14
+   },
+   "prepare_s": 0.8426759769936325,
+   "linear_s": 0.13367921600001864,
+   "config": {
+    "adc_sizing": "worst_case"
+   },
+   "config_name": "worstcase_adc_sizing"
+  },
+  {
+   "K": 64,
+   "N": 32,
+   "seed": 2,
+   "sqnr_db": 5.83973424342632,
+   "cosine": 0.9074908335612473,
+   "rmse": 0.6384992480611522,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 4.0,
+   "n_col_tiles": 2.0,
+   "tile_gain_spread_diagnostic": 0.4968888181479947,
+   "i_fs_a": 1.2457783107077331e-05,
+   "v_fs_v": 0.1245778310707733,
+   "energy_pj_per_mac": 0.0575381291720856,
+   "energy_by_component_j": {
+    "adc": 1.024e-10,
+    "tia": 1.0240000000000002e-11,
+    "dac": 5.12e-12,
+    "analog_cim": 7.808854443130679e-14
+   },
+   "prepare_s": 0.8195026509929448,
+   "linear_s": 0.1343038949999027,
+   "config": {
+    "adc_sizing": "worst_case"
+   },
+   "config_name": "worstcase_adc_sizing"
+  },
+  {
+   "K": 128,
+   "N": 64,
+   "seed": 0,
+   "sqnr_db": 0.055417261149062855,
+   "cosine": 0.588102843578463,
+   "rmse": 0.9689447088115862,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 8.0,
+   "n_col_tiles": 4.0,
+   "tile_gain_spread_diagnostic": 0.4136201971957982,
+   "i_fs_a": 2.844873994287193e-05,
+   "v_fs_v": 0.2844873994287193,
+   "energy_pj_per_mac": 0.03128697015787913,
+   "energy_by_component_j": {
+    "adc": 2.048e-10,
+    "tia": 4.0960000000000026e-11,
+    "dac": 1.024e-11,
+    "analog_cim": 3.028595333458276e-13
+   },
+   "prepare_s": 3.28694657899905,
+   "linear_s": 0.539609465005924,
+   "config": {
+    "adc_sizing": "worst_case"
+   },
+   "config_name": "worstcase_adc_sizing"
+  },
+  {
+   "K": 128,
+   "N": 64,
+   "seed": 1,
+   "sqnr_db": -0.055447510597435794,
+   "cosine": 0.6137752473957183,
+   "rmse": 0.8422861437702942,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 8.0,
+   "n_col_tiles": 4.0,
+   "tile_gain_spread_diagnostic": 0.40056563560700176,
+   "i_fs_a": 2.5243561803220632e-05,
+   "v_fs_v": 0.2524356180322063,
+   "energy_pj_per_mac": 0.0312881807985554,
+   "energy_by_component_j": {
+    "adc": 2.048e-10,
+    "tia": 4.0960000000000026e-11,
+    "dac": 1.024e-11,
+    "analog_cim": 3.1277710176581866e-13
+   },
+   "prepare_s": 3.257376570996712,
+   "linear_s": 0.5623349950037664,
+   "config": {
+    "adc_sizing": "worst_case"
+   },
+   "config_name": "worstcase_adc_sizing"
+  },
+  {
+   "K": 128,
+   "N": 64,
+   "seed": 2,
+   "sqnr_db": 1.1846347170762137,
+   "cosine": 0.6416219787644357,
+   "rmse": 0.9860004259867561,
+   "adc_rail_fraction": 0.0,
+   "n_row_tiles": 8.0,
+   "n_col_tiles": 4.0,
+   "tile_gain_spread_diagnostic": 0.4061295032228106,
+   "i_fs_a": 2.534377083017696e-05,
+   "v_fs_v": 0.2534377083017696,
+   "energy_pj_per_mac": 0.03127239711779911,
+   "energy_by_component_j": {
+    "adc": 2.048e-10,
+    "tia": 4.0960000000000026e-11,
+    "dac": 1.024e-11,
+    "analog_cim": 1.8347718901026742e-13
+   },
+   "prepare_s": 3.3273650469927816,
+   "linear_s": 0.5411780680005904,
+   "config": {
+    "adc_sizing": "worst_case"
+   },
+   "config_name": "worstcase_adc_sizing"
+  }
+ ],
+ "generated_utc": "2026-11-12T22:55:27Z"
+}

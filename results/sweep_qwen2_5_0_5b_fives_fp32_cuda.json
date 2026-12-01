@@ -1,0 +1,4809 @@
+{
+  "experiment": "wsl_4060_sweep_5bit_optimal",
+  "provenance": "SIMULATED",
+  "note": "Real Qwen2.5-0.5B FFN weights, physically overwritten with the dequantised codes for each perplexity run; packed_bytes measured from a real bitstream whose decoding is checked against the encoder. The array that would hold the codes is a numpy buffer, hence SIMULATED.",
+  "sources": [
+    "04_EVIDENCE/phase5/a_formats.json \u2014 baseline and the 5.5003 b/w row",
+    "06_NEXT/ROADMAP.md step 4 \u2014 the open 4.63-5.50 interval",
+    "WikiText-2 test, 20 windows per region, context 512, seed 20261113"
+  ],
+  "config": {
+    "model": "Qwen/Qwen2.5-0.5B",
+    "preset": "fives",
+    "dtype": "fp32",
+    "dtype_selection": {
+      "fp32": {
+        "weights_gib": 1.984,
+        "scratch_gib": 0.879,
+        "total_gib": 2.863
+      }
+    },
+    "device": "cuda",
+    "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+    "corpus": {
+      "source": "/home/cabbit/Downloads/AyuGram Desktop/07_WSL_4060_BENCH/wikitext2_test.txt",
+      "sha256": "696cca6b65a171b0a358a4be6732cdfdf2dd6164a32e20fd70e3c13fc4dfae83",
+      "matches_repo_corpus": true
+    },
+    "context": 512,
+    "windows_per_region": 20,
+    "region2_first_window": 300,
+    "seed": 20261113,
+    "scoring": "all positions except index 0 of each window",
+    "rounding": "round-half-to-even; Lloyd uses nearest centroid",
+    "bootstrap": {
+      "n_boot": 4000,
+      "paired": true,
+      "resample": "windows"
+    },
+    "warning": null
+  },
+  "thresholds": {
+    "target": 1.05,
+    "bits_budget": 5.5
+  },
+  "rate_note": "bits_per_weight here is 8 * len(payload) / n_weights over the payload this encoder actually produces. It is 0.0003 b/w BELOW the published rates for the same format (4.1250 vs 4.1253, 5.5000 vs 5.5003, 8.5000 vs 8.5002) because the published packer writes a 137-byte per-tensor frame header (72 tensors, documented in 03_REPORTS/10_QUANTIZATION.md \u00a72) and this one does not. The gap is flat per tensor, not proportional, so it does not change any verdict; it is recorded here so the two tables are not mixed without the offset.",
+  "formats": {
+    "E_superblock_i5": {
+      "description": "5-bit unsigned codes; superblock 128 (divides 896 and 4864), fp16 scale per superblock, unsigned 5-bit sub-minimum per 64-weight sub-block",
+      "rounding": "round-half-to-even",
+      "signed": "see description",
+      "reconstruction": "w_hat = d_sb * (q - m_sub)",
+      "representable_range": "[-d*m, d*(31-m)] per sub-block",
+      "metadata": "16 b/superblock + 5 b/sub-block"
+    },
+    "P_lloyd_g32_i5": {
+      "description": "32-level Lloyd-Max codebook (global), fp16 scale per 32 weights",
+      "rounding": "nearest centroid",
+      "signed": "see description",
+      "reconstruction": "w_hat = centroid[q] * s_g, s_g = amax_g / max(centroid)",
+      "representable_range": "[-amax_g, +amax_g]: the outermost centroid maps onto amax_g",
+      "metadata": "64-byte codebook per tensor + 16 b/group"
+    },
+    "P_lloyd_g64_i5": {
+      "description": "32-level Lloyd-Max codebook (global), fp16 scale per 64 weights",
+      "rounding": "nearest centroid",
+      "signed": "see description",
+      "reconstruction": "w_hat = centroid[q] * s_g, s_g = amax_g / max(centroid)",
+      "representable_range": "[-amax_g, +amax_g]",
+      "metadata": "64-byte codebook per tensor + 16 b/group"
+    },
+    "D_asym_g64_i5": {
+      "description": "unsigned 5-bit codes; fp16 scale and 8-bit zero point per 64 weights",
+      "rounding": "round-half-to-even",
+      "signed": "see description",
+      "reconstruction": "w_hat = s_g * (q - zp_g)",
+      "representable_range": "s_g * [-zp_g, 31 - zp_g]",
+      "metadata": "24 b/group"
+    },
+    "D_asym_g128_i5": {
+      "description": "unsigned 5-bit codes; fp16 scale and 8-bit zero point per 128 weights",
+      "rounding": "round-half-to-even",
+      "signed": "see description",
+      "reconstruction": "w_hat = s_g * (q - zp_g)",
+      "representable_range": "s_g * [-zp_g, 31 - zp_g]",
+      "metadata": "24 b/group"
+    },
+    "P_uniform_g32_i5": {
+      "description": "control: symmetric 5-bit uniform, fp16 scale per 32 weights (published at PPL ratio 1.0324)",
+      "rounding": "round-half-to-even",
+      "signed": "see description",
+      "reconstruction": "w_hat = s_g * q, q in [-15, 15]",
+      "representable_range": "[-amax_g, +amax_g]",
+      "metadata": "16 b/group"
+    },
+    "P_uniform_g64_i5": {
+      "description": "control: symmetric 5-bit uniform, fp16 scale per 64 weights; a plain quantiser at exactly the rate of E_superblock_i5 and P_lloyd_g64_i5",
+      "rounding": "round-half-to-even",
+      "signed": "see description",
+      "reconstruction": "w_hat = s_g * q, q in [-15, 15]",
+      "representable_range": "[-amax_g, +amax_g]",
+      "metadata": "16 b/group"
+    }
+  },
+  "stats": {
+    "E_superblock_i5": {
+      "format": "E_superblock_i5",
+      "bits_per_weight": 5.203125,
+      "packed_bytes": 204083712,
+      "n_weights": 313786368,
+      "pad_weights": 0,
+      "sqnr_db": 25.96622592123268,
+      "nrmse": 0.0503139836079973,
+      "sqnr_by_proj": {
+        "gate_proj": 26.011946817305713,
+        "up_proj": 26.0308311432348,
+        "down_proj": 25.83621127368847
+      },
+      "clipping": {
+        "frac_at_qmax": 2.2945547462406014e-07,
+        "frac_at_qmin": 2.2945547462406014e-07,
+        "frac_saturated": 0.0,
+        "note": "fraction of weights reconstructed at their tensor's extreme level; a nearest-level quantiser does not saturate in the two's-complement sense"
+      },
+      "per_module": {
+        "model.layers.0.mlp.gate_proj": {
+          "bits_per_weight": 5.203125,
+          "packed_bytes": 2834496,
+          "n_weights": 4358144,
+          "sqnr_db": 26.29173563644256,
+          "nrmse": 0.048463326230366706,
+          "pad_weights": 0
+        },
+        "model.layers.0.mlp.up_proj": {
+          "bits_per_weight": 5.203125,
+          "packed_bytes": 2834496,
+          "n_weights": 4358144,
+          "sqnr_db": 26.214765976096945,
+          "nrmse": 0.04889469047477514,
+          "pad_weights": 0
+        },
+        "model.layers.0.mlp.down_proj": {
+          "bits_per_weight": 5.203125,
+          "packed_bytes": 2834496,
+          "n_weights": 4358144,
+          "sqnr_db": 25.820634138631466,
+          "nrmse": 0.05116444800835793,
+          "pad_weights": 0
+        },
+        "model.layers.1.mlp.gate_proj": {
+          "bits_per_weight": 5.203125,
+          "packed_bytes": 2834496,
+          "n_weights": 4358144,
+          "sqnr_db": 26.152267401837904,
+          "nrmse": 0.04924777680622378,
+          "pad_weights": 0
+        },
+        "model.layers.1.mlp.up_proj": {
+          "bits_per_weight": 5.203125,
+          "packed_bytes": 2834496,
+          "n_weights": 4358144,
+          "sqnr_db": 26.225587475833876,
+          "nrmse": 0.04883381191942721,
+          "pad_weights": 0
+        },
+        "model.layers.1.mlp.down_proj": {
+          "bits_per_weight": 5.203125,
+          "packed_bytes": 2834496,
+          "n_weights": 4358144,
+          "sqnr_db": 26.11215719126447,
+          "nrmse": 0.04947572198243326,
+          "pad_weights": 0
+        },
+        "model.layers.2.mlp.gate_proj": {
+          "bits_per_weight": 5.203125,
+          "packed_bytes": 2834496,
+          "n_weights": 4358144,
+          "sqnr_db": 26.2531577306149,
+          "nrmse": 0.04867905216757038,
+          "pad_weights": 0
+        },
+        "model.layers.2.mlp.up_proj": {
+          "bits_per_weight": 5.203125,
+          "packed_bytes": 2834496,
+          "n_weights": 4358144,
+          "sqnr_db": 26.177514074492013,
+          "nrmse": 0.04910483954447161,
+          "pad_weights": 0
+        },
+        "model.layers.2.mlp.down_proj": {
+          "bits_per_weight": 5.203125,
+          "packed_bytes": 2834496,
+          "n_weights": 4358144,
+          "sqnr_db": 26.116736253767506,
+          "nrmse": 0.04944964604480818,
+          "pad_weights": 0
+        },
+        "model.layers.3.mlp.gate_proj": {
+          "bits_per_weight": 5.203125,
+          "packed_bytes": 2834496,
+          "n_weights": 4358144,
+          "sqnr_db": 26.228452722445695,
+          "nrmse": 0.048817705585545976,
+          "pad_weights": 0
+        },
+        "model.layers.3.mlp.up_proj": {
+          "bits_per_weight": 5.203125,
+          "packed_bytes": 2834496,
+          "n_weights": 4358144,
+          "sqnr_db": 26.187025122265442,
+          "nrmse": 0.04905109918118784,
+          "pad_weights": 0
+        },
+        "model.layers.3.mlp.down_proj": {
+          "bits_per_weight": 5.203125,
+          "packed_bytes": 2834496,
+          "n_weights": 4358144,
+          "sqnr_db": 26.080003190046188,
+          "nrmse": 0.049659213906807956,
+          "pad_weights": 0
+        },
+        "model.layers.4.mlp.gate_proj": {
+          "bits_per_weight": 5.203125,
+          "packed_bytes": 2834496,
+          "n_weights": 4358144,
+          "sqnr_db": 26.11391283454727,
+          "nrmse": 0.04946572266806604,
+          "pad_weights": 0
+        },
+        "model.layers.4.mlp.up_proj": {
+          "bits_per_weight": 5.203125,
+          "packed_bytes": 2834496,
+          "n_weights": 4358144,
+          "sqnr_db": 25.980873742067786,
+          "nrmse": 0.050229205977864844,
+          "pad_weights": 0
+        },
+        "model.layers.4.mlp.down_proj": {
+          "bits_per_weight": 5.203125,
+          "packed_bytes": 2834496,
+          "n_weights": 4358144,
+          "sqnr_db": 25.754392516051897,
+          "nrmse": 0.05155613760885377,
+          "pad_weights": 0
+        },
+        "model.layers.5.mlp.gate_proj": {
+          "bits_per_weight": 5.203125,
+          "packed_bytes": 2834496,
+          "n_weights": 4358144,
+          "sqnr_db": 26.26485222467619,
+          "nrmse": 0.048613555845250594,
+          "pad_weights": 0
+        },
+        "model.layers.5.mlp.up_proj": {
+          "bits_per_weight": 5.203125,
+          "packed_bytes": 2834496,
+          "n_weights": 4358144,
+          "sqnr_db": 26.181155687085,
+          "nrmse": 0.04908425635393044,
+          "pad_weights": 0
+        },
+        "model.layers.5.mlp.down_proj": {
+          "bits_per_weight": 5.203125,
+          "packed_bytes": 2834496,
+          "n_weights": 4358144,
+          "sqnr_db": 26.042100413472266,
+          "nrmse": 0.049876386227874235,
+          "pad_weights": 0
+        },
+        "model.layers.6.mlp.gate_proj": {
+          "bits_per_weight": 5.203125,
+          "packed_bytes": 2834496,
+          "n_weights": 4358144,
+          "sqnr_db": 26.102071914509605,
+          "nrmse": 0.04953320212149873,
+          "pad_weights": 0
+        },
+        "model.layers.6.mlp.up_proj": {
+          "bits_per_weight": 5.203125,
+          "packed_bytes": 2834496,
+          "n_weights": 4358144,
+          "sqnr_db": 26.107481092800736,
+          "nrmse": 0.049502364691882086,
+          "pad_weights": 0
+        },
+        "model.layers.6.mlp.down_proj": {
+          "bits_per_weight": 5.203125,
+          "packed_bytes": 2834496,
+          "n_weights": 4358144,
+          "sqnr_db": 25.97556720443663,
+          "nrmse": 0.0502599022703619,
+          "pad_weights": 0
+        },
+        "model.layers.7.mlp.gate_proj": {
+          "bits_per_weight": 5.203125,
+          "packed_bytes": 2834496,
+          "n_weights": 4358144,
+          "sqnr_db": 26.025962477933668,
+          "nrmse": 0.049969140123658454,
+          "pad_weights": 0
+        },
+        "model.layers.7.mlp.up_proj": {
+          "bits_per_weight": 5.203125,
+          "packed_bytes": 2834496,
+          "n_weights": 4358144,
+          "sqnr_db": 26.01270285264489,
+          "nrmse": 0.050045479806834055,
+          "pad_weights": 0
+        },
+        "model.layers.7.mlp.down_proj": {
+          "bits_per_weight": 5.203125,
+          "packed_bytes": 2834496,
+          "n_weights": 4358144,
+          "sqnr_db": 25.4846180498585,
+          "nrmse": 0.053182542705854714,
+          "pad_weights": 0
+        },
+        "model.layers.8.mlp.gate_proj": {
+          "bits_per_weight": 5.203125,
+          "packed_bytes": 2834496,
+          "n_weights": 4358144,
+          "sqnr_db": 26.062846417389434,
+          "nrmse": 0.04975740003166975,
+          "pad_weights": 0
+        },
+        "model.layers.8.mlp.up_proj": {
+          "bits_per_weight": 5.203125,
+          "packed_bytes": 2834496,
+          "n_weights": 4358144,
+          "sqnr_db": 25.956647058601632,
+          "nrmse": 0.05036950084395261,
+          "pad_weights": 0
+        },
+        "model.layers.8.mlp.down_proj": {
+          "bits_per_weight": 5.203125,
+          "packed_bytes": 2834496,
+          "n_weights": 4358144,
+          "sqnr_db": 25.91192759733037,
+          "nrmse": 0.050629497863396274,
+          "pad_weights": 0
+        },
+        "model.layers.9.mlp.gate_proj": {
+          "bits_per_weight": 5.203125,
+          "packed_bytes": 2834496,
+          "n_weights": 4358144,
+          "sqnr_db": 26.033733163042854,
+          "nrmse": 0.04992445606359281,
+          "pad_weights": 0
+        },
+        "model.layers.9.mlp.up_proj": {
+          "bits_per_weight": 5.203125,
+          "packed_bytes": 2834496,
+          "n_weights": 4358144,
+          "sqnr_db": 25.905022763542533,
+          "nrmse": 0.050669761701784714,
+          "pad_weights": 0
+        },
+        "model.layers.9.mlp.down_proj": {
+          "bits_per_weight": 5.203125,
+          "packed_bytes": 2834496,
+          "n_weights": 4358144,
+          "sqnr_db": 25.554705901753984,
+          "nrmse": 0.05275513089200658,
+          "pad_weights": 0
+        },
+        "model.layers.10.mlp.gate_proj": {
+          "bits_per_weight": 5.203125,
+          "packed_bytes": 2834496,
+          "n_weights": 4358144,
+          "sqnr_db": 25.97683869972473,
+          "nrmse": 0.05025254544747063,
+          "pad_weights": 0
+        },
+        "model.layers.10.mlp.up_proj": {
+          "bits_per_weight": 5.203125,
+          "packed_bytes": 2834496,
+          "n_weights": 4358144,
+          "sqnr_db": 25.883852650605213,
+          "nrmse": 0.05079340970007456,
+          "pad_weights": 0
+        },
+        "model.layers.10.mlp.down_proj": {
+          "bits_per_weight": 5.203125,
+          "packed_bytes": 2834496,
+          "n_weights": 4358144,
+          "sqnr_db": 25.71244494159483,
+          "nrmse": 0.05180572464983888,
+          "pad_weights": 0
+        },
+        "model.layers.11.mlp.gate_proj": {
+          "bits_per_weight": 5.203125,
+          "packed_bytes": 2834496,
+          "n_weights": 4358144,
+          "sqnr_db": 25.862807034814775,
+          "nrmse": 0.05091662962639581,
+          "pad_weights": 0
+        },
+        "model.layers.11.mlp.up_proj": {
+          "bits_per_weight": 5.203125,
+          "packed_bytes": 2834496,
+          "n_weights": 4358144,
+          "sqnr_db": 25.79674155422749,
+          "nrmse": 0.051305381615127876,
+          "pad_weights": 0
+        },
+        "model.layers.11.mlp.down_proj": {
+          "bits_per_weight": 5.203125,
+          "packed_bytes": 2834496,
+          "n_weights": 4358144,
+          "sqnr_db": 25.53776666629181,
+          "nrmse": 0.05285811441688137,
+          "pad_weights": 0
+        },
+        "model.layers.12.mlp.gate_proj": {
+          "bits_per_weight": 5.203125,
+          "packed_bytes": 2834496,
+          "n_weights": 4358144,
+          "sqnr_db": 25.860836253254966,
+          "nrmse": 0.050928183646045004,
+          "pad_weights": 0
+        },
+        "model.layers.12.mlp.up_proj": {
+          "bits_per_weight": 5.203125,
+          "packed_bytes": 2834496,
+          "n_weights": 4358144,
+          "sqnr_db": 25.904567534520243,
+          "nrmse": 0.05067241738260801,
+          "pad_weights": 0
+        },
+        "model.layers.12.mlp.down_proj": {
+          "bits_per_weight": 5.203125,
+          "packed_bytes": 2834496,
+          "n_weights": 4358144,
+          "sqnr_db": 25.76205498509971,
+          "nrmse": 0.051510676162066685,
+          "pad_weights": 0
+        },
+        "model.layers.13.mlp.gate_proj": {
+          "bits_per_weight": 5.203125,
+          "packed_bytes": 2834496,
+          "n_weights": 4358144,
+          "sqnr_db": 25.773111271415022,
+          "nrmse": 0.051445149832366525,
+          "pad_weights": 0
+        },
+        "model.layers.13.mlp.up_proj": {
+          "bits_per_weight": 5.203125,
+          "packed_bytes": 2834496,
+          "n_weights": 4358144,
+          "sqnr_db": 25.861513059810356,
+          "nrmse": 0.05092421546464746,
+          "pad_weights": 0
+        },
+        "model.layers.13.mlp.down_proj": {
+          "bits_per_weight": 5.203125,
+          "packed_bytes": 2834496,
+          "n_weights": 4358144,
+          "sqnr_db": 25.538527553842904,
+          "nrmse": 0.052853484226842454,
+          "pad_weights": 0
+        },
+        "model.layers.14.mlp.gate_proj": {
+          "bits_per_weight": 5.203125,
+          "packed_bytes": 2834496,
+          "n_weights": 4358144,
+          "sqnr_db": 25.6479364610854,
+          "nrmse": 0.05219190837576393,
+          "pad_weights": 0
+        },
+        "model.layers.14.mlp.up_proj": {
+          "bits_per_weight": 5.203125,
+          "packed_bytes": 2834496,
+          "n_weights": 4358144,
+          "sqnr_db": 25.87234151985099,
+          "nrmse": 0.05086076920051331,
+          "pad_weights": 0
+        },
+        "model.layers.14.mlp.down_proj": {
+          "bits_per_weight": 5.203125,
+          "packed_bytes": 2834496,
+          "n_weights": 4358144,
+          "sqnr_db": 25.678603899747763,
+          "nrmse": 0.05200795832377365,
+          "pad_weights": 0
+        },
+        "model.layers.15.mlp.gate_proj": {
+          "bits_per_weight": 5.203125,
+          "packed_bytes": 2834496,
+          "n_weights": 4358144,
+          "sqnr_db": 25.697648172960214,
+          "nrmse": 0.05189405303707103,
+          "pad_weights": 0
+        },
+        "model.layers.15.mlp.up_proj": {
+          "bits_per_weight": 5.203125,
+          "packed_bytes": 2834496,
+          "n_weights": 4358144,
+          "sqnr_db": 25.821007359184822,
+          "nrmse": 0.051162249590677854,
+          "pad_weights": 0
+        },
+        "model.layers.15.mlp.down_proj": {
+          "bits_per_weight": 5.203125,
+          "packed_bytes": 2834496,
+          "n_weights": 4358144,
+          "sqnr_db": 25.550825610337043,
+          "nrmse": 0.0527787037235131,
+          "pad_weights": 0
+        },
+        "model.layers.16.mlp.gate_proj": {
+          "bits_per_weight": 5.203125,
+          "packed_bytes": 2834496,
+          "n_weights": 4358144,
+          "sqnr_db": 25.605463153216053,
+          "nrmse": 0.05244774765390155,
+          "pad_weights": 0
+        },
+        "model.layers.16.mlp.up_proj": {
+          "bits_per_weight": 5.203125,
+          "packed_bytes": 2834496,
+          "n_weights": 4358144,
+          "sqnr_db": 25.71410513069104,
+          "nrmse": 0.051795823639840824,
+          "pad_weights": 0
+        },
+        "model.layers.16.mlp.down_proj": {
+          "bits_per_weight": 5.203125,
+          "packed_bytes": 2834496,
+          "n_weights": 4358144,
+          "sqnr_db": 25.40134040481813,
+          "nrmse": 0.053694892812101096,
+          "pad_weights": 0
+        },
+        "model.layers.17.mlp.gate_proj": {
+          "bits_per_weight": 5.203125,
+          "packed_bytes": 2834496,
+          "n_weights": 4358144,
+          "sqnr_db": 25.863109819450436,
+          "nrmse": 0.05091485473572984,
+          "pad_weights": 0
+        },
+        "model.layers.17.mlp.up_proj": {
+          "bits_per_weight": 5.203125,
+          "packed_bytes": 2834496,
+          "n_weights": 4358144,
+          "sqnr_db": 26.14350277224584,
+          "nrmse": 0.04929749610832461,
+          "pad_weights": 0
+        },
+        "model.layers.17.mlp.down_proj": {
+          "bits_per_weight": 5.203125,
+          "packed_bytes": 2834496,
+          "n_weights": 4358144,
+          "sqnr_db": 25.901476383133193,
+          "nrmse": 0.0506904539908422,
+          "pad_weights": 0
+        },
+        "model.layers.18.mlp.gate_proj": {
+          "bits_per_weight": 5.203125,
+          "packed_bytes": 2834496,
+          "n_weights": 4358144,
+          "sqnr_db": 26.09758384103497,
+          "nrmse": 0.049558802964256944,
+          "pad_weights": 0
+        },
+        "model.layers.18.mlp.up_proj": {
+          "bits_per_weight": 5.203125,
+          "packed_bytes": 2834496,
+          "n_weights": 4358144,
+          "sqnr_db": 26.238043232768476,
+          "nrmse": 0.04876383334560565,
+          "pad_weights": 0
+        },
+        "model.layers.18.mlp.down_proj": {
+          "bits_per_weight": 5.203125,
+          "packed_bytes": 2834496,
+          "n_weights": 4358144,
+          "sqnr_db": 26.142822996821934,
+          "nrmse": 0.04930135438180876,
+          "pad_weights": 0
+        },
+        "model.layers.19.mlp.gate_proj": {
+          "bits_per_weight": 5.203125,
+          "packed_bytes": 2834496,
+          "n_weights": 4358144,
+          "sqnr_db": 25.82450331549264,
+          "nrmse": 0.051141661601783066,
+          "pad_weights": 0
+        },
+        "model.layers.19.mlp.up_proj": {
+          "bits_per_weight": 5.203125,
+          "packed_bytes": 2834496,
+          "n_weights": 4358144,
+          "sqnr_db": 25.99427897941654,
+          "nrmse": 0.05015174527632286,
+          "pad_weights": 0
+        },
+        "model.layers.19.mlp.down_proj": {
+          "bits_per_weight": 5.203125,
+          "packed_bytes": 2834496,
+          "n_weights": 4358144,
+          "sqnr_db": 25.863775352817928,
+          "nrmse": 0.05091095366882962,
+          "pad_weights": 0
+        },
+        "model.layers.20.mlp.gate_proj": {
+          "bits_per_weight": 5.203125,
+          "packed_bytes": 2834496,
+          "n_weights": 4358144,
+          "sqnr_db": 25.83364451907981,
+          "nrmse": 0.05108786740855756,
+          "pad_weights": 0
+        },
+        "model.layers.20.mlp.up_proj": {
+          "bits_per_weight": 5.203125,
+          "packed_bytes": 2834496,
+          "n_weights": 4358144,
+          "sqnr_db": 25.995504089141875,
+          "nrmse": 0.0501446720736212,
+          "pad_weights": 0
+        },
+        "model.layers.20.mlp.down_proj": {
+          "bits_per_weight": 5.203125,
+          "packed_bytes": 2834496,
+          "n_weights": 4358144,
+          "sqnr_db": 25.970278627239615,
+          "nrmse": 0.050290513332719285,
+          "pad_weights": 0
+        },
+        "model.layers.21.mlp.gate_proj": {
+          "bits_per_weight": 5.203125,
+          "packed_bytes": 2834496,
+          "n_weights": 4358144,
+          "sqnr_db": 26.12040896948969,
+          "nrmse": 0.04942874132361125,
+          "pad_weights": 0
+        },
+        "model.layers.21.mlp.up_proj": {
+          "bits_per_weight": 5.203125,
+          "packed_bytes": 2834496,
+          "n_weights": 4358144,
+          "sqnr_db": 26.229681349902627,
+          "nrmse": 0.04881080076242037,
+          "pad_weights": 0
+        },
+        "model.layers.21.mlp.down_proj": {
+          "bits_per_weight": 5.203125,
+          "packed_bytes": 2834496,
+          "n_weights": 4358144,
+          "sqnr_db": 26.214214765547727,
+          "nrmse": 0.048897793452766056,
+          "pad_weights": 0
+        },
+        "model.layers.22.mlp.gate_proj": {
+          "bits_per_weight": 5.203125,
+          "packed_bytes": 2834496,
+          "n_weights": 4358144,
+          "sqnr_db": 26.08781282117082,
+          "nrmse": 0.049614584529380674,
+          "pad_weights": 0
+        },
+        "model.layers.22.mlp.up_proj": {
+          "bits_per_weight": 5.203125,
+          "packed_bytes": 2834496,
+          "n_weights": 4358144,
+          "sqnr_db": 26.180235188171345,
+          "nrmse": 0.04908945840009159,
+          "pad_weights": 0
+        },
+        "model.layers.22.mlp.down_proj": {
+          "bits_per_weight": 5.203125,
+          "packed_bytes": 2834496,
+          "n_weights": 4358144,
+          "sqnr_db": 26.16571693564748,
+          "nrmse": 0.04917157884366569,
+          "pad_weights": 0
+        },
+        "model.layers.23.mlp.gate_proj": {
+          "bits_per_weight": 5.203125,
+          "packed_bytes": 2834496,
+          "n_weights": 4358144,
+          "sqnr_db": 26.234347429936342,
+          "nrmse": 0.04878458652898849,
+          "pad_weights": 0
+        },
+        "model.layers.23.mlp.up_proj": {
+          "bits_per_weight": 5.203125,
+          "packed_bytes": 2834496,
+          "n_weights": 4358144,
+          "sqnr_db": 26.276275920339074,
+          "nrmse": 0.04854966124677304,
+          "pad_weights": 0
+        },
+        "model.layers.23.mlp.down_proj": {
+          "bits_per_weight": 5.203125,
+          "packed_bytes": 2834496,
+          "n_weights": 4358144,
+          "sqnr_db": 25.900362671820332,
+          "nrmse": 0.05069695397574787,
+          "pad_weights": 0
+        }
+      }
+    },
+    "P_lloyd_g32_i5": {
+      "format": "P_lloyd_g32_i5",
+      "bits_per_weight": 5.500117481203008,
+      "packed_bytes": 215732736,
+      "n_weights": 313786368,
+      "pad_weights": 0,
+      "sqnr_db": 27.428254947911242,
+      "nrmse": 0.04251941225067029,
+      "sqnr_by_proj": {
+        "gate_proj": 27.4380108624879,
+        "up_proj": 27.439845453346084,
+        "down_proj": 27.402402042897634
+      },
+      "clipping": {
+        "frac_at_qmax": 2.3901611940006264e-07,
+        "frac_at_qmin": 2.358292378080618e-07,
+        "frac_saturated": 0.0,
+        "note": "fraction of weights reconstructed at their tensor's extreme level; a nearest-level quantiser does not saturate in the two's-complement sense"
+      },
+      "per_module": {
+        "model.layers.0.mlp.gate_proj": {
+          "bits_per_weight": 5.500117481203008,
+          "packed_bytes": 2996288,
+          "n_weights": 4358144,
+          "sqnr_db": 27.50597126610423,
+          "nrmse": 0.04214067004495404,
+          "pad_weights": 0
+        },
+        "model.layers.0.mlp.up_proj": {
+          "bits_per_weight": 5.500117481203008,
+          "packed_bytes": 2996288,
+          "n_weights": 4358144,
+          "sqnr_db": 27.48160114657971,
+          "nrmse": 0.042259070721611246,
+          "pad_weights": 0
+        },
+        "model.layers.0.mlp.down_proj": {
+          "bits_per_weight": 5.500117481203008,
+          "packed_bytes": 2996288,
+          "n_weights": 4358144,
+          "sqnr_db": 27.390795863724442,
+          "nrmse": 0.042703178992199387,
+          "pad_weights": 0
+        },
+        "model.layers.1.mlp.gate_proj": {
+          "bits_per_weight": 5.500117481203008,
+          "packed_bytes": 2996288,
+          "n_weights": 4358144,
+          "sqnr_db": 27.4659188423837,
+          "nrmse": 0.0423354380550018,
+          "pad_weights": 0
+        },
+        "model.layers.1.mlp.up_proj": {
+          "bits_per_weight": 5.500117481203008,
+          "packed_bytes": 2996288,
+          "n_weights": 4358144,
+          "sqnr_db": 27.49059729269712,
+          "nrmse": 0.042215324832052877,
+          "pad_weights": 0
+        },
+        "model.layers.1.mlp.down_proj": {
+          "bits_per_weight": 5.500117481203008,
+          "packed_bytes": 2996288,
+          "n_weights": 4358144,
+          "sqnr_db": 27.468468623524952,
+          "nrmse": 0.042323012124719415,
+          "pad_weights": 0
+        },
+        "model.layers.2.mlp.gate_proj": {
+          "bits_per_weight": 5.500117481203008,
+          "packed_bytes": 2996288,
+          "n_weights": 4358144,
+          "sqnr_db": 27.502595454758332,
+          "nrmse": 0.04215705139520993,
+          "pad_weights": 0
+        },
+        "model.layers.2.mlp.up_proj": {
+          "bits_per_weight": 5.500117481203008,
+          "packed_bytes": 2996288,
+          "n_weights": 4358144,
+          "sqnr_db": 27.478742536963388,
+          "nrmse": 0.04227298087609589,
+          "pad_weights": 0
+        },
+        "model.layers.2.mlp.down_proj": {
+          "bits_per_weight": 5.500117481203008,
+          "packed_bytes": 2996288,
+          "n_weights": 4358144,
+          "sqnr_db": 27.46115726273829,
+          "nrmse": 0.042358652582515435,
+          "pad_weights": 0
+        },
+        "model.layers.3.mlp.gate_proj": {
+          "bits_per_weight": 5.500117481203008,
+          "packed_bytes": 2996288,
+          "n_weights": 4358144,
+          "sqnr_db": 27.49391644455439,
+          "nrmse": 0.04219919610936419,
+          "pad_weights": 0
+        },
+        "model.layers.3.mlp.up_proj": {
+          "bits_per_weight": 5.500117481203008,
+          "packed_bytes": 2996288,
+          "n_weights": 4358144,
+          "sqnr_db": 27.479821656724805,
+          "nrmse": 0.04226772928099977,
+          "pad_weights": 0
+        },
+        "model.layers.3.mlp.down_proj": {
+          "bits_per_weight": 5.500117481203008,
+          "packed_bytes": 2996288,
+          "n_weights": 4358144,
+          "sqnr_db": 27.46003805726478,
+          "nrmse": 0.042364110986002956,
+          "pad_weights": 0
+        },
+        "model.layers.4.mlp.gate_proj": {
+          "bits_per_weight": 5.500117481203008,
+          "packed_bytes": 2996288,
+          "n_weights": 4358144,
+          "sqnr_db": 27.47062203425064,
+          "nrmse": 0.042312520679929244,
+          "pad_weights": 0
+        },
+        "model.layers.4.mlp.up_proj": {
+          "bits_per_weight": 5.500117481203008,
+          "packed_bytes": 2996288,
+          "n_weights": 4358144,
+          "sqnr_db": 27.42117189077746,
+          "nrmse": 0.042554099573243395,
+          "pad_weights": 0
+        },
+        "model.layers.4.mlp.down_proj": {
+          "bits_per_weight": 5.500117481203008,
+          "packed_bytes": 2996288,
+          "n_weights": 4358144,
+          "sqnr_db": 27.372266701362694,
+          "nrmse": 0.042794372726091906,
+          "pad_weights": 0
+        },
+        "model.layers.5.mlp.gate_proj": {
+          "bits_per_weight": 5.500117481203008,
+          "packed_bytes": 2996288,
+          "n_weights": 4358144,
+          "sqnr_db": 27.506234407659576,
+          "nrmse": 0.04213939340042477,
+          "pad_weights": 0
+        },
+        "model.layers.5.mlp.up_proj": {
+          "bits_per_weight": 5.500117481203008,
+          "packed_bytes": 2996288,
+          "n_weights": 4358144,
+          "sqnr_db": 27.4778209436265,
+          "nrmse": 0.042277466376832905,
+          "pad_weights": 0
+        },
+        "model.layers.5.mlp.down_proj": {
+          "bits_per_weight": 5.500117481203008,
+          "packed_bytes": 2996288,
+          "n_weights": 4358144,
+          "sqnr_db": 27.45420556789106,
+          "nrmse": 0.042392567622534225,
+          "pad_weights": 0
+        },
+        "model.layers.6.mlp.gate_proj": {
+          "bits_per_weight": 5.500117481203008,
+          "packed_bytes": 2996288,
+          "n_weights": 4358144,
+          "sqnr_db": 27.444898905924937,
+          "nrmse": 0.04243801428992319,
+          "pad_weights": 0
+        },
+        "model.layers.6.mlp.up_proj": {
+          "bits_per_weight": 5.500117481203008,
+          "packed_bytes": 2996288,
+          "n_weights": 4358144,
+          "sqnr_db": 27.455688240474025,
+          "nrmse": 0.042385331871669554,
+          "pad_weights": 0
+        },
+        "model.layers.6.mlp.down_proj": {
+          "bits_per_weight": 5.500117481203008,
+          "packed_bytes": 2996288,
+          "n_weights": 4358144,
+          "sqnr_db": 27.435282076489912,
+          "nrmse": 0.04248502676368917,
+          "pad_weights": 0
+        },
+        "model.layers.7.mlp.gate_proj": {
+          "bits_per_weight": 5.500117481203008,
+          "packed_bytes": 2996288,
+          "n_weights": 4358144,
+          "sqnr_db": 27.42711705984447,
+          "nrmse": 0.042524982837346084,
+          "pad_weights": 0
+        },
+        "model.layers.7.mlp.up_proj": {
+          "bits_per_weight": 5.500117481203008,
+          "packed_bytes": 2996288,
+          "n_weights": 4358144,
+          "sqnr_db": 27.433173876516697,
+          "nrmse": 0.04249533978935932,
+          "pad_weights": 0
+        },
+        "model.layers.7.mlp.down_proj": {
+          "bits_per_weight": 5.500117481203008,
+          "packed_bytes": 2996288,
+          "n_weights": 4358144,
+          "sqnr_db": 27.31385843569064,
+          "nrmse": 0.0430831132191272,
+          "pad_weights": 0
+        },
+        "model.layers.8.mlp.gate_proj": {
+          "bits_per_weight": 5.500117481203008,
+          "packed_bytes": 2996288,
+          "n_weights": 4358144,
+          "sqnr_db": 27.44733936918575,
+          "nrmse": 0.042426092210473394,
+          "pad_weights": 0
+        },
+        "model.layers.8.mlp.up_proj": {
+          "bits_per_weight": 5.500117481203008,
+          "packed_bytes": 2996288,
+          "n_weights": 4358144,
+          "sqnr_db": 27.40568856058944,
+          "nrmse": 0.042630023491799666,
+          "pad_weights": 0
+        },
+        "model.layers.8.mlp.down_proj": {
+          "bits_per_weight": 5.500117481203008,
+          "packed_bytes": 2996288,
+          "n_weights": 4358144,
+          "sqnr_db": 27.42805538194528,
+          "nrmse": 0.042520389182845154,
+          "pad_weights": 0
+        },
+        "model.layers.9.mlp.gate_proj": {
+          "bits_per_weight": 5.500117481203008,
+          "packed_bytes": 2996288,
+          "n_weights": 4358144,
+          "sqnr_db": 27.454633627886654,
+          "nrmse": 0.04239047847382029,
+          "pad_weights": 0
+        },
+        "model.layers.9.mlp.up_proj": {
+          "bits_per_weight": 5.500117481203008,
+          "packed_bytes": 2996288,
+          "n_weights": 4358144,
+          "sqnr_db": 27.412680451126636,
+          "nrmse": 0.0425957213608946,
+          "pad_weights": 0
+        },
+        "model.layers.9.mlp.down_proj": {
+          "bits_per_weight": 5.500117481203008,
+          "packed_bytes": 2996288,
+          "n_weights": 4358144,
+          "sqnr_db": 27.360500288799713,
+          "nrmse": 0.04285238376234757,
+          "pad_weights": 0
+        },
+        "model.layers.10.mlp.gate_proj": {
+          "bits_per_weight": 5.500117481203008,
+          "packed_bytes": 2996288,
+          "n_weights": 4358144,
+          "sqnr_db": 27.430624223341916,
+          "nrmse": 0.042507815688357875,
+          "pad_weights": 0
+        },
+        "model.layers.10.mlp.up_proj": {
+          "bits_per_weight": 5.500117481203008,
+          "packed_bytes": 2996288,
+          "n_weights": 4358144,
+          "sqnr_db": 27.397919798207397,
+          "nrmse": 0.04266816934531647,
+          "pad_weights": 0
+        },
+        "model.layers.10.mlp.down_proj": {
+          "bits_per_weight": 5.500117481203008,
+          "packed_bytes": 2996288,
+          "n_weights": 4358144,
+          "sqnr_db": 27.377708416635723,
+          "nrmse": 0.04276757042160792,
+          "pad_weights": 0
+        },
+        "model.layers.11.mlp.gate_proj": {
+          "bits_per_weight": 5.500117481203008,
+          "packed_bytes": 2996288,
+          "n_weights": 4358144,
+          "sqnr_db": 27.401590519561655,
+          "nrmse": 0.04265014127029622,
+          "pad_weights": 0
+        },
+        "model.layers.11.mlp.up_proj": {
+          "bits_per_weight": 5.500117481203008,
+          "packed_bytes": 2996288,
+          "n_weights": 4358144,
+          "sqnr_db": 27.37424555250542,
+          "nrmse": 0.04278462426610009,
+          "pad_weights": 0
+        },
+        "model.layers.11.mlp.down_proj": {
+          "bits_per_weight": 5.500117481203008,
+          "packed_bytes": 2996288,
+          "n_weights": 4358144,
+          "sqnr_db": 27.329766560337344,
+          "nrmse": 0.04300427911910528,
+          "pad_weights": 0
+        },
+        "model.layers.12.mlp.gate_proj": {
+          "bits_per_weight": 5.500117481203008,
+          "packed_bytes": 2996288,
+          "n_weights": 4358144,
+          "sqnr_db": 27.40762108247347,
+          "nrmse": 0.04262053980127544,
+          "pad_weights": 0
+        },
+        "model.layers.12.mlp.up_proj": {
+          "bits_per_weight": 5.500117481203008,
+          "packed_bytes": 2996288,
+          "n_weights": 4358144,
+          "sqnr_db": 27.410414866421906,
+          "nrmse": 0.04260683326833993,
+          "pad_weights": 0
+        },
+        "model.layers.12.mlp.down_proj": {
+          "bits_per_weight": 5.500117481203008,
+          "packed_bytes": 2996288,
+          "n_weights": 4358144,
+          "sqnr_db": 27.391951021390682,
+          "nrmse": 0.042697500169810366,
+          "pad_weights": 0
+        },
+        "model.layers.13.mlp.gate_proj": {
+          "bits_per_weight": 5.500117481203008,
+          "packed_bytes": 2996288,
+          "n_weights": 4358144,
+          "sqnr_db": 27.387959065574577,
+          "nrmse": 0.04271712806229792,
+          "pad_weights": 0
+        },
+        "model.layers.13.mlp.up_proj": {
+          "bits_per_weight": 5.500117481203008,
+          "packed_bytes": 2996288,
+          "n_weights": 4358144,
+          "sqnr_db": 27.401661630531223,
+          "nrmse": 0.042649792097026774,
+          "pad_weights": 0
+        },
+        "model.layers.13.mlp.down_proj": {
+          "bits_per_weight": 5.500117481203008,
+          "packed_bytes": 2996288,
+          "n_weights": 4358144,
+          "sqnr_db": 27.35023682561694,
+          "nrmse": 0.042903049132419345,
+          "pad_weights": 0
+        },
+        "model.layers.14.mlp.gate_proj": {
+          "bits_per_weight": 5.500117481203008,
+          "packed_bytes": 2996288,
+          "n_weights": 4358144,
+          "sqnr_db": 27.325342186329415,
+          "nrmse": 0.04302618999865158,
+          "pad_weights": 0
+        },
+        "model.layers.14.mlp.up_proj": {
+          "bits_per_weight": 5.500117481203008,
+          "packed_bytes": 2996288,
+          "n_weights": 4358144,
+          "sqnr_db": 27.404804192268365,
+          "nrmse": 0.04263436415962022,
+          "pad_weights": 0
+        },
+        "model.layers.14.mlp.down_proj": {
+          "bits_per_weight": 5.500117481203008,
+          "packed_bytes": 2996288,
+          "n_weights": 4358144,
+          "sqnr_db": 27.369356488761973,
+          "nrmse": 0.04280871340896841,
+          "pad_weights": 0
+        },
+        "model.layers.15.mlp.gate_proj": {
+          "bits_per_weight": 5.500117481203008,
+          "packed_bytes": 2996288,
+          "n_weights": 4358144,
+          "sqnr_db": 27.345258329280306,
+          "nrmse": 0.0429276469463512,
+          "pad_weights": 0
+        },
+        "model.layers.15.mlp.up_proj": {
+          "bits_per_weight": 5.500117481203008,
+          "packed_bytes": 2996288,
+          "n_weights": 4358144,
+          "sqnr_db": 27.384702299011604,
+          "nrmse": 0.0427331478144251,
+          "pad_weights": 0
+        },
+        "model.layers.15.mlp.down_proj": {
+          "bits_per_weight": 5.500117481203008,
+          "packed_bytes": 2996288,
+          "n_weights": 4358144,
+          "sqnr_db": 27.326041925446944,
+          "nrmse": 0.043022723929338424,
+          "pad_weights": 0
+        },
+        "model.layers.16.mlp.gate_proj": {
+          "bits_per_weight": 5.500117481203008,
+          "packed_bytes": 2996288,
+          "n_weights": 4358144,
+          "sqnr_db": 27.334494196995625,
+          "nrmse": 0.04298087871965456,
+          "pad_weights": 0
+        },
+        "model.layers.16.mlp.up_proj": {
+          "bits_per_weight": 5.500117481203008,
+          "packed_bytes": 2996288,
+          "n_weights": 4358144,
+          "sqnr_db": 27.357716214231576,
+          "nrmse": 0.04286612137116264,
+          "pad_weights": 0
+        },
+        "model.layers.16.mlp.down_proj": {
+          "bits_per_weight": 5.500117481203008,
+          "packed_bytes": 2996288,
+          "n_weights": 4358144,
+          "sqnr_db": 27.267107980185855,
+          "nrmse": 0.04331562657455758,
+          "pad_weights": 0
+        },
+        "model.layers.17.mlp.gate_proj": {
+          "bits_per_weight": 5.500117481203008,
+          "packed_bytes": 2996288,
+          "n_weights": 4358144,
+          "sqnr_db": 27.413459115129427,
+          "nrmse": 0.042591902953151975,
+          "pad_weights": 0
+        },
+        "model.layers.17.mlp.up_proj": {
+          "bits_per_weight": 5.500117481203008,
+          "packed_bytes": 2996288,
+          "n_weights": 4358144,
+          "sqnr_db": 27.4812530948943,
+          "nrmse": 0.04226076411585105,
+          "pad_weights": 0
+        },
+        "model.layers.17.mlp.down_proj": {
+          "bits_per_weight": 5.500117481203008,
+          "packed_bytes": 2996288,
+          "n_weights": 4358144,
+          "sqnr_db": 27.424457975075494,
+          "nrmse": 0.04253800336251197,
+          "pad_weights": 0
+        },
+        "model.layers.18.mlp.gate_proj": {
+          "bits_per_weight": 5.500117481203008,
+          "packed_bytes": 2996288,
+          "n_weights": 4358144,
+          "sqnr_db": 27.467759238236194,
+          "nrmse": 0.042326468828578045,
+          "pad_weights": 0
+        },
+        "model.layers.18.mlp.up_proj": {
+          "bits_per_weight": 5.500117481203008,
+          "packed_bytes": 2996288,
+          "n_weights": 4358144,
+          "sqnr_db": 27.495985610669837,
+          "nrmse": 0.042189144548644454,
+          "pad_weights": 0
+        },
+        "model.layers.18.mlp.down_proj": {
+          "bits_per_weight": 5.500117481203008,
+          "packed_bytes": 2996288,
+          "n_weights": 4358144,
+          "sqnr_db": 27.482666025138368,
+          "nrmse": 0.04225389013311772,
+          "pad_weights": 0
+        },
+        "model.layers.19.mlp.gate_proj": {
+          "bits_per_weight": 5.500117481203008,
+          "packed_bytes": 2996288,
+          "n_weights": 4358144,
+          "sqnr_db": 27.381748844926346,
+          "nrmse": 0.04274768079323041,
+          "pad_weights": 0
+        },
+        "model.layers.19.mlp.up_proj": {
+          "bits_per_weight": 5.500117481203008,
+          "packed_bytes": 2996288,
+          "n_weights": 4358144,
+          "sqnr_db": 27.429818603864625,
+          "nrmse": 0.04251175848683399,
+          "pad_weights": 0
+        },
+        "model.layers.19.mlp.down_proj": {
+          "bits_per_weight": 5.500117481203008,
+          "packed_bytes": 2996288,
+          "n_weights": 4358144,
+          "sqnr_db": 27.400848795622675,
+          "nrmse": 0.04265378349726935,
+          "pad_weights": 0
+        },
+        "model.layers.20.mlp.gate_proj": {
+          "bits_per_weight": 5.500117481203008,
+          "packed_bytes": 2996288,
+          "n_weights": 4358144,
+          "sqnr_db": 27.39026499973281,
+          "nrmse": 0.042705789003812875,
+          "pad_weights": 0
+        },
+        "model.layers.20.mlp.up_proj": {
+          "bits_per_weight": 5.500117481203008,
+          "packed_bytes": 2996288,
+          "n_weights": 4358144,
+          "sqnr_db": 27.432724679030017,
+          "nrmse": 0.04249753752548414,
+          "pad_weights": 0
+        },
+        "model.layers.20.mlp.down_proj": {
+          "bits_per_weight": 5.500117481203008,
+          "packed_bytes": 2996288,
+          "n_weights": 4358144,
+          "sqnr_db": 27.418271109721726,
+          "nrmse": 0.04256831351627643,
+          "pad_weights": 0
+        },
+        "model.layers.21.mlp.gate_proj": {
+          "bits_per_weight": 5.500117481203008,
+          "packed_bytes": 2996288,
+          "n_weights": 4358144,
+          "sqnr_db": 27.459961495855474,
+          "nrmse": 0.04236448440432514,
+          "pad_weights": 0
+        },
+        "model.layers.21.mlp.up_proj": {
+          "bits_per_weight": 5.500117481203008,
+          "packed_bytes": 2996288,
+          "n_weights": 4358144,
+          "sqnr_db": 27.490818055416394,
+          "nrmse": 0.04221425189055113,
+          "pad_weights": 0
+        },
+        "model.layers.21.mlp.down_proj": {
+          "bits_per_weight": 5.500117481203008,
+          "packed_bytes": 2996288,
+          "n_weights": 4358144,
+          "sqnr_db": 27.4882108395385,
+          "nrmse": 0.04222692511027559,
+          "pad_weights": 0
+        },
+        "model.layers.22.mlp.gate_proj": {
+          "bits_per_weight": 5.500117481203008,
+          "packed_bytes": 2996288,
+          "n_weights": 4358144,
+          "sqnr_db": 27.46441421298565,
+          "nrmse": 0.04234277232527815,
+          "pad_weights": 0
+        },
+        "model.layers.22.mlp.up_proj": {
+          "bits_per_weight": 5.500117481203008,
+          "packed_bytes": 2996288,
+          "n_weights": 4358144,
+          "sqnr_db": 27.47531402622707,
+          "nrmse": 0.04228967024043051,
+          "pad_weights": 0
+        },
+        "model.layers.22.mlp.down_proj": {
+          "bits_per_weight": 5.500117481203008,
+          "packed_bytes": 2996288,
+          "n_weights": 4358144,
+          "sqnr_db": 27.480125261745833,
+          "nrmse": 0.04226625188822839,
+          "pad_weights": 0
+        },
+        "model.layers.23.mlp.gate_proj": {
+          "bits_per_weight": 5.500117481203008,
+          "packed_bytes": 2996288,
+          "n_weights": 4358144,
+          "sqnr_db": 27.49216699778605,
+          "nrmse": 0.0422076964110603,
+          "pad_weights": 0
+        },
+        "model.layers.23.mlp.up_proj": {
+          "bits_per_weight": 5.500117481203008,
+          "packed_bytes": 2996288,
+          "n_weights": 4358144,
+          "sqnr_db": 27.498088657142326,
+          "nrmse": 0.04217893085782517,
+          "pad_weights": 0
+        },
+        "model.layers.23.mlp.down_proj": {
+          "bits_per_weight": 5.500117481203008,
+          "packed_bytes": 2996288,
+          "n_weights": 4358144,
+          "sqnr_db": 27.410472468525306,
+          "nrmse": 0.042606550714084736,
+          "pad_weights": 0
+        }
+      }
+    },
+    "P_lloyd_g64_i5": {
+      "format": "P_lloyd_g64_i5",
+      "bits_per_weight": 5.250117481203008,
+      "packed_bytes": 205926912,
+      "n_weights": 313786368,
+      "pad_weights": 0,
+      "sqnr_db": 26.8554612760591,
+      "nrmse": 0.04541788812438707,
+      "sqnr_by_proj": {
+        "gate_proj": 26.877785659830703,
+        "up_proj": 26.886510824765388,
+        "down_proj": 26.7918096352861
+      },
+      "clipping": {
+        "frac_at_qmax": 2.453898825840643e-07,
+        "frac_at_qmin": 2.358292378080618e-07,
+        "frac_saturated": 0.0,
+        "note": "fraction of weights reconstructed at their tensor's extreme level; a nearest-level quantiser does not saturate in the two's-complement sense"
+      },
+      "per_module": {
+        "model.layers.0.mlp.gate_proj": {
+          "bits_per_weight": 5.250117481203008,
+          "packed_bytes": 2860096,
+          "n_weights": 4358144,
+          "sqnr_db": 27.011076781448075,
+          "nrmse": 0.04461143167867515,
+          "pad_weights": 0
+        },
+        "model.layers.0.mlp.up_proj": {
+          "bits_per_weight": 5.250117481203008,
+          "packed_bytes": 2860096,
+          "n_weights": 4358144,
+          "sqnr_db": 26.979075023852506,
+          "nrmse": 0.04477609845172013,
+          "pad_weights": 0
+        },
+        "model.layers.0.mlp.down_proj": {
+          "bits_per_weight": 5.250117481203008,
+          "packed_bytes": 2860096,
+          "n_weights": 4358144,
+          "sqnr_db": 26.785741211220536,
+          "nrmse": 0.04578391635214482,
+          "pad_weights": 0
+        },
+        "model.layers.1.mlp.gate_proj": {
+          "bits_per_weight": 5.250117481203008,
+          "packed_bytes": 2860096,
+          "n_weights": 4358144,
+          "sqnr_db": 26.940685819757686,
+          "nrmse": 0.044974434261460305,
+          "pad_weights": 0
+        },
+        "model.layers.1.mlp.up_proj": {
+          "bits_per_weight": 5.250117481203008,
+          "packed_bytes": 2860096,
+          "n_weights": 4358144,
+          "sqnr_db": 26.98589604504289,
+          "nrmse": 0.04474094962552619,
+          "pad_weights": 0
+        },
+        "model.layers.1.mlp.down_proj": {
+          "bits_per_weight": 5.250117481203008,
+          "packed_bytes": 2860096,
+          "n_weights": 4358144,
+          "sqnr_db": 26.931792979622244,
+          "nrmse": 0.045020503838726474,
+          "pad_weights": 0
+        },
+        "model.layers.2.mlp.gate_proj": {
+          "bits_per_weight": 5.250117481203008,
+          "packed_bytes": 2860096,
+          "n_weights": 4358144,
+          "sqnr_db": 26.99538360872299,
+          "nrmse": 0.044692105939918146,
+          "pad_weights": 0
+        },
+        "model.layers.2.mlp.up_proj": {
+          "bits_per_weight": 5.250117481203008,
+          "packed_bytes": 2860096,
+          "n_weights": 4358144,
+          "sqnr_db": 26.957434153690247,
+          "nrmse": 0.04488779706857392,
+          "pad_weights": 0
+        },
+        "model.layers.2.mlp.down_proj": {
+          "bits_per_weight": 5.250117481203008,
+          "packed_bytes": 2860096,
+          "n_weights": 4358144,
+          "sqnr_db": 26.92079666252448,
+          "nrmse": 0.045077535790697384,
+          "pad_weights": 0
+        },
+        "model.layers.3.mlp.gate_proj": {
+          "bits_per_weight": 5.250117481203008,
+          "packed_bytes": 2860096,
+          "n_weights": 4358144,
+          "sqnr_db": 26.99005551168751,
+          "nrmse": 0.04471952937459027,
+          "pad_weights": 0
+        },
+        "model.layers.3.mlp.up_proj": {
+          "bits_per_weight": 5.250117481203008,
+          "packed_bytes": 2860096,
+          "n_weights": 4358144,
+          "sqnr_db": 26.966547597833937,
+          "nrmse": 0.044840724412365494,
+          "pad_weights": 0
+        },
+        "model.layers.3.mlp.down_proj": {
+          "bits_per_weight": 5.250117481203008,
+          "packed_bytes": 2860096,
+          "n_weights": 4358144,
+          "sqnr_db": 26.919947515470962,
+          "nrmse": 0.04508194286117449,
+          "pad_weights": 0
+        },
+        "model.layers.4.mlp.gate_proj": {
+          "bits_per_weight": 5.250117481203008,
+          "packed_bytes": 2860096,
+          "n_weights": 4358144,
+          "sqnr_db": 26.933078545110504,
+          "nrmse": 0.04501384101827194,
+          "pad_weights": 0
+        },
+        "model.layers.4.mlp.up_proj": {
+          "bits_per_weight": 5.250117481203008,
+          "packed_bytes": 2860096,
+          "n_weights": 4358144,
+          "sqnr_db": 26.84610987611302,
+          "nrmse": 0.045466812249346365,
+          "pad_weights": 0
+        },
+        "model.layers.4.mlp.down_proj": {
+          "bits_per_weight": 5.250117481203008,
+          "packed_bytes": 2860096,
+          "n_weights": 4358144,
+          "sqnr_db": 26.730436886416648,
+          "nrmse": 0.04607635924324663,
+          "pad_weights": 0
+        },
+        "model.layers.5.mlp.gate_proj": {
+          "bits_per_weight": 5.250117481203008,
+          "packed_bytes": 2860096,
+          "n_weights": 4358144,
+          "sqnr_db": 27.00693319226833,
+          "nrmse": 0.04463271856486077,
+          "pad_weights": 0
+        },
+        "model.layers.5.mlp.up_proj": {
+          "bits_per_weight": 5.250117481203008,
+          "packed_bytes": 2860096,
+          "n_weights": 4358144,
+          "sqnr_db": 26.957121536443957,
+          "nrmse": 0.04488941267188313,
+          "pad_weights": 0
+        },
+        "model.layers.5.mlp.down_proj": {
+          "bits_per_weight": 5.250117481203008,
+          "packed_bytes": 2860096,
+          "n_weights": 4358144,
+          "sqnr_db": 26.89739511197304,
+          "nrmse": 0.04519914757599205,
+          "pad_weights": 0
+        },
+        "model.layers.6.mlp.gate_proj": {
+          "bits_per_weight": 5.250117481203008,
+          "packed_bytes": 2860096,
+          "n_weights": 4358144,
+          "sqnr_db": 26.898408992341473,
+          "nrmse": 0.0451938719098477,
+          "pad_weights": 0
+        },
+        "model.layers.6.mlp.up_proj": {
+          "bits_per_weight": 5.250117481203008,
+          "packed_bytes": 2860096,
+          "n_weights": 4358144,
+          "sqnr_db": 26.919790904329687,
+          "nrmse": 0.04508275571955375,
+          "pad_weights": 0
+        },
+        "model.layers.6.mlp.down_proj": {
+          "bits_per_weight": 5.250117481203008,
+          "packed_bytes": 2860096,
+          "n_weights": 4358144,
+          "sqnr_db": 26.85963225771506,
+          "nrmse": 0.04539608359896265,
+          "pad_weights": 0
+        },
+        "model.layers.7.mlp.gate_proj": {
+          "bits_per_weight": 5.250117481203008,
+          "packed_bytes": 2860096,
+          "n_weights": 4358144,
+          "sqnr_db": 26.864393081648196,
+          "nrmse": 0.045371208364351615,
+          "pad_weights": 0
+        },
+        "model.layers.7.mlp.up_proj": {
+          "bits_per_weight": 5.250117481203008,
+          "packed_bytes": 2860096,
+          "n_weights": 4358144,
+          "sqnr_db": 26.878925360889028,
+          "nrmse": 0.045295361694554066,
+          "pad_weights": 0
+        },
+        "model.layers.7.mlp.down_proj": {
+          "bits_per_weight": 5.250117481203008,
+          "packed_bytes": 2860096,
+          "n_weights": 4358144,
+          "sqnr_db": 26.60278223027759,
+          "nrmse": 0.04675853421845937,
+          "pad_weights": 0
+        },
+        "model.layers.8.mlp.gate_proj": {
+          "bits_per_weight": 5.250117481203008,
+          "packed_bytes": 2860096,
+          "n_weights": 4358144,
+          "sqnr_db": 26.903464474817305,
+          "nrmse": 0.04516757519653005,
+          "pad_weights": 0
+        },
+        "model.layers.8.mlp.up_proj": {
+          "bits_per_weight": 5.250117481203008,
+          "packed_bytes": 2860096,
+          "n_weights": 4358144,
+          "sqnr_db": 26.83946873901208,
+          "nrmse": 0.04550158897459411,
+          "pad_weights": 0
+        },
+        "model.layers.8.mlp.down_proj": {
+          "bits_per_weight": 5.250117481203008,
+          "packed_bytes": 2860096,
+          "n_weights": 4358144,
+          "sqnr_db": 26.836326419173986,
+          "nrmse": 0.045518053196225296,
+          "pad_weights": 0
+        },
+        "model.layers.9.mlp.gate_proj": {
+          "bits_per_weight": 5.250117481203008,
+          "packed_bytes": 2860096,
+          "n_weights": 4358144,
+          "sqnr_db": 26.89979051267604,
+          "nrmse": 0.04518668424219849,
+          "pad_weights": 0
+        },
+        "model.layers.9.mlp.up_proj": {
+          "bits_per_weight": 5.250117481203008,
+          "packed_bytes": 2860096,
+          "n_weights": 4358144,
+          "sqnr_db": 26.83918029329152,
+          "nrmse": 0.045503100041058765,
+          "pad_weights": 0
+        },
+        "model.layers.9.mlp.down_proj": {
+          "bits_per_weight": 5.250117481203008,
+          "packed_bytes": 2860096,
+          "n_weights": 4358144,
+          "sqnr_db": 26.675507769063454,
+          "nrmse": 0.04636866705434699,
+          "pad_weights": 0
+        },
+        "model.layers.10.mlp.gate_proj": {
+          "bits_per_weight": 5.250117481203008,
+          "packed_bytes": 2860096,
+          "n_weights": 4358144,
+          "sqnr_db": 26.866003583061506,
+          "nrmse": 0.04536279660407674,
+          "pad_weights": 0
+        },
+        "model.layers.10.mlp.up_proj": {
+          "bits_per_weight": 5.250117481203008,
+          "packed_bytes": 2860096,
+          "n_weights": 4358144,
+          "sqnr_db": 26.813981007717267,
+          "nrmse": 0.04563530417670346,
+          "pad_weights": 0
+        },
+        "model.layers.10.mlp.down_proj": {
+          "bits_per_weight": 5.250117481203008,
+          "packed_bytes": 2860096,
+          "n_weights": 4358144,
+          "sqnr_db": 26.7366339600893,
+          "nrmse": 0.04604349712225598,
+          "pad_weights": 0
+        },
+        "model.layers.11.mlp.gate_proj": {
+          "bits_per_weight": 5.250117481203008,
+          "packed_bytes": 2860096,
+          "n_weights": 4358144,
+          "sqnr_db": 26.8101659894881,
+          "nrmse": 0.04565535252686622,
+          "pad_weights": 0
+        },
+        "model.layers.11.mlp.up_proj": {
+          "bits_per_weight": 5.250117481203008,
+          "packed_bytes": 2860096,
+          "n_weights": 4358144,
+          "sqnr_db": 26.755297276246317,
+          "nrmse": 0.04594466996372388,
+          "pad_weights": 0
+        },
+        "model.layers.11.mlp.down_proj": {
+          "bits_per_weight": 5.250117481203008,
+          "packed_bytes": 2860096,
+          "n_weights": 4358144,
+          "sqnr_db": 26.639518859159807,
+          "nrmse": 0.046561188462761575,
+          "pad_weights": 0
+        },
+        "model.layers.12.mlp.gate_proj": {
+          "bits_per_weight": 5.250117481203008,
+          "packed_bytes": 2860096,
+          "n_weights": 4358144,
+          "sqnr_db": 26.822100754518235,
+          "nrmse": 0.04559266329741658,
+          "pad_weights": 0
+        },
+        "model.layers.12.mlp.up_proj": {
+          "bits_per_weight": 5.250117481203008,
+          "packed_bytes": 2860096,
+          "n_weights": 4358144,
+          "sqnr_db": 26.832237347098967,
+          "nrmse": 0.045539486857766764,
+          "pad_weights": 0
+        },
+        "model.layers.12.mlp.down_proj": {
+          "bits_per_weight": 5.250117481203008,
+          "packed_bytes": 2860096,
+          "n_weights": 4358144,
+          "sqnr_db": 26.76920940280771,
+          "nrmse": 0.04587113962063749,
+          "pad_weights": 0
+        },
+        "model.layers.13.mlp.gate_proj": {
+          "bits_per_weight": 5.250117481203008,
+          "packed_bytes": 2860096,
+          "n_weights": 4358144,
+          "sqnr_db": 26.77433574667611,
+          "nrmse": 0.04584407482168539,
+          "pad_weights": 0
+        },
+        "model.layers.13.mlp.up_proj": {
+          "bits_per_weight": 5.250117481203008,
+          "packed_bytes": 2860096,
+          "n_weights": 4358144,
+          "sqnr_db": 26.816305405721295,
+          "nrmse": 0.045623093519820364,
+          "pad_weights": 0
+        },
+        "model.layers.13.mlp.down_proj": {
+          "bits_per_weight": 5.250117481203008,
+          "packed_bytes": 2860096,
+          "n_weights": 4358144,
+          "sqnr_db": 26.67238133474484,
+          "nrmse": 0.04638536018440628,
+          "pad_weights": 0
+        },
+        "model.layers.14.mlp.gate_proj": {
+          "bits_per_weight": 5.250117481203008,
+          "packed_bytes": 2860096,
+          "n_weights": 4358144,
+          "sqnr_db": 26.67933771752347,
+          "nrmse": 0.04634822580249726,
+          "pad_weights": 0
+        },
+        "model.layers.14.mlp.up_proj": {
+          "bits_per_weight": 5.250117481203008,
+          "packed_bytes": 2860096,
+          "n_weights": 4358144,
+          "sqnr_db": 26.81208287453105,
+          "nrmse": 0.045645277979548024,
+          "pad_weights": 0
+        },
+        "model.layers.14.mlp.down_proj": {
+          "bits_per_weight": 5.250117481203008,
+          "packed_bytes": 2860096,
+          "n_weights": 4358144,
+          "sqnr_db": 26.710481260415506,
+          "nrmse": 0.04618234028664334,
+          "pad_weights": 0
+        },
+        "model.layers.15.mlp.gate_proj": {
+          "bits_per_weight": 5.250117481203008,
+          "packed_bytes": 2860096,
+          "n_weights": 4358144,
+          "sqnr_db": 26.703915875347747,
+          "nrmse": 0.04621726123086814,
+          "pad_weights": 0
+        },
+        "model.layers.15.mlp.up_proj": {
+          "bits_per_weight": 5.250117481203008,
+          "packed_bytes": 2860096,
+          "n_weights": 4358144,
+          "sqnr_db": 26.774136865127804,
+          "nrmse": 0.04584512452935439,
+          "pad_weights": 0
+        },
+        "model.layers.15.mlp.down_proj": {
+          "bits_per_weight": 5.250117481203008,
+          "packed_bytes": 2860096,
+          "n_weights": 4358144,
+          "sqnr_db": 26.640760132017007,
+          "nrmse": 0.04655453502685773,
+          "pad_weights": 0
+        },
+        "model.layers.16.mlp.gate_proj": {
+          "bits_per_weight": 5.250117481203008,
+          "packed_bytes": 2860096,
+          "n_weights": 4358144,
+          "sqnr_db": 26.677055313293643,
+          "nrmse": 0.0463604063954976,
+          "pad_weights": 0
+        },
+        "model.layers.16.mlp.up_proj": {
+          "bits_per_weight": 5.250117481203008,
+          "packed_bytes": 2860096,
+          "n_weights": 4358144,
+          "sqnr_db": 26.719642422248604,
+          "nrmse": 0.04613365663163548,
+          "pad_weights": 0
+        },
+        "model.layers.16.mlp.down_proj": {
+          "bits_per_weight": 5.250117481203008,
+          "packed_bytes": 2860096,
+          "n_weights": 4358144,
+          "sqnr_db": 26.513586155988705,
+          "nrmse": 0.04724117512961343,
+          "pad_weights": 0
+        },
+        "model.layers.17.mlp.gate_proj": {
+          "bits_per_weight": 5.250117481203008,
+          "packed_bytes": 2860096,
+          "n_weights": 4358144,
+          "sqnr_db": 26.818768636866434,
+          "nrmse": 0.04561015710269662,
+          "pad_weights": 0
+        },
+        "model.layers.17.mlp.up_proj": {
+          "bits_per_weight": 5.250117481203008,
+          "packed_bytes": 2860096,
+          "n_weights": 4358144,
+          "sqnr_db": 26.95760968135857,
+          "nrmse": 0.04488688996854469,
+          "pad_weights": 0
+        },
+        "model.layers.17.mlp.down_proj": {
+          "bits_per_weight": 5.250117481203008,
+          "packed_bytes": 2860096,
+          "n_weights": 4358144,
+          "sqnr_db": 26.836869989287152,
+          "nrmse": 0.045515204728172075,
+          "pad_weights": 0
+        },
+        "model.layers.18.mlp.gate_proj": {
+          "bits_per_weight": 5.250117481203008,
+          "packed_bytes": 2860096,
+          "n_weights": 4358144,
+          "sqnr_db": 26.92392101139109,
+          "nrmse": 0.04506132413860676,
+          "pad_weights": 0
+        },
+        "model.layers.18.mlp.up_proj": {
+          "bits_per_weight": 5.250117481203008,
+          "packed_bytes": 2860096,
+          "n_weights": 4358144,
+          "sqnr_db": 26.99631906098955,
+          "nrmse": 0.04468729295214808,
+          "pad_weights": 0
+        },
+        "model.layers.18.mlp.down_proj": {
+          "bits_per_weight": 5.250117481203008,
+          "packed_bytes": 2860096,
+          "n_weights": 4358144,
+          "sqnr_db": 26.952034667189228,
+          "nrmse": 0.044915709742310295,
+          "pad_weights": 0
+        },
+        "model.layers.19.mlp.gate_proj": {
+          "bits_per_weight": 5.250117481203008,
+          "packed_bytes": 2860096,
+          "n_weights": 4358144,
+          "sqnr_db": 26.759815371364972,
+          "nrmse": 0.04592077737257213,
+          "pad_weights": 0
+        },
+        "model.layers.19.mlp.up_proj": {
+          "bits_per_weight": 5.250117481203008,
+          "packed_bytes": 2860096,
+          "n_weights": 4358144,
+          "sqnr_db": 26.861228350679653,
+          "nrmse": 0.045387742517519515,
+          "pad_weights": 0
+        },
+        "model.layers.19.mlp.down_proj": {
+          "bits_per_weight": 5.250117481203008,
+          "packed_bytes": 2860096,
+          "n_weights": 4358144,
+          "sqnr_db": 26.799072246406684,
+          "nrmse": 0.04571370145339506,
+          "pad_weights": 0
+        },
+        "model.layers.20.mlp.gate_proj": {
+          "bits_per_weight": 5.250117481203008,
+          "packed_bytes": 2860096,
+          "n_weights": 4358144,
+          "sqnr_db": 26.789244537430456,
+          "nrmse": 0.0457654538044389,
+          "pad_weights": 0
+        },
+        "model.layers.20.mlp.up_proj": {
+          "bits_per_weight": 5.250117481203008,
+          "packed_bytes": 2860096,
+          "n_weights": 4358144,
+          "sqnr_db": 26.860470631960418,
+          "nrmse": 0.045391702116785934,
+          "pad_weights": 0
+        },
+        "model.layers.20.mlp.down_proj": {
+          "bits_per_weight": 5.250117481203008,
+          "packed_bytes": 2860096,
+          "n_weights": 4358144,
+          "sqnr_db": 26.839040659981464,
+          "nrmse": 0.045503831549264885,
+          "pad_weights": 0
+        },
+        "model.layers.21.mlp.gate_proj": {
+          "bits_per_weight": 5.250117481203008,
+          "packed_bytes": 2860096,
+          "n_weights": 4358144,
+          "sqnr_db": 26.934401329886242,
+          "nrmse": 0.04500698632723594,
+          "pad_weights": 0
+        },
+        "model.layers.21.mlp.up_proj": {
+          "bits_per_weight": 5.250117481203008,
+          "packed_bytes": 2860096,
+          "n_weights": 4358144,
+          "sqnr_db": 26.990141334145868,
+          "nrmse": 0.04471908751760756,
+          "pad_weights": 0
+        },
+        "model.layers.21.mlp.down_proj": {
+          "bits_per_weight": 5.250117481203008,
+          "packed_bytes": 2860096,
+          "n_weights": 4358144,
+          "sqnr_db": 26.974166215575323,
+          "nrmse": 0.04480141070095415,
+          "pad_weights": 0
+        },
+        "model.layers.22.mlp.gate_proj": {
+          "bits_per_weight": 5.250117481203008,
+          "packed_bytes": 2860096,
+          "n_weights": 4358144,
+          "sqnr_db": 26.917191714893555,
+          "nrmse": 0.04509624842571017,
+          "pad_weights": 0
+        },
+        "model.layers.22.mlp.up_proj": {
+          "bits_per_weight": 5.250117481203008,
+          "packed_bytes": 2860096,
+          "n_weights": 4358144,
+          "sqnr_db": 26.949684491011332,
+          "nrmse": 0.04492786441127481,
+          "pad_weights": 0
+        },
+        "model.layers.22.mlp.down_proj": {
+          "bits_per_weight": 5.250117481203008,
+          "packed_bytes": 2860096,
+          "n_weights": 4358144,
+          "sqnr_db": 26.952289626242745,
+          "nrmse": 0.04491439133979187,
+          "pad_weights": 0
+        },
+        "model.layers.23.mlp.gate_proj": {
+          "bits_per_weight": 5.250117481203008,
+          "packed_bytes": 2860096,
+          "n_weights": 4358144,
+          "sqnr_db": 26.988566001899127,
+          "nrmse": 0.04472719881217215,
+          "pad_weights": 0
+        },
+        "model.layers.23.mlp.up_proj": {
+          "bits_per_weight": 5.250117481203008,
+          "packed_bytes": 2860096,
+          "n_weights": 4358144,
+          "sqnr_db": 27.010585705920413,
+          "nrmse": 0.044613953953602854,
+          "pad_weights": 0
+        },
+        "model.layers.23.mlp.down_proj": {
+          "bits_per_weight": 5.250117481203008,
+          "packed_bytes": 2860096,
+          "n_weights": 4358144,
+          "sqnr_db": 26.836925470291455,
+          "nrmse": 0.04551491400133695,
+          "pad_weights": 0
+        }
+      }
+    },
+    "D_asym_g64_i5": {
+      "format": "D_asym_g64_i5",
+      "bits_per_weight": 5.375,
+      "packed_bytes": 210825216,
+      "n_weights": 313786368,
+      "pad_weights": 0,
+      "sqnr_db": 26.705439413082466,
+      "nrmse": 0.04620915526022455,
+      "sqnr_by_proj": {
+        "gate_proj": 26.73633212659795,
+        "up_proj": 26.748490548874845,
+        "down_proj": 26.6176174747699
+      },
+      "clipping": {
+        "frac_at_qmax": 2.2945547462406014e-07,
+        "frac_at_qmin": 2.2945547462406014e-07,
+        "frac_saturated": 0.0,
+        "note": "fraction of weights reconstructed at their tensor's extreme level; a nearest-level quantiser does not saturate in the two's-complement sense"
+      },
+      "per_module": {
+        "model.layers.0.mlp.gate_proj": {
+          "bits_per_weight": 5.375,
+          "packed_bytes": 2928128,
+          "n_weights": 4358144,
+          "sqnr_db": 26.96806462060838,
+          "nrmse": 0.04483289349774707,
+          "pad_weights": 0
+        },
+        "model.layers.0.mlp.up_proj": {
+          "bits_per_weight": 5.375,
+          "packed_bytes": 2928128,
+          "n_weights": 4358144,
+          "sqnr_db": 26.905997359129714,
+          "nrmse": 0.045154405841591125,
+          "pad_weights": 0
+        },
+        "model.layers.0.mlp.down_proj": {
+          "bits_per_weight": 5.375,
+          "packed_bytes": 2928128,
+          "n_weights": 4358144,
+          "sqnr_db": 26.580688591230626,
+          "nrmse": 0.04687762175022175,
+          "pad_weights": 0
+        },
+        "model.layers.1.mlp.gate_proj": {
+          "bits_per_weight": 5.375,
+          "packed_bytes": 2928128,
+          "n_weights": 4358144,
+          "sqnr_db": 26.84829264842851,
+          "nrmse": 0.045455387831790026,
+          "pad_weights": 0
+        },
+        "model.layers.1.mlp.up_proj": {
+          "bits_per_weight": 5.375,
+          "packed_bytes": 2928128,
+          "n_weights": 4358144,
+          "sqnr_db": 26.903262215053196,
+          "nrmse": 0.04516862698165002,
+          "pad_weights": 0
+        },
+        "model.layers.1.mlp.down_proj": {
+          "bits_per_weight": 5.375,
+          "packed_bytes": 2928128,
+          "n_weights": 4358144,
+          "sqnr_db": 26.813970244095778,
+          "nrmse": 0.045635360728360254,
+          "pad_weights": 0
+        },
+        "model.layers.2.mlp.gate_proj": {
+          "bits_per_weight": 5.375,
+          "packed_bytes": 2928128,
+          "n_weights": 4358144,
+          "sqnr_db": 26.92792328618296,
+          "nrmse": 0.04504056561353371,
+          "pad_weights": 0
+        },
+        "model.layers.2.mlp.up_proj": {
+          "bits_per_weight": 5.375,
+          "packed_bytes": 2928128,
+          "n_weights": 4358144,
+          "sqnr_db": 26.86629214198216,
+          "nrmse": 0.04536128960563015,
+          "pad_weights": 0
+        },
+        "model.layers.2.mlp.down_proj": {
+          "bits_per_weight": 5.375,
+          "packed_bytes": 2928128,
+          "n_weights": 4358144,
+          "sqnr_db": 26.83324254636666,
+          "nrmse": 0.045534216976148255,
+          "pad_weights": 0
+        },
+        "model.layers.3.mlp.gate_proj": {
+          "bits_per_weight": 5.375,
+          "packed_bytes": 2928128,
+          "n_weights": 4358144,
+          "sqnr_db": 26.910775045818433,
+          "nrmse": 0.04512957542222205,
+          "pad_weights": 0
+        },
+        "model.layers.3.mlp.up_proj": {
+          "bits_per_weight": 5.375,
+          "packed_bytes": 2928128,
+          "n_weights": 4358144,
+          "sqnr_db": 26.870692044018707,
+          "nrmse": 0.045338317325682644,
+          "pad_weights": 0
+        },
+        "model.layers.3.mlp.down_proj": {
+          "bits_per_weight": 5.375,
+          "packed_bytes": 2928128,
+          "n_weights": 4358144,
+          "sqnr_db": 26.79518883820478,
+          "nrmse": 0.045734144339690565,
+          "pad_weights": 0
+        },
+        "model.layers.4.mlp.gate_proj": {
+          "bits_per_weight": 5.375,
+          "packed_bytes": 2928128,
+          "n_weights": 4358144,
+          "sqnr_db": 26.81576169787796,
+          "nrmse": 0.045625949463334876,
+          "pad_weights": 0
+        },
+        "model.layers.4.mlp.up_proj": {
+          "bits_per_weight": 5.375,
+          "packed_bytes": 2928128,
+          "n_weights": 4358144,
+          "sqnr_db": 26.72234059480054,
+          "nrmse": 0.04611932796300001,
+          "pad_weights": 0
+        },
+        "model.layers.4.mlp.down_proj": {
+          "bits_per_weight": 5.375,
+          "packed_bytes": 2928128,
+          "n_weights": 4358144,
+          "sqnr_db": 26.567094273088465,
+          "nrmse": 0.0469510475346774,
+          "pad_weights": 0
+        },
+        "model.layers.5.mlp.gate_proj": {
+          "bits_per_weight": 5.375,
+          "packed_bytes": 2928128,
+          "n_weights": 4358144,
+          "sqnr_db": 26.936007419693702,
+          "nrmse": 0.04499866494826782,
+          "pad_weights": 0
+        },
+        "model.layers.5.mlp.up_proj": {
+          "bits_per_weight": 5.375,
+          "packed_bytes": 2928128,
+          "n_weights": 4358144,
+          "sqnr_db": 26.866263800434606,
+          "nrmse": 0.04536143761709444,
+          "pad_weights": 0
+        },
+        "model.layers.5.mlp.down_proj": {
+          "bits_per_weight": 5.375,
+          "packed_bytes": 2928128,
+          "n_weights": 4358144,
+          "sqnr_db": 26.77723457379763,
+          "nrmse": 0.04582877738187945,
+          "pad_weights": 0
+        },
+        "model.layers.6.mlp.gate_proj": {
+          "bits_per_weight": 5.375,
+          "packed_bytes": 2928128,
+          "n_weights": 4358144,
+          "sqnr_db": 26.81817998743126,
+          "nrmse": 0.04561324824293988,
+          "pad_weights": 0
+        },
+        "model.layers.6.mlp.up_proj": {
+          "bits_per_weight": 5.375,
+          "packed_bytes": 2928128,
+          "n_weights": 4358144,
+          "sqnr_db": 26.806701016272747,
+          "nrmse": 0.045673568983430814,
+          "pad_weights": 0
+        },
+        "model.layers.6.mlp.down_proj": {
+          "bits_per_weight": 5.375,
+          "packed_bytes": 2928128,
+          "n_weights": 4358144,
+          "sqnr_db": 26.72940341508875,
+          "nrmse": 0.046081841862894095,
+          "pad_weights": 0
+        },
+        "model.layers.7.mlp.gate_proj": {
+          "bits_per_weight": 5.375,
+          "packed_bytes": 2928128,
+          "n_weights": 4358144,
+          "sqnr_db": 26.74929126461548,
+          "nrmse": 0.045976450202585756,
+          "pad_weights": 0
+        },
+        "model.layers.7.mlp.up_proj": {
+          "bits_per_weight": 5.375,
+          "packed_bytes": 2928128,
+          "n_weights": 4358144,
+          "sqnr_db": 26.736154915067107,
+          "nrmse": 0.046046036587673804,
+          "pad_weights": 0
+        },
+        "model.layers.7.mlp.down_proj": {
+          "bits_per_weight": 5.375,
+          "packed_bytes": 2928128,
+          "n_weights": 4358144,
+          "sqnr_db": 26.362829062599072,
+          "nrmse": 0.048068276079280804,
+          "pad_weights": 0
+        },
+        "model.layers.8.mlp.gate_proj": {
+          "bits_per_weight": 5.375,
+          "packed_bytes": 2928128,
+          "n_weights": 4358144,
+          "sqnr_db": 26.775683683481056,
+          "nrmse": 0.04583696097109826,
+          "pad_weights": 0
+        },
+        "model.layers.8.mlp.up_proj": {
+          "bits_per_weight": 5.375,
+          "packed_bytes": 2928128,
+          "n_weights": 4358144,
+          "sqnr_db": 26.684245414765122,
+          "nrmse": 0.046322045546822434,
+          "pad_weights": 0
+        },
+        "model.layers.8.mlp.down_proj": {
+          "bits_per_weight": 5.375,
+          "packed_bytes": 2928128,
+          "n_weights": 4358144,
+          "sqnr_db": 26.664123986656495,
+          "nrmse": 0.04642947796626848,
+          "pad_weights": 0
+        },
+        "model.layers.9.mlp.gate_proj": {
+          "bits_per_weight": 5.375,
+          "packed_bytes": 2928128,
+          "n_weights": 4358144,
+          "sqnr_db": 26.752809171592567,
+          "nrmse": 0.045957832866601864,
+          "pad_weights": 0
+        },
+        "model.layers.9.mlp.up_proj": {
+          "bits_per_weight": 5.375,
+          "packed_bytes": 2928128,
+          "n_weights": 4358144,
+          "sqnr_db": 26.640536928439396,
+          "nrmse": 0.046555731366291306,
+          "pad_weights": 0
+        },
+        "model.layers.9.mlp.down_proj": {
+          "bits_per_weight": 5.375,
+          "packed_bytes": 2928128,
+          "n_weights": 4358144,
+          "sqnr_db": 26.40344443077721,
+          "nrmse": 0.04784403269156307,
+          "pad_weights": 0
+        },
+        "model.layers.10.mlp.gate_proj": {
+          "bits_per_weight": 5.375,
+          "packed_bytes": 2928128,
+          "n_weights": 4358144,
+          "sqnr_db": 26.706275107659465,
+          "nrmse": 0.046204709557548934,
+          "pad_weights": 0
+        },
+        "model.layers.10.mlp.up_proj": {
+          "bits_per_weight": 5.375,
+          "packed_bytes": 2928128,
+          "n_weights": 4358144,
+          "sqnr_db": 26.633419499456338,
+          "nrmse": 0.04659389589792714,
+          "pad_weights": 0
+        },
+        "model.layers.10.mlp.down_proj": {
+          "bits_per_weight": 5.375,
+          "packed_bytes": 2928128,
+          "n_weights": 4358144,
+          "sqnr_db": 26.52479700688143,
+          "nrmse": 0.04718024042355609,
+          "pad_weights": 0
+        },
+        "model.layers.11.mlp.gate_proj": {
+          "bits_per_weight": 5.375,
+          "packed_bytes": 2928128,
+          "n_weights": 4358144,
+          "sqnr_db": 26.606454892860263,
+          "nrmse": 0.04673876744438202,
+          "pad_weights": 0
+        },
+        "model.layers.11.mlp.up_proj": {
+          "bits_per_weight": 5.375,
+          "packed_bytes": 2928128,
+          "n_weights": 4358144,
+          "sqnr_db": 26.564292945338618,
+          "nrmse": 0.04696619238333732,
+          "pad_weights": 0
+        },
+        "model.layers.11.mlp.down_proj": {
+          "bits_per_weight": 5.375,
+          "packed_bytes": 2928128,
+          "n_weights": 4358144,
+          "sqnr_db": 26.389668493279483,
+          "nrmse": 0.047919974175484985,
+          "pad_weights": 0
+        },
+        "model.layers.12.mlp.gate_proj": {
+          "bits_per_weight": 5.375,
+          "packed_bytes": 2928128,
+          "n_weights": 4358144,
+          "sqnr_db": 26.602746293084287,
+          "nrmse": 0.046758727678661335,
+          "pad_weights": 0
+        },
+        "model.layers.12.mlp.up_proj": {
+          "bits_per_weight": 5.375,
+          "packed_bytes": 2928128,
+          "n_weights": 4358144,
+          "sqnr_db": 26.635380657407826,
+          "nrmse": 0.046583376805692536,
+          "pad_weights": 0
+        },
+        "model.layers.12.mlp.down_proj": {
+          "bits_per_weight": 5.375,
+          "packed_bytes": 2928128,
+          "n_weights": 4358144,
+          "sqnr_db": 26.54273994107519,
+          "nrmse": 0.047082878126655285,
+          "pad_weights": 0
+        },
+        "model.layers.13.mlp.gate_proj": {
+          "bits_per_weight": 5.375,
+          "packed_bytes": 2928128,
+          "n_weights": 4358144,
+          "sqnr_db": 26.54052998564213,
+          "nrmse": 0.04709485897198742,
+          "pad_weights": 0
+        },
+        "model.layers.13.mlp.up_proj": {
+          "bits_per_weight": 5.375,
+          "packed_bytes": 2928128,
+          "n_weights": 4358144,
+          "sqnr_db": 26.605628753470725,
+          "nrmse": 0.046743213111406876,
+          "pad_weights": 0
+        },
+        "model.layers.13.mlp.down_proj": {
+          "bits_per_weight": 5.375,
+          "packed_bytes": 2928128,
+          "n_weights": 4358144,
+          "sqnr_db": 26.383849201566573,
+          "nrmse": 0.04795208991206601,
+          "pad_weights": 0
+        },
+        "model.layers.14.mlp.gate_proj": {
+          "bits_per_weight": 5.375,
+          "packed_bytes": 2928128,
+          "n_weights": 4358144,
+          "sqnr_db": 26.44264340458767,
+          "nrmse": 0.047628601509963245,
+          "pad_weights": 0
+        },
+        "model.layers.14.mlp.up_proj": {
+          "bits_per_weight": 5.375,
+          "packed_bytes": 2928128,
+          "n_weights": 4358144,
+          "sqnr_db": 26.619760680828897,
+          "nrmse": 0.046667223818830025,
+          "pad_weights": 0
+        },
+        "model.layers.14.mlp.down_proj": {
+          "bits_per_weight": 5.375,
+          "packed_bytes": 2928128,
+          "n_weights": 4358144,
+          "sqnr_db": 26.510145946732383,
+          "nrmse": 0.047259889587595263,
+          "pad_weights": 0
+        },
+        "model.layers.15.mlp.gate_proj": {
+          "bits_per_weight": 5.375,
+          "packed_bytes": 2928128,
+          "n_weights": 4358144,
+          "sqnr_db": 26.483925286675237,
+          "nrmse": 0.04740277164566773,
+          "pad_weights": 0
+        },
+        "model.layers.15.mlp.up_proj": {
+          "bits_per_weight": 5.375,
+          "packed_bytes": 2928128,
+          "n_weights": 4358144,
+          "sqnr_db": 26.587231842814568,
+          "nrmse": 0.04684232121327068,
+          "pad_weights": 0
+        },
+        "model.layers.15.mlp.down_proj": {
+          "bits_per_weight": 5.375,
+          "packed_bytes": 2928128,
+          "n_weights": 4358144,
+          "sqnr_db": 26.395855604493633,
+          "nrmse": 0.047885852093480424,
+          "pad_weights": 0
+        },
+        "model.layers.16.mlp.gate_proj": {
+          "bits_per_weight": 5.375,
+          "packed_bytes": 2928128,
+          "n_weights": 4358144,
+          "sqnr_db": 26.413185383939002,
+          "nrmse": 0.04779040718279815,
+          "pad_weights": 0
+        },
+        "model.layers.16.mlp.up_proj": {
+          "bits_per_weight": 5.375,
+          "packed_bytes": 2928128,
+          "n_weights": 4358144,
+          "sqnr_db": 26.499638180104807,
+          "nrmse": 0.04731709689867947,
+          "pad_weights": 0
+        },
+        "model.layers.16.mlp.down_proj": {
+          "bits_per_weight": 5.375,
+          "packed_bytes": 2928128,
+          "n_weights": 4358144,
+          "sqnr_db": 26.31950678650516,
+          "nrmse": 0.04830862324924224,
+          "pad_weights": 0
+        },
+        "model.layers.17.mlp.gate_proj": {
+          "bits_per_weight": 5.375,
+          "packed_bytes": 2928128,
+          "n_weights": 4358144,
+          "sqnr_db": 26.611130680767904,
+          "nrmse": 0.0467136138031413,
+          "pad_weights": 0
+        },
+        "model.layers.17.mlp.up_proj": {
+          "bits_per_weight": 5.375,
+          "packed_bytes": 2928128,
+          "n_weights": 4358144,
+          "sqnr_db": 26.82600382531627,
+          "nrmse": 0.04557218048860718,
+          "pad_weights": 0
+        },
+        "model.layers.17.mlp.down_proj": {
+          "bits_per_weight": 5.375,
+          "packed_bytes": 2928128,
+          "n_weights": 4358144,
+          "sqnr_db": 26.665687331010165,
+          "nrmse": 0.046421122031131266,
+          "pad_weights": 0
+        },
+        "model.layers.18.mlp.gate_proj": {
+          "bits_per_weight": 5.375,
+          "packed_bytes": 2928128,
+          "n_weights": 4358144,
+          "sqnr_db": 26.796652610142733,
+          "nrmse": 0.04572643773514389,
+          "pad_weights": 0
+        },
+        "model.layers.18.mlp.up_proj": {
+          "bits_per_weight": 5.375,
+          "packed_bytes": 2928128,
+          "n_weights": 4358144,
+          "sqnr_db": 26.909075136166408,
+          "nrmse": 0.0451384085655818,
+          "pad_weights": 0
+        },
+        "model.layers.18.mlp.down_proj": {
+          "bits_per_weight": 5.375,
+          "packed_bytes": 2928128,
+          "n_weights": 4358144,
+          "sqnr_db": 26.84553106570278,
+          "nrmse": 0.04546984216823969,
+          "pad_weights": 0
+        },
+        "model.layers.19.mlp.gate_proj": {
+          "bits_per_weight": 5.375,
+          "packed_bytes": 2928128,
+          "n_weights": 4358144,
+          "sqnr_db": 26.592703035821863,
+          "nrmse": 0.04681282478951233,
+          "pad_weights": 0
+        },
+        "model.layers.19.mlp.up_proj": {
+          "bits_per_weight": 5.375,
+          "packed_bytes": 2928128,
+          "n_weights": 4358144,
+          "sqnr_db": 26.731088463006532,
+          "nrmse": 0.046072902930510015,
+          "pad_weights": 0
+        },
+        "model.layers.19.mlp.down_proj": {
+          "bits_per_weight": 5.375,
+          "packed_bytes": 2928128,
+          "n_weights": 4358144,
+          "sqnr_db": 26.64759394054689,
+          "nrmse": 0.04651792166069186,
+          "pad_weights": 0
+        },
+        "model.layers.20.mlp.gate_proj": {
+          "bits_per_weight": 5.375,
+          "packed_bytes": 2928128,
+          "n_weights": 4358144,
+          "sqnr_db": 26.596203921623115,
+          "nrmse": 0.04679396047769961,
+          "pad_weights": 0
+        },
+        "model.layers.20.mlp.up_proj": {
+          "bits_per_weight": 5.375,
+          "packed_bytes": 2928128,
+          "n_weights": 4358144,
+          "sqnr_db": 26.72048740791038,
+          "nrmse": 0.046129168849276724,
+          "pad_weights": 0
+        },
+        "model.layers.20.mlp.down_proj": {
+          "bits_per_weight": 5.375,
+          "packed_bytes": 2928128,
+          "n_weights": 4358144,
+          "sqnr_db": 26.721555313020836,
+          "nrmse": 0.046123497749476085,
+          "pad_weights": 0
+        },
+        "model.layers.21.mlp.gate_proj": {
+          "bits_per_weight": 5.375,
+          "packed_bytes": 2928128,
+          "n_weights": 4358144,
+          "sqnr_db": 26.823325717598195,
+          "nrmse": 0.04558623385914669,
+          "pad_weights": 0
+        },
+        "model.layers.21.mlp.up_proj": {
+          "bits_per_weight": 5.375,
+          "packed_bytes": 2928128,
+          "n_weights": 4358144,
+          "sqnr_db": 26.901726551811866,
+          "nrmse": 0.04517661349024278,
+          "pad_weights": 0
+        },
+        "model.layers.21.mlp.down_proj": {
+          "bits_per_weight": 5.375,
+          "packed_bytes": 2928128,
+          "n_weights": 4358144,
+          "sqnr_db": 26.906553611888107,
+          "nrmse": 0.04515151420243842,
+          "pad_weights": 0
+        },
+        "model.layers.22.mlp.gate_proj": {
+          "bits_per_weight": 5.375,
+          "packed_bytes": 2928128,
+          "n_weights": 4358144,
+          "sqnr_db": 26.80020873778969,
+          "nrmse": 0.045707720508295926,
+          "pad_weights": 0
+        },
+        "model.layers.22.mlp.up_proj": {
+          "bits_per_weight": 5.375,
+          "packed_bytes": 2928128,
+          "n_weights": 4358144,
+          "sqnr_db": 26.874575190287047,
+          "nrmse": 0.04531805273829318,
+          "pad_weights": 0
+        },
+        "model.layers.22.mlp.down_proj": {
+          "bits_per_weight": 5.375,
+          "packed_bytes": 2928128,
+          "n_weights": 4358144,
+          "sqnr_db": 26.87097034378464,
+          "nrmse": 0.045336864689108844,
+          "pad_weights": 0
+        },
+        "model.layers.23.mlp.gate_proj": {
+          "bits_per_weight": 5.375,
+          "packed_bytes": 2928128,
+          "n_weights": 4358144,
+          "sqnr_db": 26.915031574313097,
+          "nrmse": 0.0451074650488258,
+          "pad_weights": 0
+        },
+        "model.layers.23.mlp.up_proj": {
+          "bits_per_weight": 5.375,
+          "packed_bytes": 2928128,
+          "n_weights": 4358144,
+          "sqnr_db": 26.93717464413337,
+          "nrmse": 0.04499261835837023,
+          "pad_weights": 0
+        },
+        "model.layers.23.mlp.down_proj": {
+          "bits_per_weight": 5.375,
+          "packed_bytes": 2928128,
+          "n_weights": 4358144,
+          "sqnr_db": 26.62919618739604,
+          "nrmse": 0.046616556606090216,
+          "pad_weights": 0
+        }
+      }
+    },
+    "D_asym_g128_i5": {
+      "format": "D_asym_g128_i5",
+      "bits_per_weight": 5.1875,
+      "packed_bytes": 203470848,
+      "n_weights": 313786368,
+      "pad_weights": 0,
+      "sqnr_db": 25.68038584171333,
+      "nrmse": 0.05199728979565875,
+      "sqnr_by_proj": {
+        "gate_proj": 25.72541887218323,
+        "up_proj": 25.75042157057599,
+        "down_proj": 25.54565112763622
+      },
+      "clipping": {
+        "frac_at_qmax": 2.2945547462406014e-07,
+        "frac_at_qmin": 2.2945547462406014e-07,
+        "frac_saturated": 0.0,
+        "note": "fraction of weights reconstructed at their tensor's extreme level; a nearest-level quantiser does not saturate in the two's-complement sense"
+      },
+      "per_module": {
+        "model.layers.0.mlp.gate_proj": {
+          "bits_per_weight": 5.1875,
+          "packed_bytes": 2825984,
+          "n_weights": 4358144,
+          "sqnr_db": 26.02802451784384,
+          "nrmse": 0.049957278801933035,
+          "pad_weights": 0
+        },
+        "model.layers.0.mlp.up_proj": {
+          "bits_per_weight": 5.1875,
+          "packed_bytes": 2825984,
+          "n_weights": 4358144,
+          "sqnr_db": 25.948335592809965,
+          "nrmse": 0.05041772212737609,
+          "pad_weights": 0
+        },
+        "model.layers.0.mlp.down_proj": {
+          "bits_per_weight": 5.1875,
+          "packed_bytes": 2825984,
+          "n_weights": 4358144,
+          "sqnr_db": 25.52285063464261,
+          "nrmse": 0.05294896414042053,
+          "pad_weights": 0
+        },
+        "model.layers.1.mlp.gate_proj": {
+          "bits_per_weight": 5.1875,
+          "packed_bytes": 2825984,
+          "n_weights": 4358144,
+          "sqnr_db": 25.868818362047264,
+          "nrmse": 0.050881403455585804,
+          "pad_weights": 0
+        },
+        "model.layers.1.mlp.up_proj": {
+          "bits_per_weight": 5.1875,
+          "packed_bytes": 2825984,
+          "n_weights": 4358144,
+          "sqnr_db": 25.958475119674176,
+          "nrmse": 0.05035890102762092,
+          "pad_weights": 0
+        },
+        "model.layers.1.mlp.down_proj": {
+          "bits_per_weight": 5.1875,
+          "packed_bytes": 2825984,
+          "n_weights": 4358144,
+          "sqnr_db": 25.83649907842095,
+          "nrmse": 0.05107108048237557,
+          "pad_weights": 0
+        },
+        "model.layers.2.mlp.gate_proj": {
+          "bits_per_weight": 5.1875,
+          "packed_bytes": 2825984,
+          "n_weights": 4358144,
+          "sqnr_db": 25.980672204352743,
+          "nrmse": 0.05023037145397222,
+          "pad_weights": 0
+        },
+        "model.layers.2.mlp.up_proj": {
+          "bits_per_weight": 5.1875,
+          "packed_bytes": 2825984,
+          "n_weights": 4358144,
+          "sqnr_db": 25.897134488587128,
+          "nrmse": 0.05071579942279057,
+          "pad_weights": 0
+        },
+        "model.layers.2.mlp.down_proj": {
+          "bits_per_weight": 5.1875,
+          "packed_bytes": 2825984,
+          "n_weights": 4358144,
+          "sqnr_db": 25.844546702432925,
+          "nrmse": 0.051023784174238446,
+          "pad_weights": 0
+        },
+        "model.layers.3.mlp.gate_proj": {
+          "bits_per_weight": 5.1875,
+          "packed_bytes": 2825984,
+          "n_weights": 4358144,
+          "sqnr_db": 25.959661986673876,
+          "nrmse": 0.050352020300727725,
+          "pad_weights": 0
+        },
+        "model.layers.3.mlp.up_proj": {
+          "bits_per_weight": 5.1875,
+          "packed_bytes": 2825984,
+          "n_weights": 4358144,
+          "sqnr_db": 25.921719992028557,
+          "nrmse": 0.05057245078119264,
+          "pad_weights": 0
+        },
+        "model.layers.3.mlp.down_proj": {
+          "bits_per_weight": 5.1875,
+          "packed_bytes": 2825984,
+          "n_weights": 4358144,
+          "sqnr_db": 25.802262997022844,
+          "nrmse": 0.05127277819475464,
+          "pad_weights": 0
+        },
+        "model.layers.4.mlp.gate_proj": {
+          "bits_per_weight": 5.1875,
+          "packed_bytes": 2825984,
+          "n_weights": 4358144,
+          "sqnr_db": 25.837389631764246,
+          "nrmse": 0.051065844497132556,
+          "pad_weights": 0
+        },
+        "model.layers.4.mlp.up_proj": {
+          "bits_per_weight": 5.1875,
+          "packed_bytes": 2825984,
+          "n_weights": 4358144,
+          "sqnr_db": 25.69357948831754,
+          "nrmse": 0.05191836718390854,
+          "pad_weights": 0
+        },
+        "model.layers.4.mlp.down_proj": {
+          "bits_per_weight": 5.1875,
+          "packed_bytes": 2825984,
+          "n_weights": 4358144,
+          "sqnr_db": 25.463972492923077,
+          "nrmse": 0.05330910304636275,
+          "pad_weights": 0
+        },
+        "model.layers.5.mlp.gate_proj": {
+          "bits_per_weight": 5.1875,
+          "packed_bytes": 2825984,
+          "n_weights": 4358144,
+          "sqnr_db": 26.00031475301062,
+          "nrmse": 0.05011690722944603,
+          "pad_weights": 0
+        },
+        "model.layers.5.mlp.up_proj": {
+          "bits_per_weight": 5.1875,
+          "packed_bytes": 2825984,
+          "n_weights": 4358144,
+          "sqnr_db": 25.904829847969346,
+          "nrmse": 0.05067088710114879,
+          "pad_weights": 0
+        },
+        "model.layers.5.mlp.down_proj": {
+          "bits_per_weight": 5.1875,
+          "packed_bytes": 2825984,
+          "n_weights": 4358144,
+          "sqnr_db": 25.765688322839623,
+          "nrmse": 0.05148913357368172,
+          "pad_weights": 0
+        },
+        "model.layers.6.mlp.gate_proj": {
+          "bits_per_weight": 5.1875,
+          "packed_bytes": 2825984,
+          "n_weights": 4358144,
+          "sqnr_db": 25.813653929938685,
+          "nrmse": 0.05120558162633236,
+          "pad_weights": 0
+        },
+        "model.layers.6.mlp.up_proj": {
+          "bits_per_weight": 5.1875,
+          "packed_bytes": 2825984,
+          "n_weights": 4358144,
+          "sqnr_db": 25.826516940827375,
+          "nrmse": 0.05112980694856086,
+          "pad_weights": 0
+        },
+        "model.layers.6.mlp.down_proj": {
+          "bits_per_weight": 5.1875,
+          "packed_bytes": 2825984,
+          "n_weights": 4358144,
+          "sqnr_db": 25.69482203249524,
+          "nrmse": 0.05191094062732936,
+          "pad_weights": 0
+        },
+        "model.layers.7.mlp.gate_proj": {
+          "bits_per_weight": 5.1875,
+          "packed_bytes": 2825984,
+          "n_weights": 4358144,
+          "sqnr_db": 25.728483580982427,
+          "nrmse": 0.051710152784060125,
+          "pad_weights": 0
+        },
+        "model.layers.7.mlp.up_proj": {
+          "bits_per_weight": 5.1875,
+          "packed_bytes": 2825984,
+          "n_weights": 4358144,
+          "sqnr_db": 25.73330740268102,
+          "nrmse": 0.051681442851603976,
+          "pad_weights": 0
+        },
+        "model.layers.7.mlp.down_proj": {
+          "bits_per_weight": 5.1875,
+          "packed_bytes": 2825984,
+          "n_weights": 4358144,
+          "sqnr_db": 25.160876961779497,
+          "nrmse": 0.05520217021722195,
+          "pad_weights": 0
+        },
+        "model.layers.8.mlp.gate_proj": {
+          "bits_per_weight": 5.1875,
+          "packed_bytes": 2825984,
+          "n_weights": 4358144,
+          "sqnr_db": 25.7888440621954,
+          "nrmse": 0.05135205134251032,
+          "pad_weights": 0
+        },
+        "model.layers.8.mlp.up_proj": {
+          "bits_per_weight": 5.1875,
+          "packed_bytes": 2825984,
+          "n_weights": 4358144,
+          "sqnr_db": 25.673805758982013,
+          "nrmse": 0.052036695787894154,
+          "pad_weights": 0
+        },
+        "model.layers.8.mlp.down_proj": {
+          "bits_per_weight": 5.1875,
+          "packed_bytes": 2825984,
+          "n_weights": 4358144,
+          "sqnr_db": 25.625341400515232,
+          "nrmse": 0.05232785467162273,
+          "pad_weights": 0
+        },
+        "model.layers.9.mlp.gate_proj": {
+          "bits_per_weight": 5.1875,
+          "packed_bytes": 2825984,
+          "n_weights": 4358144,
+          "sqnr_db": 25.75433924668915,
+          "nrmse": 0.05155645379650203,
+          "pad_weights": 0
+        },
+        "model.layers.9.mlp.up_proj": {
+          "bits_per_weight": 5.1875,
+          "packed_bytes": 2825984,
+          "n_weights": 4358144,
+          "sqnr_db": 25.615518989212077,
+          "nrmse": 0.05238706293488391,
+          "pad_weights": 0
+        },
+        "model.layers.9.mlp.down_proj": {
+          "bits_per_weight": 5.1875,
+          "packed_bytes": 2825984,
+          "n_weights": 4358144,
+          "sqnr_db": 25.25250502784936,
+          "nrmse": 0.05462289936348701,
+          "pad_weights": 0
+        },
+        "model.layers.10.mlp.gate_proj": {
+          "bits_per_weight": 5.1875,
+          "packed_bytes": 2825984,
+          "n_weights": 4358144,
+          "sqnr_db": 25.69158211248782,
+          "nrmse": 0.051930307517053756,
+          "pad_weights": 0
+        },
+        "model.layers.10.mlp.up_proj": {
+          "bits_per_weight": 5.1875,
+          "packed_bytes": 2825984,
+          "n_weights": 4358144,
+          "sqnr_db": 25.600134492905624,
+          "nrmse": 0.052479933415829426,
+          "pad_weights": 0
+        },
+        "model.layers.10.mlp.down_proj": {
+          "bits_per_weight": 5.1875,
+          "packed_bytes": 2825984,
+          "n_weights": 4358144,
+          "sqnr_db": 25.413425474121702,
+          "nrmse": 0.053620236638608376,
+          "pad_weights": 0
+        },
+        "model.layers.11.mlp.gate_proj": {
+          "bits_per_weight": 5.1875,
+          "packed_bytes": 2825984,
+          "n_weights": 4358144,
+          "sqnr_db": 25.57418453776298,
+          "nrmse": 0.0526369568568367,
+          "pad_weights": 0
+        },
+        "model.layers.11.mlp.up_proj": {
+          "bits_per_weight": 5.1875,
+          "packed_bytes": 2825984,
+          "n_weights": 4358144,
+          "sqnr_db": 25.509388302923185,
+          "nrmse": 0.05303109380528785,
+          "pad_weights": 0
+        },
+        "model.layers.11.mlp.down_proj": {
+          "bits_per_weight": 5.1875,
+          "packed_bytes": 2825984,
+          "n_weights": 4358144,
+          "sqnr_db": 25.22510123883864,
+          "nrmse": 0.05479550553968734,
+          "pad_weights": 0
+        },
+        "model.layers.12.mlp.gate_proj": {
+          "bits_per_weight": 5.1875,
+          "packed_bytes": 2825984,
+          "n_weights": 4358144,
+          "sqnr_db": 25.569419218779146,
+          "nrmse": 0.052665842868454646,
+          "pad_weights": 0
+        },
+        "model.layers.12.mlp.up_proj": {
+          "bits_per_weight": 5.1875,
+          "packed_bytes": 2825984,
+          "n_weights": 4358144,
+          "sqnr_db": 25.610774285083146,
+          "nrmse": 0.052415687408060005,
+          "pad_weights": 0
+        },
+        "model.layers.12.mlp.down_proj": {
+          "bits_per_weight": 5.1875,
+          "packed_bytes": 2825984,
+          "n_weights": 4358144,
+          "sqnr_db": 25.46205156102728,
+          "nrmse": 0.05332089394919352,
+          "pad_weights": 0
+        },
+        "model.layers.13.mlp.gate_proj": {
+          "bits_per_weight": 5.1875,
+          "packed_bytes": 2825984,
+          "n_weights": 4358144,
+          "sqnr_db": 25.487104195187918,
+          "nrmse": 0.053167322548219854,
+          "pad_weights": 0
+        },
+        "model.layers.13.mlp.up_proj": {
+          "bits_per_weight": 5.1875,
+          "packed_bytes": 2825984,
+          "n_weights": 4358144,
+          "sqnr_db": 25.57069923183724,
+          "nrmse": 0.052658082235702196,
+          "pad_weights": 0
+        },
+        "model.layers.13.mlp.down_proj": {
+          "bits_per_weight": 5.1875,
+          "packed_bytes": 2825984,
+          "n_weights": 4358144,
+          "sqnr_db": 25.230361799573487,
+          "nrmse": 0.05476232899422439,
+          "pad_weights": 0
+        },
+        "model.layers.14.mlp.gate_proj": {
+          "bits_per_weight": 5.1875,
+          "packed_bytes": 2825984,
+          "n_weights": 4358144,
+          "sqnr_db": 25.33450512500813,
+          "nrmse": 0.054109652364184226,
+          "pad_weights": 0
+        },
+        "model.layers.14.mlp.up_proj": {
+          "bits_per_weight": 5.1875,
+          "packed_bytes": 2825984,
+          "n_weights": 4358144,
+          "sqnr_db": 25.581173426153043,
+          "nrmse": 0.05259462085311732,
+          "pad_weights": 0
+        },
+        "model.layers.14.mlp.down_proj": {
+          "bits_per_weight": 5.1875,
+          "packed_bytes": 2825984,
+          "n_weights": 4358144,
+          "sqnr_db": 25.383748540387398,
+          "nrmse": 0.05380375333427294,
+          "pad_weights": 0
+        },
+        "model.layers.15.mlp.gate_proj": {
+          "bits_per_weight": 5.1875,
+          "packed_bytes": 2825984,
+          "n_weights": 4358144,
+          "sqnr_db": 25.3794956644198,
+          "nrmse": 0.05383010374016001,
+          "pad_weights": 0
+        },
+        "model.layers.15.mlp.up_proj": {
+          "bits_per_weight": 5.1875,
+          "packed_bytes": 2825984,
+          "n_weights": 4358144,
+          "sqnr_db": 25.533556305798825,
+          "nrmse": 0.05288374284114694,
+          "pad_weights": 0
+        },
+        "model.layers.15.mlp.down_proj": {
+          "bits_per_weight": 5.1875,
+          "packed_bytes": 2825984,
+          "n_weights": 4358144,
+          "sqnr_db": 25.23891614467385,
+          "nrmse": 0.05470842256951707,
+          "pad_weights": 0
+        },
+        "model.layers.16.mlp.gate_proj": {
+          "bits_per_weight": 5.1875,
+          "packed_bytes": 2825984,
+          "n_weights": 4358144,
+          "sqnr_db": 25.29806061969832,
+          "nrmse": 0.05433716416477046,
+          "pad_weights": 0
+        },
+        "model.layers.16.mlp.up_proj": {
+          "bits_per_weight": 5.1875,
+          "packed_bytes": 2825984,
+          "n_weights": 4358144,
+          "sqnr_db": 25.408116568971696,
+          "nrmse": 0.05365301989686285,
+          "pad_weights": 0
+        },
+        "model.layers.16.mlp.down_proj": {
+          "bits_per_weight": 5.1875,
+          "packed_bytes": 2825984,
+          "n_weights": 4358144,
+          "sqnr_db": 25.085677242500726,
+          "nrmse": 0.05568216820158465,
+          "pad_weights": 0
+        },
+        "model.layers.17.mlp.gate_proj": {
+          "bits_per_weight": 5.1875,
+          "packed_bytes": 2825984,
+          "n_weights": 4358144,
+          "sqnr_db": 25.565065073613823,
+          "nrmse": 0.05269225032017198,
+          "pad_weights": 0
+        },
+        "model.layers.17.mlp.up_proj": {
+          "bits_per_weight": 5.1875,
+          "packed_bytes": 2825984,
+          "n_weights": 4358144,
+          "sqnr_db": 25.873245364020548,
+          "nrmse": 0.05085547695989148,
+          "pad_weights": 0
+        },
+        "model.layers.17.mlp.down_proj": {
+          "bits_per_weight": 5.1875,
+          "packed_bytes": 2825984,
+          "n_weights": 4358144,
+          "sqnr_db": 25.623538729560384,
+          "nrmse": 0.05233871593016688,
+          "pad_weights": 0
+        },
+        "model.layers.18.mlp.gate_proj": {
+          "bits_per_weight": 5.1875,
+          "packed_bytes": 2825984,
+          "n_weights": 4358144,
+          "sqnr_db": 25.816344722812083,
+          "nrmse": 0.05118972115836189,
+          "pad_weights": 0
+        },
+        "model.layers.18.mlp.up_proj": {
+          "bits_per_weight": 5.1875,
+          "packed_bytes": 2825984,
+          "n_weights": 4358144,
+          "sqnr_db": 25.977070696089783,
+          "nrmse": 0.05025120324158614,
+          "pad_weights": 0
+        },
+        "model.layers.18.mlp.down_proj": {
+          "bits_per_weight": 5.1875,
+          "packed_bytes": 2825984,
+          "n_weights": 4358144,
+          "sqnr_db": 25.870203144743734,
+          "nrmse": 0.050873292130937095,
+          "pad_weights": 0
+        },
+        "model.layers.19.mlp.gate_proj": {
+          "bits_per_weight": 5.1875,
+          "packed_bytes": 2825984,
+          "n_weights": 4358144,
+          "sqnr_db": 25.508758890400415,
+          "nrmse": 0.05303493677881403,
+          "pad_weights": 0
+        },
+        "model.layers.19.mlp.up_proj": {
+          "bits_per_weight": 5.1875,
+          "packed_bytes": 2825984,
+          "n_weights": 4358144,
+          "sqnr_db": 25.712010676908147,
+          "nrmse": 0.05180831482311147,
+          "pad_weights": 0
+        },
+        "model.layers.19.mlp.down_proj": {
+          "bits_per_weight": 5.1875,
+          "packed_bytes": 2825984,
+          "n_weights": 4358144,
+          "sqnr_db": 25.577659805496914,
+          "nrmse": 0.052615900760665475,
+          "pad_weights": 0
+        },
+        "model.layers.20.mlp.gate_proj": {
+          "bits_per_weight": 5.1875,
+          "packed_bytes": 2825984,
+          "n_weights": 4358144,
+          "sqnr_db": 25.53736173383447,
+          "nrmse": 0.052860578696993454,
+          "pad_weights": 0
+        },
+        "model.layers.20.mlp.up_proj": {
+          "bits_per_weight": 5.1875,
+          "packed_bytes": 2825984,
+          "n_weights": 4358144,
+          "sqnr_db": 25.707715285913473,
+          "nrmse": 0.05183394167451676,
+          "pad_weights": 0
+        },
+        "model.layers.20.mlp.down_proj": {
+          "bits_per_weight": 5.1875,
+          "packed_bytes": 2825984,
+          "n_weights": 4358144,
+          "sqnr_db": 25.686739159795643,
+          "nrmse": 0.05195927014021242,
+          "pad_weights": 0
+        },
+        "model.layers.21.mlp.gate_proj": {
+          "bits_per_weight": 5.1875,
+          "packed_bytes": 2825984,
+          "n_weights": 4358144,
+          "sqnr_db": 25.839875876237972,
+          "nrmse": 0.05105122952849866,
+          "pad_weights": 0
+        },
+        "model.layers.21.mlp.up_proj": {
+          "bits_per_weight": 5.1875,
+          "packed_bytes": 2825984,
+          "n_weights": 4358144,
+          "sqnr_db": 25.96698835623808,
+          "nrmse": 0.05030956731210035,
+          "pad_weights": 0
+        },
+        "model.layers.21.mlp.down_proj": {
+          "bits_per_weight": 5.1875,
+          "packed_bytes": 2825984,
+          "n_weights": 4358144,
+          "sqnr_db": 25.952803808754396,
+          "nrmse": 0.05039179279309062,
+          "pad_weights": 0
+        },
+        "model.layers.22.mlp.gate_proj": {
+          "bits_per_weight": 5.1875,
+          "packed_bytes": 2825984,
+          "n_weights": 4358144,
+          "sqnr_db": 25.810049997810953,
+          "nrmse": 0.05122683215316538,
+          "pad_weights": 0
+        },
+        "model.layers.22.mlp.up_proj": {
+          "bits_per_weight": 5.1875,
+          "packed_bytes": 2825984,
+          "n_weights": 4358144,
+          "sqnr_db": 25.906593023345124,
+          "nrmse": 0.050660602306283435,
+          "pad_weights": 0
+        },
+        "model.layers.22.mlp.down_proj": {
+          "bits_per_weight": 5.1875,
+          "packed_bytes": 2825984,
+          "n_weights": 4358144,
+          "sqnr_db": 25.897139939662175,
+          "nrmse": 0.05071576759467011,
+          "pad_weights": 0
+        },
+        "model.layers.23.mlp.gate_proj": {
+          "bits_per_weight": 5.1875,
+          "packed_bytes": 2825984,
+          "n_weights": 4358144,
+          "sqnr_db": 25.95887594638325,
+          "nrmse": 0.05035657717506491,
+          "pad_weights": 0
+        },
+        "model.layers.23.mlp.up_proj": {
+          "bits_per_weight": 5.1875,
+          "packed_bytes": 2825984,
+          "n_weights": 4358144,
+          "sqnr_db": 26.010992507261946,
+          "nrmse": 0.0500553352720472,
+          "pad_weights": 0
+        },
+        "model.layers.23.mlp.down_proj": {
+          "bits_per_weight": 5.1875,
+          "packed_bytes": 2825984,
+          "n_weights": 4358144,
+          "sqnr_db": 25.62214783395096,
+          "nrmse": 0.052347097745062375,
+          "pad_weights": 0
+        }
+      }
+    },
+    "P_uniform_g32_i5": {
+      "format": "P_uniform_g32_i5",
+      "bits_per_weight": 5.5,
+      "packed_bytes": 215728128,
+      "n_weights": 313786368,
+      "pad_weights": 0,
+      "sqnr_db": 26.41395272892407,
+      "nrmse": 0.047786185380426616,
+      "sqnr_by_proj": {
+        "gate_proj": 26.452088055203653,
+        "up_proj": 26.46784790736776,
+        "down_proj": 26.305118313518683
+      },
+      "clipping": {
+        "frac_at_qmax": 2.3901611940006264e-07,
+        "frac_at_qmin": 2.3264235621606097e-07,
+        "frac_saturated": 0.0,
+        "note": "fraction of weights reconstructed at their tensor's extreme level; a nearest-level quantiser does not saturate in the two's-complement sense"
+      },
+      "per_module": {
+        "model.layers.0.mlp.gate_proj": {
+          "bits_per_weight": 5.5,
+          "packed_bytes": 2996224,
+          "n_weights": 4358144,
+          "sqnr_db": 26.698878909719987,
+          "nrmse": 0.04624407049026128,
+          "pad_weights": 0
+        },
+        "model.layers.0.mlp.up_proj": {
+          "bits_per_weight": 5.5,
+          "packed_bytes": 2996224,
+          "n_weights": 4358144,
+          "sqnr_db": 26.637038325959136,
+          "nrmse": 0.04657448739610065,
+          "pad_weights": 0
+        },
+        "model.layers.0.mlp.down_proj": {
+          "bits_per_weight": 5.5,
+          "packed_bytes": 2996224,
+          "n_weights": 4358144,
+          "sqnr_db": 26.277707184988298,
+          "nrmse": 0.048541661871694515,
+          "pad_weights": 0
+        },
+        "model.layers.1.mlp.gate_proj": {
+          "bits_per_weight": 5.5,
+          "packed_bytes": 2996224,
+          "n_weights": 4358144,
+          "sqnr_db": 26.572801489325343,
+          "nrmse": 0.04692020765788524,
+          "pad_weights": 0
+        },
+        "model.layers.1.mlp.up_proj": {
+          "bits_per_weight": 5.5,
+          "packed_bytes": 2996224,
+          "n_weights": 4358144,
+          "sqnr_db": 26.642192264532408,
+          "nrmse": 0.04654685973164289,
+          "pad_weights": 0
+        },
+        "model.layers.1.mlp.down_proj": {
+          "bits_per_weight": 5.5,
+          "packed_bytes": 2996224,
+          "n_weights": 4358144,
+          "sqnr_db": 26.541044622464934,
+          "nrmse": 0.04709206869584932,
+          "pad_weights": 0
+        },
+        "model.layers.2.mlp.gate_proj": {
+          "bits_per_weight": 5.5,
+          "packed_bytes": 2996224,
+          "n_weights": 4358144,
+          "sqnr_db": 26.66084045265402,
+          "nrmse": 0.04644703305797785,
+          "pad_weights": 0
+        },
+        "model.layers.2.mlp.up_proj": {
+          "bits_per_weight": 5.5,
+          "packed_bytes": 2996224,
+          "n_weights": 4358144,
+          "sqnr_db": 26.599671123959368,
+          "nrmse": 0.04677528515966735,
+          "pad_weights": 0
+        },
+        "model.layers.2.mlp.down_proj": {
+          "bits_per_weight": 5.5,
+          "packed_bytes": 2996224,
+          "n_weights": 4358144,
+          "sqnr_db": 26.5455511060804,
+          "nrmse": 0.047067642344421755,
+          "pad_weights": 0
+        },
+        "model.layers.3.mlp.gate_proj": {
+          "bits_per_weight": 5.5,
+          "packed_bytes": 2996224,
+          "n_weights": 4358144,
+          "sqnr_db": 26.645545536997027,
+          "nrmse": 0.046528893330445326,
+          "pad_weights": 0
+        },
+        "model.layers.3.mlp.up_proj": {
+          "bits_per_weight": 5.5,
+          "packed_bytes": 2996224,
+          "n_weights": 4358144,
+          "sqnr_db": 26.604241274835655,
+          "nrmse": 0.04675068043973716,
+          "pad_weights": 0
+        },
+        "model.layers.3.mlp.down_proj": {
+          "bits_per_weight": 5.5,
+          "packed_bytes": 2996224,
+          "n_weights": 4358144,
+          "sqnr_db": 26.514539687597704,
+          "nrmse": 0.04723598930718922,
+          "pad_weights": 0
+        },
+        "model.layers.4.mlp.gate_proj": {
+          "bits_per_weight": 5.5,
+          "packed_bytes": 2996224,
+          "n_weights": 4358144,
+          "sqnr_db": 26.541481589882558,
+          "nrmse": 0.0470896996602173,
+          "pad_weights": 0
+        },
+        "model.layers.4.mlp.up_proj": {
+          "bits_per_weight": 5.5,
+          "packed_bytes": 2996224,
+          "n_weights": 4358144,
+          "sqnr_db": 26.418301665398367,
+          "nrmse": 0.04776226531288506,
+          "pad_weights": 0
+        },
+        "model.layers.4.mlp.down_proj": {
+          "bits_per_weight": 5.5,
+          "packed_bytes": 2996224,
+          "n_weights": 4358144,
+          "sqnr_db": 26.235389661296857,
+          "nrmse": 0.04877873315325362,
+          "pad_weights": 0
+        },
+        "model.layers.5.mlp.gate_proj": {
+          "bits_per_weight": 5.5,
+          "packed_bytes": 2996224,
+          "n_weights": 4358144,
+          "sqnr_db": 26.67824704589929,
+          "nrmse": 0.04635404603171248,
+          "pad_weights": 0
+        },
+        "model.layers.5.mlp.up_proj": {
+          "bits_per_weight": 5.5,
+          "packed_bytes": 2996224,
+          "n_weights": 4358144,
+          "sqnr_db": 26.594584949902163,
+          "nrmse": 0.04680268326403867,
+          "pad_weights": 0
+        },
+        "model.layers.5.mlp.down_proj": {
+          "bits_per_weight": 5.5,
+          "packed_bytes": 2996224,
+          "n_weights": 4358144,
+          "sqnr_db": 26.495633535329684,
+          "nrmse": 0.04733891755970646,
+          "pad_weights": 0
+        },
+        "model.layers.6.mlp.gate_proj": {
+          "bits_per_weight": 5.5,
+          "packed_bytes": 2996224,
+          "n_weights": 4358144,
+          "sqnr_db": 26.52537516398851,
+          "nrmse": 0.04717710007931559,
+          "pad_weights": 0
+        },
+        "model.layers.6.mlp.up_proj": {
+          "bits_per_weight": 5.5,
+          "packed_bytes": 2996224,
+          "n_weights": 4358144,
+          "sqnr_db": 26.525711211476704,
+          "nrmse": 0.04717527488466489,
+          "pad_weights": 0
+        },
+        "model.layers.6.mlp.down_proj": {
+          "bits_per_weight": 5.5,
+          "packed_bytes": 2996224,
+          "n_weights": 4358144,
+          "sqnr_db": 26.433486205704014,
+          "nrmse": 0.04767884098810415,
+          "pad_weights": 0
+        },
+        "model.layers.7.mlp.gate_proj": {
+          "bits_per_weight": 5.5,
+          "packed_bytes": 2996224,
+          "n_weights": 4358144,
+          "sqnr_db": 26.45452731646385,
+          "nrmse": 0.047563481286593316,
+          "pad_weights": 0
+        },
+        "model.layers.7.mlp.up_proj": {
+          "bits_per_weight": 5.5,
+          "packed_bytes": 2996224,
+          "n_weights": 4358144,
+          "sqnr_db": 26.45190973504873,
+          "nrmse": 0.047577817186724825,
+          "pad_weights": 0
+        },
+        "model.layers.7.mlp.down_proj": {
+          "bits_per_weight": 5.5,
+          "packed_bytes": 2996224,
+          "n_weights": 4358144,
+          "sqnr_db": 25.99653274133036,
+          "nrmse": 0.0501387338940452,
+          "pad_weights": 0
+        },
+        "model.layers.8.mlp.gate_proj": {
+          "bits_per_weight": 5.5,
+          "packed_bytes": 2996224,
+          "n_weights": 4358144,
+          "sqnr_db": 26.503585898292133,
+          "nrmse": 0.047295596266119504,
+          "pad_weights": 0
+        },
+        "model.layers.8.mlp.up_proj": {
+          "bits_per_weight": 5.5,
+          "packed_bytes": 2996224,
+          "n_weights": 4358144,
+          "sqnr_db": 26.409326731747868,
+          "nrmse": 0.04781164248901015,
+          "pad_weights": 0
+        },
+        "model.layers.8.mlp.down_proj": {
+          "bits_per_weight": 5.5,
+          "packed_bytes": 2996224,
+          "n_weights": 4358144,
+          "sqnr_db": 26.371213304252695,
+          "nrmse": 0.048021899529275165,
+          "pad_weights": 0
+        },
+        "model.layers.9.mlp.gate_proj": {
+          "bits_per_weight": 5.5,
+          "packed_bytes": 2996224,
+          "n_weights": 4358144,
+          "sqnr_db": 26.480899571593778,
+          "nrmse": 0.04741928719804938,
+          "pad_weights": 0
+        },
+        "model.layers.9.mlp.up_proj": {
+          "bits_per_weight": 5.5,
+          "packed_bytes": 2996224,
+          "n_weights": 4358144,
+          "sqnr_db": 26.360422797590136,
+          "nrmse": 0.04808159435046486,
+          "pad_weights": 0
+        },
+        "model.layers.9.mlp.down_proj": {
+          "bits_per_weight": 5.5,
+          "packed_bytes": 2996224,
+          "n_weights": 4358144,
+          "sqnr_db": 26.07718131295282,
+          "nrmse": 0.04967534984332345,
+          "pad_weights": 0
+        },
+        "model.layers.10.mlp.gate_proj": {
+          "bits_per_weight": 5.5,
+          "packed_bytes": 2996224,
+          "n_weights": 4358144,
+          "sqnr_db": 26.43298135090383,
+          "nrmse": 0.04768161233246835,
+          "pad_weights": 0
+        },
+        "model.layers.10.mlp.up_proj": {
+          "bits_per_weight": 5.5,
+          "packed_bytes": 2996224,
+          "n_weights": 4358144,
+          "sqnr_db": 26.346575292339732,
+          "nrmse": 0.04815830971009075,
+          "pad_weights": 0
+        },
+        "model.layers.10.mlp.down_proj": {
+          "bits_per_weight": 5.5,
+          "packed_bytes": 2996224,
+          "n_weights": 4358144,
+          "sqnr_db": 26.20549007604295,
+          "nrmse": 0.04894693434872163,
+          "pad_weights": 0
+        },
+        "model.layers.11.mlp.gate_proj": {
+          "bits_per_weight": 5.5,
+          "packed_bytes": 2996224,
+          "n_weights": 4358144,
+          "sqnr_db": 26.31723910828601,
+          "nrmse": 0.04832123712286783,
+          "pad_weights": 0
+        },
+        "model.layers.11.mlp.up_proj": {
+          "bits_per_weight": 5.5,
+          "packed_bytes": 2996224,
+          "n_weights": 4358144,
+          "sqnr_db": 26.265496421377208,
+          "nrmse": 0.048609950511506024,
+          "pad_weights": 0
+        },
+        "model.layers.11.mlp.down_proj": {
+          "bits_per_weight": 5.5,
+          "packed_bytes": 2996224,
+          "n_weights": 4358144,
+          "sqnr_db": 26.048706133383497,
+          "nrmse": 0.049838469077137015,
+          "pad_weights": 0
+        },
+        "model.layers.12.mlp.gate_proj": {
+          "bits_per_weight": 5.5,
+          "packed_bytes": 2996224,
+          "n_weights": 4358144,
+          "sqnr_db": 26.321435842445645,
+          "nrmse": 0.048297895541087904,
+          "pad_weights": 0
+        },
+        "model.layers.12.mlp.up_proj": {
+          "bits_per_weight": 5.5,
+          "packed_bytes": 2996224,
+          "n_weights": 4358144,
+          "sqnr_db": 26.350048287086732,
+          "nrmse": 0.048139057781910126,
+          "pad_weights": 0
+        },
+        "model.layers.12.mlp.down_proj": {
+          "bits_per_weight": 5.5,
+          "packed_bytes": 2996224,
+          "n_weights": 4358144,
+          "sqnr_db": 26.231376061381887,
+          "nrmse": 0.04880127817365538,
+          "pad_weights": 0
+        },
+        "model.layers.13.mlp.gate_proj": {
+          "bits_per_weight": 5.5,
+          "packed_bytes": 2996224,
+          "n_weights": 4358144,
+          "sqnr_db": 26.25145632071185,
+          "nrmse": 0.04868858845425856,
+          "pad_weights": 0
+        },
+        "model.layers.13.mlp.up_proj": {
+          "bits_per_weight": 5.5,
+          "packed_bytes": 2996224,
+          "n_weights": 4358144,
+          "sqnr_db": 26.319225953783203,
+          "nrmse": 0.04831018519189261,
+          "pad_weights": 0
+        },
+        "model.layers.13.mlp.down_proj": {
+          "bits_per_weight": 5.5,
+          "packed_bytes": 2996224,
+          "n_weights": 4358144,
+          "sqnr_db": 26.05242922753078,
+          "nrmse": 0.0498171110403176,
+          "pad_weights": 0
+        },
+        "model.layers.14.mlp.gate_proj": {
+          "bits_per_weight": 5.5,
+          "packed_bytes": 2996224,
+          "n_weights": 4358144,
+          "sqnr_db": 26.125845293582334,
+          "nrmse": 0.049397814545151554,
+          "pad_weights": 0
+        },
+        "model.layers.14.mlp.up_proj": {
+          "bits_per_weight": 5.5,
+          "packed_bytes": 2996224,
+          "n_weights": 4358144,
+          "sqnr_db": 26.328071603310207,
+          "nrmse": 0.04826101147901344,
+          "pad_weights": 0
+        },
+        "model.layers.14.mlp.down_proj": {
+          "bits_per_weight": 5.5,
+          "packed_bytes": 2996224,
+          "n_weights": 4358144,
+          "sqnr_db": 26.167817874934283,
+          "nrmse": 0.04915968668140806,
+          "pad_weights": 0
+        },
+        "model.layers.15.mlp.gate_proj": {
+          "bits_per_weight": 5.5,
+          "packed_bytes": 2996224,
+          "n_weights": 4358144,
+          "sqnr_db": 26.168570940705184,
+          "nrmse": 0.049155424726202414,
+          "pad_weights": 0
+        },
+        "model.layers.15.mlp.up_proj": {
+          "bits_per_weight": 5.5,
+          "packed_bytes": 2996224,
+          "n_weights": 4358144,
+          "sqnr_db": 26.279087670012498,
+          "nrmse": 0.048533947553971786,
+          "pad_weights": 0
+        },
+        "model.layers.15.mlp.down_proj": {
+          "bits_per_weight": 5.5,
+          "packed_bytes": 2996224,
+          "n_weights": 4358144,
+          "sqnr_db": 26.049700140983667,
+          "nrmse": 0.049832765921264295,
+          "pad_weights": 0
+        },
+        "model.layers.16.mlp.gate_proj": {
+          "bits_per_weight": 5.5,
+          "packed_bytes": 2996224,
+          "n_weights": 4358144,
+          "sqnr_db": 26.0987864912163,
+          "nrmse": 0.04955194151657583,
+          "pad_weights": 0
+        },
+        "model.layers.16.mlp.up_proj": {
+          "bits_per_weight": 5.5,
+          "packed_bytes": 2996224,
+          "n_weights": 4358144,
+          "sqnr_db": 26.184591822209434,
+          "nrmse": 0.04906484247834696,
+          "pad_weights": 0
+        },
+        "model.layers.16.mlp.down_proj": {
+          "bits_per_weight": 5.5,
+          "packed_bytes": 2996224,
+          "n_weights": 4358144,
+          "sqnr_db": 25.923703880965498,
+          "nrmse": 0.05056090116764842,
+          "pad_weights": 0
+        },
+        "model.layers.17.mlp.gate_proj": {
+          "bits_per_weight": 5.5,
+          "packed_bytes": 2996224,
+          "n_weights": 4358144,
+          "sqnr_db": 26.31965925651096,
+          "nrmse": 0.048307775258797155,
+          "pad_weights": 0
+        },
+        "model.layers.17.mlp.up_proj": {
+          "bits_per_weight": 5.5,
+          "packed_bytes": 2996224,
+          "n_weights": 4358144,
+          "sqnr_db": 26.564466494724858,
+          "nrmse": 0.04696525397946946,
+          "pad_weights": 0
+        },
+        "model.layers.17.mlp.down_proj": {
+          "bits_per_weight": 5.5,
+          "packed_bytes": 2996224,
+          "n_weights": 4358144,
+          "sqnr_db": 26.37651503073903,
+          "nrmse": 0.04799259668275934,
+          "pad_weights": 0
+        },
+        "model.layers.18.mlp.gate_proj": {
+          "bits_per_weight": 5.5,
+          "packed_bytes": 2996224,
+          "n_weights": 4358144,
+          "sqnr_db": 26.51798319953022,
+          "nrmse": 0.047217266359843156,
+          "pad_weights": 0
+        },
+        "model.layers.18.mlp.up_proj": {
+          "bits_per_weight": 5.5,
+          "packed_bytes": 2996224,
+          "n_weights": 4358144,
+          "sqnr_db": 26.651436469505803,
+          "nrmse": 0.04649734726511855,
+          "pad_weights": 0
+        },
+        "model.layers.18.mlp.down_proj": {
+          "bits_per_weight": 5.5,
+          "packed_bytes": 2996224,
+          "n_weights": 4358144,
+          "sqnr_db": 26.56297225860705,
+          "nrmse": 0.04697333412075021,
+          "pad_weights": 0
+        },
+        "model.layers.19.mlp.gate_proj": {
+          "bits_per_weight": 5.5,
+          "packed_bytes": 2996224,
+          "n_weights": 4358144,
+          "sqnr_db": 26.2715275559832,
+          "nrmse": 0.048576209420307395,
+          "pad_weights": 0
+        },
+        "model.layers.19.mlp.up_proj": {
+          "bits_per_weight": 5.5,
+          "packed_bytes": 2996224,
+          "n_weights": 4358144,
+          "sqnr_db": 26.44089594980974,
+          "nrmse": 0.04763818454675329,
+          "pad_weights": 0
+        },
+        "model.layers.19.mlp.down_proj": {
+          "bits_per_weight": 5.5,
+          "packed_bytes": 2996224,
+          "n_weights": 4358144,
+          "sqnr_db": 26.33342375580113,
+          "nrmse": 0.04823128271904028,
+          "pad_weights": 0
+        },
+        "model.layers.20.mlp.gate_proj": {
+          "bits_per_weight": 5.5,
+          "packed_bytes": 2996224,
+          "n_weights": 4358144,
+          "sqnr_db": 26.292756440297936,
+          "nrmse": 0.048457630942333026,
+          "pad_weights": 0
+        },
+        "model.layers.20.mlp.up_proj": {
+          "bits_per_weight": 5.5,
+          "packed_bytes": 2996224,
+          "n_weights": 4358144,
+          "sqnr_db": 26.432493912833724,
+          "nrmse": 0.047684288222471866,
+          "pad_weights": 0
+        },
+        "model.layers.20.mlp.down_proj": {
+          "bits_per_weight": 5.5,
+          "packed_bytes": 2996224,
+          "n_weights": 4358144,
+          "sqnr_db": 26.40911783628124,
+          "nrmse": 0.04781279237185304,
+          "pad_weights": 0
+        },
+        "model.layers.21.mlp.gate_proj": {
+          "bits_per_weight": 5.5,
+          "packed_bytes": 2996224,
+          "n_weights": 4358144,
+          "sqnr_db": 26.55062697549193,
+          "nrmse": 0.04704014494086386,
+          "pad_weights": 0
+        },
+        "model.layers.21.mlp.up_proj": {
+          "bits_per_weight": 5.5,
+          "packed_bytes": 2996224,
+          "n_weights": 4358144,
+          "sqnr_db": 26.641352615047296,
+          "nrmse": 0.04655135955118251,
+          "pad_weights": 0
+        },
+        "model.layers.21.mlp.down_proj": {
+          "bits_per_weight": 5.5,
+          "packed_bytes": 2996224,
+          "n_weights": 4358144,
+          "sqnr_db": 26.629733558366567,
+          "nrmse": 0.04661367266323254,
+          "pad_weights": 0
+        },
+        "model.layers.22.mlp.gate_proj": {
+          "bits_per_weight": 5.5,
+          "packed_bytes": 2996224,
+          "n_weights": 4358144,
+          "sqnr_db": 26.520771444073105,
+          "nrmse": 0.04720211164776521,
+          "pad_weights": 0
+        },
+        "model.layers.22.mlp.up_proj": {
+          "bits_per_weight": 5.5,
+          "packed_bytes": 2996224,
+          "n_weights": 4358144,
+          "sqnr_db": 26.595601784140467,
+          "nrmse": 0.04679720451779304,
+          "pad_weights": 0
+        },
+        "model.layers.22.mlp.down_proj": {
+          "bits_per_weight": 5.5,
+          "packed_bytes": 2996224,
+          "n_weights": 4358144,
+          "sqnr_db": 26.590221022950416,
+          "nrmse": 0.04682620357290518,
+          "pad_weights": 0
+        },
+        "model.layers.23.mlp.gate_proj": {
+          "bits_per_weight": 5.5,
+          "packed_bytes": 2996224,
+          "n_weights": 4358144,
+          "sqnr_db": 26.648777983347365,
+          "nrmse": 0.0465115808644628,
+          "pad_weights": 0
+        },
+        "model.layers.23.mlp.up_proj": {
+          "bits_per_weight": 5.5,
+          "packed_bytes": 2996224,
+          "n_weights": 4358144,
+          "sqnr_db": 26.685346474392727,
+          "nrmse": 0.046316173943131464,
+          "pad_weights": 0
+        },
+        "model.layers.23.mlp.down_proj": {
+          "bits_per_weight": 5.5,
+          "packed_bytes": 2996224,
+          "n_weights": 4358144,
+          "sqnr_db": 26.346478373556437,
+          "nrmse": 0.04815884707252766,
+          "pad_weights": 0
+        }
+      }
+    },
+    "P_uniform_g64_i5": {
+      "format": "P_uniform_g64_i5",
+      "bits_per_weight": 5.25,
+      "packed_bytes": 205922304,
+      "n_weights": 313786368,
+      "pad_weights": 0,
+      "sqnr_db": 25.349345230776365,
+      "nrmse": 0.054017283312862284,
+      "sqnr_by_proj": {
+        "gate_proj": 25.40452797514941,
+        "up_proj": 25.43195396702494,
+        "down_proj": 25.188349411763514
+      },
+      "clipping": {
+        "frac_at_qmax": 2.3901611940006264e-07,
+        "frac_at_qmin": 2.3264235621606097e-07,
+        "frac_saturated": 0.0,
+        "note": "fraction of weights reconstructed at their tensor's extreme level; a nearest-level quantiser does not saturate in the two's-complement sense"
+      },
+      "per_module": {
+        "model.layers.0.mlp.gate_proj": {
+          "bits_per_weight": 5.25,
+          "packed_bytes": 2860032,
+          "n_weights": 4358144,
+          "sqnr_db": 25.712916041537113,
+          "nrmse": 0.0518029149189913,
+          "pad_weights": 0
+        },
+        "model.layers.0.mlp.up_proj": {
+          "bits_per_weight": 5.25,
+          "packed_bytes": 2860032,
+          "n_weights": 4358144,
+          "sqnr_db": 25.64069444769375,
+          "nrmse": 0.05223544244428168,
+          "pad_weights": 0
+        },
+        "model.layers.0.mlp.down_proj": {
+          "bits_per_weight": 5.25,
+          "packed_bytes": 2860032,
+          "n_weights": 4358144,
+          "sqnr_db": 25.186569399181916,
+          "nrmse": 0.05503912615040972,
+          "pad_weights": 0
+        },
+        "model.layers.1.mlp.gate_proj": {
+          "bits_per_weight": 5.25,
+          "packed_bytes": 2860032,
+          "n_weights": 4358144,
+          "sqnr_db": 25.553421173837915,
+          "nrmse": 0.05276293446824454,
+          "pad_weights": 0
+        },
+        "model.layers.1.mlp.up_proj": {
+          "bits_per_weight": 5.25,
+          "packed_bytes": 2860032,
+          "n_weights": 4358144,
+          "sqnr_db": 25.651753665976827,
+          "nrmse": 0.05216897653512675,
+          "pad_weights": 0
+        },
+        "model.layers.1.mlp.down_proj": {
+          "bits_per_weight": 5.25,
+          "packed_bytes": 2860032,
+          "n_weights": 4358144,
+          "sqnr_db": 25.517679825813527,
+          "nrmse": 0.05298049464491656,
+          "pad_weights": 0
+        },
+        "model.layers.2.mlp.gate_proj": {
+          "bits_per_weight": 5.25,
+          "packed_bytes": 2860032,
+          "n_weights": 4358144,
+          "sqnr_db": 25.670135550867993,
+          "nrmse": 0.05205868845267039,
+          "pad_weights": 0
+        },
+        "model.layers.2.mlp.up_proj": {
+          "bits_per_weight": 5.25,
+          "packed_bytes": 2860032,
+          "n_weights": 4358144,
+          "sqnr_db": 25.597844612694875,
+          "nrmse": 0.05249377064012024,
+          "pad_weights": 0
+        },
+        "model.layers.2.mlp.down_proj": {
+          "bits_per_weight": 5.25,
+          "packed_bytes": 2860032,
+          "n_weights": 4358144,
+          "sqnr_db": 25.506648218844532,
+          "nrmse": 0.05304782583669125,
+          "pad_weights": 0
+        },
+        "model.layers.3.mlp.gate_proj": {
+          "bits_per_weight": 5.25,
+          "packed_bytes": 2860032,
+          "n_weights": 4358144,
+          "sqnr_db": 25.655360690093246,
+          "nrmse": 0.05214731661338048,
+          "pad_weights": 0
+        },
+        "model.layers.3.mlp.up_proj": {
+          "bits_per_weight": 5.25,
+          "packed_bytes": 2860032,
+          "n_weights": 4358144,
+          "sqnr_db": 25.607328807810653,
+          "nrmse": 0.05243648353731563,
+          "pad_weights": 0
+        },
+        "model.layers.3.mlp.down_proj": {
+          "bits_per_weight": 5.25,
+          "packed_bytes": 2860032,
+          "n_weights": 4358144,
+          "sqnr_db": 25.475780450059425,
+          "nrmse": 0.053236681687246816,
+          "pad_weights": 0
+        },
+        "model.layers.4.mlp.gate_proj": {
+          "bits_per_weight": 5.25,
+          "packed_bytes": 2860032,
+          "n_weights": 4358144,
+          "sqnr_db": 25.522786102913248,
+          "nrmse": 0.052949357525676276,
+          "pad_weights": 0
+        },
+        "model.layers.4.mlp.up_proj": {
+          "bits_per_weight": 5.25,
+          "packed_bytes": 2860032,
+          "n_weights": 4358144,
+          "sqnr_db": 25.357030202476828,
+          "nrmse": 0.05396951184412107,
+          "pad_weights": 0
+        },
+        "model.layers.4.mlp.down_proj": {
+          "bits_per_weight": 5.25,
+          "packed_bytes": 2860032,
+          "n_weights": 4358144,
+          "sqnr_db": 25.08574028516559,
+          "nrmse": 0.05568176405881104,
+          "pad_weights": 0
+        },
+        "model.layers.5.mlp.gate_proj": {
+          "bits_per_weight": 5.25,
+          "packed_bytes": 2860032,
+          "n_weights": 4358144,
+          "sqnr_db": 25.702968086759096,
+          "nrmse": 0.05186227881777391,
+          "pad_weights": 0
+        },
+        "model.layers.5.mlp.up_proj": {
+          "bits_per_weight": 5.25,
+          "packed_bytes": 2860032,
+          "n_weights": 4358144,
+          "sqnr_db": 25.59955840111741,
+          "nrmse": 0.05248341426380003,
+          "pad_weights": 0
+        },
+        "model.layers.5.mlp.down_proj": {
+          "bits_per_weight": 5.25,
+          "packed_bytes": 2860032,
+          "n_weights": 4358144,
+          "sqnr_db": 25.449271420209485,
+          "nrmse": 0.05339940635706438,
+          "pad_weights": 0
+        },
+        "model.layers.6.mlp.gate_proj": {
+          "bits_per_weight": 5.25,
+          "packed_bytes": 2860032,
+          "n_weights": 4358144,
+          "sqnr_db": 25.48671119867738,
+          "nrmse": 0.0531697281791691,
+          "pad_weights": 0
+        },
+        "model.layers.6.mlp.up_proj": {
+          "bits_per_weight": 5.25,
+          "packed_bytes": 2860032,
+          "n_weights": 4358144,
+          "sqnr_db": 25.50709084474651,
+          "nrmse": 0.053045122631322786,
+          "pad_weights": 0
+        },
+        "model.layers.6.mlp.down_proj": {
+          "bits_per_weight": 5.25,
+          "packed_bytes": 2860032,
+          "n_weights": 4358144,
+          "sqnr_db": 25.347414111044273,
+          "nrmse": 0.054029294222838066,
+          "pad_weights": 0
+        },
+        "model.layers.7.mlp.gate_proj": {
+          "bits_per_weight": 5.25,
+          "packed_bytes": 2860032,
+          "n_weights": 4358144,
+          "sqnr_db": 25.39911533972896,
+          "nrmse": 0.05370864959933438,
+          "pad_weights": 0
+        },
+        "model.layers.7.mlp.up_proj": {
+          "bits_per_weight": 5.25,
+          "packed_bytes": 2860032,
+          "n_weights": 4358144,
+          "sqnr_db": 25.41861828752026,
+          "nrmse": 0.053588189642903294,
+          "pad_weights": 0
+        },
+        "model.layers.7.mlp.down_proj": {
+          "bits_per_weight": 5.25,
+          "packed_bytes": 2860032,
+          "n_weights": 4358144,
+          "sqnr_db": 24.754354994238234,
+          "nrmse": 0.05784718772078781,
+          "pad_weights": 0
+        },
+        "model.layers.8.mlp.gate_proj": {
+          "bits_per_weight": 5.25,
+          "packed_bytes": 2860032,
+          "n_weights": 4358144,
+          "sqnr_db": 25.47550698877985,
+          "nrmse": 0.053238357785018495,
+          "pad_weights": 0
+        },
+        "model.layers.8.mlp.up_proj": {
+          "bits_per_weight": 5.25,
+          "packed_bytes": 2860032,
+          "n_weights": 4358144,
+          "sqnr_db": 25.364020732876803,
+          "nrmse": 0.05392609386953923,
+          "pad_weights": 0
+        },
+        "model.layers.8.mlp.down_proj": {
+          "bits_per_weight": 5.25,
+          "packed_bytes": 2860032,
+          "n_weights": 4358144,
+          "sqnr_db": 25.290832848651284,
+          "nrmse": 0.05438239845246763,
+          "pad_weights": 0
+        },
+        "model.layers.9.mlp.gate_proj": {
+          "bits_per_weight": 5.25,
+          "packed_bytes": 2860032,
+          "n_weights": 4358144,
+          "sqnr_db": 25.44024464932294,
+          "nrmse": 0.05345493029119996,
+          "pad_weights": 0
+        },
+        "model.layers.9.mlp.up_proj": {
+          "bits_per_weight": 5.25,
+          "packed_bytes": 2860032,
+          "n_weights": 4358144,
+          "sqnr_db": 25.302056019957636,
+          "nrmse": 0.05431217549865218,
+          "pad_weights": 0
+        },
+        "model.layers.9.mlp.down_proj": {
+          "bits_per_weight": 5.25,
+          "packed_bytes": 2860032,
+          "n_weights": 4358144,
+          "sqnr_db": 24.874654339338175,
+          "nrmse": 0.057051528328189625,
+          "pad_weights": 0
+        },
+        "model.layers.10.mlp.gate_proj": {
+          "bits_per_weight": 5.25,
+          "packed_bytes": 2860032,
+          "n_weights": 4358144,
+          "sqnr_db": 25.370554113989265,
+          "nrmse": 0.05388554681373465,
+          "pad_weights": 0
+        },
+        "model.layers.10.mlp.up_proj": {
+          "bits_per_weight": 5.25,
+          "packed_bytes": 2860032,
+          "n_weights": 4358144,
+          "sqnr_db": 25.277014657687854,
+          "nrmse": 0.05446898306970031,
+          "pad_weights": 0
+        },
+        "model.layers.10.mlp.down_proj": {
+          "bits_per_weight": 5.25,
+          "packed_bytes": 2860032,
+          "n_weights": 4358144,
+          "sqnr_db": 25.05563007055377,
+          "nrmse": 0.055875123553556075,
+          "pad_weights": 0
+        },
+        "model.layers.11.mlp.gate_proj": {
+          "bits_per_weight": 5.25,
+          "packed_bytes": 2860032,
+          "n_weights": 4358144,
+          "sqnr_db": 25.246672707733254,
+          "nrmse": 0.054659589354950286,
+          "pad_weights": 0
+        },
+        "model.layers.11.mlp.up_proj": {
+          "bits_per_weight": 5.25,
+          "packed_bytes": 2860032,
+          "n_weights": 4358144,
+          "sqnr_db": 25.168688341308325,
+          "nrmse": 0.05515254821151701,
+          "pad_weights": 0
+        },
+        "model.layers.11.mlp.down_proj": {
+          "bits_per_weight": 5.25,
+          "packed_bytes": 2860032,
+          "n_weights": 4358144,
+          "sqnr_db": 24.841356489317647,
+          "nrmse": 0.05727065834956197,
+          "pad_weights": 0
+        },
+        "model.layers.12.mlp.gate_proj": {
+          "bits_per_weight": 5.25,
+          "packed_bytes": 2860032,
+          "n_weights": 4358144,
+          "sqnr_db": 25.255921213456087,
+          "nrmse": 0.05460142024279346,
+          "pad_weights": 0
+        },
+        "model.layers.12.mlp.up_proj": {
+          "bits_per_weight": 5.25,
+          "packed_bytes": 2860032,
+          "n_weights": 4358144,
+          "sqnr_db": 25.29786905211353,
+          "nrmse": 0.054338362585948485,
+          "pad_weights": 0
+        },
+        "model.layers.12.mlp.down_proj": {
+          "bits_per_weight": 5.25,
+          "packed_bytes": 2860032,
+          "n_weights": 4358144,
+          "sqnr_db": 25.113843724204298,
+          "nrmse": 0.055501895294812656,
+          "pad_weights": 0
+        },
+        "model.layers.13.mlp.gate_proj": {
+          "bits_per_weight": 5.25,
+          "packed_bytes": 2860032,
+          "n_weights": 4358144,
+          "sqnr_db": 25.162094785400363,
+          "nrmse": 0.05519443102215763,
+          "pad_weights": 0
+        },
+        "model.layers.13.mlp.up_proj": {
+          "bits_per_weight": 5.25,
+          "packed_bytes": 2860032,
+          "n_weights": 4358144,
+          "sqnr_db": 25.252576493875942,
+          "nrmse": 0.05462244993738548,
+          "pad_weights": 0
+        },
+        "model.layers.13.mlp.down_proj": {
+          "bits_per_weight": 5.25,
+          "packed_bytes": 2860032,
+          "n_weights": 4358144,
+          "sqnr_db": 24.868017548396896,
+          "nrmse": 0.05709513742017246,
+          "pad_weights": 0
+        },
+        "model.layers.14.mlp.gate_proj": {
+          "bits_per_weight": 5.25,
+          "packed_bytes": 2860032,
+          "n_weights": 4358144,
+          "sqnr_db": 24.99230849390571,
+          "nrmse": 0.05628395087407085,
+          "pad_weights": 0
+        },
+        "model.layers.14.mlp.up_proj": {
+          "bits_per_weight": 5.25,
+          "packed_bytes": 2860032,
+          "n_weights": 4358144,
+          "sqnr_db": 25.25503834322775,
+          "nrmse": 0.05460697044206811,
+          "pad_weights": 0
+        },
+        "model.layers.14.mlp.down_proj": {
+          "bits_per_weight": 5.25,
+          "packed_bytes": 2860032,
+          "n_weights": 4358144,
+          "sqnr_db": 24.991380120572614,
+          "nrmse": 0.056289966989149544,
+          "pad_weights": 0
+        },
+        "model.layers.15.mlp.gate_proj": {
+          "bits_per_weight": 5.25,
+          "packed_bytes": 2860032,
+          "n_weights": 4358144,
+          "sqnr_db": 25.039327590533187,
+          "nrmse": 0.055980093624781964,
+          "pad_weights": 0
+        },
+        "model.layers.15.mlp.up_proj": {
+          "bits_per_weight": 5.25,
+          "packed_bytes": 2860032,
+          "n_weights": 4358144,
+          "sqnr_db": 25.18171010329239,
+          "nrmse": 0.055069926245394044,
+          "pad_weights": 0
+        },
+        "model.layers.15.mlp.down_proj": {
+          "bits_per_weight": 5.25,
+          "packed_bytes": 2860032,
+          "n_weights": 4358144,
+          "sqnr_db": 24.861731815851385,
+          "nrmse": 0.0571364705094859,
+          "pad_weights": 0
+        },
+        "model.layers.16.mlp.gate_proj": {
+          "bits_per_weight": 5.25,
+          "packed_bytes": 2860032,
+          "n_weights": 4358144,
+          "sqnr_db": 24.96089338280928,
+          "nrmse": 0.05648788714920951,
+          "pad_weights": 0
+        },
+        "model.layers.16.mlp.up_proj": {
+          "bits_per_weight": 5.25,
+          "packed_bytes": 2860032,
+          "n_weights": 4358144,
+          "sqnr_db": 25.056128100216156,
+          "nrmse": 0.05587191988964701,
+          "pad_weights": 0
+        },
+        "model.layers.16.mlp.down_proj": {
+          "bits_per_weight": 5.25,
+          "packed_bytes": 2860032,
+          "n_weights": 4358144,
+          "sqnr_db": 24.639463056681063,
+          "nrmse": 0.05861743994551205,
+          "pad_weights": 0
+        },
+        "model.layers.17.mlp.gate_proj": {
+          "bits_per_weight": 5.25,
+          "packed_bytes": 2860032,
+          "n_weights": 4358144,
+          "sqnr_db": 25.23807992469962,
+          "nrmse": 0.054713689787943665,
+          "pad_weights": 0
+        },
+        "model.layers.17.mlp.up_proj": {
+          "bits_per_weight": 5.25,
+          "packed_bytes": 2860032,
+          "n_weights": 4358144,
+          "sqnr_db": 25.564009082622448,
+          "nrmse": 0.052698656793946426,
+          "pad_weights": 0
+        },
+        "model.layers.17.mlp.down_proj": {
+          "bits_per_weight": 5.25,
+          "packed_bytes": 2860032,
+          "n_weights": 4358144,
+          "sqnr_db": 25.282231536592484,
+          "nrmse": 0.054436277983313866,
+          "pad_weights": 0
+        },
+        "model.layers.18.mlp.gate_proj": {
+          "bits_per_weight": 5.25,
+          "packed_bytes": 2860032,
+          "n_weights": 4358144,
+          "sqnr_db": 25.496981617676155,
+          "nrmse": 0.05310689608140813,
+          "pad_weights": 0
+        },
+        "model.layers.18.mlp.up_proj": {
+          "bits_per_weight": 5.25,
+          "packed_bytes": 2860032,
+          "n_weights": 4358144,
+          "sqnr_db": 25.67813578126278,
+          "nrmse": 0.05201076132309025,
+          "pad_weights": 0
+        },
+        "model.layers.18.mlp.down_proj": {
+          "bits_per_weight": 5.25,
+          "packed_bytes": 2860032,
+          "n_weights": 4358144,
+          "sqnr_db": 25.54377660727672,
+          "nrmse": 0.052821553479056614,
+          "pad_weights": 0
+        },
+        "model.layers.19.mlp.gate_proj": {
+          "bits_per_weight": 5.25,
+          "packed_bytes": 2860032,
+          "n_weights": 4358144,
+          "sqnr_db": 25.16454685414052,
+          "nrmse": 0.05517885156596701,
+          "pad_weights": 0
+        },
+        "model.layers.19.mlp.up_proj": {
+          "bits_per_weight": 5.25,
+          "packed_bytes": 2860032,
+          "n_weights": 4358144,
+          "sqnr_db": 25.385958331592843,
+          "nrmse": 0.05379006677560918,
+          "pad_weights": 0
+        },
+        "model.layers.19.mlp.down_proj": {
+          "bits_per_weight": 5.25,
+          "packed_bytes": 2860032,
+          "n_weights": 4358144,
+          "sqnr_db": 25.21923444851383,
+          "nrmse": 0.054832529074129346,
+          "pad_weights": 0
+        },
+        "model.layers.20.mlp.gate_proj": {
+          "bits_per_weight": 5.25,
+          "packed_bytes": 2860032,
+          "n_weights": 4358144,
+          "sqnr_db": 25.205981809273432,
+          "nrmse": 0.05491625456542001,
+          "pad_weights": 0
+        },
+        "model.layers.20.mlp.up_proj": {
+          "bits_per_weight": 5.25,
+          "packed_bytes": 2860032,
+          "n_weights": 4358144,
+          "sqnr_db": 25.378715864022837,
+          "nrmse": 0.053834936707462276,
+          "pad_weights": 0
+        },
+        "model.layers.20.mlp.down_proj": {
+          "bits_per_weight": 5.25,
+          "packed_bytes": 2860032,
+          "n_weights": 4358144,
+          "sqnr_db": 25.3181473001947,
+          "nrmse": 0.05421165114937339,
+          "pad_weights": 0
+        },
+        "model.layers.21.mlp.gate_proj": {
+          "bits_per_weight": 5.25,
+          "packed_bytes": 2860032,
+          "n_weights": 4358144,
+          "sqnr_db": 25.53283020213605,
+          "nrmse": 0.052888163883322625,
+          "pad_weights": 0
+        },
+        "model.layers.21.mlp.up_proj": {
+          "bits_per_weight": 5.25,
+          "packed_bytes": 2860032,
+          "n_weights": 4358144,
+          "sqnr_db": 25.66559445336983,
+          "nrmse": 0.05208591253655436,
+          "pad_weights": 0
+        },
+        "model.layers.21.mlp.down_proj": {
+          "bits_per_weight": 5.25,
+          "packed_bytes": 2860032,
+          "n_weights": 4358144,
+          "sqnr_db": 25.623672328051427,
+          "nrmse": 0.05233791090961196,
+          "pad_weights": 0
+        },
+        "model.layers.22.mlp.gate_proj": {
+          "bits_per_weight": 5.25,
+          "packed_bytes": 2860032,
+          "n_weights": 4358144,
+          "sqnr_db": 25.480407543983286,
+          "nrmse": 0.05320832932079181,
+          "pad_weights": 0
+        },
+        "model.layers.22.mlp.up_proj": {
+          "bits_per_weight": 5.25,
+          "packed_bytes": 2860032,
+          "n_weights": 4358144,
+          "sqnr_db": 25.584984341650234,
+          "nrmse": 0.05257155013721613,
+          "pad_weights": 0
+        },
+        "model.layers.22.mlp.down_proj": {
+          "bits_per_weight": 5.25,
+          "packed_bytes": 2860032,
+          "n_weights": 4358144,
+          "sqnr_db": 25.56631671726663,
+          "nrmse": 0.052684657871755136,
+          "pad_weights": 0
+        },
+        "model.layers.23.mlp.gate_proj": {
+          "bits_per_weight": 5.25,
+          "packed_bytes": 2860032,
+          "n_weights": 4358144,
+          "sqnr_db": 25.65796190213492,
+          "nrmse": 0.052131702102463734,
+          "pad_weights": 0
+        },
+        "model.layers.23.mlp.up_proj": {
+          "bits_per_weight": 5.25,
+          "packed_bytes": 2860032,
+          "n_weights": 4358144,
+          "sqnr_db": 25.72424090813131,
+          "nrmse": 0.05173541707593896,
+          "pad_weights": 0
+        },
+        "model.layers.23.mlp.down_proj": {
+          "bits_per_weight": 5.25,
+          "packed_bytes": 2860032,
+          "n_weights": 4358144,
+          "sqnr_db": 25.297543173709414,
+          "nrmse": 0.054340401298366384,
+          "pad_weights": 0
+        }
+      }
+    }
+  },
+  "rows": [
+    {
+      "format": "E_superblock_i5",
+      "region": "region1",
+      "windows": 20,
+      "ppl": 19.86515391026368,
+      "ppl_ratio": 1.0282252019409397,
+      "ci95": [
+        1.0219434938620688,
+        1.0345693398369507
+      ],
+      "nll": 2.9889671370474558,
+      "n_tokens": 10220,
+      "bits_per_weight": 5.203125,
+      "sqnr_db": 25.96622592123268,
+      "nrmse": 0.0503139836079973,
+      "sqnr_by_proj": {
+        "gate_proj": 26.011946817305713,
+        "up_proj": 26.0308311432348,
+        "down_proj": 25.83621127368847
+      },
+      "clipping": {
+        "frac_at_qmax": 2.2945547462406014e-07,
+        "frac_at_qmin": 2.2945547462406014e-07,
+        "frac_saturated": 0.0,
+        "note": "fraction of weights reconstructed at their tensor's extreme level; a nearest-level quantiser does not saturate in the two's-complement sense"
+      },
+      "packed_bytes": 204083712,
+      "provenance": "SIMULATED",
+      "window_fingerprint": "2dca9dde3fb0524d83143ccb910000e9"
+    },
+    {
+      "format": "E_superblock_i5",
+      "region": "region2",
+      "windows": 20,
+      "ppl": 17.22179134146572,
+      "ppl_ratio": 1.0262588756070277,
+      "ci95": [
+        1.0219054235350757,
+        1.0303382522457338
+      ],
+      "nll": 2.846175520387414,
+      "n_tokens": 10220,
+      "bits_per_weight": 5.203125,
+      "sqnr_db": 25.96622592123268,
+      "nrmse": 0.0503139836079973,
+      "sqnr_by_proj": {
+        "gate_proj": 26.011946817305713,
+        "up_proj": 26.0308311432348,
+        "down_proj": 25.83621127368847
+      },
+      "clipping": {
+        "frac_at_qmax": 2.2945547462406014e-07,
+        "frac_at_qmin": 2.2945547462406014e-07,
+        "frac_saturated": 0.0,
+        "note": "fraction of weights reconstructed at their tensor's extreme level; a nearest-level quantiser does not saturate in the two's-complement sense"
+      },
+      "packed_bytes": 204083712,
+      "provenance": "SIMULATED",
+      "window_fingerprint": "2dca9dde3fb0524d83143ccb910000e9"
+    },
+    {
+      "format": "P_lloyd_g32_i5",
+      "region": "region1",
+      "windows": 20,
+      "ppl": 19.69271727806649,
+      "ppl_ratio": 1.019299839884149,
+      "ci95": [
+        1.0151696167349367,
+        1.0236830342298615
+      ],
+      "nll": 2.9802488860785377,
+      "n_tokens": 10220,
+      "bits_per_weight": 5.500117481203008,
+      "sqnr_db": 27.428254947911242,
+      "nrmse": 0.04251941225067029,
+      "sqnr_by_proj": {
+        "gate_proj": 27.4380108624879,
+        "up_proj": 27.439845453346084,
+        "down_proj": 27.402402042897634
+      },
+      "clipping": {
+        "frac_at_qmax": 2.3901611940006264e-07,
+        "frac_at_qmin": 2.358292378080618e-07,
+        "frac_saturated": 0.0,
+        "note": "fraction of weights reconstructed at their tensor's extreme level; a nearest-level quantiser does not saturate in the two's-complement sense"
+      },
+      "packed_bytes": 215732736,
+      "provenance": "SIMULATED",
+      "window_fingerprint": "2dca9dde3fb0524d83143ccb910000e9"
+    },
+    {
+      "format": "P_lloyd_g32_i5",
+      "region": "region2",
+      "windows": 20,
+      "ppl": 17.058226162269165,
+      "ppl_ratio": 1.016511909477752,
+      "ci95": [
+        1.0107249070318558,
+        1.022037644276225
+      ],
+      "nll": 2.83663256023728,
+      "n_tokens": 10220,
+      "bits_per_weight": 5.500117481203008,
+      "sqnr_db": 27.428254947911242,
+      "nrmse": 0.04251941225067029,
+      "sqnr_by_proj": {
+        "gate_proj": 27.4380108624879,
+        "up_proj": 27.439845453346084,
+        "down_proj": 27.402402042897634
+      },
+      "clipping": {
+        "frac_at_qmax": 2.3901611940006264e-07,
+        "frac_at_qmin": 2.358292378080618e-07,
+        "frac_saturated": 0.0,
+        "note": "fraction of weights reconstructed at their tensor's extreme level; a nearest-level quantiser does not saturate in the two's-complement sense"
+      },
+      "packed_bytes": 215732736,
+      "provenance": "SIMULATED",
+      "window_fingerprint": "2dca9dde3fb0524d83143ccb910000e9"
+    },
+    {
+      "format": "P_lloyd_g64_i5",
+      "region": "region1",
+      "windows": 20,
+      "ppl": 19.761359079496547,
+      "ppl_ratio": 1.0228527562348524,
+      "ci95": [
+        1.0160646644802125,
+        1.0297726229100215
+      ],
+      "nll": 2.9837284692812807,
+      "n_tokens": 10220,
+      "bits_per_weight": 5.250117481203008,
+      "sqnr_db": 26.8554612760591,
+      "nrmse": 0.04541788812438707,
+      "sqnr_by_proj": {
+        "gate_proj": 26.877785659830703,
+        "up_proj": 26.886510824765388,
+        "down_proj": 26.7918096352861
+      },
+      "clipping": {
+        "frac_at_qmax": 2.453898825840643e-07,
+        "frac_at_qmin": 2.358292378080618e-07,
+        "frac_saturated": 0.0,
+        "note": "fraction of weights reconstructed at their tensor's extreme level; a nearest-level quantiser does not saturate in the two's-complement sense"
+      },
+      "packed_bytes": 205926912,
+      "provenance": "SIMULATED",
+      "window_fingerprint": "2dca9dde3fb0524d83143ccb910000e9"
+    },
+    {
+      "format": "P_lloyd_g64_i5",
+      "region": "region2",
+      "windows": 20,
+      "ppl": 17.13920828694346,
+      "ppl_ratio": 1.0213376922644941,
+      "ci95": [
+        1.0147923902040383,
+        1.0278078923679328
+      ],
+      "nll": 2.8413687211426737,
+      "n_tokens": 10220,
+      "bits_per_weight": 5.250117481203008,
+      "sqnr_db": 26.8554612760591,
+      "nrmse": 0.04541788812438707,
+      "sqnr_by_proj": {
+        "gate_proj": 26.877785659830703,
+        "up_proj": 26.886510824765388,
+        "down_proj": 26.7918096352861
+      },
+      "clipping": {
+        "frac_at_qmax": 2.453898825840643e-07,
+        "frac_at_qmin": 2.358292378080618e-07,
+        "frac_saturated": 0.0,
+        "note": "fraction of weights reconstructed at their tensor's extreme level; a nearest-level quantiser does not saturate in the two's-complement sense"
+      },
+      "packed_bytes": 205926912,
+      "provenance": "SIMULATED",
+      "window_fingerprint": "2dca9dde3fb0524d83143ccb910000e9"
+    },
+    {
+      "format": "D_asym_g64_i5",
+      "region": "region1",
+      "windows": 20,
+      "ppl": 19.88535101181481,
+      "ppl_ratio": 1.0292706088335741,
+      "ci95": [
+        1.023432372155631,
+        1.03536930474097
+      ],
+      "nll": 2.989983330594117,
+      "n_tokens": 10220,
+      "bits_per_weight": 5.375,
+      "sqnr_db": 26.705439413082466,
+      "nrmse": 0.04620915526022455,
+      "sqnr_by_proj": {
+        "gate_proj": 26.73633212659795,
+        "up_proj": 26.748490548874845,
+        "down_proj": 26.6176174747699
+      },
+      "clipping": {
+        "frac_at_qmax": 2.2945547462406014e-07,
+        "frac_at_qmin": 2.2945547462406014e-07,
+        "frac_saturated": 0.0,
+        "note": "fraction of weights reconstructed at their tensor's extreme level; a nearest-level quantiser does not saturate in the two's-complement sense"
+      },
+      "packed_bytes": 210825216,
+      "provenance": "SIMULATED",
+      "window_fingerprint": "2dca9dde3fb0524d83143ccb910000e9"
+    },
+    {
+      "format": "D_asym_g64_i5",
+      "region": "region2",
+      "windows": 20,
+      "ppl": 17.17296318063523,
+      "ppl_ratio": 1.0233491705456728,
+      "ci95": [
+        1.0178874521751533,
+        1.028877941219816
+      ],
+      "nll": 2.843336238973061,
+      "n_tokens": 10220,
+      "bits_per_weight": 5.375,
+      "sqnr_db": 26.705439413082466,
+      "nrmse": 0.04620915526022455,
+      "sqnr_by_proj": {
+        "gate_proj": 26.73633212659795,
+        "up_proj": 26.748490548874845,
+        "down_proj": 26.6176174747699
+      },
+      "clipping": {
+        "frac_at_qmax": 2.2945547462406014e-07,
+        "frac_at_qmin": 2.2945547462406014e-07,
+        "frac_saturated": 0.0,
+        "note": "fraction of weights reconstructed at their tensor's extreme level; a nearest-level quantiser does not saturate in the two's-complement sense"
+      },
+      "packed_bytes": 210825216,
+      "provenance": "SIMULATED",
+      "window_fingerprint": "2dca9dde3fb0524d83143ccb910000e9"
+    },
+    {
+      "format": "D_asym_g128_i5",
+      "region": "region1",
+      "windows": 20,
+      "ppl": 20.004546290324416,
+      "ppl_ratio": 1.0354401854635655,
+      "ci95": [
+        1.027659610267632,
+        1.0431245413461105
+      ],
+      "nll": 2.995959562238182,
+      "n_tokens": 10220,
+      "bits_per_weight": 5.1875,
+      "sqnr_db": 25.68038584171333,
+      "nrmse": 0.05199728979565875,
+      "sqnr_by_proj": {
+        "gate_proj": 25.72541887218323,
+        "up_proj": 25.75042157057599,
+        "down_proj": 25.54565112763622
+      },
+      "clipping": {
+        "frac_at_qmax": 2.2945547462406014e-07,
+        "frac_at_qmin": 2.2945547462406014e-07,
+        "frac_saturated": 0.0,
+        "note": "fraction of weights reconstructed at their tensor's extreme level; a nearest-level quantiser does not saturate in the two's-complement sense"
+      },
+      "packed_bytes": 203470848,
+      "provenance": "SIMULATED",
+      "window_fingerprint": "2dca9dde3fb0524d83143ccb910000e9"
+    },
+    {
+      "format": "D_asym_g128_i5",
+      "region": "region2",
+      "windows": 20,
+      "ppl": 17.364651188045396,
+      "ppl_ratio": 1.0347719961421282,
+      "ci95": [
+        1.0288678791936885,
+        1.040400155892696
+      ],
+      "nll": 2.854436598925208,
+      "n_tokens": 10220,
+      "bits_per_weight": 5.1875,
+      "sqnr_db": 25.68038584171333,
+      "nrmse": 0.05199728979565875,
+      "sqnr_by_proj": {
+        "gate_proj": 25.72541887218323,
+        "up_proj": 25.75042157057599,
+        "down_proj": 25.54565112763622
+      },
+      "clipping": {
+        "frac_at_qmax": 2.2945547462406014e-07,
+        "frac_at_qmin": 2.2945547462406014e-07,
+        "frac_saturated": 0.0,
+        "note": "fraction of weights reconstructed at their tensor's extreme level; a nearest-level quantiser does not saturate in the two's-complement sense"
+      },
+      "packed_bytes": 203470848,
+      "provenance": "SIMULATED",
+      "window_fingerprint": "2dca9dde3fb0524d83143ccb910000e9"
+    },
+    {
+      "format": "P_uniform_g32_i5",
+      "region": "region1",
+      "windows": 20,
+      "ppl": 19.94567513448923,
+      "ppl_ratio": 1.0323930001072086,
+      "ci95": [
+        1.0260120336423852,
+        1.0389379281311288
+      ],
+      "nll": 2.993012334595921,
+      "n_tokens": 10220,
+      "bits_per_weight": 5.5,
+      "sqnr_db": 26.41395272892407,
+      "nrmse": 0.047786185380426616,
+      "sqnr_by_proj": {
+        "gate_proj": 26.452088055203653,
+        "up_proj": 26.46784790736776,
+        "down_proj": 26.305118313518683
+      },
+      "clipping": {
+        "frac_at_qmax": 2.3901611940006264e-07,
+        "frac_at_qmin": 2.3264235621606097e-07,
+        "frac_saturated": 0.0,
+        "note": "fraction of weights reconstructed at their tensor's extreme level; a nearest-level quantiser does not saturate in the two's-complement sense"
+      },
+      "packed_bytes": 215728128,
+      "provenance": "SIMULATED",
+      "window_fingerprint": "2dca9dde3fb0524d83143ccb910000e9"
+    },
+    {
+      "format": "P_uniform_g32_i5",
+      "region": "region2",
+      "windows": 20,
+      "ppl": 17.232716527139036,
+      "ppl_ratio": 1.026909915242951,
+      "ci95": [
+        1.0212339168743318,
+        1.0319737031891727
+      ],
+      "nll": 2.8468097007437927,
+      "n_tokens": 10220,
+      "bits_per_weight": 5.5,
+      "sqnr_db": 26.41395272892407,
+      "nrmse": 0.047786185380426616,
+      "sqnr_by_proj": {
+        "gate_proj": 26.452088055203653,
+        "up_proj": 26.46784790736776,
+        "down_proj": 26.305118313518683
+      },
+      "clipping": {
+        "frac_at_qmax": 2.3901611940006264e-07,
+        "frac_at_qmin": 2.3264235621606097e-07,
+        "frac_saturated": 0.0,
+        "note": "fraction of weights reconstructed at their tensor's extreme level; a nearest-level quantiser does not saturate in the two's-complement sense"
+      },
+      "packed_bytes": 215728128,
+      "provenance": "SIMULATED",
+      "window_fingerprint": "2dca9dde3fb0524d83143ccb910000e9"
+    },
+    {
+      "format": "P_uniform_g64_i5",
+      "region": "region1",
+      "windows": 20,
+      "ppl": 20.116305004887682,
+      "ppl_ratio": 1.0412248437334974,
+      "ci95": [
+        1.0343798675122136,
+        1.0482512286472752
+      ],
+      "nll": 3.0015306804977984,
+      "n_tokens": 10220,
+      "bits_per_weight": 5.25,
+      "sqnr_db": 25.349345230776365,
+      "nrmse": 0.054017283312862284,
+      "sqnr_by_proj": {
+        "gate_proj": 25.40452797514941,
+        "up_proj": 25.43195396702494,
+        "down_proj": 25.188349411763514
+      },
+      "clipping": {
+        "frac_at_qmax": 2.3901611940006264e-07,
+        "frac_at_qmin": 2.3264235621606097e-07,
+        "frac_saturated": 0.0,
+        "note": "fraction of weights reconstructed at their tensor's extreme level; a nearest-level quantiser does not saturate in the two's-complement sense"
+      },
+      "packed_bytes": 205922304,
+      "provenance": "SIMULATED",
+      "window_fingerprint": "2dca9dde3fb0524d83143ccb910000e9"
+    },
+    {
+      "format": "P_uniform_g64_i5",
+      "region": "region2",
+      "windows": 20,
+      "ppl": 17.372772274832514,
+      "ppl_ratio": 1.0352559375178891,
+      "ci95": [
+        1.0285780744899502,
+        1.0420293518993398
+      ],
+      "nll": 2.8549041688325585,
+      "n_tokens": 10220,
+      "bits_per_weight": 5.25,
+      "sqnr_db": 25.349345230776365,
+      "nrmse": 0.054017283312862284,
+      "sqnr_by_proj": {
+        "gate_proj": 25.40452797514941,
+        "up_proj": 25.43195396702494,
+        "down_proj": 25.188349411763514
+      },
+      "clipping": {
+        "frac_at_qmax": 2.3901611940006264e-07,
+        "frac_at_qmin": 2.3264235621606097e-07,
+        "frac_saturated": 0.0,
+        "note": "fraction of weights reconstructed at their tensor's extreme level; a nearest-level quantiser does not saturate in the two's-complement sense"
+      },
+      "packed_bytes": 205922304,
+      "provenance": "SIMULATED",
+      "window_fingerprint": "2dca9dde3fb0524d83143ccb910000e9"
+    }
+  ],
+  "baseline": {
+    "region1": {
+      "ppl": 19.31984731823828,
+      "nll": 2.961132925970447,
+      "n_tokens": 10220,
+      "per_window_mean_nll": [
+        2.5154214698507826,
+        3.0190023582742174,
+        3.0125617757002203,
+        2.881507231531311,
+        2.7447366434534004,
+        2.867090273743273,
+        2.95607188723092,
+        3.1315368532901173,
+        3.4066675712451078,
+        3.1829277381971623,
+        2.9407763098550634,
+        2.894604826626712,
+        3.349314590722847,
+        3.012729234191536,
+        3.006407855308219,
+        3.2397186219575587,
+        1.8236627448095035,
+        3.046449306659736,
+        3.180466265594423,
+        3.01100496116683
+      ]
+    },
+    "region2": {
+      "ppl": 16.781137538303,
+      "nll": 2.8202554900585555,
+      "n_tokens": 10220,
+      "per_window_mean_nll": [
+        2.549331217129403,
+        2.7422787541279354,
+        2.4866558754280823,
+        2.9790335280088063,
+        2.926323519294276,
+        2.7267244641328277,
+        2.967799714866683,
+        2.584921282564824,
+        2.571142864787182,
+        2.8756918113992174,
+        2.8601298770792565,
+        2.733177707619863,
+        2.7164870409582926,
+        2.9880375871453033,
+        2.6113978794642856,
+        2.975910343535959,
+        3.021095469973092,
+        3.0649495283451564,
+        2.774519649737035,
+        3.2495016855736303
+      ]
+    }
+  },
+  "harness_check": {
+    "control_format": "P_uniform_g32_i5",
+    "published_ratio": 1.0324,
+    "measured_ratio": {
+      "region1": 1.0323930001072086,
+      "region2": 1.026909915242951
+    },
+    "windows_per_region": [
+      20
+    ],
+    "comparable_window_count": true,
+    "harness_matches_publication": true,
+    "verdict": "reproduces the published control",
+    "note": "if the control is not within 0.01 of 1.0324 the corpus, windows or scoring differ from a_formats.json and these rows are not directly comparable; with --limit-windows the check is skipped rather than reported as a failure"
+  },
+  "summary": {
+    "worst_ratio": 1.0412248437334974,
+    "clears_target_everywhere": true,
+    "clears_target_ci_upper": true,
+    "min_bits_per_weight": 5.1875,
+    "best_format_at_rate": {
+      "5.203": "E_superblock_i5",
+      "5.500": "P_lloyd_g32_i5",
+      "5.250": "P_lloyd_g64_i5",
+      "5.375": "D_asym_g64_i5",
+      "5.188": "D_asym_g128_i5"
+    }
+  },
+  "elapsed_s": 732.5668771266937,
+  "model_fingerprint": {
+    "name": "Qwen/Qwen2.5-0.5B",
+    "revision": null,
+    "n_layers": 24,
+    "d_model": 896,
+    "d_ff": 4864,
+    "n_parameters": 494032768
+  },
+  "torch": "2.11.0+cu128",
+  "cuda": "12.8"
+}

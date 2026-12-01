@@ -1,0 +1,17 @@
+$ /home/meth/norn/py /home/meth/norn/experiments/a4/run_system.py
+
+--- stdout ---
+running cases ...
+results -> /home/meth/norn/experiments/a4/raw_data/system.json
+
+ case                  E/token (nJ)   E (uJ)   lat/token (us)   mem%   text
+ norn_int4_nvm             132.891     5.32           0.122  100.0   '\ntime of my son!\nThe fish-gr'
+ digital_hbm             86115.584  3444.62           0.580  100.0   '\ntime of my son!\nThe fish-gr'
+ digital_hbm_kv_hbm       5045.504   201.82           0.237  100.0   '\ntime of my son!\nThe fish-gr'
+ norn_with_adapter         132.891     5.32           0.122  100.0   '\ntime of my son!\nThe fish-gr'
+
+For a 1,049,600 parameter model generating 40 tokens, the Norn configuration costs 132.891 nJ/token in modelled memory+interconnect energy versus 86115.584 nJ/token for a DRAM-fed digital baseline — a 648.0x difference driven almost entirely by not refetching weights every token. Spilling the KV cache to HBM raises the baseline further to 5045.504 nJ/token (38.0x). A resident rank-8 adapter covering every linear layer adds 0.0% to the Norn per-token energy — the price of adaptivity without touching the crossbar. NOTE: compute energy is excluded (the oracle models zero); these are memory-and-interconnect numbers only.
+figure -> /home/meth/norn/experiments/a4/raw_data/system.png
+
+--- stderr ---
+

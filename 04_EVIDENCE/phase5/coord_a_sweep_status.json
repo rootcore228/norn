@@ -1,0 +1,101 @@
+{
+ "provenance": "SIMULATED. This driver writes no numbers of its own; every row is produced by agent_a_quant.py under raw_data/phase5/a_per_format/.",
+ "why_per_format": "agent_a_quant._flush() opens the JSONL with mode 'w', so a shared path would erase the previous format. Peak RSS per format exceeds free memory when two formats run in one process.",
+ "formats_requested": [
+  "A_uniform_g128",
+  "B_uniform_g64",
+  "D_asym_g32",
+  "E_superblock",
+  "E2_superblock_fp16scale",
+  "C_uniform_g32",
+  "G_outlier_k4",
+  "P_lloyd_g32",
+  "P_uniform_g32_i5",
+  "P_uniform_g32_i6"
+ ],
+ "results": [
+  {
+   "format": "A_uniform_g128",
+   "status": "already_present",
+   "regions_present": [
+    "region1",
+    "region2"
+   ]
+  },
+  {
+   "format": "B_uniform_g64",
+   "status": "already_present",
+   "regions_present": [
+    "region1",
+    "region2"
+   ]
+  },
+  {
+   "format": "D_asym_g32",
+   "status": "already_present",
+   "regions_present": [
+    "region1",
+    "region2"
+   ]
+  },
+  {
+   "format": "E_superblock",
+   "status": "already_present",
+   "regions_present": [
+    "region1",
+    "region2"
+   ]
+  },
+  {
+   "format": "E2_superblock_fp16scale",
+   "status": "already_present",
+   "regions_present": [
+    "region1",
+    "region2"
+   ]
+  },
+  {
+   "format": "C_uniform_g32",
+   "status": "already_present",
+   "regions_present": [
+    "region1",
+    "region2"
+   ]
+  },
+  {
+   "format": "G_outlier_k4",
+   "status": "already_present",
+   "regions_present": [
+    "region1",
+    "region2"
+   ]
+  },
+  {
+   "format": "P_lloyd_g32",
+   "status": "already_present",
+   "regions_present": [
+    "region1",
+    "region2"
+   ]
+  },
+  {
+   "format": "P_uniform_g32_i5",
+   "status": "partial",
+   "exit_code": -9,
+   "seconds": 752.5,
+   "log": "a_quant_P_uniform_g32_i5.log",
+   "regions_present": [
+    "region1"
+   ]
+  },
+  {
+   "format": "P_uniform_g32_i6",
+   "status": "already_present",
+   "regions_present": [
+    "region1",
+    "region2"
+   ]
+  }
+ ],
+ "rows_on_disk": 21
+}

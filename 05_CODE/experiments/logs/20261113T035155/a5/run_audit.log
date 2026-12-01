@@ -1,0 +1,20 @@
+$ /home/meth/norn/py /home/meth/norn/experiments/a5/run_audit.py
+
+--- stdout ---
+[a5] reference_control ...
+[a5] backend_accuracy ...
+[a5] energy_audit ...
+[a5] determinism ...
+[a5] statistics_protocol ...
+[a5] oracle_isolation ...
+[a5] wrote experiments/a5/raw_data/audit_sweep.json in 1.1s
+
+=== summary ===
+oracle isolation: True
+reference control: True
+backends available: {'reference': True, 'digital': True, 'analog': True, 'hybrid': True}
+energy audit digital: {'VERIFIED': 7} failures=0
+energy audit analog: {'VERIFIED': 2, 'UNVERIFIABLE': 1, 'UP_TO_OPERAND': 1} failures=0
+
+--- stderr ---
+

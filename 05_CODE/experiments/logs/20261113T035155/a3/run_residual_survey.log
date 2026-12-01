@@ -1,0 +1,13 @@
+$ /home/meth/norn/py /home/meth/norn/experiments/a3/run_residual_survey.py
+
+--- stdout ---
+126 solves, 126 pass the contract
+  max residual          : 1.309e-13
+  median (nonzero)      : 6.319e-16
+  exactly zero          : 21
+  contract limit        : 1.0e-10
+  margin                : 2.88 orders of magnitude
+wrote experiments/a3/raw_data/residual_survey.json
+
+--- stderr ---
+

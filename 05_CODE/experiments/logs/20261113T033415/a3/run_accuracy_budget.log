@@ -1,0 +1,23 @@
+$ /home/meth/norn/py /home/meth/norn/experiments/a3/run_accuracy_budget.py
+
+--- stdout ---
+wrote /home/meth/norn/experiments/a3/raw_data/accuracy_budget.json (234 rows)
+config                             16x 16 17x 16 32x 16 33x 32 64x 32 128x 64
+default_4bw_4ba_6badc_lv32           15.7   15.6   15.0   13.3   12.4   11.7
+wide_acts_4bw_8ba_6badc              17.8   18.2   18.6   16.3   14.9   13.7
+wide_weights_8bw_8ba_6badc           21.9   22.1   23.9   21.0   21.2   15.6
+wide_both_10badc                     37.9   36.7   36.7   37.4   35.8   33.7
+device_16_levels                     13.4   13.6   11.8   11.7    9.8    8.8
+device_64_levels                     17.1   14.8   14.8   13.5   12.9   12.1
+device_256_levels                    17.2   14.9   14.5   13.4   12.9   12.2
+no_variation                         16.5   15.1   15.5   13.1   12.4   12.1
+no_calibration                       15.5   16.0   15.6   12.3   11.7   10.5
+no_ir_drop                           15.7   15.6   14.9   13.3   12.4   11.6
+adc_8b                               17.3   16.1   16.3   14.3   14.1   13.8
+adc_10b                              17.7   16.3   16.5   14.6   14.3   14.2
+worstcase_adc_sizing                 14.7   11.6   12.4   10.3    6.1    0.4
+
+max ADC rail fraction over all rows: 0.00000
+
+--- stderr ---
+
